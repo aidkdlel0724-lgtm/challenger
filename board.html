@@ -190,6 +190,34 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .rr-elb{position:absolute;top:calc(100% + 5px);transform:translateX(-50%);font-size:11px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
 .rr-now{position:absolute;top:-9px;bottom:-9px;width:3px;background:var(--ink);border-radius:3px;box-shadow:0 0 0 3px rgba(7,11,22,.75),0 0 16px rgba(234,240,255,.45)}
 .rr-now.out{background:var(--warn);box-shadow:0 0 0 3px rgba(7,11,22,.75),0 0 16px rgba(251,191,36,.5)}
+/* 열린 자리 — 거래소 포지션 탭처럼 한 줄씩, 누르면 펼쳐진다 */
+.posx{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:rgba(255,255,255,.02)}
+.posx[open]{border-color:var(--line2);background:rgba(255,255,255,.04)}
+.posx>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:148px 1fr 150px 78px 96px 18px;gap:13px;align-items:center;padding:11px 15px}
+.posx>summary::-webkit-details-marker{display:none}
+.posx>summary:hover{background:rgba(255,255,255,.03)}
+.px-s{display:flex;align-items:center;gap:7px;min-width:0}
+.px-s b{font-size:14.5px;font-weight:800}
+.px-t{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px-t span{display:block;font-size:10.5px;color:var(--ink3);margin-top:1px}
+.px-b{position:relative;height:20px;border-radius:6px;overflow:hidden;background:#0a1120;border:1px solid var(--line)}
+.px-b .l{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(251,113,133,.36),rgba(251,113,133,.1))}
+.px-b .g{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,rgba(52,211,153,.1),rgba(52,211,153,.36))}
+.px-b .e{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.6);z-index:2}
+.px-b .n{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#5b8cff;border:2px solid #070b16;z-index:3}
+.px-r,.px-p{font-size:13px;font-weight:800;text-align:right}
+.px-c{color:var(--ink3);font-size:12px;transition:transform .18s;text-align:center}
+.posx[open] .px-c{transform:rotate(90deg)}
+.posx-body{padding:4px 15px 15px;border-top:1px solid var(--line)}
+@media(max-width:900px){
+  .posx>summary{grid-template-columns:1fr auto auto;gap:8px 11px;padding:13px 14px}
+  .px-s{grid-column:1;grid-row:1}
+  .px-p{grid-column:2;grid-row:1}
+  .px-c{grid-column:3;grid-row:1}
+  .px-t{grid-column:1/-1;grid-row:2}
+  .px-b{grid-column:1/-1;grid-row:3;margin-top:3px}
+  .px-r{grid-column:1/-1;grid-row:4;text-align:left}
+}
 .rr-pin{position:absolute;top:-25px;transform:translateX(-50%);background:var(--ink);color:#070b16;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rr-pin.out{background:var(--warn)}
 .rr-pin::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--ink);border-bottom:0}
@@ -719,15 +747,30 @@ function rrBar(o){
   return h;
 }
 function posCard(o){
-  var sideK = o.side === "숏" ? "s" : "l";
-  return '<article class="pos ' + sideK + '">' +
-    '<div class="ph"><div><div class="sym"><b>' + esc(coin(o.sym)) + "</b>" + sidePill(o.side) + (o.lev ? '<span class="lev">' + esc(o.lev) + "배</span>" : "") + "</div>" +
-      '<div class="pteam">' + esc(o.team || "–") + "</div></div>" +
-      '<div class="nowR"><div class="v ' + cls(o.upnl) + '">' + ms(o.upnl) + '</div><div class="s">지금 평가 손익</div></div></div>' +
+  /* 한 줄로 접어 두고, 누르면 막대와 자세한 숫자가 펼쳐진다 */
+  var r = rrOf(o);
+  var bar = "";
+  if (r) {
+    bar = '<div class="px-b">' +
+      '<div class="l" style="width:' + r.E + '%"></div><div class="g" style="width:' + (100 - r.E) + '%"></div>' +
+      '<div class="e" style="left:' + r.E + '%"></div>' +
+      (r.N != null ? '<div class="n" style="left:' + Math.max(1.5, Math.min(98.5, r.N)) + '%"></div>' : "") +
+      "</div>";
+  } else {
+    bar = '<div class="muted" style="font-size:11.5px">막대를 그릴 값을 읽지 못했습니다</div>';
+  }
+  return '<details class="posx"><summary>' +
+    '<div class="px-s"><b>' + esc(coin(o.sym)) + "</b>" + sidePill(o.side) + (o.lev ? '<span class="lev">' + esc(o.lev) + "배</span>" : "") + "</div>" +
+    '<div class="px-t">' + esc(o.team || "–") + "<span>" + ago(o.opened_ms) + " 들어감</span></div>" +
+    bar +
+    '<div class="px-r ' + cls(o.upnl_R) + '">' + (o.upnl_R != null ? sgn(o.upnl_R) + "R" : "–") + "</div>" +
+    '<div class="px-p ' + cls(o.upnl) + '">' + ms(o.upnl) + "</div>" +
+    '<div class="px-c">›</div>' +
+    "</summary><div class='posx-body'>" +
     rrBar(o) +
     '<div class="facts"><div><div class="k">들어간 때</div><div class="v muted">' + tFull(o.opened_ms) + '</div></div>' +
-      '<div><div class="k">들어간 지</div><div class="v muted">' + ago(o.opened_ms) + '</div></div>' +
-      '<div><div class="k">지금에서 손절까지</div><div class="v down">' + ms(o.risk_now != null ? o.risk_now : (o.risk != null ? -Math.abs(o.risk) : null)) + "</div></div></div></article>";
+      '<div><div class="k">들어간 값</div><div class="v muted">' + px(o.entry) + '</div></div>' +
+      '<div><div class="k">지금에서 손절까지</div><div class="v down">' + ms(o.risk_now != null ? o.risk_now : (o.risk != null ? -Math.abs(o.risk) : null)) + "</div></div></div></div></details>";
 }
 function livePanel(rows, acc){
   /* 자료를 못 읽은 것과 정말 자리가 없는 것은 다른 말이다 */
