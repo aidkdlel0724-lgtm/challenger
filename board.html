@@ -978,9 +978,10 @@ function renderDemo(){
   $("#curveBody").innerHTML =
     '<div class="grid2"><div class="card"><div class="h-row"><h3>닫힌 거래 누적 성적</h3><div class="tools">' + viewSeg("누적 R", "낙폭") + rangeSeg() + "</div></div>" +
       '<div class="big num ' + cls(d.net_R) + '">' + sgn(d.net_R) + '<span class="unit">R</span></div>' +
-      '<div class="under"><span>실제 돈으로 치면 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>닫힌 거래 ' + d.closed_n + "건</span>" +
+      '<div class="under"><span>손익 합 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>닫힌 거래 ' + d.closed_n + "건</span>" +
         (vsp ? "<span>과거 셈 기대의 약 <b>" + vsp + "%</b></span>" : "") + "</div>" +
       "<p class='note-s'><b>R</b>은 한 건에 건 위험(손절에 닿았을 때 잃기로 정해 둔 돈)의 몇 배를 벌거나 잃었는지입니다. 손절에 닿으면 −1R쯤입니다. 계좌 크기가 달라져도 견줄 수 있어 성적은 R로 적습니다. 수수료와 펀딩비는 이미 뺀 값입니다.</p>" +
+      "<p class='note-s' style='color:#fbbf24'><b>읽으실 때 주의.</b> 위 손익 합은 <b>장부에 기록이 남아 있는 닫힌 거래</b>만 더한 값입니다. 계좌 잔고가 실제로 얼마나 늘고 줄었는지와는 다를 수 있습니다. 둘이 왜 다른지 우리가 지금 확인하고 있고, 가려지면 이 자리에 그대로 적겠습니다. (2026-12-14)</p>" +
       (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 밀린 폭(R)</span><span class="muted">가장 좋았던 누적 R에서 얼마나 내려와 있는지입니다.</span></div>'
         : '<div class="legend"><span><i></i>누적 R (거래가 닫힐 때마다 쌓음)</span><span><i class="d1"></i>본전</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
