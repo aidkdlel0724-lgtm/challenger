@@ -165,6 +165,14 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .day-item b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.025em;margin-bottom:4px}
 .day-item p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.72;max-width:720px}
 .live-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+/* 누적 손익 곡선 */
+.cv-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px 10px}
+.cv-x{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);font-weight:700;margin-top:7px}
+.cv-now{text-align:right;flex:none}
+.cv-now b{display:block;font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.cv-now span{font-size:11.5px;color:var(--ink3);font-weight:700}
+@media(max-width:760px){.cv-now{text-align:left}.cv-now b{font-size:23px}}
+
 /* 계좌 셋 요약 — 실거래 · 데모 · 프랍 */
 .accs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 .acc{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -523,6 +531,40 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     </div>
   </section>
 
+  <section class="sec" id="live" style="padding-top:8px">
+    <div class="wrap">
+      <div class="live-head rv">
+        <div class="sec-head" style="margin:0">
+          <span class="eyebrow">Live now</span>
+          <h2>지금 들어가 있는 거래</h2>
+          <p>거래소 포지션 창과 같은 꼴입니다. 막대의 <b>왼쪽 끝이 손절, 오른쪽 끝이 익절</b>이고 길이가 실제 거리 비율이라, <b>오른쪽이 길수록 손익비가 좋은 자리</b>입니다. 파란 점이 지금 값입니다.</p>
+        </div>
+        <a class="btn btn-g btn-sm" href="board.html">끝난 거래까지 전부 보기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="accs rv" id="accRow"></div>
+      <div class="trades" id="tradeList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="curve" style="padding-top:34px">
+    <div class="wrap">
+      <div class="live-head rv">
+        <div class="sec-head" style="margin:0">
+          <span class="eyebrow">Track record</span>
+          <h2>지금까지 이렇게 걸어왔습니다</h2>
+          <p>데모 계좌의 <b>누적 손익</b>입니다. 점선이 본전이고, 꺾이는 점 하나가 끝난 거래 하나입니다. 오른 구간도 깎인 구간도 <b>자르지 않고 그대로</b> 둡니다.</p>
+        </div>
+        <div class="cv-now" id="curveNow"></div>
+      </div>
+      <div class="cv-box rv">
+        <div id="bigCurve" style="height:250px"></div>
+        <div class="cv-x"><span id="cvFrom"></span><span id="cvTo"></span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="how">
     <div class="wrap">
       <div class="sec-head rv">
@@ -604,23 +646,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="day-item"><span class="dn"></span><div><b>아침에 사람이 훑습니다</b>
           <p>밤새 난 거래와 알림을 보고, 고칠 것을 찾아 다음 판에 담습니다. 프로그램을 고칠 때마다 ‘판’에 번호를 붙여 기록합니다.</p></div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="live">
-    <div class="wrap">
-      <div class="live-head rv">
-        <div class="sec-head" style="margin:0">
-          <span class="eyebrow">Live now</span>
-          <h2>지금 들어가 있는 거래</h2>
-          <p>막대의 <b>왼쪽 끝이 손절, 오른쪽 끝이 익절</b>입니다. 길이가 실제 거리 비율이라, 오른쪽이 길수록 손익비가 좋은 자리입니다. 파란 표가 지금 값입니다.</p>
-        </div>
-        <a class="btn btn-g btn-sm" href="board.html">끝난 거래까지 전부 보기
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="accs rv" id="accRow"></div>
-      <div class="trades" id="tradeList"></div>
     </div>
   </section>
 
@@ -973,6 +998,51 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       '</svg>';
   }
 
+  /* 누적 손익 곡선 — 본전(0)선을 늘 보이게 두고, 깎인 구간도 그대로 그린다 */
+  function bigCurve(host, pts){
+    if(!host) return;
+    if(!pts || pts.length<2){ host.innerHTML='<div class="p-none">그래프를 그릴 자료가 아직 적습니다.</div>'; return; }
+    var W=1000, H=250, pl=6, pr=6, ptop=18, pbot=10;
+    var xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
+    var x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs);
+    var y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+    if(y0>0) y0=0;
+    if(y1<0) y1=0;
+    if(y1-y0<1e-9){ y0-=1; y1+=1; }
+    var ry=(y1-y0)*0.1; y0-=ry; y1+=ry;
+    function X(v){ return pl + (v-x0)/((x1-x0)||1) * (W-pl-pr); }
+    function Y(v){ return H-pbot - (v-y0)/((y1-y0)||1) * (H-ptop-pbot); }
+    var d="";
+    pts.forEach(function(p,i){ d += (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)+" "; });
+    var zy=Y(0), last=pts[pts.length-1];
+    var col = last[1]>=0 ? "#34d399" : "#fb7185";
+    var a = d + "L"+X(xs[xs.length-1]).toFixed(1)+" "+zy.toFixed(1)+" L"+X(xs[0]).toFixed(1)+" "+zy.toFixed(1)+" Z";
+    host.innerHTML =
+      '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="width:100%;height:100%;display:block">'+
+      '<defs><linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0" stop-color="'+col+'" stop-opacity=".30"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/>'+
+      '</linearGradient></defs>'+
+      '<line x1="'+pl+'" y1="'+zy.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+zy.toFixed(1)+'" stroke="rgba(255,255,255,.2)" stroke-dasharray="5 5" stroke-width="1" vector-effect="non-scaling-stroke"/>'+
+      '<path d="'+a+'" fill="url(#bcg)"/>'+
+      '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'+
+      '<circle cx="'+X(last[0]).toFixed(1)+'" cy="'+Y(last[1]).toFixed(1)+'" r="4.5" fill="#fff"/>'+
+      '</svg>';
+  }
+
+  function curve(){
+    var a = D && D.demo; if(!a) return;
+    var pts = (a.r_curve||[]).map(function(p){ return [p[0], p[2]]; });
+    bigCurve(document.getElementById("bigCurve"), pts);
+    var el=document.getElementById("curveNow");
+    if(el) el.innerHTML = '<b class="'+cls(a.net)+'">'+sgn(a.net,2)+'<small style="font-size:13px;color:var(--ink3);margin-left:5px">USDT</small></b>'+
+      '<span>'+krw(a.net)+' · 끝난 거래 '+(a.closed_n||0)+'건 · '+sgn(a.net_R,2)+'R</span>';
+    var f=document.getElementById("cvFrom"), t=document.getElementById("cvTo");
+    if(pts.length){
+      if(f) f.textContent = dayKo(pts[0][0]) + " 첫 거래";
+      if(t) t.textContent = dayKo(pts[pts.length-1][0]) + " 지금";
+    }
+  }
+
   /* 손절 ↔ 진입 ↔ 익절 — 거리 비율을 그대로 쓴 막대 */
   function renderTrade(o){
     var isLong = o.side !== "숏";
@@ -1218,13 +1288,13 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   function refresh(){
     fetch("data.json?t="+Date.now(),{cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); } })
+      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); } })
       .catch(function(){});
   }
 
   function boot(){
     navUi(); joinUi(); gates();
-    hero(); accRow(); trades(); teams(); honest(); reveal();
+    hero(); accRow(); trades(); curve(); teams(); honest(); reveal();
     setInterval(refresh, 5*60*1000);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
