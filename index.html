@@ -548,22 +548,13 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     </div>
   </section>
 
-  <section class="sec" id="curve" style="padding-top:34px">
-    <div class="wrap">
-      <div class="live-head rv">
-        <div class="sec-head" style="margin:0">
-          <span class="eyebrow">Track record</span>
-          <h2>지금까지 이렇게 걸어왔습니다</h2>
-          <p>데모 계좌의 <b>누적 손익</b>입니다. 점선이 본전이고, 꺾이는 점 하나가 끝난 거래 하나입니다. 오른 구간도 깎인 구간도 <b>자르지 않고 그대로</b> 둡니다.</p>
-        </div>
-        <div class="cv-now" id="curveNow"></div>
-      </div>
-      <div class="cv-box rv">
-        <div id="bigCurve" style="height:250px"></div>
-        <div class="cv-x"><span id="cvFrom"></span><span id="cvTo"></span></div>
-      </div>
-    </div>
-  </section>
+  <!-- 누적 손익 곡선 — 12-14 04:2x 본진이 내림.
+       까닭: 데모 장부에 남은 끝난 거래 67건의 손익 합(+1,839.93)과
+       실제 통(5,000 → 5,064.19, +64.19)이 맞지 않음. 열린 자리 미실현(+265.58)으로도
+       설명이 안 됨 → 장부에 남은 거래가 전부가 아닌 것으로 보임(자리 24개에 77줄뿐).
+       어느 쪽이 맞는지 가려지기 전에는 올리지 않는다. 코드는 그대로 두었고
+       boot()의 curve() 호출도 살아 있다(붙일 자리가 없어 아무 일도 하지 않음).
+       대표님 보고: 00_팀장\밤작업_보고_1214.md 7장 -->
 
   <section class="sec" id="how">
     <div class="wrap">
@@ -1123,7 +1114,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         '<div class="acc-g">'+
           '<div><em>열린 자리</em><b>'+openN+'</b></div>'+
           '<div><em>끝난 거래</em><b>'+(a.closed_n||0)+'건</b></div>'+
-          '<div><em>순손익</em><b class="'+cls(net)+'">'+sgn(net,2)+'</b></div>'+
+          '<div><em>끝난 거래 손익</em><b class="'+cls(net)+'">'+sgn(net,2)+'</b></div>'+
           '<div><em>R 합</em><b class="'+cls(a.net_R)+'">'+(a.net_R!==undefined&&a.net_R!==null?sgn(a.net_R,2):"—")+'</b></div>'+
         '</div>'+
         (when ? '<div class="acc-w">'+when+'</div>' : '')+
