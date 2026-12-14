@@ -268,6 +268,8 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 @media (max-width:700px){
   .home .nm small{display:none}
   .hdr{gap:8px;padding:0 12px}
+  /* 좁은 화면에서는 '자료 ○○' 딱지를 접는다(만든 때는 맨 아래 줄에도 있다) */
+  .chips .chip.t-data{display:none}
 }
 @media (max-width:620px){
   :root{--hdr:54px}
@@ -655,7 +657,7 @@ function renderDays(a){
 /* ── 위·아래 ──────────────────────────────────────────── */
 function renderTop(){
   var c = '<a class="chip" href="board.html?acc=' + acc + '">' + ico('<path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/>', 1.9) + "현황판</a>";
-  c += '<span class="chip">자료 ' + tFull(D ? D.updated_ms : null) + "</span>";
+  c += '<span class="chip t-data">자료 ' + tFull(D ? D.updated_ms : null) + "</span>";
   $("#chips").innerHTML = c;
   document.querySelectorAll(".seg a").forEach(function(b){
     b.setAttribute("aria-current", b.getAttribute("data-acc") === acc ? "true" : "false");
