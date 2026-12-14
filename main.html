@@ -340,6 +340,35 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .j-warn svg{flex:none;margin-top:3px;color:#fcd34d}
 .j-warn b{color:#fcd34d;font-weight:700}
 @media (max-width:980px){.joins{grid-template-columns:1fr}}
+
+/* ── 요금제. 지금 실제로 여는 것은 무료 열람뿐이고, 나머지 셋은 금액까지 적어 두되
+   '예정'으로 흐리게 두고 누를 수 없게 한다(button:disabled). 확정 전이라는 단서를 아래에 붙인다. */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:24px 22px 22px}
+.plan.soon{opacity:.62}
+.plan.hot{border-color:rgba(91,140,255,.42);background:linear-gradient(170deg,rgba(91,140,255,.09),var(--surface) 58%)}
+.plan-tag{position:absolute;top:-10px;left:22px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.01em}
+.plan-tag.live{background:rgba(52,211,153,.18);color:var(--up);border:1px solid rgba(52,211,153,.34)}
+.plan-tag.wait{background:rgba(255,255,255,.08);color:var(--ink-3);border:1px solid var(--line)}
+.plan h3{font-size:16.5px;font-weight:800;letter-spacing:-.025em;margin:4px 0 4px}
+.plan .p-for{font-size:12.5px;color:var(--ink-3);margin:0 0 16px;min-height:34px;line-height:1.5}
+.plan .p-fee{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.plan .p-fee b{font-size:26px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.plan .p-fee span{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.plan .p-note{font-size:11.5px;color:var(--ink-3);margin:0 0 18px;min-height:17px}
+.plan ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;flex:1}
+.plan li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink2);line-height:1.6}
+.plan li svg{flex:none;margin-top:3px;color:var(--brand)}
+.plan.soon li svg{color:var(--ink-3)}
+.plan .p-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px;border-radius:11px;
+  font-size:13.5px;font-weight:800;font-family:inherit;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.plan .p-btn.go{background:var(--brand);color:#fff}
+.plan .p-btn.go:hover{filter:brightness(1.08)}
+.plan .p-btn:disabled{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink-3);cursor:not-allowed}
+.plan-foot{margin-top:16px;font-size:12.5px;color:var(--ink-3);line-height:1.7;text-align:center}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
 .faqs{display:grid;gap:10px}
 .faq{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .faq summary{cursor:pointer;padding:17px 20px;font-size:15.5px;font-weight:700;letter-spacing:-.02em;list-style:none;display:flex;align-items:center;gap:12px}
@@ -425,13 +454,13 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav id="navLinks">
-      <a href="#how">어떻게 만들었나</a>
-      <a href="#live">지금 거래</a>
-      <a href="#teams">거래법 27개</a>
-      <a href="#rules">지키는 규칙</a>
-      <a href="#honest">솔직한 이야기</a>
-      <a href="#join">참여</a>
-      <a href="#faq">질문</a>
+      <a href="#how">전략 설계</a>
+      <a href="#live">보유 포지션</a>
+      <a href="#teams">전략 27개</a>
+      <a href="#rules">리스크 관리</a>
+      <a href="#honest">한계와 위험</a>
+      <a href="#pricing">요금제</a>
+      <a href="#faq">FAQ</a>
       <a class="btn btn-p btn-sm" href="board.html" style="margin-left:8px">현황판 열기</a>
     </nav>
   </div>
@@ -534,9 +563,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         </div>
         <div class="stat">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v6c0 4.5-3.2 7.6-8 8.9C7.2 20.6 4 17.5 4 13V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <div class="n mono">7<small>관문</small></div>
-          <div class="l">새 거래법이 넘어야 하는 시험</div>
-          <div class="d">하나라도 못 넘으면 쓰지 않습니다. 통과해도 모의 계좌부터 시작합니다.</div>
+          <div class="n mono">7<small>단계</small></div>
+          <div class="l">신규 전략 검증 절차</div>
+          <div class="d">한 단계라도 통과하지 못하면 채택하지 않습니다. 통과해도 모의 계좌부터 운용합니다.</div>
         </div>
       </div>
     </div>
@@ -547,10 +576,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="live-head rv">
         <div class="sec-head" style="margin:0">
           <span class="eyebrow">Live now</span>
-          <h2>지금 들어가 있는 거래</h2>
-          <p>거래소 포지션 창과 같은 꼴입니다. 막대의 <b>왼쪽 끝이 손절, 오른쪽 끝이 익절</b>이고 길이가 실제 거리 비율이라, <b>오른쪽이 길수록 손익비가 좋은 자리</b>입니다. 파란 점이 지금 값입니다.</p>
+          <h2>보유 중인 포지션</h2>
+          <p>거래소 포지션 창과 같은 구성입니다. 막대의 <b>왼쪽 끝이 손절, 오른쪽 끝이 익절</b>이고 길이가 실제 가격 거리에 비례하므로, <b>오른쪽이 길수록 손익비가 높은 포지션</b>입니다. 파란 점이 현재가입니다.</p>
         </div>
-        <a class="btn btn-g btn-sm" href="board.html">끝난 거래까지 전부 보기
+        <a class="btn btn-g btn-sm" href="board.html">청산 내역까지 전부 보기
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -591,8 +620,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">How it works</span>
-        <h2>거래법 하나가 만들어지기까지</h2>
-        <p>“감으로 산다”가 아닙니다. 시장에서 되풀이되는 <b>장면</b>을 하나 찾고, 그 장면이 정말 돈이 되는지 과거 시세 자료로 검증하고, 모의 계좌에서 먼저 돌려 본 다음에야 실제 자금이 들어갑니다.</p>
+        <h2>전략 하나가 채택되기까지</h2>
+        <p>재량 매매가 아닙니다. 시장에서 반복되는 <b>특정 국면</b>을 정의하고, 그 국면에 실제로 수익이 실리는지 백테스트로 검증하고, 모의 계좌에서 운용해 본 뒤에야 실제 자금이 투입됩니다.</p>
       </div>
 
       <div class="steps rv">
@@ -602,12 +631,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           </div>
           <div class="step-body">
           <div class="no"></div>
-          <h3>먼저 ‘장면’을 정합니다</h3>
-          <p>수식부터 만들지 않습니다. ‘차트에 이런 일이 벌어지는 순간’을 말로 먼저 적습니다. 예를 들어 ‘고점을 두 번 두드렸는데 두 번 다 못 넘은 자리’처럼요. 그 장면을 프로그램이 알아볼 수 있게 숫자 조건으로 옮기면 팀 하나가 생깁니다.</p>
+          <h3>진입 국면을 먼저 정의합니다</h3>
+          <p>지표 조합부터 만들지 않습니다. 노릴 국면을 먼저 문장으로 적습니다 — 예를 들어 "직전 고점을 두 차례 시도했으나 모두 돌파에 실패한 구간". 그 국면을 엔진이 판별할 수 있는 수치 조건으로 옮기면 전략 하나가 성립합니다.</p>
           <ul>
-            <li>장면이 눈에 안 그려지면 만들지 않습니다</li>
-            <li>들어가는 값, 손절 자리, 익절 자리를 처음부터 같이 정합니다</li>
-            <li>같은 장면을 노리는 팀이 이미 있으면 새로 만들지 않습니다</li>
+            <li>차트 위에 그려지지 않는 국면은 채택하지 않습니다</li>
+            <li>진입가·손절가·익절가를 설계 단계에서 함께 확정합니다</li>
+            <li>같은 국면을 노리는 전략이 이미 있으면 추가하지 않습니다</li>
           </ul>
           </div>
         </div>
@@ -618,12 +647,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           </div>
           <div class="step-body">
           <div class="no"></div>
-          <h3>과거 자료로 때려 봅니다</h3>
-          <p>만든 규칙을 지난 몇 해의 실제 시세에 그대로 돌립니다. 여기서 일곱 가지 관문을 <b>다</b> 넘어야 ‘후보’가 됩니다. 한두 개만 넘으면 거기서 버립니다.</p>
+          <h3>백테스트로 검증합니다</h3>
+          <p>정의한 규칙을 지난 수년의 실제 체결 데이터에 그대로 적용합니다. 7단계 검증을 <b>전부</b> 통과해야 후보가 됩니다. 일부만 통과하면 폐기합니다.</p>
           <ul>
-            <li>고를 때 쓴 기간: 2024년 1월 ~ 2026년 9월</li>
-            <li>일부러 안 본 기간: 2023년, 2026년 10월 ~ 12월 7일</li>
-            <li>관문을 넘었다고 앞날 성적이 더 좋지는 않았습니다</li>
+            <li>검증 구간: 2024년 1월 ~ 2026년 9월</li>
+            <li>검증 제외 구간(아웃오브샘플): 2023년, 2026년 10월 ~ 12월 7일</li>
+            <li>검증 통과가 향후 성과를 보장하지는 않았습니다</li>
           </ul>
           </div>
         </div>
@@ -634,12 +663,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           </div>
           <div class="step-body">
           <div class="no"></div>
-          <h3>모의 계좌 → 실제 자금 순서로 켭니다</h3>
-          <p>후보가 되어도 바로 실제 자금을 걸지 않습니다. 먼저 <b>거래소가 내주는 모의 계좌</b>에서 돌립니다. 설정은 실거래와 똑같이 맞춥니다. 거기서 이상이 없으면 실거래, 그 다음이 프랍 계좌입니다.</p>
+          <h3>모의 계좌 → 실제 자금 순으로 투입합니다</h3>
+          <p>후보로 선정되어도 즉시 실제 자금을 투입하지 않습니다. 먼저 <b>거래소 모의 계좌</b>에서 운용하며, 설정은 실거래와 동일하게 맞춥니다. 이상이 없으면 실거래, 그 다음이 프랍 계좌입니다.</p>
           <ul>
-            <li>실거래를 켜는 마지막 단추는 사람이 직접 누릅니다</li>
-            <li>데모는 실거래의 거울입니다. 설정이 바뀌면 같이 바꿉니다</li>
-            <li>지금 통과한 팀 27개, 시험 중 4개, 목표는 40개</li>
+            <li>실거래 가동 결정은 사람이 직접 내립니다</li>
+            <li>모의 계좌는 실거래와 설정을 동기화합니다</li>
+            <li>현재 채택 27개, 검증 중 4개, 목표 40개</li>
           </ul>
           </div>
         </div>
@@ -653,20 +682,20 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">A day inside</span>
-        <h2>하루가 이렇게 돌아갑니다</h2>
+        <h2>하루 운용 흐름</h2>
       </div>
       <div class="day rv">
         <div class="day-line"></div>
-        <div class="day-item"><span class="dn"></span><div><b>쉬지 않고 지켜봅니다</b>
-          <p>프로그램은 24시간 꺼지지 않습니다. 팀 27개가 저마다 맡은 장면을 계속 지켜보다가, 자기 조건이 맞는 순간에만 주문을 냅니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>들어가는 즉시 안전벨트</b>
-          <p>주문과 함께 손절·익절을 거래소에 같이 걸어 둡니다. 우리 프로그램이 멈춰도 손절은 거래소가 대신 지켜 줍니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>자리는 모두 24칸</b>
-          <p>통장은 하나라, 한 팀이 많이 들어가면 다른 팀이 쓸 칸이 줄어듭니다. 그래서 아무 자리에나 들어가지 않습니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>4시간마다 다시 세어 봅니다</b>
-          <p>계좌 잔고를 다시 확인하고, 기록이 끊기거나 지갑이 모자라면 알림이 옵니다. 하루 손실이 선을 넘으면 그날은 새로 들어가지 않습니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>아침에 사람이 훑습니다</b>
-          <p>밤새 난 거래와 알림을 보고, 고칠 것을 찾아 다음 판에 담습니다. 프로그램을 고칠 때마다 ‘판’에 번호를 붙여 기록합니다.</p></div></div>
+        <div class="day-item"><span class="dn"></span><div><b>24시간 상시 감시</b>
+          <p>엔진은 중단 없이 가동됩니다. 전략 27개가 각자 맡은 국면을 감시하다가 진입 조건이 성립하는 순간에만 주문을 냅니다.</p></div></div>
+        <div class="day-item"><span class="dn"></span><div><b>진입과 동시에 손절·익절 등록</b>
+          <p>체결 직후 손절과 익절 주문을 거래소에 등록합니다. 엔진이나 서버가 멈춰도 손절은 거래소에 남아 작동합니다.</p></div></div>
+        <div class="day-item"><span class="dn"></span><div><b>동시 보유 포지션 24개</b>
+          <p>증거금을 한 계좌에서 나눠 쓰므로, 한 전략이 슬롯을 많이 차지하면 다른 전략이 쓸 슬롯이 줄어듭니다. 그래서 조건이 맞아도 선별해 진입합니다.</p></div></div>
+        <div class="day-item"><span class="dn"></span><div><b>4시간마다 잔고 대조</b>
+          <p>거래소 잔고와 장부를 대조하고, 기록 누락이나 증거금 부족이 생기면 알림이 발생합니다. 일일 손실이 한도를 넘으면 당일 신규 진입을 중단합니다.</p></div></div>
+        <div class="day-item"><span class="dn"></span><div><b>일 1회 사람이 전수 점검</b>
+          <p>밤사이 체결과 알림을 전부 확인하고, 수정할 항목을 다음 배포에 반영합니다. 엔진을 수정할 때마다 버전을 붙여 기록합니다.</p></div></div>
       </div>
     </div>
   </section>
@@ -675,8 +704,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">Strategies</span>
-        <h2>거래법 27개, 전부 공개합니다</h2>
-        <p>어떤 장면을 노리는지 한 줄로 적어 두었습니다. 새 거래법은 기존 거래법을 밀어내지 않고 <b>더하는 방식</b>으로 붙습니다. 장이 어느 쪽으로 가도 일할 팀이 남아 있어야 하기 때문입니다.</p>
+        <h2>전략 27개, 전부 공개합니다</h2>
+        <p>각 전략이 노리는 국면을 한 줄로 적었습니다. 신규 전략은 기존 전략을 교체하지 않고 <b>추가되는 방식</b>으로 편입됩니다. 어떤 국면이 오더라도 대응할 전략이 남아 있어야 하기 때문입니다.</p>
       </div>
       <div class="team-tabs rv" id="teamTabs"></div>
       <div class="teams rv" id="teamList"></div>
@@ -684,40 +713,40 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   </section>
 
   <div class="band rv"><div class="band-in"><div class="wrap">
-    <p>“한 팀이 안 되는 장에서 다른 팀이 받쳐 주는 것”<br><span>— 거래법을 자꾸 더하는 이유</span></p>
+    <p>“한 전략이 손실을 내는 국면에서 다른 전략이 받쳐 주는 구조”<br><span>— 전략을 계속 추가하는 이유</span></p>
   </div></div></div>
 
   <section class="sec rules-sec" id="rules">
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">Risk rules</span>
-        <h2>돈을 지키는 규칙</h2>
-        <p>버는 규칙보다 먼저 정한 것이 잃지 않는 규칙입니다. 프로그램이 멈추거나 인터넷이 끊겨도 손절은 거래소에 남아 있어야 합니다.</p>
+        <h2>리스크 관리 규칙</h2>
+        <p>수익 규칙보다 먼저 정한 것이 손실 통제 규칙입니다. 엔진이 중단되거나 회선이 끊겨도 손절은 거래소에 남아 작동해야 합니다.</p>
       </div>
       <div class="rules rv">
         <div class="rule">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 4.5-3.2 7.6-8 8.9C7.2 20.6 4 17.5 4 13V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <div><h3>안전벨트를 먼저 채웁니다</h3><p>주문을 넣는 순간 손절과 익절을 거래소에 같이 올립니다. 나중에 보고 끊는 게 아니라, 들어갈 때 미리 걸어 둡니다. 프로그램이 죽어도 손절은 살아 있습니다.</p></div>
+          <div><h3>손절을 먼저 등록합니다</h3><p>진입 주문이 체결되는 즉시 손절과 익절을 거래소에 등록합니다. 상황을 보고 수동으로 끊는 방식이 아니라, 진입 시점에 미리 걸어 둡니다. 엔진이 중단되어도 손절은 거래소에 남아 작동합니다.</p></div>
         </div>
         <div class="rule">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="12" r="2.4" fill="currentColor"/><circle cx="7" cy="18" r="2.4" fill="currentColor"/></svg></div>
-          <div><h3>한 건에 거는 위험은 늘 같습니다</h3><p>거래 하나에 잃을 수 있는 돈을 통장의 정해진 비율로 고정합니다. 자신 있는 자리라고 더 걸지 않습니다. 시드가 커지면 비율도 정해진 곡선대로만 바뀝니다.</p></div>
+          <div><h3>건당 리스크를 고정합니다</h3><p>거래 한 건에서 허용하는 손실을 운용 자금의 정해진 비율로 고정합니다. 신뢰도가 높아 보이는 자리라고 비중을 늘리지 않습니다. 자본이 늘어나면 비율도 사전에 정한 곡선대로만 변합니다.</p></div>
         </div>
         <div class="rule">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M3 10h18"/></svg></div>
-          <div><h3>통장은 하나, 자리는 24칸</h3><p>팀마다 돈을 따로 떼 주지 않습니다. 한 통장을 같이 쓰고 동시에 열 수 있는 자리를 24칸으로 묶습니다. 한 사건에 여러 팀이 몰리면 그 사건에 걸리는 위험 합에도 상한을 둡니다.</p></div>
+          <div><h3>증거금은 공유, 포지션은 24개까지</h3><p>전략별로 자금을 분리 배정하지 않습니다. 하나의 계좌에서 증거금을 공유하고, 동시 보유 포지션을 24개로 제한합니다. 하나의 이벤트에 여러 전략이 몰릴 경우 해당 이벤트에 걸리는 총 리스크에도 상한을 둡니다.</p></div>
         </div>
         <div class="rule">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
-          <div><h3>하루 손실 막이</h3><p>하루 손실이 정해 둔 선을 넘으면 그날은 새 거래를 받지 않습니다. 나쁜 날에 더 크게 싸워 되찾으려 하지 않기 위해서입니다.</p></div>
+          <div><h3>일일 손실 한도</h3><p>당일 손실이 정해진 한도를 넘으면 그날 신규 진입을 중단합니다. 손실이 난 날 비중을 키워 만회하려는 행동을 구조적으로 차단하기 위해서입니다.</p></div>
         </div>
         <div class="rule">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
-          <div><h3>새 팀은 더하기만 합니다</h3><p>새 거래법을 넣는다고 기존 팀을 끄지 않습니다. 자리를 따로 주고 위에 얹습니다. 한 팀이 안 되는 장에서 다른 팀이 받쳐 주는 게 이 방식의 핵심이라서입니다.</p></div>
+          <div><h3>신규 전략은 추가만 합니다</h3><p>전략을 새로 편입한다고 기존 전략을 중단하지 않습니다. 포지션 슬롯을 따로 배정해 위에 얹습니다. 한 전략이 손실을 내는 국면에서 다른 전략이 받쳐 주는 것이 이 구조의 핵심이기 때문입니다.</p></div>
         </div>
         <div class="rule">
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 2l-3 3M12 2l3 3"/><rect x="4" y="9" width="16" height="12" rx="3"/><circle cx="12" cy="15" r="2"/></svg></div>
-          <div><h3>실거래 단추는 사람이 누릅니다</h3><p>프로그램이 스스로 실거래를 켜지 못하게 막아 두었습니다. 데모에서 돌려 보고, 점검표로 걸러 본 뒤, 사람이 직접 켭니다.</p></div>
+          <div><h3>실거래 가동은 사람이 결정합니다</h3><p>엔진이 스스로 실거래를 가동할 수 없도록 차단해 두었습니다. 모의 계좌에서 운용하고, 점검 항목을 모두 확인한 뒤, 사람이 직접 가동합니다.</p></div>
         </div>
       </div>
     </div>
@@ -733,18 +762,18 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="reads rv">
         <div class="read">
           <div class="rbig">R</div>
-          <h3>한 건에 걸었던 손절 폭 = 1</h3>
-          <p>번 돈이 그 몇 배인지 세는 단위입니다. <b>+1R은 ‘잃기로 했던 만큼 벌었다’</b>는 뜻이고, −1R은 손절에 걸렸다는 뜻입니다. 금액이 아니라 R로 세면 시드가 커져도 성적을 같은 자로 잴 수 있습니다.</p>
+          <h3>건당 리스크 = 1R</h3>
+          <p>손익을 건당 리스크의 배수로 환산한 단위입니다. <b>+1R은 허용 손실과 같은 금액을 벌었다</b>는 뜻이고, −1R은 손절에 닿았다는 뜻입니다. 금액 대신 R로 집계하면 자본 규모가 달라져도 동일한 기준으로 성과를 비교할 수 있습니다.</p>
         </div>
         <div class="read">
           <div class="rbig" style="background:linear-gradient(145deg,rgba(167,139,250,.22),rgba(91,140,255,.14));color:var(--violet)">%</div>
-          <h3>과거 셈 기대의 몇 %</h3>
-          <p>과거 자료로 잰 건당 기대값이 있으면, 실제 거래가 그 기대의 몇 %를 냈는지 봅니다. 100%면 과거만큼 나온 것이고, 49%면 절반도 못 낸 것입니다.</p>
+          <h3>백테스트 기대값 대비 실현율</h3>
+          <p>백테스트로 산출한 건당 기대값 대비, 실제 운용이 몇 %를 실현했는지 봅니다. 100%면 백테스트만큼 나온 것이고, 49%면 절반에 못 미친 것입니다.</p>
         </div>
       </div>
       <div class="read-note rv">
-        지금 데모 성적은 <b>기대의 약 120%</b>입니다. 다만 쌍봉 숏팀 한 팀이 번 몫이 커서, 그 팀을 빼면 <b>약 81%</b>로 내려갑니다.
-        2026년 11월 24일부터 12월 13일까지 기대값이 붙은 거래가 64건뿐이라 아직 숫자가 흔들립니다.
+        현재 모의 계좌 성과는 <b>기대값의 약 120%</b>입니다. 다만 쌍봉 숏 전략 하나의 기여가 커서, 이 전략을 제외하면 <b>약 81%</b>로 내려갑니다.
+        2026년 11월 24일부터 12월 13일까지 기대값이 산출된 거래가 64건뿐이라 표본이 아직 부족합니다.
       </div>
     </div>
   </section>
@@ -823,6 +852,87 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     </div>
   </section>
 
+  <section class="sec" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Pricing</span>
+        <h2>요금제</h2>
+        <p>지금 실제로 열려 있는 것은 <b>기록 열람 하나</b>이고, 무료입니다. 나머지 세 가지는 금액까지 정해 두었으나 아직 열지 않았습니다. 열지 않은 것을 열린 것처럼 보이게 하지 않으려고, 흐리게 두고 누를 수 없게 해 두었습니다.</p>
+      </div>
+
+      <div class="plans rv">
+        <div class="plan hot">
+          <span class="plan-tag live">운영 중</span>
+          <h3>기록 열람</h3>
+          <p class="p-for">운용 성과를 직접 검증하려는 분</p>
+          <div class="p-fee"><b>무료</b></div>
+          <p class="p-note">가입도 결제 수단 등록도 없습니다</p>
+          <ul>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>보유 포지션 실시간 공개</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>첫 거래부터 전 건 청산 내역</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>일별 손익 · 전략별 성과</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>CSV 내려받기</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>잔고 정정 이력 공개</li>
+          </ul>
+          <a class="p-btn go" href="board.html">현황판 열기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="plan soon">
+          <span class="plan-tag wait">오픈 예정</span>
+          <h3>시그널</h3>
+          <p class="p-for">주문은 직접 넣되 진입 시점만 받으려는 분</p>
+          <div class="p-fee"><b>49,000</b><span>원 / 월</span></div>
+          <p class="p-note">부가세 별도 · 연 결제 시 2개월분 할인</p>
+          <ul>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>진입 · 청산 실시간 알림</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>진입가 · 손절 · 익절 · 건당 리스크</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>전략별 수신 선택</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>텔레그램 · 웹 푸시</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>주문 집행은 본인이 합니다</li>
+          </ul>
+          <button class="p-btn" type="button" disabled>오픈 예정</button>
+        </div>
+
+        <div class="plan soon">
+          <span class="plan-tag wait">오픈 예정</span>
+          <h3>카피트레이딩</h3>
+          <p class="p-for">자금을 본인 계좌에 둔 채 따라가려는 분</p>
+          <div class="p-fee"><b>수익의 20%</b></div>
+          <p class="p-note">고정비 없음 · 수익이 난 달에만 발생</p>
+          <ul>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>바이낸스 리드 계좌 연동</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>자금은 본인 거래소 계좌에 보관</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>복제와 정산은 거래소가 수행</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>고수익 구간 초과분에만 부과(하이워터마크)</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>해지는 본인이 언제든</li>
+          </ul>
+          <button class="p-btn" type="button" disabled>오픈 예정</button>
+        </div>
+
+        <div class="plan soon">
+          <span class="plan-tag wait">검토 중</span>
+          <h3>기관 · 프랍</h3>
+          <p class="p-for">자체 계좌에 전용 조건으로 운용하려는 곳</p>
+          <div class="p-fee"><b>별도 협의</b></div>
+          <p class="p-note">법률 검토 완료 후 개시</p>
+          <ul>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>전용 리스크 한도 · 레버리지 설정</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>전략 구성 선택</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>출금 권한 없는 API 키만 사용</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>백테스트 · 검증 제외 구간 리포트 제공</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>월간 운용 보고</li>
+          </ul>
+          <button class="p-btn" type="button" disabled>오픈 예정</button>
+        </div>
+      </div>
+
+      <p class="plan-foot rv">
+        금액은 내부적으로 정한 값이며 개시 전까지 변경될 수 있습니다. 어느 요금제에서도 <b>자금을 수탁하지 않고, 수익을 약속하지 않으며, 원금을 보장하지 않습니다.</b>
+      </p>
+    </div>
+  </section>
+
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head rv">
@@ -830,28 +940,26 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <h2>자주 받는 질문</h2>
       </div>
       <div class="faqs rv">
-        <details class="faq"><summary>돈을 맡기거나 따라 할 수 있나요?</summary>
-          <p>아닙니다. 돈을 받지 않고, 매매를 권하지도 않습니다. 우리가 돌리는 프로그램의 규칙과 성적을 그대로 적어 두는 기록 사이트입니다.</p></details>
-        <details class="faq"><summary>AI가 알아서 주문을 넣나요?</summary>
-          <p>들어가고 나오는 주문은 프로그램이 규칙대로 냅니다. 하지만 실거래를 켜고 끄는 단추, 새 거래법을 실제 자금에 올리는 결정은 사람이 직접 합니다. 프로그램이 스스로 실거래를 켤 수 없게 막아 두었습니다.</p></details>
-        <details class="faq"><summary>과거 성적이 좋으면 앞으로도 좋은가요?</summary>
-          <p>저희 자료로는 아니었습니다. 27팀의 건당 이익은 고를 때 본 기간에 +0.31R이었지만, 일부러 안 본 기간에서는 +0.156R로 약 49%였습니다. 일곱 관문을 다 넘는 팀도 본 기간에서는 8팀, 안 본 기간에서는 0팀이었습니다. 그래서 과거 셈은 ‘최소한 이 정도는 걸러 냈다’는 뜻으로만 씁니다.</p></details>
-        <details class="faq"><summary>크게 깨진 적도 있나요?</summary>
-          <p>셈으로는 있습니다. 지금 돈 규칙 그대로 2020년에 돌려 보면 한 해 −36%, 가장 깊을 때 62%까지 깎여서 손실 막이가 엔진을 멈춥니다. 2022년과 2023년 낙폭도 50% 언저리입니다. 급락한 뒤 곧바로 세게 되오르는 장이 가장 약합니다.</p></details>
-        <details class="faq"><summary>거래법이 왜 이렇게 많나요?</summary>
-          <p>하나로는 한 가지 장세만 먹기 때문입니다. 오르는 장에서 버는 팀은 내리는 장에서 쉬고, 그때는 다른 팀이 일합니다. 새 팀을 넣을 때도 기존 팀을 끄지 않고 위에 얹습니다. 지금 27개가 돌고 있고, 4개를 시험 중이며, 40개가 목표입니다.</p></details>
+        <details class="faq"><summary>자금을 맡기거나 카피트레이딩이 가능한가요?</summary>
+          <p>불가능합니다. 자금을 수탁하지 않고 매매를 권유하지도 않습니다. 운용 중인 시스템의 규칙과 성과를 그대로 공개하는 기록 페이지입니다.</p></details>
+        <details class="faq"><summary>주문을 전부 자동으로 내나요?</summary>
+          <p>진입과 청산 주문은 엔진이 규칙에 따라 집행합니다. 다만 실거래 가동·중단과 신규 전략의 실제 자금 투입은 사람이 결정합니다. 엔진이 스스로 실거래를 가동할 수 없도록 차단해 두었습니다.</p></details>
+        <details class="faq"><summary>백테스트 성과가 좋으면 실제로도 좋은가요?</summary>
+          <p>저희 데이터로는 아니었습니다. 27개 전략의 건당 기대값은 검증 구간에서 +0.31R이었으나, 검증 제외 구간에서는 +0.156R로 약 49% 수준이었습니다. 7단계 검증을 전부 통과한 전략도 검증 구간에서는 8개, 제외 구간에서는 0개였습니다. 그래서 백테스트는 '최소한 이 정도는 걸러 냈다'는 의미로만 씁니다.</p></details>
+        <details class="faq"><summary>큰 손실 구간도 있나요?</summary>
+          <p>백테스트 기준으로 있습니다. 현재 리스크 규칙을 그대로 적용해 2020년에 돌리면 연 −36%, 최대 낙폭 62%로 손실 한도가 엔진을 정지시킵니다. 2022년과 2023년 낙폭도 50% 내외입니다. 급락 직후 강하게 되돌리는 국면에서 가장 취약합니다.</p></details>
+        <details class="faq"><summary>전략이 왜 이렇게 많나요?</summary>
+          <p>단일 전략은 한 가지 국면에서만 작동하기 때문입니다. 상승장에서 수익을 내는 전략은 하락장에서 쉬고, 그 구간은 다른 전략이 담당합니다. 신규 전략을 편입할 때도 기존 전략을 중단하지 않고 추가합니다. 현재 27개를 운용 중이고, 4개를 검증 중이며, 목표는 40개입니다.</p></details>
       </div>
 
       <h3 class="rv" style="margin:40px 0 14px;font-size:17px;color:var(--ink2)">여기 나오는 말들</h3>
       <div class="terms rv">
-        <div class="term"><b>R</b><p>한 건에 잃기로 정해 둔 금액을 1로 놓고 세는 단위입니다. +1R은 잃기로 했던 만큼 벌었다는 뜻, −1R은 손절에 걸렸다는 뜻입니다.</p></div>
-        <div class="term"><b>롱 / 숏</b><p>롱은 값이 오르는 쪽에 거는 것, 숏은 내리는 쪽에 거는 것입니다. 선물에서는 내릴 때도 돈을 벌 수 있어서 내리는 장을 노리는 팀도 둡니다.</p></div>
-        <div class="term"><b>손절 · 익절</b><p>손절은 ‘여기까지 내려가면 끊고 나온다’는 선, 익절은 ‘여기까지 오르면 챙기고 나온다’는 선입니다. 둘 다 들어갈 때 미리 걸어 둡니다.</p></div>
-        <div class="term"><b>데모</b><p>거래소가 내주는 모의 계좌입니다. 시세와 주문 체결은 실제 시장 그대로이고, 자금만 모의입니다. 설정은 실거래와 똑같이 맞춰 두기 때문에, 같은 규칙이 지금 장에서 어떻게 굴러가는지 보는 창입니다.</p></div>
-        <div class="term"><b>프랍 계좌</b><p>회사가 자기 돈을 빌려주고, 정해 둔 규칙을 지키며 벌면 이익을 나눠 갖는 계좌입니다. 규칙을 어기면 계좌가 닫힙니다.</p></div>
-        <div class="term"><b>낙폭</b><p>돈이 가장 많았던 때보다 얼마나 깎였는지입니다. 낙폭 62%는 100만 원이 38만 원까지 내려갔던 적이 있다는 뜻입니다.</p></div>
-        <div class="term"><b>안 본 기간</b><p>거래법을 고를 때 일부러 손대지 않고 남겨 둔 기간입니다. 좋은 결과가 나오도록 맞춰 놓은 게 아닌지 확인하려고 남깁니다.</p></div>
-        <div class="term"><b>판</b><p>프로그램을 고칠 때마다 붙이는 번호입니다. 언제 무엇을 고쳤는지 남겨 두려고 번호를 씁니다.</p></div>
+        <div class="term"><b>R</b><p>건당 허용 손실을 1로 놓고 손익을 환산한 단위입니다. +1R은 허용 손실과 같은 금액을 벌었다는 뜻, −1R은 손절에 닿았다는 뜻입니다.</p></div>
+        <div class="term"><b>모의 계좌</b><p>거래소가 제공하는 페이퍼 트레이딩 계좌입니다. 시세와 체결은 실제 시장과 동일하고 자금만 모의입니다. 실거래와 설정을 동기화해 두므로, 같은 규칙이 현재 국면에서 어떻게 작동하는지 확인하는 창구입니다.</p></div>
+        <div class="term"><b>프랍 계좌</b><p>프랍 회사가 자기 자본을 배정하고, 정해진 조건을 지키며 수익을 내면 이익을 배분하는 계좌입니다. 조건을 위반하면 계좌가 종료됩니다.</p></div>
+        <div class="term"><b>최대 낙폭 (MDD)</b><p>자본이 고점 대비 가장 크게 줄었던 폭입니다. MDD 62%는 100이 38까지 내려갔던 구간이 있다는 뜻입니다.</p></div>
+        <div class="term"><b>검증 제외 구간</b><p>전략을 선별할 때 의도적으로 사용하지 않고 남겨 둔 기간입니다(아웃오브샘플). 결과가 좋게 나오도록 과최적화된 것이 아닌지 확인하기 위해 남깁니다.</p></div>
+        <div class="term"><b>포지션 슬롯</b><p>동시에 보유할 수 있는 포지션 수의 한도입니다. 전략별로 자금을 나누지 않고 증거금을 공유하므로, 슬롯이 사실상의 자원 배분 단위가 됩니다.</p></div>
       </div>
     </div>
   </section>
@@ -859,14 +967,14 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="final rv">
-        <h2>숫자는 숨기지 않습니다</h2>
-        <p>지금 열린 자리, 끝난 거래 한 건 한 건, 하루하루의 손익, 한도까지 남은 여유를 현황판에 그대로 올려 둡니다. 5분마다 새로 올라갑니다.</p>
+        <h2>숫자는 가공하지 않습니다</h2>
+        <p>보유 포지션, 전 건의 청산 내역, 일별 손익, 손실 한도까지 남은 여유를 현황판에 그대로 공개합니다. 5분마다 갱신됩니다.</p>
         <div class="btns">
           <a class="btn btn-p" href="board.html">
             현황판 열기
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-g" href="#teams">거래법 다시 보기</a>
+          <a class="btn btn-g" href="#teams">전략 목록 다시 보기</a>
         </div>
       </div>
     </div>
@@ -953,19 +1061,19 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   function gates(){
     var host=document.getElementById("gateList");
     var items=[
-      ["거래 건수가 충분한가","서너 번 잘된 걸로는 통과하지 못합니다."],
-      ["한 건당 평균 손익이 플러스인가","평균이 마이너스면 거기서 끝입니다."],
-      ["운이었을 가능성은 얼마나 되는가","셈으로 따집니다."],
-      ["크게 번 몇 건을 빼도 플러스인가","대박 한 방에 기대 있으면 떨어집니다."],
-      ["앞뒤로 반 갈랐을 때 양쪽 다 플러스인가","한쪽 기간에만 되는 규칙은 거릅니다."],
-      ["이미 돌고 있는 팀과 같은 자리를 노리지 않는가","겹치면 새로 만들지 않습니다."],
-      ["이익이 며칠에만 몰려 있지 않은가","여러 날에 흩어져 있어야 합니다."]
+      ["표본 수가 충분한가","몇 건의 성공으로는 통과하지 못합니다."],
+      ["건당 기대값이 양수인가","평균이 음수면 그 단계에서 폐기합니다."],
+      ["우연일 확률이 얼마인가","통계적으로 검정합니다."],
+      ["상위 수익 거래를 제외해도 양수인가","단일 거래 의존도가 높으면 탈락합니다."],
+      ["기간을 양분했을 때 양쪽 다 양수인가","특정 구간에서만 작동하는 규칙은 거릅니다."],
+      ["기존 전략과 진입 국면이 겹치지 않는가","중복되면 편입하지 않습니다."],
+      ["수익이 특정 며칠에 집중되어 있지 않은가","여러 날에 분산되어야 합니다."]
     ];
     host.innerHTML = items.map(function(t,i){
       return '<div class="gate2"><span class="gn">'+(i+1)+'</span><div><b>'+t[0]+'</b><em>'+t[1]+'</em></div></div>';
     }).join("") +
-    '<div class="gate2 add"><span class="gn">+</span><div><b>2026-12-12부터 한 관문 더</b>'+
-    '<em>고를 때 일부러 안 본 기간에서 한 번 더 확인합니다.</em></div></div>';
+    '<div class="gate2 add"><span class="gn">+</span><div><b>2026-12-12부터 단계 하나 추가</b>'+
+    '<em>검증 제외 구간에서 한 번 더 확인합니다.</em></div></div>';
   }
 
   function hero(){
@@ -973,7 +1081,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     var p = D.prop || {}, d = D.demo || {};
     var open = ((p.open||[]).length) + ((d.open||[]).length);
     document.getElementById("heroPill").textContent =
-      open>0 ? ("엔진 가동 중 · 지금 " + open + "자리 열림") : "엔진 가동 중 · 열린 자리 없음";
+      open>0 ? ("엔진 가동 중 · 포지션 " + open + "건 보유") : "엔진 가동 중 · 보유 포지션 없음";
     document.getElementById("heroStamp").textContent =
       "자료 " + (D.updated||"") + (D.updated_ms ? " · " + ago(D.updated_ms) : "") + " · 5분마다 새로 올라갑니다";
     document.getElementById("footStamp").textContent = "마지막 갱신 " + (D.updated||"");
@@ -1096,7 +1204,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       '<div class="p-sym"><b>'+esc(String(o.sym||"").replace("USDT",""))+'</b><em>USDT</em>'+
         '<span class="p-side '+(isLong?"long":"short")+'">'+(isLong?"롱":"숏")+'</span></div>'+
       '<div class="p-acc"><span class="chip">'+esc(o.acc||"")+'</span></div>'+
-      '<div class="p-team">'+esc(o.team||"")+'<span>'+ago(o.opened_ms)+' 들어감</span></div>'+
+      '<div class="p-team">'+esc(tname(o.team))+'<span>'+ago(o.opened_ms)+' 진입</span></div>'+
       '<div class="p-px mono">'+px(entry)+'<i>→</i>'+px(mark)+'</div>'+
       '<div class="pb">'+
         '<div class="pb-t">'+
@@ -1135,7 +1243,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           '<div class="acc-m mono">0.00<small>USDT</small></div>'+
           '<div class="acc-k">약 0원</div>'+
           '<div class="acc-g">'+
-            '<div><em>열린 자리</em><b>0</b></div>'+
+            '<div><em>보유 포지션</em><b>0</b></div>'+
             '<div><em>끝난 거래</em><b>0건</b></div>'+
             '<div><em>끝난 거래 손익</em><b>0.00</b></div>'+
             '<div><em>R 합</em><b>0.00</b></div>'+
@@ -1151,9 +1259,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       var net  =(p[0]==="prop") ? a.realized : a.net;
       var last = a.last_closed_ms || a.last_opened_ms;
       var foot;
-      if(openN){ foot = "지금 "+openN+"자리가 열려 있습니다."; }
+      if(openN){ foot = "현재 포지션 "+openN+"건 보유 중입니다."; }
       else {
-        foot = "지금 열린 자리가 없습니다. 조건이 맞는 자리가 나올 때까지 기다립니다.";
+        foot = "현재 보유 포지션이 없습니다. 진입 조건이 성립할 때까지 대기합니다.";
         if(last) foot += " 마지막 거래는 "+ago(last)+"입니다.";
       }
       if(p[0]==="live" && a.closed_n && a.closed_n<20)
@@ -1173,7 +1281,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         '<div class="acc-m mono">'+n(money,2)+'<small>USDT</small></div>'+
         '<div class="acc-k">'+krw(money)+'</div>'+
         '<div class="acc-g">'+
-          '<div><em>열린 자리</em><b>'+openN+'</b></div>'+
+          '<div><em>보유 포지션</em><b>'+openN+'</b></div>'+
           '<div><em>끝난 거래</em><b>'+(a.closed_n||0)+'건</b></div>'+
           '<div><em>끝난 거래 손익</em><b class="'+cls(net)+'">'+sgn(net,2)+'</b></div>'+
           '<div><em>R 합</em><b class="'+cls(a.net_R)+'">'+(a.net_R!==undefined&&a.net_R!==null?sgn(a.net_R,2):"—")+'</b></div>'+
@@ -1189,8 +1297,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     host.innerHTML = out;
   }
 
-  var PHEAD = '<div class="ph pcols"><div>코인</div><div>계좌</div><div>거래법</div>'+
-    '<div>들어간 값 → 지금</div><div>손절 ↔ 익절</div><div class="r">지금</div><div class="r">평가 손익</div></div>';
+  var PHEAD = '<div class="ph pcols"><div>종목</div><div>계좌</div><div>전략</div>'+
+    '<div>진입가 → 현재가</div><div>손절 ↔ 익절</div><div class="r">현재</div><div class="r">평가 손익</div></div>';
 
   function trades(){
     var host=document.getElementById("tradeList");
@@ -1200,7 +1308,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     ((D.prop&&D.prop.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.prop.name||"프랍"); rows.push(c); });
     ((D.demo&&D.demo.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.demo.name||"데모"); rows.push(c); });
     if(!rows.length){
-      host.innerHTML='<div class="p-none">지금은 열려 있는 자리가 없습니다. 자기 장면이 나올 때까지 모든 팀이 기다립니다.</div>';
+      host.innerHTML='<div class="p-none">현재 보유 중인 포지션이 없습니다. 모든 전략이 각자의 진입 조건이 성립할 때까지 대기 중입니다.</div>';
       return;
     }
     rows.sort(function(a,b){ return (b.opened_ms||0)-(a.opened_ms||0); });
@@ -1208,11 +1316,15 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   }
 
   var FILTER="전체";
+  /* 전략 이름은 엔진 장부에서 그대로 온다. 엔진 쪽 이름은 '…팀'으로 굳어 있어 건드리지 않고,
+     화면에 적을 때만 '… 전략'으로 바꿔 적는다. 이름 자체를 바꾸면 장부와 대조가 어긋난다. */
+  function tname(s){ return String(s||"").replace(/팀$/, " 전략"); }
+
   function teams(){
     var S = D && D.static;
     var TEAMS = (S && S.teams) || [];
     var tabs=document.getElementById("teamTabs"), list=document.getElementById("teamList");
-    if(!TEAMS.length){ list.innerHTML='<div class="empty" style="grid-column:1/-1">거래법 목록을 읽지 못했습니다.</div>'; return; }
+    if(!TEAMS.length){ list.innerHTML='<div class="empty" style="grid-column:1/-1">전략 목록을 읽지 못했습니다.</div>'; return; }
     var cnt = (S.team_count)||{};
     var defs=[
       ["전체", TEAMS.length],
@@ -1239,7 +1351,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       var idea = c ? c[0] : (t.idea||"");
       var when = c ? c[1] : "";
       return '<div class="team">'+
-        '<div class="team-h"><b>'+esc(t.name)+'</b>'+
+        '<div class="team-h"><b>'+esc(tname(t.name))+'</b>'+
         '<span class="side '+sideCls+'">'+sideTxt+'</span></div>'+
         '<p>'+esc(idea)+'</p>'+
         (when ? '<div class="team-when"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>'+esc(when)+'</span></div>' : "")+
