@@ -1309,6 +1309,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           '</div>'+
           '<div class="acc-w">'+(a.since_ms?dayKo(a.since_ms)+"부터 다시 기록 · "+daysOn(a.since_ms)+"일째":"")+'</div>'+
           '<div class="acc-f">'+why+'</div>'+
+          /* 다른 두 계좌에는 있는 기록 보기 링크가 여기만 빠져 있었다. 실거래 7건을
+             볼 길이 메인에 없어, 날짜별 기록 화면에 있는 자료가 숨겨져 있었다(12-14).
+             현황판에는 실거래 갈래가 아직 없으므로 날짜별 기록만 건다. */
+          '<a class="acc-go2" href="history.html?acc=live">날짜별 기록 보기 · 어떤 날 어떤 거래가 있었나'+
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
         '</div>';
         return;
       }
