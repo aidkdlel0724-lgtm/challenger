@@ -115,6 +115,14 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .kpi .k svg{width:13px;height:13px;flex:none;opacity:.8}
 .kpi .v{font-size:clamp(23px,2.9vw,29px);font-weight:700;margin-top:6px;line-height:1.08;letter-spacing:-.025em}
 .kpi .s{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+/* 표본이 적을 때 KPI 묶음 아래에 붙는 단서. 승률 100%처럼 보이는 숫자가
+   표본 몇 건에서 나온 것인지 같은 화면에서 읽히게 한다. 숫자만 크게 띄우고
+   그 근거를 작게 두면 읽는 쪽이 과대평가한다. */
+.kpi-note{grid-column:1/-1;display:flex;gap:9px;align-items:flex-start;
+  background:rgba(246,70,93,.07);border:1px solid rgba(246,70,93,.2);border-radius:var(--r-m);
+  padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.kpi-note svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--down);opacity:.95}
+.kpi-note b{color:var(--ink);font-weight:700}
 
 /* ── 한눈에 보는 띠 — 한 칸이 하루 ──────────────────────── */
 .band-wrap{position:relative;margin-top:14px}
@@ -477,7 +485,11 @@ function renderHead(a){
   var first = bd.length ? bd[bd.length - 1].day : null, last = bd.length ? bd[0].day : null;
   var openN = a.open_n != null ? a.open_n : (a.open ? a.open.length : 0);
   var net = a.net, netR = a.net_R;
-  var wr = a.closed_n ? Math.round(a.wins / a.closed_n * 100) + "%" : "–";
+  /* 표본이 적으면 승률 숫자 옆에 바로 표본 수를 붙인다. 이 카드만 따로
+     잘려 나가도 100%가 몇 건에서 나온 값인지 같이 읽히게 하기 위해서다. */
+  var wr = a.closed_n
+    ? Math.round(a.wins / a.closed_n * 100) + "%" + (a.closed_n < 30 ? " (표본 " + a.closed_n + "건)" : "")
+    : "–";
   var tradeDays = bd.filter(function(x){ return x.closed_n; }).length;
 
   document.title = ACCS[acc] + " 운용 기록 · 챌린저 우상향";
@@ -492,7 +504,45 @@ function renderHead(a){
     '<div class="kpi"><div class="k">' + ico(I.cal) + '운용 기간</div><div class="v num">' + (first ? spanDays(first, last) : "–") + '<span class="unit">일</span></div><div class="s">' + (first ? dayShort(first) + " ~ " + dayShort(last) : "기록 없음") + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '청산 건수</div><div class="v num">' + (a.closed_n || 0) + '<span class="unit">건</span></div><div class="s">' + (a.wins || 0) + "승 " + (a.losses || 0) + "패 · 승률 " + wr + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.up) + '누적 실현 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.wallet) + '보유 포지션</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>";
+    '<div class="kpi"><div class="k">' + ico(I.wallet) + '보유 포지션</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>" +
+    kpiNote(a, bd, tradeDays);
+}
+
+/* 표본이 적거나 거래가 끊겨 있으면 KPI 바로 아래에 그 사실을 적는다.
+   30건은 임의로 고른 선이 아니라, 그 아래에서는 승률 한 칸이 우연 한 번에
+   몇 %씩 움직여 숫자를 믿을 수 없기 때문이다(7건이면 한 건이 14%p다).
+   잘 나온 숫자만 크게 보이고 그 근거가 안 보이면 그것이 곧 부풀리기다. */
+var MIN_N = 30;      /* 승률을 숫자로 말해도 되는 최소 표본 */
+var STALE_DAYS = 3;  /* 마지막 청산 뒤 이만큼 지나면 '멈춰 있다'고 적는다 */
+function kpiNote(a, bd, tradeDays){
+  var n = a.closed_n || 0;
+  if (!n) return "";
+  var bits = [];
+
+  if (n < MIN_N){
+    var pp = Math.round(1 / n * 1000) / 10;   /* 한 건이 승률을 몇 %p 움직이나 */
+    bits.push("청산 <b>" + n + "건</b>은 승률을 말하기에 적은 표본입니다. 한 건이 뒤집히면 승률이 " +
+      pp + "%p 움직입니다. 여기 적힌 승률은 아직 실력의 근거가 되지 못합니다.");
+  }
+  if (tradeDays === 1 && n > 1){
+    bits.push("게다가 이 <b>" + n + "건이 전부 하루에</b> 체결됐습니다. 같은 장세 한 번을 " + n +
+      "번 센 것에 가깝습니다.");
+  }
+
+  /* 마지막 청산이 언제였나 — 오늘 기준 며칠 전 */
+  var lastDay = null;
+  for (var i = 0; i < bd.length; i++){ if (bd[i].closed_n){ lastDay = bd[i].day; break; } }
+  if (lastDay){
+    var gap = Math.round((dnum(bd[0].day) - dnum(lastDay)) / 86400000);
+    if (gap >= STALE_DAYS)
+      bits.push("마지막 청산은 <b>" + dayKo(lastDay) + "</b>로, 그 뒤 " + gap +
+        "일째 새 청산이 없습니다. 위 숫자는 그때 멈춘 값입니다.");
+  }
+
+  if (!bits.length) return "";
+  return '<div class="kpi-note">' +
+    ico('<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>', 1.7) +
+    "<div>" + bits.join(" ") + "</div></div>";
 }
 
 /* ── 처음부터 지금까지(story.json) ────────────────────────
