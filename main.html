@@ -443,11 +443,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     <div class="wrap hero-in">
       <div>
         <span class="pill"><span class="dot"></span><span id="heroPill">엔진 가동 중</span></span>
-        <h1>오르든 내리든 갈리든,<br><span class="g">27개 거래법</span>이<br>쉬지 않습니다</h1>
+        <h1>상승장도 하락장도 횡보장도,<br><span class="g">27개 전략</span>이<br>쉬지 않습니다</h1>
         <p class="lede">
-          바이낸스 선물 자동매매 프로그램 <b>챌린저 우상향</b>의 기록을 올리는 곳입니다.
-          거래법을 어떻게 만들었고, 어떤 규칙으로 돌아가며, 성적이 어땠는지를 그대로 적습니다.
-          <b>잘된 구간만 고르지 않고, 과거 셈에서 크게 깨졌던 해도 같이 적습니다.</b>
+          바이낸스 선물 자동매매 시스템 <b>챌린저 우상향</b>의 운용 기록입니다.
+          전략을 어떻게 설계했고, 어떤 리스크 규칙으로 운용하며, 성과가 어땠는지를 가공 없이 공개합니다.
+          <b>유리한 구간만 잘라 쓰지 않고, 백테스트에서 낙폭이 컸던 해도 함께 적습니다.</b>
         </p>
         <div class="hero-btns">
           <a class="btn btn-p" href="#live">
@@ -501,11 +501,11 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
         </div>
         <div>
-          <h2 style="font-size:clamp(22px,2.5vw,28px);margin-bottom:12px">이게 무슨 사이트인가요</h2>
-          <p>‘자동매매’는 사람이 차트를 보고 사고파는 대신, 정해 둔 규칙을 프로그램이 대신 지키는 방식입니다.
-          우리는 그런 규칙을 31개 만들어 한 프로그램 안에서 같이 돌립니다. 규칙 하나를 <b>‘팀’</b>이라고 부릅니다.
-          이 사이트는 그 팀들의 규칙과 성적을 숨김 없이 적어 두는 공개 장부입니다.
-          <b>돈을 맡아 주거나 매매를 추천하는 곳은 아닙니다.</b></p>
+          <h2 style="font-size:clamp(22px,2.5vw,28px);margin-bottom:12px">무엇을 공개하는 곳인가</h2>
+          <p>서로 다른 진입 조건을 가진 <b>전략 31개</b>를 하나의 엔진에서 동시에 운용합니다.
+          각 전략은 자신이 노리는 시장 국면에서만 주문을 내고, 증거금과 포지션 슬롯은 모든 전략이 나눠 씁니다.
+          이 페이지는 그 전략들의 진입 조건과 운용 성과를 가공 없이 공개하는 곳입니다.
+          <b>자금을 수탁하거나 매매를 권유하지 않습니다.</b></p>
         </div>
       </div>
     </div>
@@ -517,20 +517,20 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="stat">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
           <div class="n mono" data-count="27">27<small>개</small></div>
-          <div class="l">검증을 통과한 거래법</div>
-          <div class="d">시험 중인 후보 4개가 더 있고, 목표는 40개입니다.</div>
+          <div class="l">검증을 통과한 전략</div>
+          <div class="d">검증 중인 후보 4개가 더 있고, 목표는 40개입니다.</div>
         </div>
         <div class="stat">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <div class="n mono">24<small>시간</small></div>
-          <div class="l">사람 없이 돌아갑니다</div>
-          <div class="d">자리를 찾고, 크기를 재고, 주문을 넣고, 손절을 거래소에 겁니다.</div>
+          <div class="l">무인 운용</div>
+          <div class="d">진입 조건 탐색, 포지션 사이징, 주문 집행, 손절 등록까지 자동입니다.</div>
         </div>
         <div class="stat">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l5-6 4 3 7-9"/><path d="M15 4h5v5"/></svg></div>
           <div class="n mono" id="statTrades" data-count="0">0<small>건</small></div>
-          <div class="l">끝난 거래 (실거래 + 데모 + 프랍)</div>
-          <div class="d">한 건 한 건을 모두 기록하고, 이 사이트에 그대로 올립니다.</div>
+          <div class="l">청산된 거래 (실거래 + 모의 + 프랍)</div>
+          <div class="d">전 건의 체결 내역을 기록하고 이 페이지에 그대로 공개합니다.</div>
         </div>
         <div class="stat">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v6c0 4.5-3.2 7.6-8 8.9C7.2 20.6 4 17.5 4 13V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
