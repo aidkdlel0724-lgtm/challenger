@@ -291,6 +291,7 @@ td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:13.5px;vertic
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
 .sym-c{font-weight:700;letter-spacing:-.01em}
+.lev-t{color:var(--ink-3);font-size:11.5px;font-weight:600}
 /* 넓은 화면에는 '방향' 칸이 따로 있으니 코인 칸의 알약은 숨긴다 */
 @media (min-width:621px){ td.hd .side-pill{display:none} }
 .empty{padding:26px 6px;color:var(--ink-3);font-size:14px;text-align:center}
@@ -746,6 +747,27 @@ function rrBar(o){
       "이 거래가 손절로 끝나면 <b class='down'>" + ms(o.risk != null ? -Math.abs(o.risk) : null) + "</b>, 익절로 끝나면 <b class='up'>" + ms(toTp) + "</b> USDT쯤이 됩니다.</p></div>";
   return h;
 }
+/* 열린 자리도 닫힌 거래와 같은 표 꼴 — 거래소 포지션 탭처럼 가로로 긴 줄이 세로로 쌓인다 */
+function openTable(rows){
+  var h = '<div class="card"><div class="tbl-wrap"><table style="min-width:880px"><thead><tr>' +
+    "<th>코인</th><th>방향</th><th>거래법 팀</th>" +
+    '<th class="r">진입</th><th class="r">지금</th><th class="r">손절 / 익절</th>' +
+    '<th class="r">평가 손익</th><th class="r">지금 자리</th><th class="r">들어간 때</th>' +
+    "</tr></thead><tbody>";
+  rows.forEach(function(o){
+    h += "<tr><td class='hd'><span class='sym-c'>" + esc(coin(o.sym)) + "</span>" +
+      (o.lev ? " <span class='lev-t'>" + esc(o.lev) + "배</span>" : "") + " " + sidePill(o.side) + "</td>" +
+      '<td data-k="방향">' + sidePill(o.side) + "</td><td data-k='거래법 팀'>" + esc(o.team || "–") + "</td>" +
+      '<td data-k="진입" class="r">' + px(o.entry) + "</td>" +
+      '<td data-k="지금" class="r">' + px(o.mark) + "</td>" +
+      '<td data-k="손절 / 익절" class="r muted">' + px(o.stop) + " / " + px(o.tp) + "</td>" +
+      '<td data-k="평가 손익" class="r"><span class="' + cls(o.upnl) + '">' + ms(o.upnl) + "</span></td>" +
+      '<td data-k="지금 자리" class="r"><span class="' + cls(o.upnl_R) + '">' + (o.upnl_R != null ? sgn(o.upnl_R) + "R" : "–") + "</span></td>" +
+      '<td data-k="들어간 때" class="r muted">' + tFull(o.opened_ms) + "</td></tr>";
+  });
+  return h + "</tbody></table></div></div>";
+}
+/* (미사용 12-14 — 카드 꼴이 커서 표로 바꿨다. 되돌릴 때를 위해 남겨 둔다) */
 function posCard(o){
   /* 한 줄로 접어 두고, 누르면 막대와 자세한 숫자가 펼쳐진다 */
   var r = rrOf(o);
@@ -813,7 +835,7 @@ function livePanel(rows, acc){
       (eq ? '<span class="lv muted">걸어 둔 금액 합이 계좌의 ' + fmt(tot / eq, 2) + "배</span>" : "") + "</div>" : "") +
     (noStop ? '<div class="warnline">' + ico(I.warn) + "손절가를 못 읽은 자리 " + noStop + "건은 위 셈에 들어가지 않았습니다.</div>" : "") +
     "</div>" +
-    '<div class="posgrid" style="margin-top:13px">' + rows.map(posCard).join("") + "</div>";
+    '<div style="margin-top:13px">' + openTable(rows) + "</div>";
   return h;
 }
 
