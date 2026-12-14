@@ -48,7 +48,9 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.022em;text-wrap:balance;li
 p{margin:0}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-.num{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.num,.mono{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+/* 돈·비율·R·건수는 전부 자릿수를 맞춘다(DESIGN.md) */
+body{font-variant-numeric:tabular-nums}
 .up{color:var(--good)} .down{color:var(--bad)} .muted{color:var(--ink-3)}
 .unit{font-size:.48em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -677,7 +679,7 @@ var HOW = {
   "팀 하나가 거래법 하나입니다. 팀마다 자기가 노리는 장면이 나올 때만 들어가고, 모든 팀이 한 통장과 자리 24칸을 나눠 씁니다. 새 팀은 기존 팀을 밀어내지 않고 더하는 꼴로 붙습니다.":
     "전략 하나가 규칙 묶음 하나입니다. 각 전략은 대상 국면이 나올 때만 진입하며, 모든 전략이 하나의 운용 자금과 동시 보유 포지션 24개를 공유합니다. 신규 전략은 기존 전략을 대체하지 않고 추가됩니다.",
   "새 거래법은 과거 자료로 먼저 잽니다. 건수, 건당 이익, 우연이 아닌지, 큰 거래 몇 건을 빼도 이익인지, 앞뒤 절반 모두 이익인지, 기존 팀과 겹치지 않는지, 사건 날 수까지 일곱 잣대를 넘어야 후보가 됩니다. 12-12부터는 고를 때 안 본 기간에서 한 번 더 확인합니다.":
-    "신규 전략은 백테스트를 먼저 거칩니다. 표본 수, 건당 기대 수익, 통계적 유의성, 상위 거래 몇 건 제외 후의 수익성, 전·후반 구간별 수익성, 기존 전략과의 중복 여부, 이벤트 발생 일수까지 7단계 검증을 모두 넘어야 후보가 됩니다. 12-12부터는 선정에 쓰지 않은 구간(아웃오브샘플)에서 한 번 더 검증합니다.",
+    "신규 전략은 백테스트를 먼저 거칩니다. 표본 수, 건당 기대 수익, 통계적 유의성, 상위 거래 몇 건 제외 후의 수익성, 전·후반 구간별 수익성, 기존 전략과의 중복 여부, 이벤트 발생 일수까지 7단계 검증을 모두 넘어야 후보가 됩니다. 12-12부터는 검증 제외 구간(아웃오브샘플)에서 한 번 더 검증합니다.",
   "켜는 차례는 데모(가짜 돈, 실거래와 같은 설정), 실거래, 프랍 계좌입니다. 실거래를 켜는 일은 운영자가 직접 합니다.":
     "적용 순서는 모의 계좌(실거래와 동일 설정), 실거래, 프랍 계좌입니다. 실거래 적용은 운영자가 직접 수행합니다.",
   "한 건에 거는 위험은 통장의 정해진 비율로 고정합니다. 들어갈 때 손절과 익절을 거래소에 같이 걸어 두어, 프로그램이 멈춰도 손절은 거래소가 지킵니다.":
@@ -687,11 +689,11 @@ var HOW = {
 };
 var NOTE = {
   "과거 셈과 실제는 다릅니다. 27팀의 건당 이익은 고를 때 본 기간(2024-01 ~ 2026-09)에 +0.31R이었고, 고를 때 안 본 기간(2023년과 2026-10 ~ 12-07)에는 +0.156R로 약 49%였습니다. 2020 ~ 2023 네 해를 합치면 +0.09R로 약 29%입니다.":
-    "백테스트와 실제는 다릅니다. 27개 전략의 건당 기대 수익은 선정 구간(2024-01 ~ 2026-09)에서 +0.31R, 선정에 쓰지 않은 구간(2023년과 2026-10 ~ 12-07)에서는 +0.156R로 약 49% 수준이었습니다. 2020 ~ 2023년 4개 연도를 합치면 +0.09R로 약 29%입니다.",
+    "백테스트와 실제는 다릅니다. 27개 전략의 건당 기대 수익은 선정 구간(2024-01 ~ 2026-09)에서 +0.31R, 검증 제외 구간(2023년과 2026-10 ~ 12-07)에서는 +0.156R로 약 49% 수준이었습니다. 2020 ~ 2023년 4개 연도를 합치면 +0.09R로 약 29%입니다.",
   "지금 돈 규칙 그대로 2020년 같은 해를 대 보면 −36%, 가장 깊은 낙폭 62%로 손실 막이가 엔진을 멈추는 셈이 나왔습니다. 2022, 2023년 낙폭도 50% 언저리입니다. 약한 때는 급락 뒤 세게 되오르는 구간입니다.":
     "현재 자금 규칙을 2020년과 같은 해에 적용하면 −36%, 최대 낙폭(MDD) 62%로 일일 손실 한도가 엔진을 중단시키는 결과가 나왔습니다. 2022, 2023년의 낙폭도 50% 안팎입니다. 취약한 국면은 급락 뒤 강하게 반등하는 구간입니다.",
   "일곱 잣대를 지금 27팀에 다시 대면, 고를 때 본 기간에서도 다 넘는 팀은 8팀이고 안 본 기간에서는 0팀입니다. 잣대를 넘었다고 앞날 성적이 더 좋지는 않았습니다.":
-    "7단계 검증을 현재 27개 전략에 다시 적용하면, 선정 구간에서도 모두 통과하는 전략은 8개이고 선정 제외 구간에서는 0개입니다. 검증을 통과했다고 이후 성과가 더 좋지는 않았습니다.",
+    "7단계 검증을 현재 27개 전략에 다시 적용하면, 선정 구간에서도 모두 통과하는 전략은 8개이고 검증 제외 구간에서는 0개입니다. 검증을 통과했다고 이후 성과가 더 좋지는 않았습니다.",
   "데모 성적(11-24 ~ 12-13, 기대값이 있는 64건)은 과거 셈 기대의 약 120%입니다. 다만 쌍봉 숏팀 한 팀이 많이 번 몫이라, 그 팀을 빼면 약 81%입니다. 건수가 아직 적습니다.":
     "모의 계좌 성과(11-24 ~ 12-13, 기대값이 산출된 64건)는 백테스트 기대치의 약 120%입니다. 다만 더블탑 숏 전략 한 개의 기여가 커서, 이를 제외하면 약 81%입니다. 표본이 아직 적습니다."
 };
@@ -1057,16 +1059,16 @@ function renderProp(){
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '평가금</div><div class="v num">' + m(p.equity) + '<span class="unit">USDT</span></div><div class="s">' + won(p.equity) + "</div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.up) + '초기 자본 ' + m(p.initial, 0) + ' 대비</div><div class="v num ' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '<span class="unit">%</span></div><div class="s">' + ms(p.equity - p.initial) + " USDT</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '초기 자본 ' + m(p.initial, 0) + ' 대비</div><div class="v num ' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '<span class="unit">%</span></div><div class="s">' + ms(p.equity - p.initial) + " USDT · " + tDay(p.started_ms) + " ~ " + tDay(D.updated_ms) + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '보유 포지션</div><div class="v num">' + (p.open ? p.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(p.upnl) + '">' + ms(p.upnl) + "</span></div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + p.wins + "승 " + p.losses + "패 · 표본 " + p.closed_n + "건</div></div>";
+    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + p.wins + "승 " + p.losses + "패 · 표본 " + p.closed_n + "건 · " + tDay(p.started_ms) + "부터</div></div>";
 
   $("#liveBody").innerHTML = livePanel(p.open, p);
 
   $("#curveBody").innerHTML =
     '<div class="grid2"><div class="card"><div class="h-row"><h3>평가금 추이</h3><div class="tools">' + viewSeg("평가금", "낙폭") + rangeSeg() + "</div></div>" +
       '<div class="big num">' + m(p.equity) + '<span class="unit">USDT</span></div>' +
-      '<div class="under"><span>' + won(p.equity) + '</span><span>초기 자본 대비 <b class="' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '%</b></span><span>' + (range ? "최근 " + range + "일" : "전체 기간") + ' 변동 <b class="' + cls(perRange) + '">' + ms(perRange) + "</b></span></div>" +
+      '<div class="under"><span>' + won(p.equity) + '</span><span>' + tDay(p.started_ms) + " ~ " + tDay(D.updated_ms) + ' · 청산 ' + p.closed_n + '건</span><span>초기 자본 대비 <b class="' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '%</b></span><span>' + (range ? "최근 " + range + "일" : "전체 기간") + ' 변동 <b class="' + cls(perRange) + '">' + ms(perRange) + "</b></span></div>" +
       '<details class="calc"><summary>평가금 산출 내역</summary><dl>' +
         "<dt>초기 자본</dt><dd>" + m(p.initial, 0) + "</dd>" +
         "<dt>실현 손익 (수수료 반영)</dt><dd class='" + cls(p.realized) + "'>" + ms(p.realized) + "</dd>" +
@@ -1136,17 +1138,17 @@ function renderDemo(){
   $("#closedSub").textContent = "청산 완료된 거래입니다. 순손익은 수수료와 펀딩비를 반영한 값입니다.";
 
   $("#kpis").innerHTML =
-    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (청산 기준)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 1) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · " + d.closed_n + "건</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (청산 기준)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 1) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · 청산 " + d.closed_n + "건 · " + tDay(d.started_ms) + "부터</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '운용 자금 (엔진 장부)</div><div class="v num">' + m(d.engine_money) + '<span class="unit">USDT</span></div><div class="s">초기 자본 ' + m(d.start_money, 0) + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '보유 포지션</div><div class="v num">' + (d.open ? d.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(d.upnl) + '">' + ms(d.upnl) + "</span></div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패 · 표본 " + d.closed_n + "건</div></div>";
+    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패 · 표본 " + d.closed_n + "건 · " + tDay(d.started_ms) + "부터</div></div>";
 
   $("#liveBody").innerHTML = livePanel(d.open, d);
 
   $("#curveBody").innerHTML =
     '<div class="grid2"><div class="card"><div class="h-row"><h3>누적 성과 (R)</h3><div class="tools">' + viewSeg("누적 R", "낙폭") + rangeSeg() + "</div></div>" +
       '<div class="big num ' + cls(d.net_R) + '">' + sgn(d.net_R) + '<span class="unit">R</span></div>' +
-      '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>청산 ' + d.closed_n + "건</span>" +
+      '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>청산 ' + d.closed_n + "건 · " + tDay(d.started_ms) + " ~ " + tDay(D.updated_ms) + "</span>" +
         (vsp ? "<span>백테스트 기대치의 약 <b>" + vsp + "%</b></span>" : "") + "</div>" +
       "<p class='note-s'><b>R</b>은 건당 리스크(손절 도달 시 확정 손실로 설정한 금액)의 배수입니다. 손절 시 약 −1R이며, 계좌 규모와 무관하게 비교할 수 있어 성과를 R로 표기합니다. 수수료와 펀딩비는 반영된 값입니다.</p>" +
       "<p class='note-s'><b>12월 3일 초기 자본을 10,000에서 5,000으로 정정했습니다.</b> 장부상 금액이 거래소 계좌의 실제 잔고보다 컸기 때문이며, 이 정정은 수익률을 낮추는 방향이었습니다. 따라서 손익 합계와 현재 잔고는 단순 합산으로 이어지지 않습니다. 청산된 거래는 첫 거래부터 전부 포함했습니다. <a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p>" +
