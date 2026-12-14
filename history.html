@@ -162,6 +162,8 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
   border:1px solid var(--line-2);background:var(--s2);border-left-width:3px}
 .evt .ek{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;flex:none;margin-top:1px}
 .evt .eb b{display:block;font-size:13.5px;font-weight:700}
+.evt .eacc{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:700;vertical-align:1px;
+  padding:1px 7px;border-radius:999px;background:rgba(91,140,255,.16);color:#a9c2ff}
 .evt .eb p{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
 .evt.k1{border-left-color:var(--warn);background:rgba(251,191,36,.07)}
 .evt.k1 .ek{background:rgba(251,191,36,.18);color:#fcd34d}
@@ -169,10 +171,11 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .evt.k2 .ek{background:rgba(91,140,255,.2);color:#a9c2ff}
 .evt.k3{border-left-color:var(--bad);background:rgba(251,113,133,.08)}
 .evt.k3 .ek{background:rgba(251,113,133,.18);color:#fda4af}
-.evt.k4{border-left-color:var(--good);background:rgba(52,211,153,.07)}
-.evt.k4 .ek{background:rgba(52,211,153,.18);color:#6ee7b7}
-.evt.k5{border-left-color:var(--accent-3);background:rgba(167,139,250,.08)}
-.evt.k5 .ek{background:rgba(167,139,250,.2);color:#c4b5fd}
+.evt.k4{border-left-color:var(--accent-2);background:rgba(34,211,238,.07)}
+.evt.k4 .ek{background:rgba(34,211,238,.18);color:#7dd3fc}
+.evt.k5{border-left-color:#f43f5e;background:rgba(244,63,94,.13)}
+.evt.k5 .ek{background:rgba(244,63,94,.3);color:#ffe4e6}
+.evt.k5 .eb b{color:#fda4af}
 .evt.k0{border-left-color:var(--ink-3)}
 .evt.k0 .ek{background:rgba(255,255,255,.1);color:var(--ink-2)}
 
@@ -443,7 +446,12 @@ function jumpTo(day){
   var el = document.getElementById("d-" + day);
   if (!el) return;
   if (el.querySelector(".dayx-body")) el.open = true;
+  var was = window.scrollY;
   el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+  /* 부드럽게 옮기기가 안 듣는 창(뒤에 숨은 탭 같은 곳)에서는 그냥 바로 옮긴다 */
+  setTimeout(function(){
+    if (Math.abs(window.scrollY - was) < 2) el.scrollIntoView({behavior:"auto", block:"center"});
+  }, 400);
   document.querySelectorAll(".dayx.hit").forEach(function(x){ x.classList.remove("hit"); });
   el.classList.add("hit");
   document.querySelectorAll("#band button.d").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-day") === day); });
@@ -465,13 +473,18 @@ function closedTable(rows){
 }
 
 /* ── 사건 줄 ──────────────────────────────────────────── */
-var KINDS = {"통맞춤":"k1", "판바뀜":"k2", "멈춤":"k3", "거래법추가":"k4", "사고":"k5"};
+/* 색: 사고·멈춤은 붉은 기운, 통맞춤은 노란 기운, 판바뀜·거래법추가는 푸른 기운 */
+var KINDS = {"통맞춤":"k1", "판바뀜":"k2", "거래법추가":"k4", "멈춤":"k3", "사고":"k5"};
 function eventsOf(day){
   if (!EVENTS || !EVENTS.length) return "";
-  /* acc 가 적힌 사건은 그 계좌 칸에만, 안 적힌 사건은 모든 계좌에 보여 준다 */
-  return EVENTS.filter(function(e){ return e && e.day === day && (!e.acc || e.acc === acc); }).map(function(e){
+  /* 지금 보는 계좌의 사건만. 다만 실거래 사건은 어느 화면에서나 보여 준다
+     — 실거래가 왜 쉬는지가 전체 이야기의 한 토막이라서. */
+  return EVENTS.filter(function(e){
+    return e && e.day === day && (!e.acc || e.acc === acc || e.acc === "live");
+  }).map(function(e){
     var k = KINDS[String(e.kind || "").replace(/\s/g, "")] || "k0";
-    return '<div class="evt ' + k + '"><span class="ek">' + esc(e.kind || "일") + '</span><div class="eb"><b>' + esc(e.title || "") + "</b>" +
+    var other = e.acc === "live" && acc !== "live" ? '<span class="eacc">실거래 계좌</span>' : "";
+    return '<div class="evt ' + k + '"><span class="ek">' + esc(e.kind || "일") + '</span><div class="eb"><b>' + esc(e.title || "") + other + "</b>" +
       (e.body ? "<p>" + esc(e.body) + "</p>" : "") + "</div></div>";
   }).join("");
 }
@@ -523,12 +536,13 @@ function renderAll(){
   if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했습니다.</div></div>"; renderTop(); renderFoot(); return; }
   renderTop(); renderHead(a); renderBand(a); renderDays(a); renderFoot();
   var h = (location.hash || "").replace(/^#d-/, "");
-  if (/^\d{4}-\d{2}-\d{2}$/.test(h)) jumpTo(h);
+  /* 그림이 다 놓인 뒤에 옮겨야 자리가 맞는다 */
+  if (/^\d{4}-\d{2}-\d{2}$/.test(h)) setTimeout(function(){ jumpTo(h); }, 60);
 }
 
 renderAll();
 
-/* 사건.json 은 있을 수도 없을 수도 있다 — 없으면 조용히 건너뛴다 */
+/* 사건 파일(events.json)은 있을 수도 없을 수도 있다 — 없으면 조용히 건너뛴다 */
 function loadEvents(names){
   if (!names.length) return;
   fetch(names[0], {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
@@ -537,7 +551,7 @@ function loadEvents(names){
     if (EVENTS && EVENTS.length && D && D[acc]) renderAll();
   }).catch(function(){ loadEvents(names.slice(1)); });
 }
-loadEvents(["사건.json", "events.json"]);
+loadEvents(["events.json"]);
 
 /* 자료가 새로 뽑히면 5분마다 받아 다시 그린다 */
 setInterval(function(){
