@@ -988,8 +988,8 @@ function renderDemo(){
   }).join("");
   var pts = cut(d.r_curve), vsp = st.demo_record && st.demo_record.vs_expected_pct;
 
-  $("#who").innerHTML = '<span class="badge sim">가짜 돈으로 돌리는 계좌</span><span class="muted" style="font-size:13px">' + esc(d.sub) + "</span>";
-  $("#heroSub").textContent = "실거래와 똑같은 코드·똑같은 설정으로 가짜 돈을 굴리는 계좌입니다. 아래 표의 한 줄이 열려 있는 거래 하나이고, 거래소 포지션 창과 같은 꼴입니다.";
+  $("#who").innerHTML = '<span class="badge sim">모의 계좌</span><span class="muted" style="font-size:13px">' + esc(d.sub) + "</span>";
+  $("#heroSub").textContent = "실거래와 똑같은 코드·똑같은 설정으로 거래소 모의 계좌에서 돌리는 계좌입니다. 아래 표의 한 줄이 열려 있는 거래 하나이고, 거래소 포지션 창과 같은 꼴입니다.";
   $("#liveSub").textContent = tDay(d.started_ms) + "부터 " + days(d.started_ms) + "일째 · 실거래와 같은 때 같은 자리에 들어갑니다.";
   $("#curveSub").textContent = "거래가 닫힐 때마다 성적을 R로 쌓아 그립니다. R은 한 건에 건 위험의 몇 배를 벌거나 잃었는지입니다.";
   $("#safetyTtl").textContent = "요약과 하루하루 손익";
@@ -1010,7 +1010,7 @@ function renderDemo(){
       '<div class="under"><span>손익 합 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>닫힌 거래 ' + d.closed_n + "건</span>" +
         (vsp ? "<span>과거 셈 기대의 약 <b>" + vsp + "%</b></span>" : "") + "</div>" +
       "<p class='note-s'><b>R</b>은 한 건에 건 위험(손절에 닿았을 때 잃기로 정해 둔 돈)의 몇 배를 벌거나 잃었는지입니다. 손절에 닿으면 −1R쯤입니다. 계좌 크기가 달라져도 견줄 수 있어 성적은 R로 적습니다. 수수료와 펀딩비는 이미 뺀 값입니다.</p>" +
-      "<p class='note-s'><b>손익 합과 지금 잔고가 바로 이어지지 않는 까닭.</b> 데모 계좌는 10,000으로 시작했지만, <b>12월 3일에 데모 거래소 지갑에 남아 있던 돈(5,194)에 맞춰 장부의 밑천을 5,000으로 다시 맞췄습니다</b>(−6,390.83). 손해가 나서가 아니라 장부와 지갑을 맞춘 것입니다. 여기에 이긴 거래에서 떼어 둔 몫(−186.97)과 날마다 빼 둔 몫(−197.94)이 더해져 지금 잔고가 됩니다. 닫힌 거래는 <b>첫 거래부터 하나도 빼지 않고</b> 다 들어 있습니다(로그와 한 줄씩 맞춰 봤습니다, 2026-12-14).</p>" +
+      "<p class='note-s'><b>12월 3일에 시작 자금을 10,000에서 5,000으로 다시 세웠습니다.</b> 장부에 적힌 금액이 거래소 계좌의 실제 잔고보다 많아서였고, 이 정정은 수익률을 낮추는 쪽이었습니다. 그래서 손익 합과 지금 잔고가 바로 이어지지 않습니다. 닫힌 거래는 첫 거래부터 하나도 빼지 않았습니다. <a class='lk' href='history.html?acc=demo'><b>처음부터 지금까지 날짜순으로 읽기 →</b></a></p>" +
       (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 밀린 폭(R)</span><span class="muted">가장 좋았던 누적 R에서 얼마나 내려와 있는지입니다.</span></div>'
         : '<div class="legend"><span><i></i>누적 R (거래가 닫힐 때마다 쌓음)</span><span><i class="d1"></i>본전</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
@@ -1025,7 +1025,7 @@ function renderDemo(){
     '<div class="grid2"><div class="card"><h3>하루하루 손익</h3>' + (calendar(d.days) || '<div class="empty">기록이 없습니다.</div>') +
       "<p class='note-s'>칸 하나가 하루입니다. 초록이 번 날, 빨강이 잃은 날이고, 진할수록 금액이 큽니다. 빈 칸은 그날 닫은 거래가 없었다는 뜻입니다.</p></div>" +
     '<div class="card"><h3>이 계좌를 왜 같이 보나</h3>' +
-      "<p class='note-s' style='margin-top:12px'>데모는 가짜 돈이지만 실거래와 <b>같은 코드, 같은 설정</b>으로 돌립니다. 실거래 계좌는 들어간 돈이 적어 한 칸이 작고, 그래서 최소 주문 금액에 걸려 거래가 빠지는 일이 많습니다. 데모는 같은 자리를 다 받기 때문에 거래법이 제대로 도는지 더 빨리 알 수 있습니다.</p>" +
+      "<p class='note-s' style='margin-top:12px'>데모는 모의 계좌지만 실거래와 <b>같은 코드, 같은 설정</b>으로 돌립니다. 실거래 계좌는 들어간 돈이 적어 한 칸이 작고, 그래서 최소 주문 금액에 걸려 거래가 빠지는 일이 많습니다. 데모는 같은 자리를 다 받기 때문에 거래법이 제대로 도는지 더 빨리 알 수 있습니다.</p>" +
       (vsp ? "<p class='note-s'>지금까지 데모 성적은 과거 셈으로 기대했던 값의 약 <b>" + vsp + "%</b>입니다. 건수가 아직 적어 참고용으로만 보셔야 합니다.</p>" : "") +
       "<p class='note-s'>데모에서 잘 돌아도 실거래에서 같은 성적이 나온다는 보장은 없습니다. 실제로는 주문이 생각한 값보다 나쁘게 체결되는 일이 있습니다.</p></div></div>";
 
