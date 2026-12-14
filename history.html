@@ -144,11 +144,11 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .dayx{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:rgba(255,255,255,.02);scroll-margin-top:84px}
 .dayx[open]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
 .dayx.hit{box-shadow:0 0 0 1px rgba(91,140,255,.5) inset}
-.dayx>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:132px 92px 118px 108px 1fr 18px;gap:13px;align-items:center;padding:12px 15px}
+.dayx>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(132px,auto) 92px 118px 108px 1fr 18px;gap:13px;align-items:center;padding:12px 15px}
 .dayx>summary::-webkit-details-marker{display:none}
 .dayx>summary:hover{background:rgba(255,255,255,.03)}
-.dx-d{display:flex;align-items:baseline;gap:7px;min-width:0}
-.dx-d b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dx-d{display:flex;align-items:baseline;gap:7px;min-width:0;flex-wrap:wrap}
+.dx-d b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .dx-d span{font-size:11.5px;color:var(--ink-3);font-weight:700}
 .dx-d span.sat{color:var(--long)} .dx-d span.sun{color:var(--bad)}
 .dx-n{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -201,6 +201,43 @@ td.r,th.r{text-align:right}
 .empty{padding:26px 6px;color:var(--ink-3);font-size:14px;text-align:center}
 .empty svg{display:block;margin:0 auto 10px;width:28px;height:28px;opacity:.55}
 
+/* ── 고친 기록 ──────────────────────────────────────────── */
+.fix{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:rgba(255,255,255,.02);scroll-margin-top:84px}
+.fix[open]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.fix.hit{box-shadow:0 0 0 1px rgba(251,191,36,.55) inset}
+.fix>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:118px 1fr 56px 18px;gap:13px;align-items:center;padding:12px 15px}
+.fix>summary::-webkit-details-marker{display:none}
+.fix>summary:hover{background:rgba(255,255,255,.03)}
+.fx-w{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:700}
+.fx-w span{display:block;font-size:11px;color:var(--ink-3);font-weight:600}
+.fx-m{min-width:0}
+.fx-m b{display:block;font-size:13.5px;font-weight:700}
+.fx-m .ba{font-size:12.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-by{font-size:10.5px;font-weight:800;text-align:center;padding:2px 0;border-radius:999px;white-space:nowrap}
+.fx-by.h{background:rgba(91,140,255,.18);color:#a9c2ff}
+.fx-by.a{background:rgba(167,139,250,.18);color:#c4b5fd}
+.fx-k{color:var(--ink-3);font-size:12px;transition:transform .18s;text-align:center}
+.fix[open] .fx-k{transform:rotate(90deg)}
+.fix-body{padding:4px 15px 14px;border-top:1px solid var(--line)}
+.ba-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.ba-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 11px;align-items:center;
+  padding:9px 13px;background:var(--s2);border:1px solid var(--line);border-radius:var(--r-m);font-size:13px}
+.ba-row .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ba-row .bf{color:var(--bad);text-decoration:line-through;font-variant-numeric:tabular-nums}
+.ba-row .ar{color:var(--ink-3)}
+.ba-row .af{color:var(--good);font-weight:700;font-variant-numeric:tabular-nums}
+.fix-why{font-size:13px;color:var(--ink-2);margin-top:13px;line-height:1.65}
+.fix-why b{color:var(--ink)}
+.fix-log{font-size:11.5px;color:var(--ink-3);margin-top:9px;padding:8px 11px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:var(--r-s);font-variant-numeric:tabular-nums}
+.nofix{display:flex;align-items:center;gap:11px;padding:18px 18px;font-size:14px;color:var(--ink-2)}
+.nofix svg{width:24px;height:24px;flex:none;color:var(--good)}
+.nofix b{color:var(--ink)}
+.fixmark{all:unset;cursor:pointer;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  background:rgba(251,191,36,.16);color:#fcd34d;border:1px solid rgba(251,191,36,.3)}
+.fixmark:hover{background:rgba(251,191,36,.3)}
+.inlk{color:#a9c2ff;border-bottom:1px solid rgba(169,194,255,.4)}
+
 /* ── 풀이 ───────────────────────────────────────────────── */
 .why{display:flex;flex-direction:column;gap:13px;margin-top:13px}
 .why .q{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
@@ -222,6 +259,11 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   .dx-n{grid-column:1;grid-row:2}
   .dx-wl{grid-column:2/4;grid-row:2;text-align:right}
   .dx-c{grid-column:1/-1;grid-row:3;text-align:left}
+  .fix>summary{grid-template-columns:1fr 56px 18px;gap:6px 11px}
+  .fx-w{grid-column:1;grid-row:1}
+  .fx-by{grid-column:2;grid-row:1}
+  .fx-k{grid-column:3;grid-row:1}
+  .fx-m{grid-column:1/-1;grid-row:2}
 }
 @media (max-width:700px){
   .home .nm small{display:none}
@@ -244,6 +286,9 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   td.hd{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:7px;font-size:15px}
   td[data-k="방향"]{display:none}
   .dayx-body{padding:2px 12px 12px}
+  .ba-row{grid-template-columns:auto auto minmax(0,1fr);gap:3px 7px}
+  .ba-row .nm{grid-column:1/-1;white-space:normal}
+  .ba-row .bf,.ba-row .af,.ba-row .ar{justify-self:start}
 }
 @media print{
   .hdr,.seg,.band-wrap{display:none!important}
@@ -332,10 +377,20 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
       </div>
     </div>
     <div class="card"><div class="why">
-      <div class="q"><span class="n">1</span><p><b>밑천 5,000과 손익 합 +1,946.92가 안 맞는 까닭:</b> 12월 3일 19:51에 장부를 데모 지갑 잔액에 맞춰 다시 세웠습니다(−6,390.83). 손해가 나서가 아니라 장부와 지갑을 맞춘 것이고, 닫힌 거래는 첫 거래부터 하나도 빠지지 않았습니다.</p></div>
+      <div class="q"><span class="n">1</span><p><b>밑천 5,000과 손익 합이 안 맞는 까닭:</b> 12월 3일 19시 51분에 장부에 적힌 돈(11,390.83)이 데모 지갑에 실제로 있는 돈(5,165.19)보다 많아, 장부 쪽을 지갑에 맞춰 5,000으로 다시 세웠습니다. 성적을 좋게 만든 것이 아니라 나쁘게 만든 쪽입니다 — 밑천 대비 수익률이 +13.9%에서 0%가 되었습니다. 손익 합은 첫 거래부터 모두 더한 값이고 밑천은 그날 다시 세운 값이라 서로 맞지 않아 보입니다. 닫힌 거래는 첫 거래부터 하나도 지우지 않았습니다. 자세한 것은 아래 <a class="inlk" href="#sec-fix">고친 기록</a>에 있습니다.</p></div>
       <div class="q"><span class="n">2</span><p><b>R이 무엇인지:</b> 한 건에 걸기로 한 위험의 몇 배를 벌었나 하는 값입니다. 손절에 닿으면 −1R입니다.</p></div>
       <div class="q"><span class="n">3</span><p><b>데모는 실거래와 똑같은 코드·똑같은 설정으로 돕니다.</b> 다른 점은 돈이 가짜라는 것뿐입니다.</p></div>
     </div></div>
+  </section>
+
+  <section class="sec" id="sec-fix">
+    <div class="sec-h">
+      <div class="ttl">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M4 12h7M4 17h10"/><path d="M15.5 6.5 21 12l-5.5 5.5"/></svg></span>
+        <div><h2>고친 기록</h2><p class="sub">한번 내놓은 숫자가 나중에 달라졌다면, 바뀌기 전 값과 바뀐 값을 그대로 남깁니다. 조용히 고치지 않겠다는 뜻입니다.</p></div>
+      </div>
+    </div>
+    <div id="fixes"></div>
   </section>
 
   <footer id="foot"></footer>
@@ -347,7 +402,8 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 (function(){
 "use strict";
 var D = window.SITE_DATA || null;
-var EVENTS = null;           /* 사건.json — 없으면 조용히 건너뛴다 */
+var EVENTS = null;           /* events.json — 없으면 조용히 건너뛴다 */
+var FIXES = null;            /* corrections.json — 성적 정정 이력. 없으면 조용히 건너뛴다 */
 
 var ACCS = {demo:"데모 계좌", prop:"프랍 챌린지", live:"실거래 계좌"};
 var acc = (function(){
@@ -497,6 +553,67 @@ function eventsOf(day){
   }).join("");
 }
 
+/* ── 고친 기록(성적 정정 이력) ────────────────────────── */
+function myFixes(){
+  return (FIXES || []).filter(function(f){ return f && (!f.acc || f.acc === acc); })
+    .slice().sort(function(a, b){ return (b.when_ms || 0) - (a.when_ms || 0); });
+}
+/* 그날 숫자를 고친 적이 있나 — 사건에 적힌 표시이거나, 고친 기록이 그 날짜를 가리키거나 */
+function fixedOn(day){
+  var byEvent = (EVENTS || []).some(function(e){
+    return e && e.day === day && e.correction && (!e.acc || e.acc === acc);
+  });
+  return byEvent || myFixes().some(function(f){ return f.day === day; });
+}
+function baRows(items){
+  return (items || []).map(function(it){
+    return '<div class="ba-row"><span class="nm">' + esc(it.name || "") + "</span>" +
+      '<span class="bf">' + esc(it.before == null ? "–" : it.before) + "</span>" +
+      '<span class="ar">→</span><span class="af">' + esc(it.after == null ? "–" : it.after) + "</span></div>";
+  }).join("");
+}
+function renderFixes(){
+  var rows = myFixes(), host = $("#fixes");
+  if (!host) return;
+  if (!rows.length){
+    host.innerHTML = '<div class="card"><div class="nofix">' +
+      ico('<circle cx="12" cy="12" r="8.75"/><path d="M8.6 12.2l2.3 2.3 4.5-4.9"/>', 2.1) +
+      "<span><b>아직 고친 적이 없습니다.</b> " + esc(ACCS[acc]) +
+      "에서 한번 내놓은 숫자를 나중에 바꾼 일이 없습니다. 바꾸는 일이 생기면 바뀌기 전 값과 함께 여기에 남습니다.</span></div></div>";
+    return;
+  }
+  host.innerHTML = '<div class="card">' + rows.map(function(f, i){
+    var it = f.items || [], first = it[0] || {};
+    var head = it.length ? esc(first.name || "") + " " + esc(first.before == null ? "–" : first.before) +
+      " → " + esc(first.after == null ? "–" : first.after) + (it.length > 1 ? " 외 " + (it.length - 1) + "곳" : "") : "";
+    var auto = f.by === "자동";
+    return '<details class="fix" id="fx-' + i + '"' + (i === 0 ? " open" : "") + ">" +
+      '<summary><span class="fx-w">' + esc(String(f.when || "").slice(5)) + "<span>고친 때</span></span>" +
+      '<span class="fx-m"><b>' + esc(f.what || "숫자를 고쳤습니다") + '</b><span class="ba">' + head + "</span></span>" +
+      '<span class="fx-by ' + (auto ? "a" : "h") + '">' + (auto ? "자동" : "사람") + "</span>" +
+      '<span class="fx-k">›</span></summary>' +
+      '<div class="fix-body"><div class="ba-list">' + baRows(it) + "</div>" +
+      (f.why ? '<p class="fix-why"><b>왜 고쳤나.</b> ' + esc(f.why) + "</p>" : "") +
+      (f.effect ? '<p class="fix-why"><b>그래서 숫자가 이렇게 보입니다.</b> ' + esc(f.effect) + "</p>" : "") +
+      (f.log ? '<p class="fix-log">근거 · ' + esc(f.log) + "</p>" : "") +
+      "</div></details>";
+  }).join("") + "</div>";
+}
+function jumpFix(day){
+  var rows = myFixes(), i = -1;
+  rows.forEach(function(f, k){ if (i < 0 && f.day === day) i = k; });
+  var el = i >= 0 ? document.getElementById("fx-" + i) : document.getElementById("sec-fix");
+  if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  document.querySelectorAll(".fix.hit").forEach(function(x){ x.classList.remove("hit"); });
+  if (el.tagName === "DETAILS") el.classList.add("hit");
+  var was = window.scrollY;
+  el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+  setTimeout(function(){
+    if (Math.abs(window.scrollY - was) < 2) el.scrollIntoView({behavior:"auto", block:"center"});
+  }, 400);
+}
+
 /* ── 날짜별 접힌 줄 ───────────────────────────────────── */
 function renderDays(a){
   var bd = a.by_day || [];
@@ -510,8 +627,9 @@ function renderDays(a){
     if (hasBody && !openedOne){ op = " open"; openedOne = true; }
     var body = evs + (x.closed_n ? closedTable(x.trades)
       : '<p class="noday">이 날은 닫은 거래가 없습니다.' + (x.opened_n ? " 새로 들어간 거래는 " + x.opened_n + "건이고, 그 결과는 뒷날 칸에 들어 있습니다." : " 조건이 맞는 자리가 없어 기다린 날입니다.") + "</p>");
+    var mark = fixedOn(x.day) ? ' <button class="fixmark" data-fix="' + x.day + '" title="이 날 숫자를 고친 적이 있습니다. 누르면 고친 기록으로 갑니다">숫자 고침 있음</button>' : "";
     var head = '<summary>' +
-      '<span class="dx-d"><b>' + dayShort(x.day) + '</b><span class="' + wc + '">' + w + "</span></span>" +
+      '<span class="dx-d"><b>' + dayShort(x.day) + '</b><span class="' + wc + '">' + w + "</span>" + mark + "</span>" +
       '<span class="dx-n">거래 ' + x.closed_n + "건" + (x.opened_n ? ' <span class="muted">· 진입 ' + x.opened_n + "</span>" : "") + "</span>" +
       '<span class="dx-wl">' + (x.closed_n ? "<b>" + x.wins + "승</b> <i>" + x.losses + "패</i>" : '<span class="muted">—</span>') + "</span>" +
       '<span class="dx-p ' + cls(x.net) + '">' + (x.closed_n ? sgn(x.net) : '<span class="muted">0.00</span>') + "</span>" +
@@ -542,7 +660,14 @@ function renderAll(){
   if (!D){ $("#days").innerHTML = '<div class="card"><div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
   var a = D[acc];
   if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했습니다.</div></div>"; renderTop(); renderFoot(); return; }
-  renderTop(); renderHead(a); renderBand(a); renderDays(a); renderFoot();
+  renderTop(); renderHead(a); renderBand(a); renderDays(a); renderFixes(); renderFoot();
+  /* 날짜 줄의 '숫자 고침 있음'을 누르면 아래 고친 기록으로 간다(줄은 펴지 않는다) */
+  document.querySelectorAll(".fixmark").forEach(function(b){
+    b.addEventListener("click", function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      jumpFix(b.getAttribute("data-fix"));
+    });
+  });
   var h = (location.hash || "").replace(/^#d-/, "");
   /* 그림이 다 놓인 뒤에 옮겨야 자리가 맞는다 */
   if (/^\d{4}-\d{2}-\d{2}$/.test(h)) setTimeout(function(){ jumpTo(h); }, 60);
@@ -606,6 +731,13 @@ function loadEvents(names){
   }).catch(function(){ loadEvents(names.slice(1)); });
 }
 loadEvents(["events.json"]);
+
+/* 성적 정정 이력도 마찬가지로 — 없으면 조용히 건너뛴다 */
+fetch("corrections.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+  if (!j) return;
+  FIXES = Array.isArray(j) ? j : (j.corrections || null);
+  if (FIXES && D && D[acc]) renderAll();
+}).catch(function(){ /* 파일이 아직 없음 — 그냥 둔다 */ });
 
 /* 자료가 새로 뽑히면 5분마다 받아 다시 그린다 */
 setInterval(function(){
