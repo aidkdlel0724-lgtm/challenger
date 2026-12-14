@@ -227,14 +227,39 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .p-px{font-size:12.5px;font-weight:700;letter-spacing:-.01em}
 .p-px i{font-style:normal;color:var(--ink3);margin:0 5px}
 .p-r,.p-pnl{font-size:13.5px;font-weight:800;text-align:right;letter-spacing:-.02em}
-.pb-t{position:relative;height:22px;border-radius:7px;overflow:hidden;background:var(--surface3);border:1px solid var(--line)}
-.pb-l{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(246,70,93,.38),rgba(246,70,93,.12))}
-.pb-w{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,rgba(14,203,129,.12),rgba(14,203,129,.38))}
-.pb-p{position:absolute;top:0;bottom:0;background:rgba(91,140,255,.3);z-index:1}
-.pb-e{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.62);z-index:2}
-.pb-n{position:absolute;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--brand);border:2px solid var(--bg);z-index:3;box-shadow:0 2px 9px rgba(0,0,0,.6)}
-.pb-x{display:flex;justify-content:space-between;font-size:10.5px;margin-top:4px;font-weight:700}
+/* 손절 ↔ 익절 막대.
+   이 칸에서 읽는 사람이 알고 싶은 것은 하나다 — 지금 익절 쪽인가 손절 쪽인가.
+   그래서 ① 배경을 흐린 단색 두 칸으로 갈라 진입가 경계를 또렷하게 두고
+   ② 진입가에서 지금까지 찬 띠를 손익 색(이익 초록 · 손실 빨강)으로 칠하고
+   ③ 몇 % 왔는지를 글로 적는다. 그라데이션과 파란 띠는 경계와 손익을
+   둘 다 흐려서 걷어냈다. */
+.pb-t{position:relative;height:24px;border-radius:7px;overflow:hidden;background:var(--surface3);border:1px solid var(--line)}
+.pb-l{position:absolute;top:0;bottom:0;left:0;background:rgba(246,70,93,.14)}
+.pb-w{position:absolute;top:0;bottom:0;right:0;background:rgba(14,203,129,.13)}
+/* 진입가에서 지금까지 — 어느 쪽으로 갔는지가 색으로 바로 읽힌다 */
+.pb-p{position:absolute;top:0;bottom:0;z-index:1}
+.pb-p.up{background:rgba(14,203,129,.5)}
+.pb-p.dn{background:rgba(246,70,93,.5)}
+/* 진입가 = 손익이 갈리는 경계. 막대에서 가장 또렷해야 하는 한 줄 */
+.pb-e{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.9);z-index:2;
+  box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.pb-n{position:absolute;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--bg);z-index:3;box-shadow:0 2px 9px rgba(0,0,0,.6)}
+.pb-n.up{background:var(--up)} .pb-n.dn{background:var(--down)}
+/* 막대 안 양 끝의 '손절' · '익절' 글자. 막대와 값이 떨어져 있으면
+   어느 끝이 무엇인지 매번 아래 글씨로 눈을 내려야 한다. */
+.pb-t .cap{position:absolute;top:50%;transform:translateY(-50%);font-size:9.5px;font-weight:800;
+  letter-spacing:-.01em;opacity:.75;z-index:1}
+.pb-t .cap.l{left:6px;color:#ff8a99} .pb-t .cap.r{right:6px;color:#3ee0a0}
+.pb-x{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-size:10.5px;margin-top:4px;font-weight:700}
 .pb-x .lo{color:#ff8a99} .pb-x .hi{color:#3ee0a0}
+.pb-x .mid{font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.pb-x .mid.up{color:var(--up)} .pb-x .mid.dn{color:var(--down)}
+/* 본문 글 안에서 색 이름을 말할 때 그 색으로 보여 준다 — '초록이면'이라고
+   적어 놓고 글자는 흰색이면 읽는 쪽이 어느 초록인지 다시 찾아야 한다. */
+.up-t{color:var(--up)} .down-t{color:var(--down)}
+@media(max-width:1060px){ .pb-x{flex-wrap:wrap} .pb-x .mid{order:3;width:100%;margin-top:2px} }
 .p-none{padding:30px 18px;text-align:center;color:var(--ink3);font-size:14px}
 @media(max-width:1060px){
   .pcols{grid-template-columns:1fr 1fr;gap:9px 14px}
@@ -580,7 +605,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="sec-head" style="margin:0">
           <span class="eyebrow">Live now</span>
           <h2>보유 중인 포지션</h2>
-          <p>거래소 포지션 창과 같은 구성입니다. 막대의 <b>왼쪽 끝이 손절, 오른쪽 끝이 익절</b>이고 길이가 실제 가격 거리에 비례하므로, <b>오른쪽이 길수록 손익비가 높은 포지션</b>입니다. 파란 점이 현재가입니다.</p>
+          <p>거래소 포지션 창과 같은 구성입니다. 막대의 <b>왼쪽 끝이 손절, 오른쪽 끝이 익절</b>이고 길이가 실제 가격 거리에 비례하므로, <b>오른쪽이 길수록 손익비가 높은 포지션</b>입니다. <b>흰 세로선이 진입가</b>, 동그라미가 현재가이며, 진입가에서 현재가까지 칠해진 색이 <b class="up-t">초록이면 익절 쪽</b>, <b class="down-t">빨강이면 손절 쪽</b>으로 가고 있다는 뜻입니다.</p>
         </div>
         <a class="btn btn-g btn-sm" href="board.html">청산 내역까지 전부 보기
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1202,6 +1227,15 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     nowPct = Math.max(1.5, Math.min(98.5, nowPct));
     var progL = Math.min(entryPct, nowPct), progW = Math.abs(nowPct-entryPct);
     var nowR = (o.upnl_R!==undefined && o.upnl_R!==null) ? Number(o.upnl_R) : (moved/dRisk);
+    /* 지금 이익 쪽인가 손실 쪽인가 — 띠와 점의 색을 이것으로 가른다 */
+    var up = moved >= 0, dir = up ? "up" : "dn";
+    /* 한 줄 설명: 가까운 쪽까지 남은 거리를 % 로. 막대만 보고 눈대중하지 않게 한다.
+       익절 쪽으로 가고 있으면 '익절까지 N%', 손절 쪽이면 '손절까지 N%'. */
+    var toTp = Math.max(0, (dRew - Math.max(0, moved)) / dRew * 100);
+    var toSl = Math.max(0, (dRisk + Math.min(0, moved)) / dRisk * 100);
+    var say = up
+      ? '익절까지 ' + (toTp < 1 ? '1% 미만' : Math.round(toTp) + '%')
+      : '손절까지 ' + (toSl < 1 ? '1% 미만' : Math.round(toSl) + '%');
     return ''+
     '<div class="pr pcols">'+
       '<div class="p-sym"><b>'+esc(String(o.sym||"").replace("USDT",""))+'</b><em>USDT</em>'+
@@ -1210,15 +1244,17 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       '<div class="p-team">'+esc(tname(o.team))+'<span>'+ago(o.opened_ms)+' 진입</span></div>'+
       '<div class="p-px mono">'+px(entry)+'<i>→</i>'+px(mark)+'</div>'+
       '<div class="pb">'+
-        '<div class="pb-t">'+
+        '<div class="pb-t" title="왼쪽 끝이 손절가, 오른쪽 끝이 익절가입니다. 흰 세로선이 진입가이고, 동그라미가 지금 값입니다.">'+
           '<div class="pb-l" style="width:'+entryPct.toFixed(2)+'%"></div>'+
           '<div class="pb-w" style="width:'+(100-entryPct).toFixed(2)+'%"></div>'+
-          '<div class="pb-p" style="left:'+progL.toFixed(2)+'%;width:'+progW.toFixed(2)+'%"></div>'+
-          '<div class="pb-e" style="left:'+entryPct.toFixed(2)+'%"></div>'+
-          '<div class="pb-n" style="left:'+nowPct.toFixed(2)+'%" title="지금 값"></div>'+
+          '<span class="cap l">손절</span><span class="cap r">익절</span>'+
+          '<div class="pb-p '+dir+'" style="left:'+progL.toFixed(2)+'%;width:'+progW.toFixed(2)+'%"></div>'+
+          '<div class="pb-e" style="left:'+entryPct.toFixed(2)+'%" title="진입가 '+px(entry)+'"></div>'+
+          '<div class="pb-n '+dir+'" style="left:'+nowPct.toFixed(2)+'%" title="지금 값 '+px(mark)+'"></div>'+
         '</div>'+
-        '<div class="pb-x"><span class="lo">손절 '+px(stop)+'</span>'+
-        '<span class="hi">익절 '+px(tp)+' · 1:'+rr.toFixed(1)+'</span></div>'+
+        '<div class="pb-x"><span class="lo">'+px(stop)+'</span>'+
+        '<span class="mid '+dir+'">'+say+'</span>'+
+        '<span class="hi">'+px(tp)+' · 1:'+rr.toFixed(1)+'</span></div>'+
       '</div>'+
       '<div class="p-r mono '+cls(nowR)+'">'+(nowR>=0?"+":"")+nowR.toFixed(2)+'R</div>'+
       '<div class="p-pnl mono '+cls(o.upnl)+'">'+sgn(o.upnl,2)+'</div>'+
@@ -1238,21 +1274,41 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     [["demo","데모 계좌"],["prop","프랍 챌린지"],["live","실거래 계좌"]].forEach(function(p){
       var a=D[p[0]]; if(!a) return;
 
-      /* 실거래는 지금 쉬는 중 — 숫자를 0으로 두고, 지난 기록은 한 줄로만 남긴다 (12-14 대표님 지시) */
+      /* 실거래는 신규 진입이 멈춰 있다. 그렇다고 이 칸을 0으로 적어 두면,
+         날짜별 기록 화면이 같은 계좌를 '청산 7건 · +13.99'로 보여 주는 것과 어긋나
+         한 사이트가 같은 계좌를 두 가지로 말하게 된다(12-14에 실제로 그랬다).
+         그래서 장부 값을 그대로 적고, 왜 멈춰 있는지를 따로 쓴다. */
       if(p[0]==="live"){
-        var had = (a.closed_n||0) ? ("쉬기 전까지 "+a.closed_n+"건을 돌려 "+sgn(a.net,2)+" USDT를 냈습니다.") : "";
-        out += '<div class="acc acc-off">'+
-          '<div class="acc-h"><b>실거래 계좌</b><span class="acc-st wait"><i></i>준비 중</span></div>'+
-          '<div class="acc-m mono">0.00<small>USDT</small></div>'+
-          '<div class="acc-k">약 0원</div>'+
+        var lOpen = (a.open||[]).length;
+        var lMoney = a.engine_money||0;
+        var why = lOpen
+          ? ("현재 포지션 "+lOpen+"건 보유 중입니다.")
+          : "신규 진입이 멈춰 있습니다. 계좌 잔액이 거래소 최소 주문 금액에 미치지 못해, "+
+            "엔진이 진입 조건을 찾아도 주문이 나가지 않습니다."+
+            (a.last_closed_ms ? " 마지막 청산은 "+ago(a.last_closed_ms)+"입니다." : "");
+        if((a.closed_n||0) && (a.closed_n||0) < 20)
+          why += " 끝난 거래가 "+a.closed_n+"건뿐이라 승률은 아직 뜻이 없습니다.";
+        /* 여기서도 시작 자금 + 손익 ≠ 잔고다. 까닭이 데모와 다르다 —
+           시작 자금은 계좌 출범(11-25) 때 값인데 손익은 12-10 이후 것만 세고,
+           그 사이 이익 일부가 따로 유보되어 운용 자금에서 빠져 있다. */
+        if(Math.abs((a.start_money||0) + (a.net||0) - lMoney) > 0.5)
+          why += " 시작 자금 "+n(a.start_money,2)+"에 "+sgn(a.net,2)+"를 더해도 지금 잔고 "+
+            n(lMoney,2)+"가 되지 않습니다. 시작 자금은 계좌를 연 날의 값이고 손익은 "+
+            (a.since_ms?dayKo(a.since_ms):"기록 재개일")+" 이후 것만 세며, 그 사이 이익 일부를 "+
+            "운용 자금에서 따로 떼어 두는 규칙이 적용돼 있기 때문입니다.";
+        out += '<div class="acc'+(lOpen?'':' acc-off')+'">'+
+          '<div class="acc-h"><b>'+esc(a.name||"실거래 계좌")+'</b>'+
+            '<span class="acc-st '+(lOpen?"on":"wait")+'"><i></i>'+(lOpen?"거래 중":"신규 진입 멈춤")+'</span></div>'+
+          '<div class="acc-m mono">'+n(lMoney,2)+'<small>USDT</small></div>'+
+          '<div class="acc-k">'+krw(lMoney)+'</div>'+
           '<div class="acc-g">'+
-            '<div><em>보유 포지션</em><b>0</b></div>'+
-            '<div><em>끝난 거래</em><b>0건</b></div>'+
-            '<div><em>끝난 거래 손익</em><b>0.00</b></div>'+
-            '<div><em>R 합</em><b>0.00</b></div>'+
+            '<div><em>보유 포지션</em><b>'+lOpen+'</b></div>'+
+            '<div><em>끝난 거래</em><b>'+(a.closed_n||0)+'건</b></div>'+
+            '<div><em>끝난 거래 손익</em><b class="'+cls(a.net)+'">'+sgn(a.net,2)+'</b></div>'+
+            '<div><em>R 합</em><b class="'+cls(a.net_R)+'">'+(a.net_R!=null?sgn(a.net_R,2):"—")+'</b></div>'+
           '</div>'+
-          '<div class="acc-w">아직 돌리지 않습니다</div>'+
-          '<div class="acc-f">지금은 실제 자금으로 하는 거래를 쉬고 있습니다. 데모와 프랍에서 기록을 더 쌓은 뒤, 사람이 직접 다시 켭니다. '+had+'</div>'+
+          '<div class="acc-w">'+(a.since_ms?dayKo(a.since_ms)+"부터 다시 기록 · "+daysOn(a.since_ms)+"일째":"")+'</div>'+
+          '<div class="acc-f">'+why+'</div>'+
         '</div>';
         return;
       }
@@ -1267,8 +1323,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         foot = "현재 보유 포지션이 없습니다. 진입 조건이 성립할 때까지 대기합니다.";
         if(last) foot += " 마지막 거래는 "+ago(last)+"입니다.";
       }
-      if(p[0]==="live" && a.closed_n && a.closed_n<20)
-        foot += " 끝난 거래가 "+a.closed_n+"건뿐이라 승률은 아직 뜻이 없습니다.";
+      /* 시작 자금 + 끝난 거래 손익이 지금 잔고와 안 맞으면 그 까닭을 바로 적는다.
+         데모는 12-03에 시작 자금을 내려 잡은 정정 때문이다. 밝히지 않으면 보는 사람이
+         둘을 더해 보고 어느 쪽이 거짓인지 알 수 없게 된다. */
+      if(p[0]==="demo"){
+        var gap = (a.start_money||0) + (net||0) - (money||0);
+        if(Math.abs(gap) > 0.5)
+          foot += " 시작 자금 "+n(a.start_money,0)+"에 끝난 거래 손익 "+sgn(net,2)+
+            "를 더해도 지금 잔고 "+n(money,2)+"가 되지 않습니다. 12월 3일에 시작 자금을 "+
+            "장부상 금액에서 거래소 실제 잔고에 맞춰 내려 잡았고, 끝난 거래는 정정 전 것까지 모두 포함하기 때문입니다.";
+      }
       /* 언제부터 돌고 있나 */
       var sms = (p[0]==="live") ? a.since_ms : (a.made_ms || a.started_ms);
       var first = (a.r_curve && a.r_curve.length) ? a.r_curve[0][0] : null;
@@ -1319,9 +1383,34 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   }
 
   var FILTER="전체";
-  /* 전략 이름은 엔진 장부에서 그대로 온다. 엔진 쪽 이름은 '…팀'으로 굳어 있어 건드리지 않고,
-     화면에 적을 때만 '… 전략'으로 바꿔 적는다. 이름 자체를 바꾸면 장부와 대조가 어긋난다. */
-  function tname(s){ return String(s||"").replace(/팀$/, " 전략"); }
+  /* 전략 이름은 엔진 장부에서 그대로 온다. 엔진 쪽 이름은 사내에서 쓰는 말이라
+     '…팀'만 '… 전략'으로 바꾸면 '숏 덮기 롱 전략'처럼 밖에서 안 쓰는 말이 그대로 남고,
+     현황판은 같은 전략을 '숏 커버링 롱 전략'으로 적어 한 사이트가 두 이름을 쓰게 된다
+     (12-14에 실제로 그랬다). 그래서 현황판과 같은 표를 여기에도 둔다.
+     엔진 장부의 이름 자체는 건드리지 않는다 — 바꾸면 장부와 대조가 어긋난다. */
+  var NM = {
+    "큰봉 롱팀":"대형 캔들 롱 전략", "거래량 롱팀":"거래량 롱 전략", "8시간 롱팀":"8시간 롱 전략",
+    "4시간 숏팀":"4시간 숏 전략", "1시간 숏팀":"1시간 숏 전략", "끝까지 숏팀":"추세 추종 숏 전략",
+    "쌍봉 숏팀":"더블탑 숏 전략", "상장 숏팀":"신규 상장 숏 전략", "상폐 숏팀":"상장폐지 숏 전략",
+    "갈림 첫발 숏팀":"디커플링 초기 숏 전략", "값 씻김 롱팀":"급락 반등 롱 전략",
+    "하루 상승 몰림 롱팀":"일간 급등 추종 롱 전략", "숏 덮기 롱팀":"숏 커버링 롱 전략",
+    "잔잔 비대칭 숏팀":"저변동 비대칭 숏 전략", "RSJ 숏팀":"RSJ 숏 전략", "어긋남 숏팀":"다이버전스 숏 전략",
+    "카르포프 숏팀":"카르포프 숏 전략", "잔잔 비대칭 롱팀":"저변동 비대칭 롱 전략", "공지 숏팀":"공지 이벤트 숏 전략",
+    "큰 코인 신고가 롱팀":"대형 코인 신고가 롱 전략", "큰 코인 업스러스트 숏팀":"대형 코인 업스러스트 숏 전략",
+    "AR 내림 숏팀":"AR 하락장 숏 전략", "동조 바뀜 내림 숏팀":"상관관계 전환 하락 숏 전략",
+    "조용한 내림 체결 숏팀":"저변동 하락 숏 전략", "미국 발표 이어감팀":"미국 지표 발표 추종 전략",
+    "항셍 만기 숏팀":"항셍 만기 숏 전략", "목요일 숏팀":"목요일 숏 전략",
+    "시험 1 · 원유재고 발표 따라감":"검증 1 · 원유 재고 발표 추종",
+    "시험 2 · 수요일 조용한 눌림 롱":"검증 2 · 수요일 저변동 눌림목 롱",
+    "시험 3 · 섹터 대장 따라 롱":"검증 3 · 섹터 후발주 롱",
+    "시험 4 · 과열 돌파 롱":"검증 4 · 과열 돌파 롱", "FOMC 넓힘 다리":"FOMC 확장 레그"
+  };
+  function tname(s){
+    s = String(s||"");
+    if (NM[s]) return NM[s];
+    /* 표에 없는 새 전략은 '…팀'만 '… 전략'으로 바꿔 둔다 */
+    return s.replace(/팀$/, " 전략");
+  }
 
   function teams(){
     var S = D && D.static;
