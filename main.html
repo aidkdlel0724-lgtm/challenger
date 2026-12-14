@@ -516,7 +516,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="stats rv">
         <div class="stat">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
-          <div class="n mono" data-count="27">0<small>개</small></div>
+          <div class="n mono" data-count="27">27<small>개</small></div>
           <div class="l">검증을 통과한 거래법</div>
           <div class="d">시험 중인 후보 4개가 더 있고, 목표는 40개입니다.</div>
         </div>
@@ -592,7 +592,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="sec-head rv">
         <span class="eyebrow">How it works</span>
         <h2>거래법 하나가 만들어지기까지</h2>
-        <p>“감으로 산다”가 아닙니다. 시장에서 되풀이되는 <b>장면</b>을 하나 찾고, 그 장면이 정말 돈이 되는지 과거 자료로 때려 보고, 모의 계좌에서 먼저 굴려 본 다음에야 실제 자금이 들어갑니다.</p>
+        <p>“감으로 산다”가 아닙니다. 시장에서 되풀이되는 <b>장면</b>을 하나 찾고, 그 장면이 정말 돈이 되는지 과거 시세 자료로 검증하고, 모의 계좌에서 먼저 돌려 본 다음에야 실제 자금이 들어갑니다.</p>
       </div>
 
       <div class="steps rv">
@@ -990,8 +990,18 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     document.getElementById("hcUpnl").innerHTML = '<span class="'+cls(u)+'">'+sgn(u,2)+'</span>';
 
     spark(document.getElementById("hcSpark"), (d.r_curve||[]).map(function(q){ return [q[0], q[2]]; }));
+    /* 끝난 거래 수는 자료를 받은 뒤에야 알 수 있다. 세어 올리는 애니메이션이 그 전에 끝나 버리면
+       0인 채로 굳으므로(12-14에 실제로 그렇게 보였다), 숫자를 직접 써넣고 다시 세어 올린다. */
     var total = (p.closed_n||0) + (d.closed_n||0) + ((D.live&&D.live.closed_n)||0);
-    document.getElementById("statTrades").setAttribute("data-count", total);
+    var st = document.getElementById("statTrades");
+    if (st){
+      st.setAttribute("data-count", total);
+      st.innerHTML = total.toLocaleString("ko-KR") + "<small>건</small>";
+      if (typeof countUp === "function" && !st.dataset.counted){
+        st.dataset.counted = "1";
+        countUp(st);
+      }
+    }
   }
 
   function spark(host, pts){
