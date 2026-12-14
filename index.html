@@ -536,7 +536,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v6c0 4.5-3.2 7.6-8 8.9C7.2 20.6 4 17.5 4 13V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <div class="n mono">7<small>관문</small></div>
           <div class="l">새 거래법이 넘어야 하는 시험</div>
-          <div class="d">하나라도 못 넘으면 쓰지 않습니다. 통과해도 가짜 돈부터 시작합니다.</div>
+          <div class="d">하나라도 못 넘으면 쓰지 않습니다. 통과해도 모의 계좌부터 시작합니다.</div>
         </div>
       </div>
     </div>
@@ -581,7 +581,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="cv-x"><span id="cvFrom"></span><span id="cvTo"></span></div>
       </div>
       <p class="note-s rv" style="margin-top:12px;color:var(--ink3);font-size:12px;line-height:1.75">
-        <b>이 값과 위의 잔고가 바로 이어지지 않습니다.</b> 데모는 10,000으로 시작했지만 <b>12월 3일에 데모 거래소 지갑에 남아 있던 돈(5,194)에 맞춰 장부의 밑천을 5,000으로 다시 맞췄습니다</b>(−6,390.83). 손해가 나서가 아니라 장부와 지갑을 맞춘 것입니다. 여기에 이긴 거래에서 떼어 둔 몫(−186.97)과 날마다 빼 둔 몫(−197.94)이 더해져 지금 잔고가 됩니다. 끝난 거래는 <b>첫 거래부터 하나도 빼지 않고</b> 다 들어 있습니다.
+        <b>12월 3일에 시작 자금을 10,000에서 5,000으로 다시 세웠습니다.</b> 장부에 적힌 금액이 거래소 계좌의 실제 잔고보다 많아서였고, 이 정정은 수익률을 <b>낮추는</b> 쪽이었습니다. 그래서 이 곡선과 위의 잔고가 바로 이어지지 않습니다. 끝난 거래는 첫 거래부터 하나도 빼지 않았습니다.
+        <a class="lk" href="history.html?acc=demo"><b>처음부터 지금까지 날짜순으로 읽기 →</b></a>
       </p>
     </div>
   </section>
@@ -591,7 +592,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="sec-head rv">
         <span class="eyebrow">How it works</span>
         <h2>거래법 하나가 만들어지기까지</h2>
-        <p>“감으로 산다”가 아닙니다. 시장에서 되풀이되는 <b>장면</b>을 하나 찾고, 그 장면이 정말 돈이 되는지 과거 자료로 때려 보고, 가짜 돈으로 먼저 굴려 본 다음에야 진짜 돈이 들어갑니다.</p>
+        <p>“감으로 산다”가 아닙니다. 시장에서 되풀이되는 <b>장면</b>을 하나 찾고, 그 장면이 정말 돈이 되는지 과거 자료로 때려 보고, 모의 계좌에서 먼저 굴려 본 다음에야 실제 자금이 들어갑니다.</p>
       </div>
 
       <div class="steps rv">
@@ -633,8 +634,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           </div>
           <div class="step-body">
           <div class="no"></div>
-          <h3>가짜 돈 → 진짜 돈 순서로 켭니다</h3>
-          <p>후보가 되어도 바로 진짜 돈을 걸지 않습니다. 먼저 <b>데모 계좌에서 가짜 돈</b>으로 돌립니다. 설정은 실거래와 똑같이 맞춥니다. 거기서 이상이 없으면 실거래, 그 다음이 프랍 계좌입니다.</p>
+          <h3>모의 계좌 → 실제 자금 순서로 켭니다</h3>
+          <p>후보가 되어도 바로 실제 자금을 걸지 않습니다. 먼저 <b>거래소가 내주는 모의 계좌</b>에서 돌립니다. 설정은 실거래와 똑같이 맞춥니다. 거기서 이상이 없으면 실거래, 그 다음이 프랍 계좌입니다.</p>
           <ul>
             <li>실거래를 켜는 마지막 단추는 사람이 직접 누릅니다</li>
             <li>데모는 실거래의 거울입니다. 설정이 바뀌면 같이 바꿉니다</li>
@@ -832,7 +833,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <details class="faq"><summary>돈을 맡기거나 따라 할 수 있나요?</summary>
           <p>아닙니다. 돈을 받지 않고, 매매를 권하지도 않습니다. 우리가 돌리는 프로그램의 규칙과 성적을 그대로 적어 두는 기록 사이트입니다.</p></details>
         <details class="faq"><summary>AI가 알아서 주문을 넣나요?</summary>
-          <p>들어가고 나오는 주문은 프로그램이 규칙대로 냅니다. 하지만 실거래를 켜고 끄는 단추, 새 거래법을 진짜 돈에 올리는 결정은 사람이 직접 합니다. 프로그램이 스스로 실거래를 켤 수 없게 막아 두었습니다.</p></details>
+          <p>들어가고 나오는 주문은 프로그램이 규칙대로 냅니다. 하지만 실거래를 켜고 끄는 단추, 새 거래법을 실제 자금에 올리는 결정은 사람이 직접 합니다. 프로그램이 스스로 실거래를 켤 수 없게 막아 두었습니다.</p></details>
         <details class="faq"><summary>과거 성적이 좋으면 앞으로도 좋은가요?</summary>
           <p>저희 자료로는 아니었습니다. 27팀의 건당 이익은 고를 때 본 기간에 +0.31R이었지만, 일부러 안 본 기간에서는 +0.156R로 약 49%였습니다. 일곱 관문을 다 넘는 팀도 본 기간에서는 8팀, 안 본 기간에서는 0팀이었습니다. 그래서 과거 셈은 ‘최소한 이 정도는 걸러 냈다’는 뜻으로만 씁니다.</p></details>
         <details class="faq"><summary>크게 깨진 적도 있나요?</summary>
@@ -846,7 +847,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="term"><b>R</b><p>한 건에 잃기로 정해 둔 금액을 1로 놓고 세는 단위입니다. +1R은 잃기로 했던 만큼 벌었다는 뜻, −1R은 손절에 걸렸다는 뜻입니다.</p></div>
         <div class="term"><b>롱 / 숏</b><p>롱은 값이 오르는 쪽에 거는 것, 숏은 내리는 쪽에 거는 것입니다. 선물에서는 내릴 때도 돈을 벌 수 있어서 내리는 장을 노리는 팀도 둡니다.</p></div>
         <div class="term"><b>손절 · 익절</b><p>손절은 ‘여기까지 내려가면 끊고 나온다’는 선, 익절은 ‘여기까지 오르면 챙기고 나온다’는 선입니다. 둘 다 들어갈 때 미리 걸어 둡니다.</p></div>
-        <div class="term"><b>데모</b><p>가짜 돈으로 돌리는 연습 계좌입니다. 설정은 실거래와 똑같이 맞춰 두기 때문에, 같은 규칙이 지금 장에서 어떻게 굴러가는지 보는 창입니다.</p></div>
+        <div class="term"><b>데모</b><p>거래소가 내주는 모의 계좌입니다. 시세와 주문 체결은 실제 시장 그대로이고, 자금만 모의입니다. 설정은 실거래와 똑같이 맞춰 두기 때문에, 같은 규칙이 지금 장에서 어떻게 굴러가는지 보는 창입니다.</p></div>
         <div class="term"><b>프랍 계좌</b><p>회사가 자기 돈을 빌려주고, 정해 둔 규칙을 지키며 벌면 이익을 나눠 갖는 계좌입니다. 규칙을 어기면 계좌가 닫힙니다.</p></div>
         <div class="term"><b>낙폭</b><p>돈이 가장 많았던 때보다 얼마나 깎였는지입니다. 낙폭 62%는 100만 원이 38만 원까지 내려갔던 적이 있다는 뜻입니다.</p></div>
         <div class="term"><b>안 본 기간</b><p>거래법을 고를 때 일부러 손대지 않고 남겨 둔 기간입니다. 좋은 결과가 나오도록 맞춰 놓은 게 아닌지 확인하려고 남깁니다.</p></div>
@@ -982,7 +983,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     document.getElementById("hcEquity").innerHTML = n(d.engine_money,2) + '<small>USDT</small>';
     var diff = (d.engine_money||0) - (d.start_money||0);
     document.getElementById("hcSub").innerHTML =
-      krw(d.engine_money) + ' · 밑천 ' + n(d.start_money,0) + ' 대비 <b class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
+      krw(d.engine_money) + ' · 시작 자금 ' + n(d.start_money,0) + ' 대비 <b class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
     document.getElementById("hcOpen").textContent = (d.open||[]).length + "건";
     document.getElementById("hcClosed").textContent = (d.closed_n||0) + "건";
     var u = d.upnl||0;
@@ -1130,7 +1131,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
             '<div><em>R 합</em><b>0.00</b></div>'+
           '</div>'+
           '<div class="acc-w">아직 돌리지 않습니다</div>'+
-          '<div class="acc-f">지금은 진짜 돈으로 하는 거래를 쉬고 있습니다. 데모와 프랍에서 기록을 더 쌓은 뒤, 사람이 직접 다시 켭니다. '+had+'</div>'+
+          '<div class="acc-f">지금은 실제 자금으로 하는 거래를 쉬고 있습니다. 데모와 프랍에서 기록을 더 쌓은 뒤, 사람이 직접 다시 켭니다. '+had+'</div>'+
         '</div>';
         return;
       }
