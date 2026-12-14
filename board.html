@@ -27,7 +27,7 @@
   --accent:#5b8cff; --accent-2:#22d3ee; --accent-3:#a78bfa;
   --accent-soft:rgba(91,140,255,.14);
   --long:#60a5fa; --short:#c4b5fd;
-  --good:#34d399; --bad:#fb7185; --warn:#fbbf24;
+  --good:#0ecb81; --bad:#f6465d; --warn:#fbbf24;
   --f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --r-l:18px; --r-m:14px; --r-s:10px;
   --hdr:60px;
@@ -72,9 +72,9 @@ a{color:inherit;text-decoration:none}
 .chips{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink-2);background:var(--s1);white-space:nowrap}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
-.chip.ok{border-color:rgba(52,211,153,.3)} .chip.ok .dot{background:var(--good);box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+.chip.ok{border-color:rgba(14,203,129,.3)} .chip.ok .dot{background:var(--good);box-shadow:0 0 0 4px rgba(14,203,129,.14)}
 .chip.late{border-color:rgba(251,191,36,.4);color:#fcd34d} .chip.late .dot{background:var(--warn)}
-.chip.dead{border-color:rgba(251,113,133,.45);color:#fda4af} .chip.dead .dot{background:var(--bad)}
+.chip.dead{border-color:rgba(246,70,93,.45);color:#ff8a99} .chip.dead .dot{background:var(--bad)}
 button.chip{cursor:pointer;font-family:inherit}
 button.chip:hover{border-color:var(--line-2);color:var(--ink)}
 button.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:rgba(91,140,255,.45);color:#a9c2ff}
@@ -187,8 +187,8 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .rr-bar{position:relative;height:34px;margin:28px 0 28px}
 .rr-track{position:absolute;inset:0;border-radius:11px;overflow:hidden;background:#0a1120;border:1px solid var(--line)}
 .rr-zone{position:absolute;top:0;bottom:0}
-.rr-zone.loss{left:0;background:linear-gradient(90deg,rgba(251,113,133,.42),rgba(251,113,133,.08))}
-.rr-zone.gain{right:0;background:linear-gradient(90deg,rgba(52,211,153,.08),rgba(52,211,153,.42))}
+.rr-zone.loss{left:0;background:linear-gradient(90deg,rgba(246,70,93,.42),rgba(246,70,93,.08))}
+.rr-zone.gain{right:0;background:linear-gradient(90deg,rgba(14,203,129,.08),rgba(14,203,129,.42))}
 .rr-fill{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 5px,rgba(255,255,255,0) 5px 10px)}
 .rr-entry{position:absolute;top:-6px;bottom:-6px;width:2px;background:rgba(234,240,255,.5);border-radius:2px}
 .rr-elb{position:absolute;top:calc(100% + 5px);transform:translateX(-50%);font-size:11px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -205,8 +205,8 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .px-t{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .px-t span{display:block;font-size:10.5px;color:var(--ink3);margin-top:1px}
 .px-b{position:relative;height:20px;border-radius:6px;overflow:hidden;background:#0a1120;border:1px solid var(--line)}
-.px-b .l{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(251,113,133,.36),rgba(251,113,133,.1))}
-.px-b .g{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,rgba(52,211,153,.1),rgba(52,211,153,.36))}
+.px-b .l{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(246,70,93,.36),rgba(246,70,93,.1))}
+.px-b .g{position:absolute;top:0;bottom:0;right:0;background:linear-gradient(90deg,rgba(14,203,129,.1),rgba(14,203,129,.36))}
 .px-b .e{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.6);z-index:2}
 .px-b .n{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#5b8cff;border:2px solid #070b16;z-index:3}
 .px-r,.px-p{font-size:13px;font-weight:800;text-align:right}
@@ -281,8 +281,8 @@ details.calc .tot{border-top:1px solid var(--line);padding-top:8px;margin-top:3p
 /* ── 달력 ───────────────────────────────────────────────── */
 .cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;margin-top:14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .cal i{width:13px;height:13px;border-radius:3px;background:rgba(255,255,255,.05);display:block}
-.cal i.p1{background:rgba(52,211,153,.3)} .cal i.p2{background:rgba(52,211,153,.6)} .cal i.p3{background:var(--good)}
-.cal i.n1{background:rgba(251,113,133,.3)} .cal i.n2{background:rgba(251,113,133,.6)} .cal i.n3{background:var(--bad)}
+.cal i.p1{background:rgba(14,203,129,.3)} .cal i.p2{background:rgba(14,203,129,.6)} .cal i.p3{background:var(--good)}
+.cal i.n1{background:rgba(246,70,93,.3)} .cal i.n2{background:rgba(246,70,93,.6)} .cal i.n3{background:var(--bad)}
 .cal i.z{background:rgba(255,255,255,.16)}
 .calleg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:11px;align-items:center}
 .calleg i{width:11px;height:11px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:4px}
@@ -309,8 +309,8 @@ td.r,th.r{text-align:right}
 .tb .lane{position:relative;height:14px}
 .tb .lane::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
 .tb .lane span{position:absolute;top:2px;height:10px;border-radius:4px}
-.tb .lane span.p{left:50%;background:linear-gradient(90deg,rgba(52,211,153,.6),var(--good))}
-.tb .lane span.n{right:50%;background:linear-gradient(90deg,var(--bad),rgba(251,113,133,.6))}
+.tb .lane span.p{left:50%;background:linear-gradient(90deg,rgba(14,203,129,.6),var(--good))}
+.tb .lane span.n{right:50%;background:linear-gradient(90deg,var(--bad),rgba(246,70,93,.6))}
 .tb .val{text-align:right;font-variant-numeric:tabular-nums}
 .tb .val small{color:var(--ink-3);margin-left:5px}
 
@@ -413,7 +413,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 }
 @media (prefers-reduced-motion:no-preference){
   .chip.ok .dot{animation:pulse 2.6s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(14,203,129,0)}}
 }
 </style>
 </head>
@@ -996,7 +996,7 @@ function pctTxt(used, limit){
 }
 function gauge(title, used, limit, cap, val, tone, color){
   var f = limit > 0 ? Math.max(0, Math.min(1, used / limit)) : 0;
-  var c = tone === "count" ? "#5b8cff" : f > 0.7 ? "#fb7185" : f > 0.35 ? "#fbbf24" : "#34d399";
+  var c = tone === "count" ? "#5b8cff" : f > 0.7 ? "#f6465d" : f > 0.35 ? "#fbbf24" : "#0ecb81";
   return '<div class="gauge"><div class="t">' + (color ? '<i style="color:' + color + '"></i>' : "") + esc(title) + '</div>' +
     '<svg viewBox="0 0 100 58" aria-hidden="true"><path d="M10 52 A40 40 0 0 1 90 52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7" stroke-linecap="round" pathLength="100"/>' +
     (f > 0 ? '<path d="M10 52 A40 40 0 0 1 90 52" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (f * 100) + ' 100"/>' : "") + "</svg>" +
@@ -1098,12 +1098,12 @@ function renderProp(){
     /* 고점은 전체 기록에서 먼저 잡고 나서 기간을 자른다 — 7일만 보면 낙폭이 0으로 보이는 일이 없게 */
     var dd = cut(ddOf(p.curve, true)), low = Math.min.apply(null, dd.map(function(q){ return q[1]; }));
     drawLine($("#chartA"), dd, {id:"p", base:0, endTag: fmt(dd[dd.length - 1][1], 1) + "%",
-      refs:[{v:0, color:"#6c7fa3", tag:"고점"}, {v:low, color:"#fb7185", tag:"최대 낙폭 " + fmt(low, 1) + "%"}],
+      refs:[{v:0, color:"#6c7fa3", tag:"고점"}, {v:low, color:"#f6465d", tag:"최대 낙폭 " + fmt(low, 1) + "%"}],
       label:"프랍 계좌 고점 대비 낙폭", yfmt:function(v){ return fmt(v, 1) + "%"; },
       tip:function(q){ return '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">고점 대비</span><b class="' + (q[1] < 0 ? "down" : "") + '">' + fmt(q[1], 2) + "%</b></div>"; }});
   } else {
     drawLine($("#chartA"), pts, {id:"p", endTag: masked ? "" : fmt(p.equity, 0),
-      refs:[{v:p.day_floor, color:"#a78bfa", tag:"일일 한도"}, {v:p.total_floor, color:"#fb7185", tag:"총 한도"}],
+      refs:[{v:p.day_floor, color:"#a78bfa", tag:"일일 한도"}, {v:p.total_floor, color:"#f6465d", tag:"총 한도"}],
       label:"프랍 계좌 평가금 흐름", yfmt:function(v){ return m(v, 0); },
       tip:function(q, prev, f0){
         var h = '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">평가금</span><b>' + m(q[1]) + "</b></div>";
@@ -1173,7 +1173,7 @@ function renderDemo(){
   if (view === "dd"){
     var dd = cut(ddOf(d.r_curve, false)), low = Math.min.apply(null, dd.map(function(q){ return q[1]; }));
     drawLine($("#chartA"), dd, {id:"d", step:true, base:0, endTag: fmt(dd[dd.length - 1][1], 1) + "R",
-      refs:[{v:0, color:"#6c7fa3", tag:"고점"}, {v:low, color:"#fb7185", tag:"최대 낙폭 " + fmt(low, 1) + "R"}],
+      refs:[{v:0, color:"#6c7fa3", tag:"고점"}, {v:low, color:"#f6465d", tag:"최대 낙폭 " + fmt(low, 1) + "R"}],
       label:"모의 계좌 고점 대비 낙폭", yfmt:function(v){ return fmt(v, 1) + "R"; },
       tip:function(q){ return '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">고점 대비</span><b class="' + (q[1] < 0 ? "down" : "") + '">' + fmt(q[1], 2) + "R</b></div>"; }});
   } else {
