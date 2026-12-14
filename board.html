@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -140,6 +140,12 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .kpi .k svg{width:13px;height:13px;flex:none;opacity:.8}
 .kpi .v{font-size:clamp(23px,2.9vw,29px);font-weight:700;margin-top:6px;line-height:1.08;letter-spacing:-.025em}
 .kpi .s{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+/* 표본이 적다는 단서. KPI 줄 전체 폭을 쓰며, 숫자 칸과 같은 격자 안에 둔다 */
+.kpi-warn{grid-column:1/-1;display:flex;gap:9px;align-items:flex-start;
+  background:rgba(246,70,93,.07);border:1px solid rgba(246,70,93,.2);border-radius:var(--r-m);
+  padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.kpi-warn svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--bad);opacity:.95}
+.kpi-warn b{color:var(--ink);font-weight:700}
 .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
 .bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
 
@@ -462,6 +468,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
       <div class="seg" role="tablist" aria-label="계좌 선택">
         <button role="tab" aria-selected="true" data-tab="prop">프랍 챌린지</button>
         <button role="tab" aria-selected="false" data-tab="demo">모의 계좌</button>
+        <button role="tab" aria-selected="false" data-tab="live">실거래</button>
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
@@ -560,7 +567,10 @@ var D = window.SITE_DATA || null;
 /* 메인에서 'board.html?acc=demo'처럼 눌러 들어오면 그 계좌부터 보여 준다 */
 var tab = (function(){
   var q = (location.search.match(/[?&]acc=([a-z]+)/i) || [])[1];
-  return (q === "demo" || q === "prop") ? q : "prop";
+  /* acc=live 가 prop 으로 떨어져, 실거래를 보려고 누른 사람에게 프랍 계좌의
+     1만 USDT가 나오던 문제를 고쳤다(12-14). 실거래도 엔진 장부 꼴이 모의 계좌와
+     같으므로 같은 렌더러를 쓴다. */
+  return (q === "demo" || q === "prop" || q === "live") ? q : "prop";
 })();
 var range = 0, masked = false, view = "eq", tlOpen = false, teamF = "all", closedAll = false;
 try{ masked = localStorage.getItem("cu_mask") === "1"; }catch(e){}
@@ -695,7 +705,7 @@ var NOTE = {
   "일곱 잣대를 지금 27팀에 다시 대면, 고를 때 본 기간에서도 다 넘는 팀은 8팀이고 안 본 기간에서는 0팀입니다. 잣대를 넘었다고 앞날 성적이 더 좋지는 않았습니다.":
     "7단계 검증을 현재 27개 전략에 다시 적용하면, 선정 구간에서도 모두 통과하는 전략은 8개이고 검증 제외 구간에서는 0개입니다. 검증을 통과했다고 이후 성과가 더 좋지는 않았습니다.",
   "데모 성적(11-24 ~ 12-13, 기대값이 있는 64건)은 과거 셈 기대의 약 120%입니다. 다만 쌍봉 숏팀 한 팀이 많이 번 몫이라, 그 팀을 빼면 약 81%입니다. 건수가 아직 적습니다.":
-    "모의 계좌 성과(11-24 ~ 12-13, 기대값이 산출된 64건)는 백테스트 기대치의 약 120%입니다. 다만 더블탑 숏 전략 한 개의 기여가 커서, 이를 제외하면 약 81%입니다. 표본이 아직 적습니다."
+    "모의 계좌 성과를 12-13까지 집계한 결과(11-24 ~ 12-13, 기대값이 산출된 64건)는 백테스트 기대치의 약 120%입니다. 다만 더블탑 숏 전략 한 개의 기여가 커서, 이를 제외하면 약 81%입니다. 표본이 아직 적습니다. 이 비교는 사람이 주기적으로 집계하므로, 위 숫자들과 달리 그 집계 시점에 멈춰 있습니다 — 현재 청산 건수는 이 화면 위쪽에 있는 값이 최신입니다."
 };
 /* 표에 없는 글(자료가 바뀐 경우)을 위한 용어 치환 — 숫자는 건드리지 않는다 */
 var GEN = [
@@ -1073,7 +1083,14 @@ function renderProp(){
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '평가금</div><div class="v num">' + m(p.equity) + '<span class="unit">USDT</span></div><div class="s">' + won(p.equity) + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.up) + '초기 자본 ' + m(p.initial, 0) + ' 대비</div><div class="v num ' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '<span class="unit">%</span></div><div class="s">' + ms(p.equity - p.initial) + " USDT · " + tDay(p.started_ms) + " ~ " + tDay(D.updated_ms) + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '보유 포지션</div><div class="v num">' + (p.open ? p.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(p.upnl) + '">' + ms(p.upnl) + "</span></div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + p.wins + "승 " + p.losses + "패 · 표본 " + p.closed_n + "건 · " + tDay(p.started_ms) + "부터</div></div>";
+    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + p.wins + "승 " + p.losses + "패 · 표본 " + p.closed_n + "건 · " + tDay(p.started_ms) + "부터</div></div>" +
+    /* 표본이 적을 때 승률을 그냥 적어 두면 실력으로 읽힌다. 5건이면 한 건이 20%p를 움직인다.
+       날짜별 기록 화면과 같은 기준(30건)으로 여기에도 단서를 단다. */
+    (p.closed_n && p.closed_n < 30
+      ? '<div class="kpi-warn">' + ico(I.warn || I.pie) + "<div>청산 <b>" + p.closed_n +
+        "건</b>으로 계산한 승률입니다. 한 건이 뒤집히면 승률이 " +
+        (Math.round(1 / p.closed_n * 1000) / 10) + "%p 움직입니다. 아직 실력의 근거가 되기에는 표본이 적습니다.</div></div>"
+      : "");
 
   $("#liveBody").innerHTML = livePanel(p.open, p);
 
@@ -1107,11 +1124,27 @@ function renderProp(){
 
   $("#safetyBody").innerHTML =
     '<div class="card"><div class="gauges">' +
-      gauge("거래일", p.trade_days, p.trade_days_need, "첫 지급까지 " + p.trade_days + " / " + p.trade_days_need + "일", pctTxt(p.trade_days, p.trade_days_need), "count") +
-      gauge("일일 손실 한도", p.day_used, p.day_limit, "사용 " + m(p.day_used, 0) + " / " + m(p.day_limit, 0), pctTxt(p.day_used, p.day_limit), "", "var(--accent-3)") +
-      gauge("총 손실 한도", p.total_used, p.total_limit, "사용 " + m(p.total_used, 0) + " / " + m(p.total_limit, 0), pctTxt(p.total_used, p.total_limit), "", "var(--bad)") +
+      gauge("거래일", p.trade_days, p.trade_days_need, "인정 " + p.trade_days + " / " + p.trade_days_need + "일", pctTxt(p.trade_days, p.trade_days_need), "count") +
+      gauge("일일 손실 한도", p.day_used, p.day_limit, "사용 " + m(p.day_used, 0) + " / " + m(p.day_limit, 0) + " USDT", pctTxt(p.day_used, p.day_limit), "", "var(--accent-3)") +
+      gauge("총 손실 한도", p.total_used, p.total_limit, "사용 " + m(p.total_used, 0) + " / " + m(p.total_limit, 0) + " USDT", pctTxt(p.total_used, p.total_limit), "", "var(--bad)") +
     "</div>" +
-    (p.day_low ? "<p class='lowline'>금일 최저 평가금 <b>" + m(p.day_low[1]) + "</b> · 당시 한도까지 여유 <b>" + m(p.day_low[1] - p.day_floor, 0) + "</b> · " + tFull(p.day_low[0]) + "</p>" : "") +
+    /* 청산이 여러 날에 걸쳐 있는데 '거래일 0'이면 누가 봐도 고장으로 보인다.
+       실제로는 프랍사가 '건당 명목 500 USDT 이상'인 거래만 인정일로 세기 때문이고,
+       우리 건당 명목이 그 선에 못 미친다. 까닭을 적지 않으면 틀린 숫자로 읽힌다(12-14). */
+    (p.closed_n && !p.trade_days
+      ? "<p class='note-s'>청산 " + p.closed_n + "건이 여러 날에 걸쳐 있는데도 <b>인정 거래일이 0일</b>인 것은 오류가 아닙니다. " +
+        "프랍사는 <b>건당 명목 500 USDT 이상</b>이고 손익이 명목의 1%를 넘는 거래가 있는 날만 인정 거래일로 셉니다. " +
+        "현재 건당 명목이 그 기준에 못 미쳐 어느 날도 인정되지 않았습니다. 인정 거래일 " + p.trade_days_need +
+        "일을 채우기 전에는 수익이 나도 지급을 신청할 수 없습니다.</p>"
+      : "") +
+    (p.day_low
+      ? "<p class='lowline'>금일 최저 평가금 <b>" + m(p.day_low[1]) + "</b> USDT · 당시 한도까지 여유 <b>" +
+        m(p.day_low[1] - p.day_floor, 0) + "</b> USDT · " + tFull(p.day_low[0]) +
+        /* 최저가 현재 평가금과 같으면 '지금이 오늘 최저'라는 뜻이다. 그 말을 적지 않으면
+           현재 평가금과 똑같은 숫자가 까닭 없이 한 번 더 나오는 것으로 보인다. */
+        (p.equity != null && Math.abs(p.day_low[1] - p.equity) < 0.01
+          ? " — <b>지금이 오늘 가장 낮은 값</b>입니다." : "") + "</p>"
+      : "") +
     "<p class='note-s'>게이지는 각 항목의 진행·소진율입니다. 한도 게이지가 가득 차면 해당 한도를 모두 사용한 것입니다. 한도는 챌린지 규칙보다 보수적으로 엔진이 설정한 내부 기준이며, 위 그래프의 같은 색 점선과 대응합니다. 일일 한도는 매일 한국 시각 <b>09:00</b>에 초기화됩니다.</p></div>";
 
   $("#closedBody").innerHTML = closedTable(p.closed);
@@ -1137,9 +1170,31 @@ function renderProp(){
 }
 
 /* ─────────────── 데모 계좌 ─────────────── */
+/* 실거래 화면에서 '이 계좌를 읽을 때' 카드에 들어가는 글.
+   숫자가 작고 건수가 적다는 것, 왜 지금 진입이 안 들어가는지를 숨기지 않고 적는다. */
+function why2(a){
+  var openN = (a.open || []).length;
+  var s = "<p class='note-s' style='margin-top:12px'>실제 자금으로 운용하는 계좌입니다. 운용 자금이 " +
+    m(a.engine_money) + " USDT로 작아 건당 포지션 크기도 작고, 거래소 최소 주문 금액에 걸려 " +
+    "진입 조건이 맞아도 주문이 나가지 않는 경우가 많습니다. 같은 신호를 모두 받는 쪽은 모의 계좌입니다.</p>";
+  if (!openN)
+    s += "<p class='note-s'>현재 보유 포지션이 없습니다. " +
+      (a.last_closed_ms ? "마지막 청산은 " + ago(a.last_closed_ms) + "이며, " : "") +
+      "그 뒤 새 진입이 들어가지 않고 있습니다.</p>";
+  if ((a.closed_n || 0) < 30)
+    s += "<p class='note-s'>청산 " + (a.closed_n || 0) + "건은 성과를 판단하기에 적은 표본입니다. " +
+      "이 계좌의 숫자만으로 전략의 실력을 가늠하기는 어렵습니다.</p>";
+  return s;
+}
+
+/* 모의 계좌와 실거래 계좌를 함께 그린다 — 엔진 장부 꼴이 같다.
+   다른 것은 계좌 성격(모의/실제 자금)과, 12-03 잔고 정정이 모의 계좌에만 있다는 점이다. */
 function renderDemo(){
-  var d = D.demo, st = D.static || {};
-  if (!d){ $("#liveBody").innerHTML = '<div class="card empty">모의 계좌 데이터를 불러오지 못했습니다.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
+  var isLive = (tab === "live");
+  var d = isLive ? D.live : D.demo, st = D.static || {};
+  var accNm = isLive ? "실거래 계좌" : "모의 계좌";
+  if (!d){ $("#liveBody").innerHTML = '<div class="card empty">' + accNm + ' 데이터를 불러오지 못했습니다.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
+  var since = isLive ? (d.since_ms || d.started_ms) : d.started_ms;
   var wr = d.closed_n ? Math.round(d.wins / d.closed_n * 100) + "%" : "–";
   var mx = 0; (d.by_team || []).forEach(function(b){ mx = Math.max(mx, Math.abs(b.net_R)); });
   var bars = (d.by_team || []).map(function(b){
@@ -1149,29 +1204,51 @@ function renderDemo(){
   }).join("");
   var pts = cut(d.r_curve), vsp = st.demo_record && st.demo_record.vs_expected_pct;
 
-  $("#who").innerHTML = '<span class="badge sim">모의 계좌</span><span class="muted" style="font-size:13px">' + esc(d.sub) + "</span>";
-  $("#heroSub").textContent = "실거래와 동일한 코드·설정으로 거래소 모의 계좌에서 운용합니다. 표의 각 행이 보유 포지션 1건이며, 거래소 포지션 창과 같은 구성입니다.";
-  $("#liveSub").textContent = tDay(d.started_ms) + "부터 " + days(d.started_ms) + "일째 · 실거래와 동일한 시점에 동일한 종목·방향으로 진입합니다.";
+  $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:13px">' + esc(d.sub) + "</span>";
+  $("#heroSub").textContent = isLive
+    ? "실제 자금으로 운용하는 계좌입니다. 표의 각 행이 보유 포지션 1건이며, 거래소 포지션 창과 같은 구성입니다."
+    : "실거래와 동일한 코드·설정으로 거래소 모의 계좌에서 운용합니다. 표의 각 행이 보유 포지션 1건이며, 거래소 포지션 창과 같은 구성입니다.";
+  $("#liveSub").textContent = isLive
+    ? (tDay(since) + "부터 " + days(since) + "일째 · 진입과 동시에 손절·익절 주문을 거래소에 등록합니다."
+       + (!(d.open || []).length ? " 현재 보유 포지션이 없습니다." : ""))
+    : (tDay(since) + "부터 " + days(since) + "일째 · 실거래와 동일한 시점에 동일한 종목·방향으로 진입합니다.");
   $("#curveSub").textContent = "청산 시점마다 손익을 R 단위로 누적해 표시합니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.";
   $("#safetyTtl").textContent = "전략별 성과와 일별 손익";
   $("#safetySub").textContent = "전략별 누적 성과와 일별 손익을 표시합니다.";
-  $("#closedSub").textContent = "청산 완료된 거래입니다. 순손익은 수수료와 펀딩비를 반영한 값입니다.";
+  /* 모의 계좌의 순손익은 엔진이 체결가로 셈한 값이다. '수수료와 펀딩비를 반영했다'고
+     단정해 두었으나 그것을 뒷받침할 칸이 장부에 없다(12-14 확인). 확인되지 않은 것을
+     확인된 것처럼 적지 않는다. */
+  $("#closedSub").textContent = isLive
+    ? "청산 완료된 거래입니다. 건별 순손익은 엔진 장부 기준이며, 거래소 수수료와 펀딩비는 계좌 단위로 반영됩니다."
+    : "청산 완료된 거래입니다. 모의 계좌의 순손익은 엔진이 체결가 기준으로 산출한 값이며, 실거래에서는 거래소 수수료와 펀딩비만큼 이보다 작아집니다.";
 
   $("#kpis").innerHTML =
-    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (청산 기준)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 1) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · 청산 " + d.closed_n + "건 · " + tDay(d.started_ms) + "부터</div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.wallet) + '운용 자금 (엔진 장부)</div><div class="v num">' + m(d.engine_money) + '<span class="unit">USDT</span></div><div class="s">초기 자본 ' + m(d.start_money, 0) + "</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (청산 기준)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 1) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · 청산 " + d.closed_n + "건 · " + tDay(since) + "부터</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.wallet) + '운용 자금 (엔진 장부)</div><div class="v num">' + m(d.engine_money) + '<span class="unit">USDT</span></div><div class="s">초기 자본 ' + m(d.start_money, isLive ? 2 : 0) + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '보유 포지션</div><div class="v num">' + (d.open ? d.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(d.upnl) + '">' + ms(d.upnl) + "</span></div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패 · 표본 " + d.closed_n + "건 · " + tDay(d.started_ms) + "부터</div></div>";
+    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패 · 표본 " + d.closed_n + "건 · " + tDay(since) + "부터</div></div>" +
+    (d.closed_n && d.closed_n < 30
+      ? '<div class="kpi-warn">' + ico(I.warn) + "<div>청산 <b>" + d.closed_n +
+        "건</b>으로 계산한 승률입니다. 한 건이 뒤집히면 승률이 " +
+        (Math.round(1 / d.closed_n * 1000) / 10) + "%p 움직입니다. 아직 실력의 근거가 되기에는 표본이 적습니다.</div></div>"
+      : "");
 
   $("#liveBody").innerHTML = livePanel(d.open, d);
 
   $("#curveBody").innerHTML =
     '<div class="grid2"><div class="card"><div class="h-row"><h3>누적 성과 (R)</h3><div class="tools">' + viewSeg("누적 R", "낙폭") + rangeSeg() + "</div></div>" +
       '<div class="big num ' + cls(d.net_R) + '">' + sgn(d.net_R) + '<span class="unit">R</span></div>' +
-      '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>청산 ' + d.closed_n + "건 · " + tDay(d.started_ms) + " ~ " + tDay(D.updated_ms) + "</span>" +
-        (vsp ? "<span>백테스트 기대치의 약 <b>" + vsp + "%</b></span>" : "") + "</div>" +
-      "<p class='note-s'><b>R</b>은 건당 리스크(손절 도달 시 확정 손실로 설정한 금액)의 배수입니다. 손절 시 약 −1R이며, 계좌 규모와 무관하게 비교할 수 있어 성과를 R로 표기합니다. 수수료와 펀딩비는 반영된 값입니다.</p>" +
-      "<p class='note-s'><b>12월 3일 초기 자본을 10,000에서 5,000으로 정정했습니다.</b> 장부상 금액이 거래소 계좌의 실제 잔고보다 컸기 때문이며, 이 정정은 수익률을 낮추는 방향이었습니다. 따라서 손익 합계와 현재 잔고는 단순 합산으로 이어지지 않습니다. 청산된 거래는 첫 거래부터 전부 포함했습니다. <a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p>" +
+      '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>청산 ' + d.closed_n + "건 · " + tDay(since) + " ~ " + tDay(D.updated_ms) + "</span>" +
+        (!isLive && vsp ? "<span>백테스트 기대치의 약 <b>" + vsp + "%</b></span>" : "") + "</div>" +
+      "<p class='note-s'><b>R</b>은 건당 리스크(손절 도달 시 확정 손실로 설정한 금액)의 배수입니다. 손절 시 약 −1R이며, 계좌 규모와 무관하게 비교할 수 있어 성과를 R로 표기합니다.</p>" +
+      /* 12-03 잔고 정정은 모의 계좌에서 일어난 일이다. 실거래 화면에 그대로 나오면
+         실거래 장부를 고친 것처럼 읽힌다. 실거래에는 그 계좌의 사정을 적는다. */
+      (isLive
+        ? "<p class='note-s'><b>초기 자본 " + m(d.start_money, 2) + "에 손익 " + ms(d.net) +
+          "를 더해도 현재 운용 자금 " + m(d.engine_money) + "이 되지 않습니다.</b> 초기 자본은 계좌를 연 11월 25일의 값이고 " +
+          "위 손익은 기록을 다시 시작한 " + tDay(since) + " 이후만 집계하며, 그 사이 이익 일부를 운용 자금에서 따로 떼어 두는 규칙이 적용돼 있기 때문입니다. " +
+          "<a class='lk' href='history.html?acc=live'><b>날짜별로 보기 →</b></a></p>"
+        : "<p class='note-s'><b>12월 3일 초기 자본을 10,000에서 5,000으로 정정했습니다.</b> 장부상 금액이 거래소 계좌의 실제 잔고보다 컸기 때문이며, 이 정정은 수익률을 낮추는 방향이었습니다. 따라서 손익 합계와 현재 잔고는 단순 합산으로 이어지지 않습니다. 청산된 거래는 첫 거래부터 전부 포함했습니다. <a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p>") +
       (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(R)</span><span class="muted">누적 R 최고치 대비 하락폭입니다.</span></div>'
         : '<div class="legend"><span><i></i>누적 R (청산 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
@@ -1185,10 +1262,13 @@ function renderDemo(){
   $("#safetyBody").innerHTML =
     '<div class="grid2"><div class="card"><h3>일별 손익</h3>' + (calendar(d.days) || '<div class="empty">기록이 없습니다.</div>') +
       "<p class='note-s'>1칸이 1일입니다. 초록은 이익, 빨강은 손실이며 진할수록 금액이 큽니다. 빈 칸은 해당일에 청산된 거래가 없었다는 뜻입니다.</p></div>" +
-    '<div class="card"><h3>모의 계좌를 병행 공개하는 이유</h3>' +
+    (isLive
+      ? '<div class="card"><h3>이 계좌를 읽을 때</h3>' +
+why2(d) + "</div></div>"
+      : '<div class="card"><h3>모의 계좌를 병행 공개하는 이유</h3>' +
       "<p class='note-s' style='margin-top:12px'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 설정</b>으로 운용합니다. 실거래 계좌는 운용 자금이 작아 포지션 크기가 작고, 최소 주문 금액 제약으로 진입이 누락되는 경우가 많습니다. 모의 계좌는 모든 신호를 그대로 받으므로 전략이 의도대로 작동하는지 더 빨리 검증할 수 있습니다.</p>" +
       (vsp ? "<p class='note-s'>현재까지 모의 계좌 성과는 백테스트 기대치의 약 <b>" + vsp + "%</b>입니다. 표본이 아직 적어 참고용으로만 보셔야 합니다.</p>" : "") +
-      "<p class='note-s'>모의 계좌 성과가 실거래에서 재현된다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></div></div>";
+      "<p class='note-s'>모의 계좌 성과가 실거래에서 재현된다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></div></div>");
 
   $("#closedBody").innerHTML = closedTable(d.closed);
 
@@ -1196,11 +1276,11 @@ function renderDemo(){
     var dd = cut(ddOf(d.r_curve, false)), low = Math.min.apply(null, dd.map(function(q){ return q[1]; }));
     drawLine($("#chartA"), dd, {id:"d", step:true, base:0, endTag: fmt(dd[dd.length - 1][1], 1) + "R",
       refs:[{v:0, color:"#6c7fa3", tag:"고점"}, {v:low, color:"#f6465d", tag:"최대 낙폭 " + fmt(low, 1) + "R"}],
-      label:"모의 계좌 고점 대비 낙폭", yfmt:function(v){ return fmt(v, 1) + "R"; },
+      label:(isLive?"실거래 계좌":"모의 계좌")+" 고점 대비 낙폭", yfmt:function(v){ return fmt(v, 1) + "R"; },
       tip:function(q){ return '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">고점 대비</span><b class="' + (q[1] < 0 ? "down" : "") + '">' + fmt(q[1], 2) + "R</b></div>"; }});
   } else {
     drawLine($("#chartA"), pts, {id:"d", step:true, base:0, endTag: sgn(d.net_R, 1) + "R",
-      refs:[{v:0, color:"#a78bfa", tag:"손익분기"}], label:"모의 계좌 누적 R 추이",
+      refs:[{v:0, color:"#a78bfa", tag:"손익분기"}], label:(isLive?"실거래 계좌":"모의 계좌")+" 누적 R 추이",
       yfmt:function(v){ return sgn(v, 0) + "R"; },
       tip:function(q, prev){
         var h = '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">누적</span><b class="' + cls(q[1]) + '">' + sgn(q[1]) + "R</b></div>";
