@@ -449,7 +449,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
       <div>
         <div class="who" id="who"></div>
         <h1 id="heroTtl">지금 돌고 있는 거래</h1>
-        <p class="tagline" id="heroSub">열려 있는 자리마다 손절가에서 익절가까지를 하나의 막대로 그렸습니다. 동그란 눈금이 지금 값이고, 막대 어디쯤에 있는지가 곧 지금 성적입니다.</p>
+        <p class="tagline" id="heroSub">열려 있는 거래를 거래소 포지션 창과 같은 꼴로 한 줄씩 적었습니다. 진입가 · 지금 값 · 손절 · 익절 · 평가 손익을 그대로 봅니다.</p>
       </div>
       <div class="seg" role="tablist" aria-label="계좌 고르기">
         <button role="tab" aria-selected="true" data-tab="prop">프랍 챌린지</button>
@@ -903,7 +903,7 @@ function renderProp(){
   var pts = cut(p.curve), first = pts.length ? pts[0][1] : p.initial, perRange = p.equity - first;
 
   $("#who").innerHTML = '<span class="badge live">실제 돈이 걸린 계좌</span><span class="muted" style="font-size:13px">' + esc(p.sub) + "</span>";
-  $("#heroSub").textContent = "프랍 펌(남의 돈을 맡아 굴리는 회사)에서 받은 챌린지 계좌입니다. 아래 막대 하나하나가 열려 있는 거래이고, 왼쪽 끝이 손절가, 오른쪽 끝이 익절가입니다.";
+  $("#heroSub").textContent = "프랍 펌(남의 돈을 맡아 굴리는 회사)에서 받은 챌린지 계좌입니다. 아래 표의 한 줄이 열려 있는 거래 하나이고, 거래소 포지션 창과 같은 꼴입니다.";
   $("#liveSub").textContent = tDay(p.started_ms) + "부터 " + days(p.started_ms) + "일째 · 들어갈 때 손절과 익절을 거래소에 같이 걸어 둡니다.";
   $("#curveSub").textContent = "계좌 평가금이 어떻게 움직였는지, 가장 높았던 때에서 얼마나 내려와 있는지를 봅니다.";
   $("#safetyTtl").textContent = "챌린지 규칙까지 남은 여유";
@@ -983,7 +983,7 @@ function renderDemo(){
   var pts = cut(d.r_curve), vsp = st.demo_record && st.demo_record.vs_expected_pct;
 
   $("#who").innerHTML = '<span class="badge sim">가짜 돈으로 돌리는 계좌</span><span class="muted" style="font-size:13px">' + esc(d.sub) + "</span>";
-  $("#heroSub").textContent = "실거래와 똑같은 코드·똑같은 설정으로 가짜 돈을 굴리는 계좌입니다. 아래 막대 하나하나가 열려 있는 거래이고, 왼쪽 끝이 손절가, 오른쪽 끝이 익절가입니다.";
+  $("#heroSub").textContent = "실거래와 똑같은 코드·똑같은 설정으로 가짜 돈을 굴리는 계좌입니다. 아래 표의 한 줄이 열려 있는 거래 하나이고, 거래소 포지션 창과 같은 꼴입니다.";
   $("#liveSub").textContent = tDay(d.started_ms) + "부터 " + days(d.started_ms) + "일째 · 실거래와 같은 때 같은 자리에 들어갑니다.";
   $("#curveSub").textContent = "거래가 닫힐 때마다 성적을 R로 쌓아 그립니다. R은 한 건에 건 위험의 몇 배를 벌거나 잃었는지입니다.";
   $("#safetyTtl").textContent = "요약과 하루하루 손익";
