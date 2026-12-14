@@ -191,6 +191,13 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .acc-g b{font-weight:800;font-size:13.5px;letter-spacing:-.02em}
 .acc-w{font-size:11px;color:var(--ink2);margin-top:10px;font-weight:700;padding-top:9px;border-top:1px solid var(--line)}
 .acc-f{font-size:11px;color:var(--ink3);margin-top:5px;font-weight:600;line-height:1.55}
+.acc-st.wait{background:rgba(255,255,255,.07);color:var(--ink3)}
+.acc-off{opacity:.78}
+.acc-off .acc-m,.acc-off .acc-g b{color:var(--ink3)}
+.acc-go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 13px;
+  background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.26);border-radius:10px;
+  color:#a8c2ff;font-size:12px;font-weight:800;text-decoration:none;transition:background .15s,border-color .15s}
+.acc-go:hover{background:rgba(91,140,255,.18);border-color:rgba(91,140,255,.44)}
 @media(max-width:900px){.accs{grid-template-columns:1fr}}
 
 /* 지금 거래 — 거래소 포지션 탭 꼴: 가로 한 줄이 세로로 쌓임 */
@@ -456,8 +463,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
 
       <div class="hcard">
         <div class="hcard-top">
-          <span class="t" id="hcTitle">프랍 챌린지 계좌</span>
-          <span class="live-tag"><span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block"></span> LIVE</span>
+          <span class="t" id="hcTitle">데모 계좌</span>
+          <span class="live-tag"><span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block"></span> 실시간</span>
         </div>
         <div class="big-num mono" id="hcEquity">—<small>USDT</small></div>
         <div class="sub-num" id="hcSub">—</div>
@@ -966,18 +973,18 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       "자료 " + (D.updated||"") + (D.updated_ms ? " · " + ago(D.updated_ms) : "") + " · 5분마다 새로 올라갑니다";
     document.getElementById("footStamp").textContent = "마지막 갱신 " + (D.updated||"");
 
-    document.getElementById("hcTitle").textContent = (p.name||"프랍 계좌") + (p.sub?" · "+p.sub:"");
-    document.getElementById("hcEquity").innerHTML = n(p.equity,2) + '<small>USDT</small>';
-    var krw = D.krw_per_usdt || 1350;
-    var diff = (p.equity||0) - (p.initial||0);
+    /* 머리 카드는 지금 가장 많이 돌고 있는 데모 계좌 — 12-14 대표님 지시 */
+    document.getElementById("hcTitle").textContent = (d.name||"데모 계좌") + (d.sub?" · "+d.sub:"");
+    document.getElementById("hcEquity").innerHTML = n(d.engine_money,2) + '<small>USDT</small>';
+    var diff = (d.engine_money||0) - (d.start_money||0);
     document.getElementById("hcSub").innerHTML =
-      '약 ' + n((p.equity||0)*krw,0) + '원 · 처음 ' + n(p.initial,0) + ' 대비 <b class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
-    document.getElementById("hcOpen").textContent = (p.open||[]).length + "건";
-    document.getElementById("hcClosed").textContent = (p.closed_n||0) + "건";
-    var u = p.upnl||0;
+      krw(d.engine_money) + ' · 밑천 ' + n(d.start_money,0) + ' 대비 <b class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
+    document.getElementById("hcOpen").textContent = (d.open||[]).length + "건";
+    document.getElementById("hcClosed").textContent = (d.closed_n||0) + "건";
+    var u = d.upnl||0;
     document.getElementById("hcUpnl").innerHTML = '<span class="'+cls(u)+'">'+sgn(u,2)+'</span>';
 
-    spark(document.getElementById("hcSpark"), p.curve||[]);
+    spark(document.getElementById("hcSpark"), (d.r_curve||[]).map(function(q){ return [q[0], q[2]]; }));
     var total = (p.closed_n||0) + (d.closed_n||0) + ((D.live&&D.live.closed_n)||0);
     document.getElementById("statTrades").setAttribute("data-count", total);
   }
@@ -1102,8 +1109,28 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   function accRow(){
     var host=document.getElementById("accRow"); if(!host||!D) return;
     var out="";
-    [["live","실거래 계좌"],["demo","데모 계좌"],["prop","프랍 챌린지"]].forEach(function(p){
+    [["demo","데모 계좌"],["prop","프랍 챌린지"],["live","실거래 계좌"]].forEach(function(p){
       var a=D[p[0]]; if(!a) return;
+
+      /* 실거래는 지금 쉬는 중 — 숫자를 0으로 두고, 지난 기록은 한 줄로만 남긴다 (12-14 대표님 지시) */
+      if(p[0]==="live"){
+        var had = (a.closed_n||0) ? ("쉬기 전까지 "+a.closed_n+"건을 돌려 "+sgn(a.net,2)+" USDT를 냈습니다.") : "";
+        out += '<div class="acc acc-off">'+
+          '<div class="acc-h"><b>실거래 계좌</b><span class="acc-st wait"><i></i>준비 중</span></div>'+
+          '<div class="acc-m mono">0.00<small>USDT</small></div>'+
+          '<div class="acc-k">약 0원</div>'+
+          '<div class="acc-g">'+
+            '<div><em>열린 자리</em><b>0</b></div>'+
+            '<div><em>끝난 거래</em><b>0건</b></div>'+
+            '<div><em>끝난 거래 손익</em><b>0.00</b></div>'+
+            '<div><em>R 합</em><b>0.00</b></div>'+
+          '</div>'+
+          '<div class="acc-w">아직 돌리지 않습니다</div>'+
+          '<div class="acc-f">지금은 진짜 돈으로 하는 거래를 쉬고 있습니다. 데모와 프랍에서 기록을 더 쌓은 뒤, 사람이 직접 다시 켭니다. '+had+'</div>'+
+        '</div>';
+        return;
+      }
+
       var openN=(a.open||[]).length;
       var money=(p[0]==="prop") ? a.equity : a.engine_money;
       var net  =(p[0]==="prop") ? a.realized : a.net;
@@ -1138,6 +1165,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         '</div>'+
         (when ? '<div class="acc-w">'+when+'</div>' : '')+
         '<div class="acc-f">'+foot+'</div>'+
+        '<a class="acc-go" href="board.html?acc='+p[0]+'">이 계좌 성적과 지난 거래 보기'+
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
       '</div>';
     });
     host.innerHTML = out;
