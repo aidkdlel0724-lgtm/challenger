@@ -92,6 +92,10 @@ button.chip svg{width:14px;height:14px;flex:none}
 .subnav button{all:unset;cursor:pointer;padding:6px 13px;border-radius:999px;font-size:13.5px;color:var(--ink-3);white-space:nowrap;border:1px solid transparent}
 .subnav button:hover{color:var(--ink-2)}
 .subnav button.on{background:var(--accent-soft);border-color:rgba(91,140,255,.32);color:#a9c2ff;font-weight:600}
+.subnav .hist{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+  font-size:13.5px;font-weight:600;color:#a9c2ff;background:var(--accent-soft);border:1px solid rgba(91,140,255,.32);white-space:nowrap}
+.subnav .hist:hover{border-color:rgba(91,140,255,.6);color:#c7d8ff}
+.subnav .hist svg{width:14px;height:14px;flex:none}
 
 main{padding:26px clamp(14px,3vw,30px) 72px}
 .wrap{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
@@ -439,6 +443,8 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   <button data-go="sec-method">굴리는 법</button>
   <button data-go="sec-teams">거래법 팀</button>
   <button data-go="sec-upgrades">업그레이드</button>
+  <a class="hist" id="histLink" href="history.html?acc=prop">날짜별 기록 보기
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></nav>
 
 <main>
@@ -1045,6 +1051,8 @@ function renderDemo(){
 }
 function renderAccount(){
   if (tab === "prop") renderProp(); else renderDemo();
+  var hl = $("#histLink");
+  if (hl) hl.setAttribute("href", "history.html?acc=" + tab);
   var seg = $("#rangeSeg");
   if (seg) seg.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ range = Number(b.getAttribute("data-range")); renderAccount(); });
