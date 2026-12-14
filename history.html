@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>날짜별 기록 · 챌린저 우상향</title>
+<meta name="description" content="챌린저 우상향 — 날마다 무슨 거래가 있었고 왜 숫자가 그렇게 됐는지 한 장에 펼쳐 보는 기록 페이지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="챌린저 우상향 · 날짜별 기록">
+<meta property="og:description" content="하루에 한 줄. 그날 닫힌 거래, 승패, 손익, 누적, 그리고 그날 있었던 일을 그대로 적었습니다.">
+<meta name="theme-color" content="#070b16">
+<meta name="claude:search" content="챌린저 우상향 자동매매의 날짜별 기록입니다. 하루 한 칸짜리 가로 띠로 번 날과 잃은 날을 한눈에 보고, 날짜마다 접힌 줄을 펴면 그날 닫힌 거래 표와 그날 있었던 사건(통 맞춤 · 판 바뀜 · 멈춤 · 거래법 추가 · 사고)이 나옵니다. 어두운 남색 바탕의 트레이딩 기록 화면입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ──────────────────────────────────────────────────────────────
+   챌린저 우상향 · 날짜별 기록
+   꼴과 색은 현황판(board.html)을 그대로 따른다.
+   꼴: 머리띠 → 머리말 → 한눈에 보는 띠 → 날짜별 접힌 줄 → 풀이
+   ────────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: dark;
+  --bg:#070b16; --bg-2:#050812;
+  --s1:#0d1524; --s2:#131d31; --s3:#18243c;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --ink:#eaf0ff; --ink-2:#a3b4d4; --ink-3:#6c7fa3;
+  --accent:#5b8cff; --accent-2:#22d3ee; --accent-3:#a78bfa;
+  --accent-soft:rgba(91,140,255,.14);
+  --long:#60a5fa; --short:#c4b5fd;
+  --good:#34d399; --bad:#fb7185; --warn:#fbbf24;
+  --f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --r-l:18px; --r-m:14px; --r-s:10px;
+  --hdr:60px;
+  --shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 18px 40px -26px rgba(0,0,0,.95);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+html,body{margin:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:radial-gradient(900px 420px at 15% -8%, rgba(91,140,255,.10), transparent 70%),
+                   radial-gradient(760px 380px at 92% -4%, rgba(34,211,238,.07), transparent 72%);
+  background-repeat:no-repeat;background-attachment:fixed;
+}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.022em;text-wrap:balance;line-height:1.22}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.up{color:var(--good)} .down{color:var(--bad)} .muted{color:var(--ink-3)}
+.unit{font-size:.48em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+
+/* ── 머리띠 ─────────────────────────────────────────────── */
+.hdr{
+  position:sticky;top:0;z-index:40;height:var(--hdr);
+  display:flex;align-items:center;gap:14px;
+  padding:0 clamp(14px,3vw,30px);
+  background:rgba(7,11,22,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.home{display:flex;align-items:center;gap:11px;padding:6px 10px 6px 6px;border-radius:12px;min-width:0}
+.home:hover{background:rgba(255,255,255,.05)}
+.home .back{width:16px;height:16px;flex:none;color:var(--ink-3)}
+.home .mark{width:34px;height:34px;flex:none;border-radius:11px;box-shadow:0 6px 16px -8px rgba(91,140,255,.9)}
+.home .nm{min-width:0}
+.home .nm b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.18;white-space:nowrap}
+.home .nm small{display:block;font-size:10px;letter-spacing:.14em;color:var(--ink-3);font-weight:600}
+.hdr .sp{flex:1 1 auto}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink-2);background:var(--s1);white-space:nowrap}
+a.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.chip svg{width:14px;height:14px;flex:none}
+
+main{padding:26px clamp(14px,3vw,30px) 72px}
+.wrap{max-width:1220px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+
+.sec{scroll-margin-top:84px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.sec-h .ttl{display:flex;align-items:center;gap:11px;min-width:0}
+.sec-h .ico{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(91,140,255,.22)}
+.sec-h .ico svg{width:18px;height:18px}
+.sec-h h2{font-size:clamp(19px,2.3vw,23px)}
+.sec-h .sub{color:var(--ink-3);font-size:13.5px;margin-top:3px;line-height:1.5}
+
+.card{background:linear-gradient(180deg,#101a2c,var(--s1));border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(16px,2.2vw,22px);min-width:0;box-shadow:var(--shadow)}
+.card>h3{font-size:14.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em}
+
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--s1);gap:4px}
+.seg a{cursor:pointer;padding:7px 14px;border-radius:9px;font-size:13.5px;color:var(--ink-3);text-align:center;white-space:nowrap}
+.seg a:hover{color:var(--ink-2)}
+.seg a[aria-current="true"]{background:var(--s3);color:var(--ink);font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+
+/* ── 머리말 ─────────────────────────────────────────────── */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.hero h1{font-size:clamp(25px,3.6vw,38px)}
+.hero .tagline{color:var(--ink-2);font-size:15.5px;margin-top:9px;max-width:68ch}
+.hero .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:600;letter-spacing:.01em}
+.badge.live{background:rgba(91,140,255,.16);color:#a9c2ff}
+.badge.sim{background:rgba(167,139,250,.15);color:#c4b5fd}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:linear-gradient(180deg,#101a2c,var(--s1));border:1px solid var(--line);border-radius:var(--r-m);padding:15px 16px;box-shadow:var(--shadow);min-width:0}
+.kpi .k{font-size:12px;color:var(--ink-3);line-height:1.35;display:flex;align-items:center;gap:6px}
+.kpi .k svg{width:13px;height:13px;flex:none;opacity:.8}
+.kpi .v{font-size:clamp(23px,2.9vw,29px);font-weight:700;margin-top:6px;line-height:1.08;letter-spacing:-.025em}
+.kpi .s{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+
+/* ── 한눈에 보는 띠 — 한 칸이 하루 ──────────────────────── */
+.band-wrap{position:relative;margin-top:14px}
+.band{display:flex;align-items:stretch;gap:2px;height:120px;overflow-x:auto;padding:0 2px 2px;scrollbar-width:thin;
+  background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 0 50%/100% 1px no-repeat}
+.band::-webkit-scrollbar{height:7px}
+.band::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.band .d{all:unset;cursor:pointer;flex:1 0 12px;min-width:12px;max-width:34px;
+  display:grid;grid-template-rows:1fr 1fr;border-radius:4px}
+.band .d:hover{background:rgba(255,255,255,.05)}
+.band .d:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.band .d .u{align-self:end;display:block;border-radius:3px 3px 0 0}
+.band .d .w{align-self:start;display:block;border-radius:0 0 3px 3px}
+.band .d.p .u{background:linear-gradient(0deg,rgba(52,211,153,.5),var(--good))}
+.band .d.n .w{background:linear-gradient(180deg,rgba(251,113,133,.5),var(--bad))}
+.band .d.z .u{background:rgba(255,255,255,.3)}
+.band .d.e .u{background:rgba(255,255,255,.1)}
+.band .d.on{background:rgba(91,140,255,.16);box-shadow:0 0 0 1px rgba(91,140,255,.4) inset}
+.band-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
+.band-leg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:10px;align-items:center}
+.band-leg i{width:11px;height:11px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:4px}
+.band-leg i.g{background:var(--good)} .band-leg i.r{background:var(--bad)}
+.band-leg i.z{background:rgba(255,255,255,.22)} .band-leg i.e{background:rgba(255,255,255,.08)}
+.tip{position:absolute;pointer-events:none;background:#060a14;border:1px solid var(--line-2);border-radius:11px;padding:9px 12px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-112%);display:none;z-index:5;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.tip b{font-weight:700;font-variant-numeric:tabular-nums}
+.tip .row{display:flex;justify-content:space-between;gap:16px;margin-top:3px}
+
+/* ── 날짜별 접힌 줄 ─────────────────────────────────────── */
+.dayx{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:rgba(255,255,255,.02);scroll-margin-top:84px}
+.dayx[open]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
+.dayx.hit{box-shadow:0 0 0 1px rgba(91,140,255,.5) inset}
+.dayx>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:132px 92px 118px 108px 1fr 18px;gap:13px;align-items:center;padding:12px 15px}
+.dayx>summary::-webkit-details-marker{display:none}
+.dayx>summary:hover{background:rgba(255,255,255,.03)}
+.dx-d{display:flex;align-items:baseline;gap:7px;min-width:0}
+.dx-d b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dx-d span{font-size:11.5px;color:var(--ink-3);font-weight:700}
+.dx-d span.sat{color:var(--long)} .dx-d span.sun{color:var(--bad)}
+.dx-n{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.dx-wl{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dx-wl b{color:var(--good);font-weight:700} .dx-wl i{color:var(--bad);font-weight:700;font-style:normal}
+.dx-p{font-size:14px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.dx-c{font-size:12px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.dx-c em{font-style:normal;color:var(--ink-3);font-size:11px;margin-right:5px}
+.dx-k{color:var(--ink-3);font-size:12px;transition:transform .18s;text-align:center}
+.dayx[open] .dx-k{transform:rotate(90deg)}
+.dayx-body{padding:2px 15px 14px;border-top:1px solid var(--line)}
+.dayx.empty-day>summary{opacity:.6}
+.noday{font-size:12.5px;color:var(--ink-3);padding:12px 2px}
+
+/* ── 사건 줄 ────────────────────────────────────────────── */
+.evt{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:11px 14px;border-radius:var(--r-m);
+  border:1px solid var(--line-2);background:var(--s2);border-left-width:3px}
+.evt .ek{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;flex:none;margin-top:1px}
+.evt .eb b{display:block;font-size:13.5px;font-weight:700}
+.evt .eb p{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
+.evt.k1{border-left-color:var(--warn);background:rgba(251,191,36,.07)}
+.evt.k1 .ek{background:rgba(251,191,36,.18);color:#fcd34d}
+.evt.k2{border-left-color:var(--accent);background:rgba(91,140,255,.08)}
+.evt.k2 .ek{background:rgba(91,140,255,.2);color:#a9c2ff}
+.evt.k3{border-left-color:var(--bad);background:rgba(251,113,133,.08)}
+.evt.k3 .ek{background:rgba(251,113,133,.18);color:#fda4af}
+.evt.k4{border-left-color:var(--good);background:rgba(52,211,153,.07)}
+.evt.k4 .ek{background:rgba(52,211,153,.18);color:#6ee7b7}
+.evt.k5{border-left-color:var(--accent-3);background:rgba(167,139,250,.08)}
+.evt.k5 .ek{background:rgba(167,139,250,.2);color:#c4b5fd}
+.evt.k0{border-left-color:var(--ink-3)}
+.evt.k0 .ek{background:rgba(255,255,255,.1);color:var(--ink-2)}
+
+/* ── 표 — 현황판과 같은 칸·같은 꼴 ──────────────────────── */
+.tbl-wrap{overflow-x:auto;margin-top:13px;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th{font-size:11.5px;font-weight:600;color:var(--ink-3);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.sym-c{font-weight:700;letter-spacing:-.01em}
+.side-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.side-pill.s{background:rgba(196,181,253,.15);color:var(--short)}
+.side-pill.l{background:rgba(96,165,250,.15);color:var(--long)}
+.side-pill.b{background:var(--accent-soft);color:#a9c2ff}
+@media (min-width:621px){ td.hd .side-pill{display:none} }
+.empty{padding:26px 6px;color:var(--ink-3);font-size:14px;text-align:center}
+.empty svg{display:block;margin:0 auto 10px;width:28px;height:28px;opacity:.55}
+
+/* ── 풀이 ───────────────────────────────────────────────── */
+.why{display:flex;flex-direction:column;gap:13px;margin-top:13px}
+.why .q{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start}
+.why .q .n{font-weight:700;color:var(--accent);background:var(--accent-soft);width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;border:1px solid rgba(91,140,255,.22)}
+.why .q p{color:var(--ink-2);font-size:14px;line-height:1.65}
+.why .q p b{color:var(--ink)}
+footer{color:var(--ink-3);font-size:12.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:20px;max-width:84ch;display:flex;flex-direction:column;gap:10px}
+footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration:underline}
+
+/* ── 좁은 화면 ──────────────────────────────────────────── */
+@media (max-width:1020px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .dayx>summary{grid-template-columns:1fr auto 18px;gap:6px 11px;padding:13px 14px}
+  .dx-d{grid-column:1;grid-row:1}
+  .dx-p{grid-column:2;grid-row:1}
+  .dx-k{grid-column:3;grid-row:1}
+  .dx-n{grid-column:1;grid-row:2}
+  .dx-wl{grid-column:2/4;grid-row:2;text-align:right}
+  .dx-c{grid-column:1/-1;grid-row:3;text-align:left}
+}
+@media (max-width:700px){
+  .home .nm small{display:none}
+  .hdr{gap:8px;padding:0 12px}
+}
+@media (max-width:620px){
+  :root{--hdr:54px}
+  .hero .tagline{font-size:14.5px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .band{height:96px}
+  /* 표를 카드로 바꾼다 */
+  .tbl-wrap{overflow:visible}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  table{min-width:0}
+  thead{display:none}
+  tr{background:var(--s2);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;margin-bottom:10px}
+  td{border:0;padding:3px 0;white-space:normal;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+  td::before{content:attr(data-k);color:var(--ink-3);font-size:11.5px;flex:none}
+  td.hd::before{display:none}
+  td.hd{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:7px;font-size:15px}
+  td[data-k="방향"]{display:none}
+  .dayx-body{padding:2px 12px 12px}
+}
+@media print{
+  .hdr,.seg,.band-wrap{display:none!important}
+  body{background:#fff;color:#111;background-image:none}
+  .card,.kpi,.dayx{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;break-inside:avoid}
+  main{padding:0} .wrap{gap:18px}
+  td,th,h1,h2,h3{color:#111} .muted{color:#555}
+  .tbl-wrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="home" href="index.html" aria-label="메인 페이지로 돌아가기">
+    <svg class="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#6f6bf5"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      <rect width="40" height="40" rx="12" fill="url(#lg)"/>
+      <path d="M9.5 26.5l6.5-6.5 4.5 4.5 8-9.5" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="28.5" cy="15" r="2.9" fill="#fff"/>
+    </svg>
+    <span class="nm"><b>챌린저 우상향</b><small>CHALLENGER UPTREND</small></span>
+  </a>
+  <span class="sp"></span>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <div class="hero-top">
+      <div>
+        <div class="who" id="who"></div>
+        <h1 id="heroTtl">날짜별 기록</h1>
+        <p class="tagline" id="heroSub">어떤 날에 어떤 거래가 있었고, 그래서 숫자가 어떻게 됐는지 하루씩 펼쳐 봅니다.</p>
+      </div>
+      <div class="seg" role="group" aria-label="계좌 고르기">
+        <a href="history.html?acc=demo" data-acc="demo">데모 계좌</a>
+        <a href="history.html?acc=prop" data-acc="prop">프랍 챌린지</a>
+        <a href="history.html?acc=live" data-acc="live">실거래</a>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="sec" id="sec-band">
+    <div class="sec-h">
+      <div class="ttl">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/></svg></span>
+        <div><h2>한눈에 보는 띠</h2><p class="sub" id="bandSub">한 칸이 하루입니다. 막대를 누르면 아래에서 그날 기록이 열립니다.</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="band-wrap">
+        <div class="band" id="band" role="list" aria-label="하루하루 손익 띠"></div>
+        <div class="tip" id="tip" role="status"></div>
+      </div>
+      <div class="band-ax"><span id="axL"></span><span id="axR"></span></div>
+      <div class="band-leg">
+        <span><i class="g"></i>번 날</span><span><i class="r"></i>잃은 날</span>
+        <span><i class="z"></i>거래는 닫았지만 본전</span><span><i class="e"></i>닫은 거래 없던 날</span>
+        <span class="muted">가운데 줄이 본전입니다. 막대가 길수록 그날 손익이 큽니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-days">
+    <div class="sec-h">
+      <div class="ttl">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg></span>
+        <div><h2>날짜별 기록</h2><p class="sub" id="daysSub">최근 날짜가 위입니다. 줄을 누르면 그날 닫힌 거래가 펼쳐집니다.</p></div>
+      </div>
+    </div>
+    <div id="days" aria-live="polite"></div>
+  </section>
+
+  <section class="sec" id="sec-why">
+    <div class="sec-h">
+      <div class="ttl">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.75"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.4"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>
+        <div><h2>왜 숫자가 이런가</h2><p class="sub">숫자를 볼 때 헷갈리기 쉬운 세 가지를 적어 둡니다.</p></div>
+      </div>
+    </div>
+    <div class="card"><div class="why">
+      <div class="q"><span class="n">1</span><p><b>밑천 5,000과 손익 합 +1,946.92가 안 맞는 까닭:</b> 12월 3일 19:51에 장부를 데모 지갑 잔액에 맞춰 다시 세웠습니다(−6,390.83). 손해가 나서가 아니라 장부와 지갑을 맞춘 것이고, 닫힌 거래는 첫 거래부터 하나도 빠지지 않았습니다.</p></div>
+      <div class="q"><span class="n">2</span><p><b>R이 무엇인지:</b> 한 건에 걸기로 한 위험의 몇 배를 벌었나 하는 값입니다. 손절에 닿으면 −1R입니다.</p></div>
+      <div class="q"><span class="n">3</span><p><b>데모는 실거래와 똑같은 코드·똑같은 설정으로 돕니다.</b> 다른 점은 돈이 가짜라는 것뿐입니다.</p></div>
+    </div></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var D = window.SITE_DATA || null;
+var EVENTS = null;           /* 사건.json — 없으면 조용히 건너뛴다 */
+
+var ACCS = {demo:"데모 계좌", prop:"프랍 챌린지", live:"실거래 계좌"};
+var acc = (function(){
+  var q = (location.search.match(/[?&]acc=([a-z]+)/i) || [])[1];
+  q = q ? q.toLowerCase() : "";
+  return ACCS[q] ? q : "demo";
+})();
+
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n, d){ if (n == null || isNaN(n)) return "–"; d = d == null ? 2 : d; return Number(n).toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d}); }
+function sgn(n, d){ if (n == null || isNaN(n)) return "–"; return (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n), d); }
+function cls(n){ return n > 0 ? "up" : n < 0 ? "down" : ""; }
+function px(n){ return n == null ? "–" : String(n); }
+function coin(s){ return String(s || "").replace(/USDT$/, ""); }
+function won(u){ if (u == null || isNaN(u)) return "–"; return "약 " + fmt(u * ((D && D.krw_per_usdt) || 1350) / 10000, 0) + "만 원"; }
+function sidePill(s){ var k = s === "숏" ? "s" : s === "롱" ? "l" : "b"; return '<span class="side-pill ' + k + '">' + esc(s) + (k === "s" ? " ↓" : k === "l" ? " ↑" : "") + "</span>"; }
+function ico(d, w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
+var I = {
+  wallet:'<path d="M3 7.5h15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7.5V6a2 2 0 0 1 2-2h11"/><circle cx="16.5" cy="13" r="1.2"/>',
+  spark:'<path d="M3 12h3.5l2.5-7 4 14 2.5-7H21"/>',
+  up:'<path d="M4 17l5.5-6 3.5 3.5L20 7"/><path d="M15 7h5v5"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>',
+  empty:'<path d="M4 7h11M4 12h16M4 17h8"/>'
+};
+var dtf = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Seoul", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false});
+function parts(t){ var o = {}; dtf.formatToParts(new Date(t)).forEach(function(p){ o[p.type] = p.value; }); return o; }
+function tFull(t){ if (!t) return "–"; var p = parts(t); return p.month + "-" + p.day + " " + p.hour + ":" + p.minute; }
+
+/* 'YYYY-MM-DD'(한국 날짜) 다루기 */
+var WD = ["일", "월", "화", "수", "목", "금", "토"];
+function dnum(day){ return new Date(day + "T00:00:00+09:00"); }
+function wd(day){ return WD[dnum(day).getUTCDay()]; }   /* 09:00 +09:00 = 00:00 UTC 기준 요일 */
+function dayKo(day){ var a = day.split("-"); return Number(a[1]) + "월 " + Number(a[2]) + "일"; }
+function dayShort(day){ var a = day.split("-"); return a[1] + "-" + a[2]; }
+function spanDays(a, b){ return Math.round((dnum(b) - dnum(a)) / 86400000) + 1; }
+
+/* ── 머리말 ───────────────────────────────────────────── */
+function renderHead(a){
+  var bd = a.by_day || [];
+  var first = bd.length ? bd[bd.length - 1].day : null, last = bd.length ? bd[0].day : null;
+  var openN = a.open_n != null ? a.open_n : (a.open ? a.open.length : 0);
+  var net = a.net, netR = a.net_R;
+  var wr = a.closed_n ? Math.round(a.wins / a.closed_n * 100) + "%" : "–";
+  var tradeDays = bd.filter(function(x){ return x.closed_n; }).length;
+
+  document.title = ACCS[acc] + " 날짜별 기록 · 챌린저 우상향";
+  $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' + (acc === "demo" ? "가짜 돈으로 돌리는 계좌" : "실제 돈이 걸린 계좌") +
+    '</span><span class="muted" style="font-size:13px">' + esc(a.sub || "") + "</span>";
+  $("#heroTtl").textContent = ACCS[acc] + " 날짜별 기록";
+  $("#heroSub").textContent = (first ? dayKo(first) + " ~ " + dayKo(last) + " · " + spanDays(first, last) + "일째 · " : "") +
+    "그중 " + tradeDays + "일에 거래를 닫았습니다. 날짜를 누르면 그날 거래가 그대로 펼쳐집니다.";
+
+  $("#kpis").innerHTML =
+    '<div class="kpi"><div class="k">' + ico(I.cal) + '기록 구간</div><div class="v num">' + (first ? spanDays(first, last) : "–") + '<span class="unit">일</span></div><div class="s">' + (first ? dayShort(first) + " ~ " + dayShort(last) : "기록 없음") + "</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.spark) + '닫힌 거래</div><div class="v num">' + (a.closed_n || 0) + '<span class="unit">건</span></div><div class="s">' + (a.wins || 0) + "승 " + (a.losses || 0) + "패 · 승률 " + wr + "</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.wallet) + '지금 열린 거래</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>";
+}
+
+/* ── 한눈에 보는 띠 ───────────────────────────────────── */
+function renderBand(a){
+  var bd = (a.by_day || []).slice().reverse();   /* 옛 날짜부터 왼쪽으로 */
+  var host = $("#band");
+  if (!bd.length){ host.innerHTML = '<div class="empty" style="margin:auto">아직 기록이 없습니다.</div>'; return; }
+  var mx = 0;
+  bd.forEach(function(x){ mx = Math.max(mx, Math.abs(x.net || 0)); });
+  if (!mx) mx = 1;
+  /* 하루가 크게 튀는 날이 있어 제곱근으로 눌러 그린다 — 작은 날도 보이게 */
+  host.innerHTML = bd.map(function(x){
+    var k = !x.closed_n ? "e" : (x.net > 0 ? "p" : x.net < 0 ? "n" : "z");
+    var h = !x.closed_n ? 3 : Math.max(5, Math.round(Math.sqrt(Math.abs(x.net || 0) / mx) * 56));
+    var lab = dayKo(x.day) + "(" + wd(x.day) + ") · " + (x.closed_n ? x.closed_n + "건 " + sgn(x.net) + " USDT" : "닫은 거래 없음");
+    var bar = k === "n" ? '<span class="u"></span><span class="w" style="height:' + h + 'px"></span>'
+                        : '<span class="u" style="height:' + h + 'px"></span><span class="w"></span>';
+    return '<button class="d ' + k + '" role="listitem" data-day="' + x.day + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '">' + bar + "</button>";
+  }).join("");
+  $("#axL").textContent = dayShort(bd[0].day) + " (" + wd(bd[0].day) + ")";
+  $("#axR").textContent = dayShort(bd[bd.length - 1].day) + " (" + wd(bd[bd.length - 1].day) + ")";
+  host.scrollLeft = host.scrollWidth;
+
+  var byDay = {};
+  (a.by_day || []).forEach(function(x){ byDay[x.day] = x; });
+  var tip = $("#tip");
+  host.querySelectorAll("button.d").forEach(function(b){
+    b.addEventListener("mouseenter", function(){
+      var x = byDay[b.getAttribute("data-day")];
+      if (!x) return;
+      tip.innerHTML = '<span class="muted">' + dayKo(x.day) + " (" + wd(x.day) + ")</span>" +
+        '<div class="row"><span class="muted">닫은 거래</span><b>' + x.closed_n + "건" + (x.closed_n ? " · " + x.wins + "승 " + x.losses + "패" : "") + "</b></div>" +
+        (x.closed_n ? '<div class="row"><span class="muted">그날 손익</span><b class="' + cls(x.net) + '">' + sgn(x.net) + " · " + sgn(x.net_R, 2) + "R</b></div>" : "") +
+        '<div class="row"><span class="muted">그날 끝 누적</span><b class="' + cls(x.cum_net) + '">' + sgn(x.cum_net) + "</b></div>" +
+        (x.opened_n ? '<div class="row"><span class="muted">새로 들어간 거래</span><b>' + x.opened_n + "건</b></div>" : "");
+      var w = host.parentNode.getBoundingClientRect(), r = b.getBoundingClientRect();
+      tip.style.left = (r.left - w.left + r.width / 2) + "px";
+      tip.style.top = (r.top - w.top + r.height) + "px";
+      tip.style.display = "block";
+    });
+    b.addEventListener("mouseleave", function(){ tip.style.display = "none"; });
+    b.addEventListener("click", function(){ jumpTo(b.getAttribute("data-day")); });
+  });
+}
+function jumpTo(day){
+  var el = document.getElementById("d-" + day);
+  if (!el) return;
+  if (el.querySelector(".dayx-body")) el.open = true;
+  el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+  document.querySelectorAll(".dayx.hit").forEach(function(x){ x.classList.remove("hit"); });
+  el.classList.add("hit");
+  document.querySelectorAll("#band button.d").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-day") === day); });
+}
+
+/* ── 그날 닫힌 거래 표 — 현황판 closedTable 과 같은 칸 ─── */
+function closedTable(rows){
+  if (!rows || !rows.length) return '<div class="empty">' + ico(I.empty) + "이 날 닫은 거래가 없습니다.</div>";
+  var h = '<div class="tbl-wrap"><table><thead><tr><th>코인</th><th>방향</th><th>거래법 팀</th><th class="r">진입</th><th class="r">손절 / 익절</th><th class="r">순손익</th><th class="r">결과</th><th class="r">닫힌 때</th></tr></thead><tbody>';
+  rows.forEach(function(c){
+    h += "<tr><td class='hd'><span class='sym-c'>" + esc(coin(c.sym)) + "</span> " + sidePill(c.side) + "</td>" +
+      '<td data-k="방향">' + sidePill(c.side) + "</td><td data-k='거래법 팀'>" + esc(c.team || "–") + "</td>" +
+      '<td data-k="진입" class="r">' + px(c.entry) + '</td><td data-k="손절 / 익절" class="r muted">' + px(c.stop) + " / " + px(c.tp) + "</td>" +
+      '<td data-k="순손익" class="r"><span class="' + cls(c.pnl) + '">' + sgn(c.pnl) + "</span></td>" +
+      '<td data-k="결과" class="r"><span class="' + cls(c.pnl_R) + '">' + (c.pnl_R != null ? sgn(c.pnl_R) + "R" : "–") + "</span></td>" +
+      '<td data-k="닫힌 때" class="r muted">' + tFull(c.closed_ms) + "</td></tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+
+/* ── 사건 줄 ──────────────────────────────────────────── */
+var KINDS = {"통맞춤":"k1", "판바뀜":"k2", "멈춤":"k3", "거래법추가":"k4", "사고":"k5"};
+function eventsOf(day){
+  if (!EVENTS || !EVENTS.length) return "";
+  /* acc 가 적힌 사건은 그 계좌 칸에만, 안 적힌 사건은 모든 계좌에 보여 준다 */
+  return EVENTS.filter(function(e){ return e && e.day === day && (!e.acc || e.acc === acc); }).map(function(e){
+    var k = KINDS[String(e.kind || "").replace(/\s/g, "")] || "k0";
+    return '<div class="evt ' + k + '"><span class="ek">' + esc(e.kind || "일") + '</span><div class="eb"><b>' + esc(e.title || "") + "</b>" +
+      (e.body ? "<p>" + esc(e.body) + "</p>" : "") + "</div></div>";
+  }).join("");
+}
+
+/* ── 날짜별 접힌 줄 ───────────────────────────────────── */
+function renderDays(a){
+  var bd = a.by_day || [];
+  if (!bd.length){ $("#days").innerHTML = '<div class="card"><div class="empty">' + ico(I.empty) + "아직 기록이 없습니다.</div></div>"; return; }
+  var openedOne = false;
+  $("#days").innerHTML = bd.map(function(x){
+    var w = wd(x.day), wc = w === "토" ? "sat" : w === "일" ? "sun" : "";
+    var evs = eventsOf(x.day);
+    var hasBody = x.closed_n > 0 || !!evs;
+    var op = "";
+    if (hasBody && !openedOne){ op = " open"; openedOne = true; }
+    var body = evs + (x.closed_n ? closedTable(x.trades)
+      : '<p class="noday">이 날은 닫은 거래가 없습니다.' + (x.opened_n ? " 새로 들어간 거래는 " + x.opened_n + "건이고, 그 결과는 뒷날 칸에 들어 있습니다." : " 조건이 맞는 자리가 없어 기다린 날입니다.") + "</p>");
+    var head = '<summary>' +
+      '<span class="dx-d"><b>' + dayShort(x.day) + '</b><span class="' + wc + '">' + w + "</span></span>" +
+      '<span class="dx-n">거래 ' + x.closed_n + "건" + (x.opened_n ? ' <span class="muted">· 진입 ' + x.opened_n + "</span>" : "") + "</span>" +
+      '<span class="dx-wl">' + (x.closed_n ? "<b>" + x.wins + "승</b> <i>" + x.losses + "패</i>" : '<span class="muted">—</span>') + "</span>" +
+      '<span class="dx-p ' + cls(x.net) + '">' + (x.closed_n ? sgn(x.net) : '<span class="muted">0.00</span>') + "</span>" +
+      '<span class="dx-c"><em>누적</em><span class="' + cls(x.cum_net) + '">' + sgn(x.cum_net) + "</span> · <span class=\"" + cls(x.cum_net_R) + '">' + sgn(x.cum_net_R, 2) + "R</span></span>" +
+      '<span class="dx-k">›</span></summary>';
+    return '<details class="dayx' + (hasBody ? "" : " empty-day") + '" id="d-' + x.day + '"' + op + ">" + head +
+      '<div class="dayx-body">' + body + "</div></details>";
+  }).join("");
+}
+
+/* ── 위·아래 ──────────────────────────────────────────── */
+function renderTop(){
+  var c = '<a class="chip" href="board.html?acc=' + acc + '">' + ico('<path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/>', 1.9) + "현황판</a>";
+  c += '<span class="chip">자료 ' + tFull(D ? D.updated_ms : null) + "</span>";
+  $("#chips").innerHTML = c;
+  document.querySelectorAll(".seg a").forEach(function(b){
+    b.setAttribute("aria-current", b.getAttribute("data-acc") === acc ? "true" : "false");
+  });
+}
+function renderFoot(){
+  $("#foot").innerHTML =
+    "<p>이 화면은 투자 권유가 아닙니다. 과거 셈과 모의 계좌의 결과는 앞날의 수익을 보장하지 않습니다. 날짜는 한국 시각이고, 하루는 자정부터 자정까지입니다. 숫자는 엔진의 장부에서 그대로 가져오고, 사람이 손으로 고치지 않습니다.</p>" +
+    "<p>원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 어림한 값입니다. '그날 손익'은 그날 <b>닫힌</b> 거래만 더한 값이라, 아직 열려 있는 자리의 평가 손익은 들어 있지 않습니다.</p>" +
+    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · 자료 만든 때 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (한국 시각)</p>";
+}
+
+function renderAll(){
+  if (!D){ $("#days").innerHTML = '<div class="card"><div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
+  var a = D[acc];
+  if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했습니다.</div></div>"; renderTop(); renderFoot(); return; }
+  renderTop(); renderHead(a); renderBand(a); renderDays(a); renderFoot();
+  var h = (location.hash || "").replace(/^#d-/, "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(h)) jumpTo(h);
+}
+
+renderAll();
+
+/* 사건.json 은 있을 수도 없을 수도 있다 — 없으면 조용히 건너뛴다 */
+function loadEvents(names){
+  if (!names.length) return;
+  fetch(names[0], {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (!j){ loadEvents(names.slice(1)); return; }
+    EVENTS = Array.isArray(j) ? j : (j.events || j["사건"] || null);
+    if (EVENTS && EVENTS.length && D && D[acc]) renderAll();
+  }).catch(function(){ loadEvents(names.slice(1)); });
+}
+loadEvents(["사건.json", "events.json"]);
+
+/* 자료가 새로 뽑히면 5분마다 받아 다시 그린다 */
+setInterval(function(){
+  fetch("data.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (j && j.updated_ms && (!D || j.updated_ms > D.updated_ms)){ D = j; renderAll(); }
+  }).catch(function(){});
+}, 300000);
+})();
+</script>
+</body>
+</html>
