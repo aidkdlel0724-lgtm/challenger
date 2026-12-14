@@ -549,7 +549,12 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 (function(){
 "use strict";
 var D = window.SITE_DATA || null;
-var tab = "prop", range = 0, masked = false, view = "eq", tlOpen = false, teamF = "all", closedAll = false;
+/* 메인에서 'board.html?acc=demo'처럼 눌러 들어오면 그 계좌부터 보여 준다 */
+var tab = (function(){
+  var q = (location.search.match(/[?&]acc=([a-z]+)/i) || [])[1];
+  return (q === "demo" || q === "prop") ? q : "prop";
+})();
+var range = 0, masked = false, view = "eq", tlOpen = false, teamF = "all", closedAll = false;
 try{ masked = localStorage.getItem("cu_mask") === "1"; }catch(e){}
 if (/[?&]mask=1/.test(location.search)) masked = true;
 
@@ -822,13 +827,9 @@ function livePanel(rows, acc){
     '<div class="box"><div class="k">지금 평가 손익</div><div class="v num ' + cls(up) + '">' + ms(up) + '</div><div class="s">USDT · 아직 닫지 않음</div></div>' +
     '<div class="box"><div class="k">모두 손절로 끝나면</div><div class="v num down">' + ms(loss) + '</div><div class="s">' + (eq ? "계좌의 " + fmt(Math.abs(loss) / eq * 100, 2) + "%" : "USDT") + "</div></div>" +
     '<div class="box"><div class="k">모두 익절로 끝나면</div><div class="v num up">' + ms(win) + '</div><div class="s">' + (eq ? "계좌의 " + fmt(Math.abs(win) / eq * 100, 2) + "%" : "USDT") + " · 어림</div></div></div>" +
-    '<div class="swing"><div class="lb"><span>다 손절 <b class="down">' + ms(loss) + "</b></span><span>다 익절 <b class='up'>" + ms(win) + "</b></span></div>" +
-      '<div class="rr-bar" style="margin:20px 0 26px"><div class="rr-track"><div class="rr-zone loss" style="width:' + Z + '%"></div><div class="rr-zone gain" style="left:' + Z + '%"></div>' +
-        '<div class="rr-fill" style="left:' + a2 + '%;width:' + (b2 - a2) + '%"></div></div>' +
-        '<div class="rr-entry" style="left:' + Z + '%"></div><div class="rr-elb" style="left:' + Math.max(12, Math.min(88, Z)) + '%">본전</div>' +
-        '<div class="rr-pin" style="left:' + Math.max(12, Math.min(88, Nn)) + '%">지금 ' + ms(up) + '</div><div class="rr-now" style="left:' + Nn + '%"></div></div>' +
-      '<p class="rr-read">지금 열린 자리가 모두 손절로 끝나면 <b class="down">' + ms(loss) + '</b>, 모두 익절로 끝나면 <b class="up">' + ms(win) + "</b> USDT입니다. " +
-        "여기서 값이 더 나빠져 전부 손절되면 계좌는 <b class='down'>" + ms(fromNow) + "</b> 줄어듭니다.</p></div>" +
+    /* (12-14 뺌 — '다 손절 ↔ 다 익절' 막대는 실제로 일어나지 않는 일이라 뜻이 애매하고,
+       같은 숫자가 바로 위 네 칸에 이미 있어 겹쳤다) */
+    '<p class="rr-read" style="margin:2px 0 0">지금 값에서 열린 자리가 전부 손절까지 밀리면 계좌는 <b class="down">' + ms(fromNow) + "</b> USDT 줄어듭니다.</p>" +
     (tot > 0 ? '<div class="lean"><span class="lb2">걸어 둔 금액이 어느 쪽에 쏠렸나</span><div class="bar2">' +
       '<span class="l" style="width:' + (notl / tot * 100) + '%"></span><span class="s" style="width:' + (nots / tot * 100) + '%"></span></div>' +
       '<span class="lv">롱 ' + Math.round(notl / tot * 100) + "% · 숏 " + Math.round(nots / tot * 100) + "%</span>" +
@@ -1136,6 +1137,10 @@ function renderAll(){
   renderTop(); renderAccount(); renderFeed(); renderStatic(); renderFoot();
 }
 
+/* 주소로 고른 계좌에 알약 표시를 맞춘다 */
+document.querySelectorAll('[role="tablist"] button').forEach(function(b){
+  b.setAttribute("aria-selected", b.getAttribute("data-tab") === tab ? "true" : "false");
+});
 document.querySelectorAll('[role="tablist"] button').forEach(function(b){
   b.addEventListener("click", function(){
     tab = b.getAttribute("data-tab"); closedAll = false;
