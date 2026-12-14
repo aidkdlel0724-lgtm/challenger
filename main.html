@@ -198,6 +198,10 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
   background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.26);border-radius:10px;
   color:#a8c2ff;font-size:12px;font-weight:800;text-decoration:none;transition:background .15s,border-color .15s}
 .acc-go:hover{background:rgba(91,140,255,.18);border-color:rgba(91,140,255,.44)}
+.acc-go2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:7px 13px;
+  border:1px solid var(--line);border-radius:10px;color:var(--ink2);font-size:11px;font-weight:700;
+  text-decoration:none;transition:color .15s,border-color .15s}
+.acc-go2:hover{color:#a8c2ff;border-color:rgba(91,140,255,.34)}
 @media(max-width:900px){.accs{grid-template-columns:1fr}}
 
 /* 지금 거래 — 거래소 포지션 탭 꼴: 가로 한 줄이 세로로 쌓임 */
@@ -1167,6 +1171,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         '<div class="acc-f">'+foot+'</div>'+
         '<a class="acc-go" href="board.html?acc='+p[0]+'">이 계좌 성적과 지난 거래 보기'+
           '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+        '<a class="acc-go2" href="history.html?acc='+p[0]+'">날짜별 기록 보기 · 어떤 날 어떤 거래가 있었나'+
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
       '</div>';
     });
     host.innerHTML = out;
