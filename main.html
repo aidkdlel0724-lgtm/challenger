@@ -1262,7 +1262,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   }
 
   function dayKo(ms){ var d=new Date(ms); return (d.getMonth()+1)+"월 "+d.getDate()+"일"; }
-  function daysOn(ms){ return Math.max(1, Math.floor((Date.now()-ms)/864e5)+1); }
+  /* 달력 날짜로 센다. 흘러간 시간으로 세면 밤 11시에 시작한 계좌가 이튿날에도
+     1일째로 남아, 현황판(days)과 숫자가 어긋난다. */
+  function kstDay(ms){ return Math.floor((ms+324e5)/864e5); }
+  function daysOn(ms){ return Math.max(1, kstDay(Date.now())-kstDay(ms)+1); }
   function krw(u){ if(u===null||u===undefined||isNaN(u)) return "";
     var k=(D&&D.krw_per_usdt)||1350, w=u*k;
     return "약 " + (w>=10000 ? n(w/10000,0)+"만 원" : n(w,0)+"원"); }
@@ -1281,10 +1284,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       if(p[0]==="live"){
         var lOpen = (a.open||[]).length;
         var lMoney = a.engine_money||0;
+        /* 자금이 작은 것과, 아예 거래소에 못 닿는 것은 다른 일이다. 둘 다일 때는
+           못 닿는 쪽이 먼저다 — 잔액이 넉넉해도 주문이 안 나가기 때문이다. */
+        var lBad = (a.health && a.health.ok === false) ? a.health : null;
         var why = lOpen
           ? ("현재 포지션 "+lOpen+"건 보유 중입니다.")
-          : "신규 진입이 멈춰 있습니다. 계좌 잔액이 거래소 최소 주문 금액에 미치지 못해, "+
-            "엔진이 진입 조건을 찾아도 주문이 나가지 않습니다."+
+          : (lBad
+              ? "신규 진입이 멈춰 있습니다. 엔진이 지금 거래소에 닿지 못해("+esc(lBad.kind)+") "+
+                "조회도 신규 진입도 나가지 않습니다. 계좌 잔액도 거래소 최소 주문 금액에 미치지 못합니다."
+              : "신규 진입이 멈춰 있습니다. 계좌 잔액이 거래소 최소 주문 금액에 미치지 못해, "+
+                "엔진이 진입 조건을 찾아도 주문이 나가지 않습니다.")+
             (a.last_closed_ms ? " 마지막 청산은 "+ago(a.last_closed_ms)+"입니다." : "");
         if((a.closed_n||0) && (a.closed_n||0) < 20)
           why += " 끝난 거래가 "+a.closed_n+"건뿐이라 승률은 아직 뜻이 없습니다.";
@@ -1311,7 +1320,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           '<div class="acc-f">'+why+'</div>'+
           /* 다른 두 계좌에는 있는 기록 보기 링크가 여기만 빠져 있었다. 실거래 7건을
              볼 길이 메인에 없어, 날짜별 기록 화면에 있는 자료가 숨겨져 있었다(12-14).
-             현황판에는 실거래 갈래가 아직 없으므로 날짜별 기록만 건다. */
+             현황판에도 실거래 갈래(board.html?acc=live)가 생겼으므로 둘 다 건다(12-15). */
+          '<a class="acc-go" href="board.html?acc=live">이 계좌 성적과 지난 거래 보기'+
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
           '<a class="acc-go2" href="history.html?acc=live">날짜별 기록 보기 · 어떤 날 어떤 거래가 있었나'+
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
         '</div>';
