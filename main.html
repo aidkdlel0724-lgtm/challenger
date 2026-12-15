@@ -1481,7 +1481,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         '</div>'+
         /* 기준 돈을 다시 세우기 전의 성적. 위 숫자에 더하지 않고 따로 적는다 — 한 줄로 합치면
            기준이 달랐던 때의 성적이 지금 성적인 척하게 된다(12-16). */
-        (a.before ? '<div class="acc-prev"><span class="pl">기준 변경 전 기록 (위 숫자에 포함하지 않음)</span>'+
+        (p[0]==="demo" && a.before ? '<div class="acc-prev"><span class="pl">기준 변경 전 기록 (위 숫자에 포함하지 않음)</span>'+
           dayKo(a.before.first_ms)+' ~ '+dayKo(a.before.last_ms)+' · 시작 자금 10,000 기준 · '+
           '<b>'+a.before.n+'건</b> · '+a.before.wins+'승 '+a.before.losses+'패 · '+
           '<b>'+sgn(a.before.net,2)+' USDT</b> · <b>'+sgn(a.before.net_R,2)+'R</b>. '+
