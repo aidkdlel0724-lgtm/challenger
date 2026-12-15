@@ -1468,11 +1468,15 @@ if (window.IntersectionObserver){
 var rz; window.addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(function(){ if (D) renderAccount(); }, 180); });
 
 renderAll();
-setInterval(function(){
-  fetch("data.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+function pull(){
+  fetch("data.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (j && j.updated_ms && (!D || j.updated_ms > D.updated_ms)){ D = j; renderAll(); } else if (D) renderTop();
   }).catch(function(){ if (D) renderTop(); });
-}, 300000);
+}
+/* 첫 화면은 data.js로 그리는데 그 파일은 GitHub가 최대 10분 캐시한다.
+   들어온 사람이 처음 보는 숫자가 10분 전 값이 되지 않도록 바로 한 번 더 받아 온다. */
+pull();
+setInterval(pull, 300000);
 })();
 </script>
 </body>
