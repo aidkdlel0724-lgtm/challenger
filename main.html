@@ -1571,6 +1571,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   function boot(){
     navUi(); joinUi(); gates();
     hero(); accRow(); trades(); curve(); teams(); honest(); reveal();
+    /* 첫 화면은 data.js로 그린다. 그 파일은 GitHub가 최대 10분 캐시하므로
+       들어온 사람이 처음 보는 숫자가 10분 전 값일 수 있다. 바로 한 번 더
+       받아 와서 고친다(data.json은 캐시하지 않는다). */
+    refresh();
     setInterval(refresh, 5*60*1000);
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
