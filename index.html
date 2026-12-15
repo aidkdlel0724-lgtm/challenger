@@ -54,6 +54,14 @@ body{
 }
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+/* 현황판·기록 화면에는 있는데 이 화면에만 없었다. 키보드(Tab)로 다니면 지금 어디에
+   있는지 전혀 보이지 않았다(12-15). */
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important}
+}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
@@ -1045,6 +1053,14 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           <p>저희 데이터로는 아니었습니다. 27개 전략의 건당 기대값은 검증 구간에서 +0.31R이었으나, 검증 제외 구간에서는 +0.156R로 약 49% 수준이었습니다. 7단계 검증을 전부 통과한 전략도 검증 구간에서는 8개, 제외 구간에서는 0개였습니다. 그래서 백테스트는 '최소한 이 정도는 걸러 냈다'는 의미로만 씁니다.</p></details>
         <details class="faq"><summary>큰 손실 구간도 있나요?</summary>
           <p>백테스트 기준으로 있습니다. 현재 리스크 규칙을 그대로 적용해 2020년에 돌리면 연 −36%, 최대 낙폭 62%로 손실 한도가 엔진을 정지시킵니다. 2022년과 2023년 낙폭도 50% 내외입니다. 급락 직후 강하게 되돌리는 국면에서 가장 취약합니다.</p></details>
+        <!-- 처음 온 사람이 가장 먼저 품는 의심 두 가지인데 답이 어디에도 없었다 — 숫자를
+             어디서 가져오는지, 불리한 수치를 지우면 어떻게 아는지(12-15). -->
+        <details class="faq"><summary>이 숫자는 어디서 오나요? 직접 적는 건가요?</summary>
+          <p>사람이 타이핑하지 않습니다. 엔진이 거래소에 주문을 내고 받은 체결 기록과 장부를 프로그램이 읽어 5분마다 이 페이지로 올립니다.
+          그래서 손실이 난 거래도 빠지지 않고 올라옵니다. 화면 맨 위의 갱신 시각이 자료를 뽑은 시각입니다.</p></details>
+        <details class="faq"><summary>숫자가 달라지면 그냥 고쳐 쓰면 되는 것 아닌가요?</summary>
+          <p>정정한 내역을 따로 공개합니다. 날짜별 기록 화면에 언제·왜·어느 방향으로 고쳤는지가 남고,
+          공개 성과를 낮추는 정정도 그대로 적습니다. 실제로 12월 3일에 시작 자금을 10,000에서 5,000으로 다시 세운 건이 그렇게 적혀 있습니다.</p></details>
         <details class="faq"><summary>전략이 왜 이렇게 많나요?</summary>
           <p>단일 전략은 한 가지 국면에서만 작동하기 때문입니다. 상승장에서 수익을 내는 전략은 하락장에서 쉬고, 그 구간은 다른 전략이 담당합니다. 신규 전략을 편입할 때도 기존 전략을 중단하지 않고 추가합니다. 현재 27개를 운용 중이고, 4개를 검증 중이며, 목표는 40개입니다.</p></details>
       </div>
