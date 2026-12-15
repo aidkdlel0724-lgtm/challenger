@@ -1606,12 +1606,19 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       var perf;
       if (pf && pf.n){
         var wr = Math.round(pf.wins / pf.n * 100);
+        /* 한 번의 진입 신호에 여러 종목을 동시에 거는 전략이 있다. 그 종목들을 따로 세면
+           건수는 커 보여도 독립된 사례는 1건이다(12-16 확인: 12건이 5분 사이의 신호 하나).
+           건수를 표본 수처럼 두면 과하게 읽히므로 동시 진입을 묶은 '신호 횟수'를 함께 적고,
+           표본이 적다는 표시도 건수가 아니라 신호 횟수로 판단한다. */
+        var evn = pf.events || pf.n;
         perf = '<div class="team-perf">'+
           '<span class="pk">모의 계좌</span>'+
-          '<b class="mono">'+pf.n+'건</b><span class="pd">·</span>'+
+          '<b class="mono">'+pf.n+'건</b>'+
+          (evn < pf.n ? '<span class="pn">신호 '+evn+'회 · 동시 진입</span>' : '')+
+          '<span class="pd">·</span>'+
           '<b class="mono">승률 '+wr+'%</b><span class="pd">·</span>'+
           '<b class="mono '+cls(pf.net_R)+'">'+sgn(pf.net_R,2)+'R</b>'+
-          (pf.n < 10 ? '<span class="pn">표본 적음</span>' : "")+
+          (evn < 10 ? '<span class="pn">표본 적음</span>' : "")+
         '</div>';
       } else {
         perf = '<div class="team-perf"><span class="pk">모의 계좌</span><span class="pn">아직 체결 없음</span></div>';
