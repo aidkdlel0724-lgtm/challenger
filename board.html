@@ -771,10 +771,19 @@ function drawLine(host, pts, opt){
     s += '<line x1="' + m2.l + '" x2="' + (W - m2.r) + '" y1="' + y + '" y2="' + y + '" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
     s += '<text x="' + (m2.l - 9) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(opt.yfmt(v)) + "</text>";
   }
+  /* 가로축 라벨. 기록이 하루 안에 몰려 있으면 날짜만 찍어서는 같은 글자가
+     여섯 번 나란히 서고(실거래 '12-11' 여섯 번, 12-15에 실제로 그랬다),
+     그래프가 엿새치인지 몇 시간치인지 알 수 없게 된다. 짧으면 시각으로 바꾸고,
+     앞 라벨과 같은 글자는 찍지 않는다. */
   var nx = W < 520 ? 3 : 5;
+  var short = (x1 - x0) < 2 * 864e5;
+  var prevLab = null;
   for (var j = 0; j <= nx; j++){
     var tx = x0 + (x1 - x0) * j / nx;
-    s += '<text x="' + X(tx) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? "start" : j === nx ? "end" : "middle") + '">' + tDay(tx) + "</text>";
+    var lab = short ? (j === 0 ? tFull(tx) : parts(tx).hour + ":" + parts(tx).minute) : tDay(tx);
+    if (lab === prevLab) continue;
+    prevLab = lab;
+    s += '<text x="' + X(tx) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? "start" : j === nx ? "end" : "middle") + '">' + lab + "</text>";
   }
   /* 한도선 글자가 끝점 라벨과 겹치지 않게 아래위로 민다 */
   var lastY = Y(pts[pts.length - 1][1]), used = [lastY];
