@@ -1248,7 +1248,9 @@ function renderDemo(){
   var bars = (d.by_team || []).map(function(b){
     var w = mx ? Math.abs(b.net_R) / mx * 50 : 0;
     return '<div class="tb"><div class="nm" title="' + esc(nm(b.team)) + '">' + esc(nm(b.team)) + '</div><div class="lane"><span class="' + (b.net_R >= 0 ? "p" : "n") + '" style="width:' + w + '%"></span></div>' +
-      '<div class="val"><span class="' + cls(b.net_R) + '">' + sgn(b.net_R) + "R</span><small>" + b.n + "건</small></div></div>";
+      '<div class="val"><span class="' + cls(b.net_R) + '">' + sgn(b.net_R) + "R</span><small>" + b.n + "건" +
+      /* 동시 진입을 묶은 신호 횟수. 건수만 적으면 독립된 사례가 그만큼 있는 것처럼 읽힌다(12-16). */
+      ((b.events && b.events < b.n) ? " · 신호 " + b.events + "회" : "") + "</small></div></div>";
   }).join("");
   var pts = cut(d.r_curve), vsp = st.demo_record && st.demo_record.vs_expected_pct;
 
@@ -1262,7 +1264,10 @@ function renderDemo(){
     : (tDay(since) + "부터 " + days(since) + "일째 · 실거래와 동일한 시점에 동일한 종목·방향으로 진입합니다.");
   $("#curveSub").textContent = "청산 시점마다 손익을 R 단위로 누적해 표시합니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.";
   $("#safetyTtl").textContent = "전략별 성과와 일별 손익";
-  $("#safetySub").textContent = "전략별 누적 성과와 일별 손익을 표시합니다.";
+  /* 12-16: 건수 옆에 '신호 N회'를 붙였으므로 그 뜻을 여기서 밝힌다. 일부 전략은 하나의 신호에
+     여러 종목을 동시에 진입하기 때문에, 건수를 독립된 사례 수로 읽으면 성과를 실제보다
+     확정적으로 받아들이게 된다. */
+  $("#safetySub").textContent = "전략별 누적 성과와 일별 손익을 표시합니다. 일부 전략은 하나의 진입 신호에 여러 종목을 동시에 진입하므로, '건수'와 별도로 '신호 N회'를 함께 적습니다. 독립된 사례 수는 신호 횟수 쪽에 가깝습니다.";
   /* 모의 계좌의 순손익은 엔진이 체결가로 셈한 값이다. '수수료와 펀딩비를 반영했다'고
      단정해 두었으나 그것을 뒷받침할 칸이 장부에 없다(12-14 확인). 확인되지 않은 것을
      확인된 것처럼 적지 않는다. */
