@@ -354,6 +354,13 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .team-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
 .team-h b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
 .team p{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.62}
+/* 전략 카드의 실제 성과 줄. 숫자는 모두 tabular-nums(.mono)로, 부호는 늘 붙인다. */
+.team-perf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;padding:9px 11px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;font-size:12.5px}
+.team-perf .pk{color:var(--ink3);font-weight:700;margin-right:2px}
+.team-perf b{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.team-perf .pd{color:var(--ink3);opacity:.6}
+.team-perf .pn{color:var(--warn);font-weight:700;font-size:11.5px}
 .team-when{display:flex;gap:7px;align-items:flex-start;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3);line-height:1.5}
 .team-when svg{flex:none;margin-top:3px;color:var(--brand)}
 .team .meta{display:flex;gap:7px;margin-top:12px;align-items:center;flex-wrap:wrap}
@@ -788,7 +795,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="sec-head rv">
         <span class="eyebrow">Strategies</span>
         <h2>전략 27개, 전부 공개합니다</h2>
-        <p>각 전략이 노리는 국면을 한 줄로 적었습니다. 신규 전략은 기존 전략을 교체하지 않고 <b>추가되는 방식</b>으로 편입됩니다. 어떤 국면이 오더라도 대응할 전략이 남아 있어야 하기 때문입니다.</p>
+        <p>각 전략이 노리는 국면을 한 줄로 적고, <b>그 전략이 모의 계좌에서 실제로 낸 성과</b>를 함께 붙였습니다.
+        손실을 낸 전략도 그대로 둡니다. 체결이 많은 전략부터 나열하며, 손익순으로 정렬하지 않습니다.
+        신규 전략은 기존 전략을 교체하지 않고 <b>추가되는 방식</b>으로 편입됩니다.
+        어떤 국면이 오더라도 대응할 전략이 남아 있어야 하기 때문입니다.</p>
       </div>
       <div class="team-tabs rv" id="teamTabs"></div>
       <div class="teams rv" id="teamList"></div>
@@ -1532,9 +1542,25 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     /* 카드 31장을 한꺼번에 펼치면 이 칸 하나가 2,650픽셀이 되어, 그 아래 리스크 규칙과
        요금제까지 내려가는 사람이 줄어든다. 처음 9장만 보이고 나머지는 눌러서 펼친다.
        한 번 펼치면 필터를 바꿔도 펼친 채로 둔다(12-15). */
+    /* '전부 공개합니다'라고 적어 놓고 카드에는 전략 이름과 설명만 있었다. 실제로 이 전략이
+       몇 건을 했고 얼마를 벌거나 잃었는지가 빠져 있으면, 공개라기보다 소개에 가깝다.
+       모의 계좌 장부에서 전략별 집계를 끌어와 카드마다 적는다. 건수가 적으면 적다고
+       같이 적는다 — 5건짜리 승률은 숫자만 보면 과하게 읽힌다(12-15). */
+    var PERF = {};
+    ((D && D.demo && D.demo.by_team) || []).forEach(function(r){ PERF[r.team] = r; });
+
+    /* 체결이 있는 전략을 먼저, 그 안에서는 건수가 많은 순. 손익순으로 줄을 세우면 잘된
+       전략만 앞에 서므로 쓰지 않는다 — 이 정렬에서는 가장 많이 번 전략과 가장 많이 잃은
+       전략이 나란히 앞에 온다. */
+    rows = rows.slice().sort(function(a,b){
+      var na = (PERF[a.name]||{}).n || 0, nb = (PERF[b.name]||{}).n || 0;
+      return nb - na;
+    });
+
     var CUT = 9;
     var hidden = (!TEAMS_OPEN && rows.length > CUT) ? rows.length - CUT : 0;
     var shown = hidden ? rows.slice(0, CUT) : rows;
+
     list.innerHTML = shown.map(function(t){
       var ok = t.status==="실거래 통과";
       var sideCls = t.side==="롱"?"long":(t.side==="숏"?"short":"");
@@ -1542,10 +1568,25 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       var c = tcFind(t.name);
       var idea = c ? c[0] : (t.idea||"");
       var when = c ? c[1] : "";
+      var pf = PERF[t.name];
+      var perf;
+      if (pf && pf.n){
+        var wr = Math.round(pf.wins / pf.n * 100);
+        perf = '<div class="team-perf">'+
+          '<span class="pk">모의 계좌</span>'+
+          '<b class="mono">'+pf.n+'건</b><span class="pd">·</span>'+
+          '<b class="mono">승률 '+wr+'%</b><span class="pd">·</span>'+
+          '<b class="mono '+cls(pf.net_R)+'">'+sgn(pf.net_R,2)+'R</b>'+
+          (pf.n < 10 ? '<span class="pn">표본 적음</span>' : "")+
+        '</div>';
+      } else {
+        perf = '<div class="team-perf"><span class="pk">모의 계좌</span><span class="pn">아직 체결 없음</span></div>';
+      }
       return '<div class="team">'+
         '<div class="team-h"><b>'+esc(tname(t.name))+'</b>'+
         '<span class="side '+sideCls+'">'+sideTxt+'</span></div>'+
         '<p>'+esc(idea)+'</p>'+
+        perf+
         (when ? '<div class="team-when"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>'+esc(when)+'</span></div>' : "")+
         '<div class="meta"><span class="chip '+(ok?"ok":"try")+'">'+(ok?"실거래 통과":"시험 중")+'</span>'+
         '<span class="chip">'+esc(t.since)+'부터</span></div>'+
@@ -1675,7 +1716,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   function refresh(){
     fetch("data.json?t="+Date.now(),{cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); } })
+      /* 전략 카드에도 모의 계좌 집계가 들어가므로 같이 다시 그린다. 필터와 펼침 상태는
+         teams() 바깥 변수에 있어 그대로 유지된다(12-15). */
+      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); teams(); } })
       .catch(function(){});
   }
 
