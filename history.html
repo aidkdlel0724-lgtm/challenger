@@ -8,6 +8,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="챌린저 우상향 · 운용 기록">
 <meta property="og:description" content="개설일부터 오늘까지를 시간순으로. 일자별 청산 내역, 승패, 손익, 누적, 그리고 그날의 운용 이력을 그대로 적었습니다.">
+<!-- 메인 화면과 같은 공유 카드를 쓴다(12-15). -->
+<meta property="og:site_name" content="챌린저 우상향">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://aidkdlel0724-lgtm.github.io/challenger/history.html">
+<meta property="og:image" content="https://aidkdlel0724-lgtm.github.io/challenger/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aidkdlel0724-lgtm.github.io/challenger/images/og.jpg">
+<link rel="canonical" href="https://aidkdlel0724-lgtm.github.io/challenger/history.html">
 <meta name="theme-color" content="#070b16">
 <meta name="claude:search" content="챌린저 우상향 자동매매의 일자별 운용 기록입니다. 맨 위에 계좌 개설부터 현재까지의 시계열 기록이 있고, 하루 한 칸짜리 막대로 일별 손익을 본 뒤, 날짜 줄을 펴면 그날 청산된 거래 표와 그날의 운용 이력(잔고 정정 · 엔진 변경 · 운용 중단 · 전략 추가 · 장애)이 나옵니다. 어두운 남색 바탕의 트레이딩 기록 화면입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -714,8 +724,9 @@ function fixedOn(day){
 /* 이 정정이 성적을 낮추는 쪽인지 올리는 쪽인지 — 글에 적힌 대로 읽어 딱지를 붙인다 */
 function fixDir(f){
   var s = String((f.direction || "") + " " + (f.why || "") + " " + (f.effect || ""));
-  if (/하향|낮추|내려/.test(s)) return {k:"d", t:"성적 하향 조정"};
-  if (/상향|올려|높이/.test(s)) return {k:"u", t:"성적 상향 조정"};
+  /* 다른 화면이 모두 '성과'로 적으므로 여기 딱지도 같은 말을 쓴다(12-15). */
+  if (/하향|낮추|내려/.test(s)) return {k:"d", t:"공개 성과 하향 조정"};
+  if (/상향|올려|높이/.test(s)) return {k:"u", t:"공개 성과 상향 조정"};
   return null;
 }
 function baRows(items){
@@ -755,7 +766,7 @@ function renderFixes(){
           (f.log ? ' <span class="muted">· 근거 ' + esc(f.log) + "</span>" : "") + "</div></div>" +
         '<div class="r"><span class="lb">왜</span><div class="vl">' + esc(f.why || "–") + "</div></div>" +
         '<div class="r"><span class="lb">어느 쪽으로</span><div class="vl">' + dirChip +
-          (dir ? (dir.k === "d" ? "공개 성적을 낮추는 방향의 정정입니다. " : "공개 성적을 올리는 방향의 정정입니다. ") : "") +
+          (dir ? (dir.k === "d" ? "공개 성과를 낮추는 방향의 정정입니다. " : "공개 성과를 올리는 방향의 정정입니다. ") : "") +
           esc(f.effect || "") + "</div></div>" +
       "</div></div></details>";
   }).join("") + "</div>";
