@@ -589,7 +589,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
 
       <div class="hcard">
         <div class="hcard-top">
-          <span class="t"><span class="sim-tag">모의 자금</span><span id="hcTitle">데모 계좌</span></span>
+          <span class="t"><span class="sim-tag">모의 자금</span><span id="hcTitle">모의 계좌</span></span>
           <span class="live-tag"><span style="width:6px;height:6px;border-radius:50%;background:#0ecb81;display:inline-block"></span> 실시간</span>
         </div>
         <div class="big-num mono" id="hcEquity">—<small>USDT</small></div>
@@ -699,7 +699,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="sec-head" style="margin:0">
           <span class="eyebrow">Track record</span>
           <h2>지금까지 이렇게 걸어왔습니다</h2>
-          <p>데모 계좌에서 <b>끝난 거래</b>의 누적 손익입니다. 점선이 본전이고, 꺾이는 점 하나가 거래 하나입니다. 오른 구간도 깎인 구간도 <b>자르지 않고 그대로</b> 둡니다.</p>
+          <p>모의 계좌에서 <b>청산된 거래</b>의 누적 손익입니다. 점선이 본전이고, 꺾이는 점 하나가 거래 하나입니다. 오른 구간도 깎인 구간도 <b>자르지 않고 그대로</b> 둡니다.</p>
         </div>
         <div class="cv-now" id="curveNow"></div>
       </div>
@@ -1200,7 +1200,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     document.getElementById("footStamp").textContent = "마지막 갱신 " + (D.updated||"");
 
     /* 머리 카드는 지금 가장 많이 돌고 있는 데모 계좌 — 12-14 대표님 지시 */
-    document.getElementById("hcTitle").textContent = (d.name||"데모 계좌") + (d.sub?" · "+d.sub:"");
+    document.getElementById("hcTitle").textContent = (d.name||"모의 계좌") + (d.sub?" · "+d.sub:"");
     document.getElementById("hcEquity").innerHTML = n(d.engine_money,2) + '<small>USDT</small>';
     var diff = (d.engine_money||0) - (d.start_money||0);
     document.getElementById("hcSub").innerHTML =
@@ -1215,7 +1215,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     if (accs){
       var lv = D.live || {};
       var rows = [
-        ["데모", "모의", d.engine_money, "#fbbf24"],
+        ["모의", "가상 자금", d.engine_money, "#fbbf24"],
         ["프랍", "실계좌", (p.equity!=null?p.equity:p.engine_money), "#5b8cff"],
         ["실거래", "실제 돈", (lv.engine_money!=null?lv.engine_money:lv.equity), "#0ecb81"]
       ];
@@ -1374,7 +1374,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   function accRow(){
     var host=document.getElementById("accRow"); if(!host||!D) return;
     var out="";
-    [["demo","데모 계좌"],["prop","프랍 챌린지"],["live","실거래 계좌"]].forEach(function(p){
+    [["demo","모의 계좌"],["prop","프랍 챌린지"],["live","실거래 계좌"]].forEach(function(p){
       var a=D[p[0]]; if(!a) return;
 
       /* 실거래는 신규 진입이 멈춰 있다. 그렇다고 이 칸을 0으로 적어 두면,
@@ -1489,7 +1489,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     var rows=[];
     ((D.live&&D.live.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.live.name||"실거래"); rows.push(c); });
     ((D.prop&&D.prop.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.prop.name||"프랍"); rows.push(c); });
-    ((D.demo&&D.demo.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.demo.name||"데모"); rows.push(c); });
+    ((D.demo&&D.demo.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.demo.name||"모의"); rows.push(c); });
     if(!rows.length){
       host.innerHTML='<div class="p-none">현재 보유 중인 포지션이 없습니다. 모든 전략이 각자의 진입 조건이 성립할 때까지 대기 중입니다.</div>';
       return;
