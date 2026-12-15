@@ -66,6 +66,12 @@ main,header,footer{position:relative;z-index:1}
 .nav nav{display:flex;gap:4px;margin-left:auto;align-items:center}
 .nav nav a{padding:9px 13px;border-radius:10px;font-size:14.5px;color:var(--ink2);font-weight:600;transition:.15s}
 .nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+/* 페이지가 13,000픽셀이 넘는데 지금 어디쯤인지 알려 주는 것이 없었다. 메뉴에서 현재 칸을
+   밝히고, 머리띠 아래에 진행 막대를 둔다(12-15). */
+.nav nav a.cur{color:var(--ink);background:rgba(91,140,255,.14);box-shadow:inset 0 0 0 1px rgba(91,140,255,.28)}
+.nav .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;pointer-events:none}
+.nav .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));
+  border-radius:0 2px 2px 0;transition:width .12s linear}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap;font-family:inherit}
 .btn-p{background:linear-gradient(135deg,var(--brand),#6f6bf5);color:#fff;box-shadow:0 10px 28px rgba(91,140,255,.35)}
 .btn-p:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(91,140,255,.45)}
@@ -512,6 +518,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <a href="#faq">FAQ</a>
       <a class="btn btn-p btn-sm" href="board.html" style="margin-left:8px">현황판 열기</a>
     </nav>
+    <div class="prog"><i id="navProg"></i></div>
   </div>
 </header>
 
@@ -834,7 +841,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         </div>
       </div>
       <div class="read-note rv">
-        현재 모의 계좌 성과는 <b>기대값의 약 120%</b>입니다. 다만 쌍봉 숏 전략 하나의 기여가 커서, 이 전략을 제외하면 <b>약 81%</b>로 내려갑니다.
+        현재 모의 계좌 성과는 <b>기대값의 약 120%</b>입니다. 다만 더블탑 숏 전략 하나의 기여가 커서, 이 전략을 제외하면 <b>약 81%</b>로 내려갑니다.
         2026년 11월 24일부터 12월 13일까지 기대값이 산출된 거래가 64건뿐이라 표본이 아직 부족합니다.
       </div>
     </div>
@@ -843,6 +850,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   <section class="sec" id="honest" style="padding-top:0">
     <div class="wrap">
       <div class="honest rv">
+        <!-- 다른 섹션에는 모두 영문 라벨이 붙어 있는데 여기만 없어서, 훑어 내리는 사람에게
+             이 칸이 목차에서 빠진 것처럼 보였다(12-15). -->
+        <span class="eyebrow" style="color:var(--warn)">LIMITATIONS</span>
         <div class="hh">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
           <h2>잘 되는 이야기만 하지 않겠습니다</h2>
@@ -858,16 +868,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="sec-head rv">
         <span class="eyebrow">Join</span>
         <h2>같이 하고 싶으시다면</h2>
-        <p>지금은 우리 돈으로만 돌립니다. 남의 돈을 받아 대신 굴리지 않습니다.
-        대신 <b>세 가지 길</b>을 순서대로 열 계획이고, 어디까지 왔는지 숨기지 않고 적어 둡니다.</p>
+        <p>현재는 자기 자본만 운용합니다. 외부 자금을 수탁해 대신 운용하지 않습니다.
+        대신 <b>세 가지 경로</b>를 순서대로 열 계획이고, 각각 어디까지 진행됐는지 그대로 적어 둡니다.</p>
       </div>
 
       <div class="joins rv">
         <div class="join on">
           <div class="j-top"><span class="j-step">지금 열려 있음</span>
             <span class="j-dot ok"></span></div>
-          <h3>성적을 그대로 보기</h3>
-          <p>열린 자리, 끝난 거래 한 건 한 건, 하루하루의 손익을 현황판에 올립니다. 5분마다 새로 올라갑니다. 가입도 돈도 필요 없습니다.</p>
+          <h3>운용 성과를 그대로 열람</h3>
+          <p>보유 포지션, 청산된 거래 한 건 한 건, 일별 손익을 현황판에 올립니다. 5분마다 갱신되며, 가입도 비용도 필요 없습니다.</p>
           <a class="btn btn-p btn-sm" href="board.html" style="margin-top:14px">현황판 열기
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -1487,6 +1497,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       ["전체", TEAMS.length],
       ["롱", TEAMS.filter(function(t){return t.side==="롱";}).length],
       ["숏", TEAMS.filter(function(t){return t.side==="숏";}).length],
+      /* 롱·숏만 세면 11 + 18 = 29가 되어 바로 옆의 '전체 31'과 어긋나 보인다.
+         방향을 가리지 않는 전략 2개가 어디에도 안 세어졌기 때문이다(12-15). */
+      ["양방향", TEAMS.filter(function(t){return t.side!=="롱" && t.side!=="숏";}).length],
       ["시험 중", TEAMS.filter(function(t){return t.status!=="실거래 통과";}).length]
     ];
     tabs.innerHTML = defs.map(function(d){
@@ -1498,6 +1511,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     var rows = TEAMS.filter(function(t){
       if(FILTER==="전체") return true;
       if(FILTER==="시험 중") return t.status!=="실거래 통과";
+      if(FILTER==="양방향") return t.side!=="롱" && t.side!=="숏";
       return t.side===FILTER;
     });
     list.innerHTML = rows.map(function(t){
@@ -1520,12 +1534,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
 
   function honest(){
     var host=document.getElementById("honestList");
+    /* 이 다섯 줄은 사이트에서 가장 불리한 숫자를 적는 자리다. 그런데 여기만 사내에서
+       쓰던 말("27팀", "과거 셈", "돈 규칙", "손실 막이", "일곱 관문")로 적혀 있어,
+       바로 위 단락들과 같은 것을 가리키면서 다른 이름으로 불렀다. 읽는 사람이 다른
+       이야기로 받아들이면 가장 중요한 경고가 흐려지므로, 다른 섹션과 같은 용어로 맞췄다(12-15). */
     var arr=[
-      "과거 셈과 실제는 다릅니다. 27팀의 건당 이익은 고를 때 본 기간(2024년 1월 ~ 2026년 9월)에 +0.31R이었지만, 일부러 안 본 기간(2023년, 2026년 10월 ~ 12월 7일)에는 +0.156R로 약 49%까지 내려갔습니다. 2020년 ~ 2023년 네 해를 합치면 +0.09R, 약 29%입니다.",
-      "지금 돈 규칙 그대로 2020년 같은 해에 돌려 보면 한 해 −36%, 가장 깊을 때 62%까지 깎이고 손실 막이가 엔진을 멈추는 셈이 나옵니다. 2022년과 2023년 낙폭도 50% 언저리입니다.",
-      "약한 구간은 또렷합니다. 급락한 뒤 곧바로 세게 되오르는 장에서 가장 많이 깨집니다. 숏 팀이 많은 구성이라 그렇습니다.",
-      "일곱 관문을 지금 27팀에 다시 대 보면, 고를 때 본 기간에서도 다 넘는 팀은 8팀뿐이고 안 본 기간에서는 0팀입니다. 관문을 넘었다고 앞날 성적이 더 좋았던 것도 아닙니다.",
-      "데모 성적이 기대의 120%라고 해서 앞으로도 그럴 거라는 뜻은 아닙니다. 64건은 운으로도 충분히 나올 수 있는 건수입니다. 이 숫자는 건수가 쌓이면 바뀝니다."
+      "백테스트와 실제 운용은 다릅니다. 전략 27개의 건당 기대값은 검증 구간(2024년 1월 ~ 2026년 9월)에 +0.31R이었지만, 검증 제외 구간(2023년, 2026년 10월 ~ 12월 7일)에서는 +0.156R로 약 49%까지 내려갔습니다. 2020년 ~ 2023년 네 해를 합치면 +0.09R, 약 29%입니다.",
+      "현재 리스크 규칙을 그대로 적용해 2020년 같은 해를 재현하면 연간 −36%, 최대 낙폭 62%에 일일 손실 한도가 엔진을 정지시키는 결과가 나옵니다. 2022년과 2023년 낙폭도 50% 안팎입니다.",
+      "취약 국면은 분명합니다. 급락 직후 강하게 되돌리는 장에서 가장 크게 손실이 납니다. 숏 전략의 비중이 높은 구성이기 때문입니다.",
+      "7단계 검증을 현재 27개 전략에 다시 적용하면, 검증 구간에서도 전부 통과하는 전략은 8개뿐이고 검증 제외 구간에서는 0개입니다. 검증 통과가 향후 성과를 보장하지도 않았습니다.",
+      "모의 계좌 성과가 기대값의 120%라고 해서 앞으로도 그렇다는 뜻은 아닙니다. 64건은 우연으로도 충분히 나올 수 있는 표본입니다. 거래가 쌓이면 이 숫자는 달라집니다."
     ];
     host.innerHTML = arr.map(function(t,i){
       return '<div class="hitem"><i>'+(i+1)+'</i><span>'+esc(t)+'</span></div>';
@@ -1604,7 +1622,20 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
 
   function navUi(){
     var nav=document.getElementById("nav");
-    window.addEventListener("scroll",function(){ nav.classList.toggle("on", window.scrollY>12); },{passive:true});
+    var prog = document.getElementById("navProg");
+    var links2 = [].slice.call(document.querySelectorAll('#navLinks a[href^="#"]'));
+    var secs = links2.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+    function onScroll(){
+      nav.classList.toggle("on", window.scrollY>12);
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (prog) prog.style.width = (h>0 ? Math.min(100, window.scrollY/h*100) : 0) + "%";
+      /* 머리띠 높이(68)보다 조금 아래를 기준점으로 삼아, 화면 맨 위에 걸친 칸을 현재 칸으로 본다. */
+      var y = window.scrollY + 90, cur = -1;
+      secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+      links2.forEach(function(a,i){ a.classList.toggle("cur", i===cur); });
+    }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
     var btn=document.getElementById("menuBtn"), links=document.getElementById("navLinks");
     btn.addEventListener("click",function(){ links.classList.toggle("open"); });
     links.addEventListener("click",function(e){ if(e.target.tagName==="A") links.classList.remove("open"); });
