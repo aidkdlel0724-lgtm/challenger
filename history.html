@@ -916,12 +916,15 @@ fetch("corrections.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.
   if (FIXES && D && D[acc]) renderAll();
 }).catch(function(){ /* 파일이 아직 없음 — 그냥 둔다 */ });
 
-/* 자료가 새로 뽑히면 5분마다 받아 다시 그린다 */
-setInterval(function(){
-  fetch("data.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+/* 자료가 새로 뽑히면 5분마다 받아 다시 그린다. 첫 화면을 그리는 data.js는
+   GitHub가 최대 10분 캐시하므로, 들어오자마자 한 번 더 받아 와서 맞춘다. */
+function pull(){
+  fetch("data.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (j && j.updated_ms && (!D || j.updated_ms > D.updated_ms)){ D = j; renderAll(); }
   }).catch(function(){});
-}, 300000);
+}
+pull();
+setInterval(pull, 300000);
 })();
 </script>
 </body>
