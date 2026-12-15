@@ -1456,7 +1456,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         if(Math.abs(gap) > 0.5)
           foot += " 시작 자금 "+n(a.start_money,0)+"에 끝난 거래 손익 "+sgn(net,2)+
             "를 더하면 "+n((a.start_money||0)+(net||0),2)+"이지만 잔고는 "+n(money,2)+"입니다. "+
-            "차이 "+n(gap,2)+"는 이익 가운데 따로 떼어 둔 몫(현물 적립분과 출금 가능액)이 "+
+            "차이 "+n(gap,2)+" USDT는 이익 가운데 따로 떼어 둔 몫(현물 적립분과 출금 가능액)이 "+
             "운용 잔고 밖에 있기 때문이며, 손실이 아닙니다.";
       }
       /* 언제부터 돌고 있나 */
