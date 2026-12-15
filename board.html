@@ -518,10 +518,14 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-        <div><h2>최근 체결</h2><p class="sub">두 계좌의 신규 진입과 청산을 최신순으로 표시합니다.</p></div>
+        <div><h2>최근 체결</h2><p class="sub">각 계좌의 신규 진입과 청산을 최신순으로 표시합니다.</p></div>
       </div>
     </div>
-    <div class="card"><div class="feed" id="feed"></div></div>
+    <!-- 엔진이 멈춰 있던 동안의 체결은 다시 켜진 시각으로 한꺼번에 찍힌다.
+         그 사실을 적지 않으면 '같은 분에 다섯 건이 동시에 청산됐다'로 읽힌다. -->
+    <div class="card"><div class="feed" id="feed"></div>
+      <p class="note-s">여기의 시각은 엔진이 체결을 기록한 때입니다. PC가 꺼져 있거나 엔진이 멈춰 있던 동안 거래소에서 체결된 건은, 엔진이 다시 기록을 읽은 시각으로 찍힙니다. 여러 건이 같은 분에 몰려 있다면 그런 경우이며, 실제 체결은 그보다 앞서 일어났습니다.</p>
+    </div>
   </section>
 
   <section class="sec" id="sec-method">
@@ -729,7 +733,11 @@ var dtf = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Seoul", month:"2-digi
 function parts(t){ var o = {}; dtf.formatToParts(new Date(t)).forEach(function(p){ o[p.type] = p.value; }); return o; }
 function tFull(t){ if (!t) return "–"; var p = parts(t); return p.month + "-" + p.day + " " + p.hour + ":" + p.minute; }
 function tDay(t){ if (!t) return "–"; var p = parts(t); return p.month + "-" + p.day; }
-function days(t){ return t ? Math.max(1, Math.round((Date.now() - t) / 86400000)) : "–"; }
+/* '며칠째'는 흘러간 시간이 아니라 달력 날짜로 센다. 흘러간 시간을 반올림하면
+   첫날이 0일째가 되고, 메인 화면은 첫날을 1일째로 세어 같은 계좌를 한 사이트가
+   '5일째'와 '6일째'로 동시에 말하게 된다(12-15에 실제로 그랬다). */
+function kstDay(t){ return Math.floor((t + 324e5) / 864e5); }
+function days(t){ return t ? (kstDay(Date.now()) - kstDay(t) + 1) : "–"; }
 function ago(t){ var k = Math.round((Date.now() - t) / 60000); if (k < 1) return "방금"; if (k < 60) return k + "분 전"; var h = Math.round(k / 60); if (h < 48) return h + "시간 전"; return Math.round(h / 24) + "일 전"; }
 function won(u){ return masked ? "•••" : "약 " + fmt(u * (D.krw_per_usdt || 1350) / 10000, 0) + "만 원"; }
 function sidePill(s){ var k = s === "숏" ? "s" : s === "롱" ? "l" : "b"; return '<span class="side-pill ' + k + '">' + esc(s) + (k === "s" ? " ↓" : k === "l" ? " ↑" : "") + "</span>"; }
@@ -810,7 +818,10 @@ function drawLine(host, pts, opt){
   }
   if (widestI){
     var a2 = segs[widestI - 1][segs[widestI - 1].length - 1], b3 = segs[widestI][0];
-    s += '<text x="' + ((X(a2[0]) + X(b3[0])) / 2) + '" y="' + ((Y(a2[1]) + Y(b3[1])) / 2 - 8) + '" text-anchor="middle">데이터 공백 ' + Math.round(widest / 36e5) + "시간</text>";
+    /* 가장 넓은 공백만 적으면 '끊긴 건 그 한 번'으로 읽힌다 — 공백이 여럿이면 개수도 같이 적는다 */
+    var gapN = segs.length - 1;
+    s += '<text x="' + ((X(a2[0]) + X(b3[0])) / 2) + '" y="' + ((Y(a2[1]) + Y(b3[1])) / 2 - 8) + '" text-anchor="middle">데이터 공백 ' +
+      Math.round(widest / 36e5) + "시간" + (gapN > 1 ? " · 외 " + (gapN - 1) + "곳" : "") + "</text>";
   }
   s += '<path d="' + dAll + '" fill="none" stroke="#5b8cff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
   var last = pts[pts.length - 1], lx = X(last[0]), ly = Y(last[1]);
@@ -959,7 +970,13 @@ function posCard(o){
 function livePanel(rows, acc){
   /* 자료를 못 읽은 것과 정말 포지션이 없는 것은 다른 말이다 */
   if (!Array.isArray(rows)) return '<div class="card"><div class="empty warn">' + ico(I.warn) + "보유 포지션 데이터를 불러오지 못했습니다. 포지션이 없다는 의미가 아닙니다.</div></div>";
-  if (!rows.length) return '<div class="card"><div class="empty">' + ico(I.empty) + "보유 중인 포지션이 없습니다. 진입 조건이 충족되면 엔진이 자동으로 진입합니다.</div></div>";
+  /* 거래소에 닿지 못하는 동안에는 조건이 맞아도 주문이 나가지 않는다.
+     그런데도 '조건이 충족되면 자동으로 진입합니다'라고 적으면, 바로 위 경고와
+     같은 화면에서 서로 반대되는 말을 하게 된다. */
+  if (!rows.length) return '<div class="card"><div class="empty">' + ico(I.empty) +
+    (acc && acc.health && acc.health.ok === false
+      ? "보유 중인 포지션이 없습니다. 엔진이 거래소에 닿지 못하는 동안에는 진입 조건이 충족되어도 주문이 나가지 않습니다."
+      : "보유 중인 포지션이 없습니다. 진입 조건이 충족되면 엔진이 자동으로 진입합니다.") + "</div></div>";
 
   var n = rows.length, sh = 0, fromNow = 0, loss = 0, win = 0, up = 0, noStop = 0, notl = 0, nots = 0;
   rows.forEach(function(o){
@@ -1145,7 +1162,12 @@ function renderProp(){
         (p.equity != null && Math.abs(p.day_low[1] - p.equity) < 0.01
           ? " — <b>지금이 오늘 가장 낮은 값</b>입니다." : "") + "</p>"
       : "") +
-    "<p class='note-s'>게이지는 각 항목의 진행·소진율입니다. 한도 게이지가 가득 차면 해당 한도를 모두 사용한 것입니다. 한도는 챌린지 규칙보다 보수적으로 엔진이 설정한 내부 기준이며, 위 그래프의 같은 색 점선과 대응합니다. 일일 한도는 매일 한국 시각 <b>09:00</b>에 초기화됩니다.</p></div>";
+    /* 위 게이지의 270·450은 우리가 스스로 조인 값이지 프랍사 규칙이 아니다.
+       공식 숫자를 같이 적지 않으면, 보는 사람은 270에 닿는 순간 챌린지가 끝나는 줄 안다. */
+    "<p class='note-s'>게이지는 각 항목의 진행·소진율입니다. 한도 게이지가 가득 차면 해당 한도를 모두 사용한 것입니다. " +
+    "프랍사의 공식 한도는 <b>일일 손실 3%</b>(초기 자본 " + m(p.initial, 0) + " 기준 " + m(p.initial * 0.03, 0) + " USDT) · <b>총 손실 5%</b>(" + m(p.initial * 0.05, 0) +
+    " USDT)이고, 위 게이지의 한도는 그에 닿기 전에 엔진이 먼저 멈추도록 잡은 자체 기준입니다. 위 그래프의 같은 색 점선과 대응합니다. " +
+    "일일 한도는 매일 한국 시각 <b>09:00</b>에 초기화됩니다.</p></div>";
 
   $("#closedBody").innerHTML = closedTable(p.closed);
 
@@ -1180,7 +1202,12 @@ function why2(a){
   if (!openN)
     s += "<p class='note-s'>현재 보유 포지션이 없습니다. " +
       (a.last_closed_ms ? "마지막 청산은 " + ago(a.last_closed_ms) + "이며, " : "") +
-      "그 뒤 새 진입이 들어가지 않고 있습니다.</p>";
+      "그 뒤 새 진입이 들어가지 않고 있습니다." +
+      /* 자금이 작아서만이 아니라 아예 거래소에 못 닿고 있을 때가 있다.
+         그때 '자금이 작아서'라고만 적으면 까닭을 틀리게 말하는 것이 된다. */
+      (a.health && a.health.ok === false
+        ? " 다만 지금은 그에 앞서 <b>엔진이 거래소에 닿지 못하는 상태(" + esc(a.health.kind) + ")</b>라, 조건이 맞아도 주문 자체가 나가지 않습니다."
+        : "") + "</p>";
   if ((a.closed_n || 0) < 30)
     s += "<p class='note-s'>청산 " + (a.closed_n || 0) + "건은 성과를 판단하기에 적은 표본입니다. " +
       "이 계좌의 숫자만으로 전략의 실력을 가늠하기는 어렵습니다.</p>";
@@ -1233,7 +1260,16 @@ function renderDemo(){
         (Math.round(1 / d.closed_n * 1000) / 10) + "%p 움직입니다. 아직 실력의 근거가 되기에는 표본이 적습니다.</div></div>"
       : "");
 
-  $("#liveBody").innerHTML = livePanel(d.open, d);
+  /* 거래소에 닿지 못하는 동안에도 장부는 그대로다. 그 사실을 적지 않으면
+     '거래가 없어 조용한 날'과 '엔진이 막혀 아무것도 못 하는 날'이 똑같이 보인다. */
+  var hz = (isLive && d.health && d.health.ok === false) ? d.health : null;
+  $("#liveBody").innerHTML =
+    (hz ? '<div class="warnline" style="margin:0 0 13px">' + ico(I.warn) +
+      "<div>엔진이 지금 거래소에 닿지 못하고 있습니다 — <b>" + esc(hz.kind) + "</b>. " +
+      (hz.since_ms ? "<b>" + tFull(hz.since_ms) + "</b>부터 이어지고 있으며, " : "") +
+      "그동안 조회도 신규 진입도 나가지 않습니다. 거래소에 걸어 둔 손절·익절 주문은 그대로 살아 있고, " +
+      "아래 숫자는 막히기 직전의 장부 값입니다.</div></div>" : "") +
+    livePanel(d.open, d);
 
   $("#curveBody").innerHTML =
     '<div class="grid2"><div class="card"><div class="h-row"><h3>누적 성과 (R)</h3><div class="tools">' + viewSeg("누적 R", "낙폭") + rangeSeg() + "</div></div>" +
