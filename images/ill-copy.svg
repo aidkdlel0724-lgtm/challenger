@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="c-l" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="104" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="c-r" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="376" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="c-gear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#5b8cff"/>
+    </linearGradient>
+    <linearGradient id="c-cardfill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18234a"/>
+      <stop offset="1" stop-color="#0f1730"/>
+    </linearGradient>
+    <radialGradient id="c-halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".32"/>
+      <stop offset=".6" stop-color="#5b8cff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#5b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="c-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="300">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="c-card">
+      <rect width="84" height="52" rx="12" fill="url(#c-cardfill)" stroke="#5b8cff" stroke-opacity=".45" stroke-width="1.5"/>
+      <circle cx="16" cy="17" r="7" fill="currentColor"/>
+      <rect x="28" y="13" width="40" height="5" rx="2.5" fill="#e6ecff" fill-opacity=".7"/>
+      <rect x="28" y="21" width="24" height="3" rx="1.5" fill="#9fb4ff" fill-opacity=".45"/>
+      <rect x="12" y="33" width="38" height="3.5" rx="1.75" fill="#5b8cff"/>
+      <rect x="12" y="39" width="22" height="3.5" rx="1.75" fill="#f6465d"/>
+      <rect x="12" y="45" width="52" height="3.5" rx="1.75" fill="#0ecb81"/>
+      <circle cx="72" cy="12" r="2.5" fill="#0ecb81"/>
+    </g>
+  </defs>
+
+  <circle cx="240" cy="150" r="130" fill="url(#c-halo)"/>
+
+  <!-- 주문이 퍼지는 선 -->
+  <g filter="url(#c-glow)" stroke-width="2.5" stroke-opacity=".85">
+    <path d="M240 150C190 130 150 58 104 58" stroke="url(#c-l)"/>
+    <path d="M240 150H104" stroke="url(#c-l)"/>
+    <path d="M240 150C190 170 150 242 104 242" stroke="url(#c-l)"/>
+    <path d="M240 150C290 130 330 58 376 58" stroke="url(#c-r)"/>
+    <path d="M240 150H376" stroke="url(#c-r)"/>
+    <path d="M240 150C290 170 330 242 376 242" stroke="url(#c-r)"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="104" cy="58" r="3.5"/><circle cx="104" cy="150" r="3.5"/><circle cx="104" cy="242" r="3.5"/>
+    <circle cx="376" cy="58" r="3.5"/><circle cx="376" cy="150" r="3.5"/><circle cx="376" cy="242" r="3.5"/>
+  </g>
+
+  <!-- 움직이는 주문 점 -->
+  <g fill="#fff" filter="url(#c-glow)">
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M240 150C190 130 150 58 104 58"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M240 150H104"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M240 150C190 170 150 242 104 242"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M240 150C290 130 330 58 376 58"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M240 150H376"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M240 150C290 170 330 242 376 242"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- 엔진(톱니 + 칩) -->
+  <circle cx="240" cy="150" r="34" stroke="url(#c-gear)" stroke-width="10" stroke-dasharray="8.9 8.9" stroke-linecap="butt" filter="url(#c-glow)"/>
+  <circle cx="240" cy="150" r="30" fill="#0a1124" stroke="url(#c-gear)" stroke-width="3"/>
+  <circle cx="240" cy="150" r="20" fill="#5b8cff" fill-opacity=".14" stroke="#22d3ee" stroke-opacity=".4"/>
+  <rect x="228" y="138" width="24" height="24" rx="5" fill="#070b16" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+  <rect x="235" y="145" width="10" height="10" rx="2" fill="#22d3ee" filter="url(#c-glow)"/>
+  <path d="M234 134V138M240 134V138M246 134V138M234 162V166M240 162V166M246 162V166M224 144H228M224 150H228M224 156H228M252 144H256M252 150H256M252 156H256" stroke="#22d3ee" stroke-opacity=".75" stroke-width="1.5"/>
+
+  <!-- 계좌 카드 -->
+  <use href="#c-card" x="20" y="32" color="#5b8cff"/>
+  <use href="#c-card" x="20" y="124" color="#22d3ee"/>
+  <use href="#c-card" x="20" y="216" color="#a78bfa"/>
+  <use href="#c-card" x="376" y="32" color="#a78bfa"/>
+  <use href="#c-card" x="376" y="124" color="#5b8cff"/>
+  <use href="#c-card" x="376" y="216" color="#22d3ee"/>
+</svg>
