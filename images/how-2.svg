@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 백테스트: 검증 구간(가운데)과 검증 제외 구간(양 끝 · 빗금) + 7단계 검증 -->
+  <defs>
+    <linearGradient id="h2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12203c"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <pattern id="h2-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#1a2740"/>
+      <path d="M0 0V10" stroke="#6c7fa3" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="300" fill="url(#h2-bg)"/>
+  <!-- 기간 띠 -->
+  <rect x="60" y="40" width="150" height="18" rx="5" fill="url(#h2-hatch)"/>
+  <rect x="214" y="40" width="400" height="18" rx="5" fill="#5b8cff"/>
+  <rect x="618" y="40" width="82" height="18" rx="5" fill="url(#h2-hatch)"/>
+  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700">
+    <text x="135" y="30" text-anchor="middle" fill="#a3b4d4">검증 제외</text>
+    <text x="414" y="30" text-anchor="middle" fill="#eaf0ff">검증 구간</text>
+    <text x="659" y="30" text-anchor="middle" fill="#a3b4d4">검증 제외</text>
+  </g>
+  <!-- 구간 경계 -->
+  <path d="M212 66V150M616 66V150" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <!-- 성과 선: 검증 구간은 실선, 제외 구간은 점선 -->
+  <path d="M60 132 L100 126 L140 134 L180 124 L212 128" stroke="#a3b4d4" stroke-width="3" stroke-dasharray="6 7"/>
+  <path d="M212 128 L260 116 L300 122 L350 100 L400 106 L450 88 L500 94 L560 78 L616 82" stroke="#22d3ee" stroke-width="3.5"/>
+  <path d="M616 82 L645 90 L672 84 L700 92" stroke="#a3b4d4" stroke-width="3" stroke-dasharray="6 7"/>
+  <!-- 7단계 -->
+  <path d="M176 186H584" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+  <g fill="#0b1324" stroke="#0ecb81" stroke-width="2.5">
+    <circle cx="176" cy="186" r="13"/><circle cx="244" cy="186" r="13"/><circle cx="312" cy="186" r="13"/>
+    <circle cx="380" cy="186" r="13"/><circle cx="448" cy="186" r="13"/><circle cx="516" cy="186" r="13"/>
+    <circle cx="584" cy="186" r="13"/>
+  </g>
+  <g stroke="#0ecb81" stroke-width="2.8">
+    <path d="M170 186l4.5 4.5 8-9"/><path d="M238 186l4.5 4.5 8-9"/><path d="M306 186l4.5 4.5 8-9"/>
+    <path d="M374 186l4.5 4.5 8-9"/><path d="M442 186l4.5 4.5 8-9"/><path d="M510 186l4.5 4.5 8-9"/>
+    <path d="M578 186l4.5 4.5 8-9"/>
+  </g>
+</svg>
