@@ -1,0 +1,10 @@
+'이런 분께 맞습니다' 칸 사진 넷 — Unsplash 무료 사진(Unsplash License · 상업 이용 가능 · 출처 표기 의무 없음). 12-18 받음.
+얼굴이 드러나지 않는 장면만 골랐고, 사이트에는 '예시이며 실제 이용자가 아닙니다'라고 적어 둠.
+Unsplash+ (유료) 사진은 쓰지 않음 — 주소가 images.unsplash.com/photo-… 인 것만.
+
+fit-1.jpg  https://images.unsplash.com/photo-1494322296366-b46227baa318   밤 · 노트북 앞에서 휴대폰 보는 사람
+fit-2.jpg  https://images.unsplash.com/photo-1559526324-593bc073d938      차트 띄운 휴대폰과 노트북
+fit-3.jpg  https://images.unsplash.com/photo-1713461983836-de0a45009424   모니터 앞 자료와 계산기
+fit-4.jpg  https://images.unsplash.com/photo-1606836591695-4d58a73eba1e   유리 회의실
+
+받은 꼴: ?w=1400&q=72&fm=jpg&fit=crop
