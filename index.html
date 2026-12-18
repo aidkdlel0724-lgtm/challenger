@@ -740,6 +740,17 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   .sig-demo{grid-template-columns:1fr;padding:14px}
   .acc-chips .cs{white-space:normal}
 }
+/* 12-18: 기록으로 본 위험 네 칸 */
+.dd{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.dd-h{grid-column:1/-1}
+.dd-h h3{font-size:20px;margin:0 0 4px}
+.dd-h p{font-size:14px;color:var(--ink3);margin:0;line-height:1.6}
+.dd-b{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 17px;min-width:0}
+.dd-b em{font-style:normal;display:block;font-size:12.5px;font-weight:700;color:var(--ink3)}
+.dd-b b{display:block;font-size:24px;font-weight:800;margin-top:5px;color:var(--ink);letter-spacing:-.02em}
+.dd-b b.down{color:var(--down)}
+.dd-b small{display:block;font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5}
+@media (max-width:860px){ .dd{grid-template-columns:repeat(2,1fr)} .dd-b b{font-size:20px} }
 /* 12-18: 휴대폰에서 긴 설명 접기 */
 .fold-w{min-width:0;flex:1}
 .fold-b{display:none}
@@ -1007,6 +1018,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
 
       <!-- 12-18 최근 7일. 날짜별 기록(history.html)이 이 사이트에서 가장 '기록'다운 화면인데 첫 화면에서
            한 줄 링크로만 걸려 있었다(GPT: "Log를 가장 잘 보여 주는 기능 · 브랜드 핵심으로"). 자료의 by_day로 그린다. -->
+      <!-- 12-18 기록으로 본 위험. Gemini: "과거 가상 재현 낙폭(62%)뿐 아니라 지금 굴리는 계좌의 실제 최대 낙폭과
+           부진 기간을 적어야 한다". 모의 계좌의 끝난 거래를 시간순으로 더해 그 자리에서 계산한다. -->
+      <div class="dd rv" id="ddStats"></div>
+
       <div class="rd rv">
         <div class="rd-top">
           <div><h3>최근 7일, 날짜별로</h3><p>모의 계좌 · 그날 끝난 거래의 손익입니다. 잃은 날도 그대로 적습니다.</p></div>
@@ -2003,6 +2018,32 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     }).join("");
   }
 
+  /* 기록으로 본 위험 — 끝난 거래를 시간순으로 더해 가며 고점 대비 가장 크게 내려간 폭을 잰다.
+     평가 손익(아직 안 끝난 거래)은 넣지 않는다. 굳은 글자로 적지 않고 자료에서 매번 계산한다. */
+  function ddStats(){
+    var host = document.getElementById("ddStats"), a = D && D.demo;
+    if (!host || !a || !a.closed || !a.closed.length) return;
+    var c = a.closed.slice().sort(function(x, y){ return (x.closed_ms||0) - (y.closed_ms||0); });
+    var cum = 0, peak = 0, mdd = 0, cumR = 0, peakR = 0, mddR = 0, st = 0, mst = 0;
+    c.forEach(function(t){
+      cum += (t.pnl || 0); cumR += (t.pnl_R || 0);
+      if (cum > peak) peak = cum; if (peak - cum > mdd) mdd = peak - cum;
+      if (cumR > peakR) peakR = cumR; if (peakR - cumR > mddR) mddR = peakR - cumR;
+      if ((t.pnl || 0) < 0){ st++; if (st > mst) mst = st; } else st = 0;
+    });
+    var worst = null;
+    (a.by_day || []).forEach(function(d){ if ((d.closed_n || 0) > 0 && (worst === null || (d.net || 0) < worst.net)) worst = d; });
+    var start = a.start_money || 10000, now = peak - cum, nowR = peakR - cumR;
+    function box(k, v, s, bad){ return '<div class="dd-b"><em>' + k + '</em><b class="mono' + (bad ? ' down' : '') + '">' + v + '</b><small>' + s + '</small></div>'; }
+    var wd = worst ? String(worst.day).split("-") : null;
+    host.innerHTML =
+      '<div class="dd-h"><h3>기록으로 본 위험</h3><p>모의 계좌 · 끝난 거래 ' + c.length + '건을 시간순으로 더해 잰 값입니다. 가상 재현이 아니라 실제로 굴린 기록입니다.</p></div>' +
+      box("고점 대비 최대 낙폭", mdd > 0 ? "−" + n(mdd, 2) : "0", "USDT · 시작 자금의 " + n(mdd / start * 100, 1) + "% · R로는 −" + n(mddR, 2), mdd > 0) +
+      box("지금 고점 대비", now > 0.005 ? "−" + n(now, 2) : "고점", now > 0.005 ? "USDT · R로는 −" + n(nowR, 2) : "지금이 누적 최고점입니다", now > 0.005) +
+      box("가장 길게 연달아 진 횟수", mst + "건", "손절이 이어진 가장 긴 구간", false) +
+      box("가장 크게 잃은 날", worst && worst.net < 0 ? n(worst.net, 2) : "—", worst && worst.net < 0 ? "USDT · " + (+wd[1]) + "월 " + (+wd[2]) + "일 · " + worst.closed_n + "건" : "잃은 날이 아직 없습니다", !!(worst && worst.net < 0));
+  }
+
   function honest(){
     var host=document.getElementById("honestList");
     /* 이 줄들은 사이트에서 가장 불리한 숫자를 적는 자리다. 그런데 여기만 사내에서
@@ -2144,7 +2185,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       .then(function(r){ return r.ok ? r.json() : null; })
       /* 전략 카드에도 모의 계좌 집계가 들어가므로 같이 다시 그린다. 필터와 펼침 상태는
          teams() 바깥 변수에 있어 그대로 유지된다(12-15). */
-      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); teams(); honest(); fold(); } })
+      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); ddStats(); teams(); honest(); fold(); } })
       .catch(function(){});
   }
 
@@ -2281,7 +2322,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         rows.forEach(function(r){ io.observe(r); });
       })();
     })();
-    hero(); accRow(); trades(); curve(); recent(); teams(); honest(); fold(); reveal();
+    hero(); accRow(); trades(); curve(); recent(); ddStats(); teams(); honest(); fold(); reveal();
     /* 첫 화면은 data.js로 그린다. 그 파일은 GitHub가 최대 10분 캐시하므로
        들어온 사람이 처음 보는 숫자가 10분 전 값일 수 있다. 바로 한 번 더
        받아 와서 고친다(data.json은 캐시하지 않는다). */
