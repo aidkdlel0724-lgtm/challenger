@@ -61,6 +61,9 @@ a{color:inherit;text-decoration:none}
 .num,.mono{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 /* 돈·비율·R·건수는 전부 자릿수를 맞춘다(DESIGN.md) */
 body{font-variant-numeric:tabular-nums}
+/* 12-18: 한글은 낱말 중간에서 줄이 바뀌지 않게 한다('신호'가 '신 / 호'로 갈리던 것). */
+body{word-break:keep-all;overflow-wrap:break-word}
+
 .up{color:var(--good)} .down{color:var(--bad)} .muted{color:var(--ink-3)}
 .unit{font-size:.48em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -322,7 +325,7 @@ td.r,th.r{text-align:right}
 
 /* ── 팀 막대 ────────────────────────────────────────────── */
 .teambars{display:flex;flex-direction:column;gap:7px;margin-top:14px}
-.tb{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:13px}
+.tb{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr) minmax(92px,max-content);gap:12px;align-items:center;font-size:13px}
 .tb .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb .lane{position:relative;height:14px}
 .tb .lane::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2)}
@@ -708,7 +711,7 @@ var HOW = {
   "새 거래법은 과거 자료로 먼저 잽니다. 건수, 건당 이익, 우연이 아닌지, 큰 거래 몇 건을 빼도 이익인지, 앞뒤 절반 모두 이익인지, 기존 팀과 겹치지 않는지, 사건 날 수까지 일곱 잣대를 넘어야 후보가 됩니다. 12-12부터는 고를 때 안 본 기간에서 한 번 더 확인합니다.":
     "신규 전략은 백테스트를 먼저 거칩니다. 표본 수, 건당 기대 수익, 통계적 유의성, 상위 거래 몇 건 제외 후의 수익성, 전·후반 구간별 수익성, 기존 전략과의 중복 여부, 이벤트 발생 일수까지 7단계 검증을 모두 넘어야 후보가 됩니다. 12-12부터는 검증 제외 구간(아웃오브샘플)에서 한 번 더 검증합니다.",
   "켜는 차례는 데모(가짜 돈, 실거래와 같은 설정), 실거래, 프랍 계좌입니다. 실거래를 켜는 일은 운영자가 직접 합니다.":
-    "적용 순서는 모의 계좌(실거래와 동일 설정), 실거래, 프랍 계좌입니다. 실거래 적용은 운영자가 직접 수행합니다.",
+    "적용 순서는 모의 계좌(실거래와 동일한 규칙), 실거래, 프랍 계좌입니다. 실거래 적용은 운영자가 직접 수행합니다.",
   "한 건에 거는 위험은 통장의 정해진 비율로 고정합니다. 들어갈 때 손절과 익절을 거래소에 같이 걸어 두어, 프로그램이 멈춰도 손절은 거래소가 지킵니다.":
     "건당 리스크는 운용 자금의 정해진 비율로 고정합니다. 진입과 동시에 손절·익절 주문을 거래소에 등록하므로, 프로그램이 중단되어도 손절은 거래소에서 집행됩니다.",
   "하루 손실 막이, 지갑 경고, 기록 끊김 알림 같은 안전 장치를 두고, 성적은 과거 셈 기대의 몇 %인지와 늘 같이 봅니다.":
@@ -1120,7 +1123,7 @@ function renderProp(){
      수수료·펀딩비만큼 둘이 어긋나므로 그 사실을 먼저 적는다. '수수료를 반영한 값'이라고만
      적어 두면, 건별로 더해 본 사람에게는 우리가 숫자를 틀린 것으로 읽힌다. */
   $("#closedSub").textContent = "청산 완료된 거래입니다. 건별 순손익은 엔진 장부 기준이며, " +
-    "거래소 수수료와 펀딩비는 계좌 단위로 반영되므로 건별 합은 아래 실현 손익과 조금 다릅니다.";
+    "거래소 수수료와 펀딩비는 계좌 단위로 반영되므로 건별 합은 아래 실현 손익과 조금 다릅니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '평가금</div><div class="v num">' + m(p.equity) + '<span class="unit">USDT</span></div><div class="s">' + won(p.equity) + "</div></div>" +
@@ -1255,11 +1258,11 @@ function renderDemo(){
     return '<div class="tb"><div class="nm" title="' + esc(nm(b.team)) + '">' + esc(nm(b.team)) + '</div><div class="lane"><span class="' + (b.net_R >= 0 ? "p" : "n") + '" style="width:' + w + '%"></span></div>' +
       '<div class="val"><span class="' + cls(b.net_R) + '">' + sgn(b.net_R) + "R</span><small>" + b.n + "건" +
       /* 동시 진입을 묶은 신호 횟수. 건수만 적으면 독립된 사례가 그만큼 있는 것처럼 읽힌다(12-16). */
-      ((b.events && b.events < b.n) ? " · 신호 " + b.events + "회" : "") + "</small></div></div>";
+      ((b.events && b.events < b.n) ? ' · <span style="white-space:nowrap">신호 ' + b.events + "회</span>" : "") + "</small></div></div>";
   }).join("");
   var pts = cut(d.r_curve), vsp = st.demo_record && st.demo_record.vs_expected_pct;
 
-  $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:13px">' + esc(d.sub) + "</span>";
+  $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:13px">' + esc(String(d.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가짜 돈 · 실거래와 같은 엔진과 규칙")) + "</span>";
   $("#heroSub").textContent = isLive
     ? "실제 자금으로 운용하는 계좌입니다. 표의 각 행이 보유 포지션 1건이며, 거래소 포지션 창과 같은 구성입니다."
     : "실거래와 동일한 코드·설정으로 거래소 모의 계좌에서 운용합니다. 표의 각 행이 보유 포지션 1건이며, 거래소 포지션 창과 같은 구성입니다.";
@@ -1277,8 +1280,8 @@ function renderDemo(){
      단정해 두었으나 그것을 뒷받침할 칸이 장부에 없다(12-14 확인). 확인되지 않은 것을
      확인된 것처럼 적지 않는다. */
   $("#closedSub").textContent = isLive
-    ? "청산 완료된 거래입니다. 건별 순손익은 엔진 장부 기준이며, 거래소 수수료와 펀딩비는 계좌 단위로 반영됩니다."
-    : "청산 완료된 거래입니다. 모의 계좌의 순손익은 엔진이 체결가 기준으로 산출한 값이며, 실거래에서는 거래소 수수료와 펀딩비만큼 이보다 작아집니다.";
+    ? "청산 완료된 거래입니다. 건별 순손익은 엔진 장부 기준이며, 거래소 수수료와 펀딩비는 계좌 단위로 반영됩니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다."
+    : "청산 완료된 거래입니다. 모의 계좌의 순손익은 엔진이 체결가 기준으로 산출한 값이며, 실거래에서는 거래소 수수료와 펀딩비만큼 이보다 작아집니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (청산 기준)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 1) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · 청산 " + d.closed_n + "건 · " + tDay(since) + "부터</div></div>" +
@@ -1343,7 +1346,7 @@ function renderDemo(){
       ? '<div class="card"><h3>이 계좌를 읽을 때</h3>' +
 why2(d) + "</div></div>"
       : '<div class="card"><h3>모의 계좌를 병행 공개하는 이유</h3>' +
-      "<p class='note-s' style='margin-top:12px'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 설정</b>으로 운용합니다. 실거래 계좌는 운용 자금이 작아 포지션 크기가 작고, 최소 주문 금액 제약으로 진입이 누락되는 경우가 많습니다. 모의 계좌는 모든 신호를 그대로 받으므로 전략이 의도대로 작동하는지 더 빨리 검증할 수 있습니다.</p>" +
+      "<p class='note-s' style='margin-top:12px'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 규칙</b>으로 운용합니다(자금 크기는 서로 다릅니다). 실거래 계좌는 운용 자금이 작아 포지션 크기가 작고, 최소 주문 금액 제약으로 진입이 누락되는 경우가 많습니다. 모의 계좌는 모든 신호를 그대로 받으므로 전략이 의도대로 작동하는지 더 빨리 검증할 수 있습니다.</p>" +
       (vsp ? "<p class='note-s'>현재까지 모의 계좌 성과는 백테스트 기대치의 약 <b>" + vsp + "%</b>입니다. 표본이 아직 적어 참고용으로만 보셔야 합니다.</p>" : "") +
       "<p class='note-s'>모의 계좌 성과가 실거래에서 재현된다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></div></div>");
 
@@ -1459,7 +1462,7 @@ function renderFoot(){
        화면에 바로 들어온 사람은 그 문장을 한 번도 보지 못한다(12-15). */
     "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 백테스트와 모의 계좌의 결과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 수치는 엔진 장부와 거래소 기록을 그대로 가져오며, 수기로 수정하지 않습니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.</p>" +
     "<p>원화는 1 USDT = " + fmt(D.krw_per_usdt || 1350, 0) + "원 기준 환산값입니다. 프랍 계좌의 포지션별 평가 손익은 타 거래소 시세 기준 추정치이며, 계좌 평가금과 실현 손익은 거래소가 제공한 값 그대로입니다. '전 포지션 익절 시' 수치는 현재 등록된 익절가에 모두 도달한다고 가정한 수수료 전 추정치입니다.</p>" +
-    '<p><a class="lk" href="index.html">← 메인 페이지로 돌아가기</a> · 데이터 기준 시각 ' + esc(D.updated || tFull(D.updated_ms)) + " (한국 시각)</p>";
+    '<p><a class="lk" href="index.html">← 메인 페이지로 돌아가기</a> · <a class="lk" href="history.html">날짜별 기록 · 정정 이력</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 기준 시각 ' + esc(D.updated || tFull(D.updated_ms)) + " (한국 시각)</p>";
 }
 function renderAll(){
   if (!D){ $("#liveBody").innerHTML = '<div class="card empty">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>'; return; }
