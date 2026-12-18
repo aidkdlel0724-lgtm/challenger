@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="룰로그 · 운용 기록">
 <meta property="og:description" content="개설일부터 오늘까지를 시간순으로. 일자별 청산 내역, 승패, 손익, 누적, 그리고 그날의 운용 이력을 그대로 적었습니다.">
-<!-- 메인 화면과 같은 공유 카드를 쓴다(12-15). -->
+
 <meta property="og:site_name" content="룰로그">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://aidkdlel0724-lgtm.github.io/challenger/history.html">
@@ -23,11 +23,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* ──────────────────────────────────────────────────────────────
-   룰로그 · 날짜별 기록
-   꼴과 색은 현황판(board.html)을 그대로 따른다.
-   꼴: 머리띠 → 머리말 → 한눈에 보는 띠 → 날짜별 접힌 줄 → 풀이
-   ────────────────────────────────────────────────────────────── */
+
 :root{
   color-scheme: dark;
   --bg:#070b16; --bg-2:#050812;
@@ -50,13 +46,13 @@ html,body{margin:0}
 body{
   background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  /* 돈 · 비율 · R · 건수는 화면 어디에 있든 자릿수가 흔들리지 않게 한다(DESIGN.md) */
+
   font-variant-numeric:tabular-nums;
   background-image:radial-gradient(900px 420px at 15% -8%, rgba(91,140,255,.10), transparent 70%),
                    radial-gradient(760px 380px at 92% -4%, rgba(34,211,238,.07), transparent 72%);
   background-repeat:no-repeat;background-attachment:fixed;
 }
-/* 12-18: 한글은 낱말 중간에서 줄이 바뀌지 않게 한다('신호'가 '신 / 호'로 갈리던 것). */
+
 body{word-break:keep-all;overflow-wrap:break-word}
 
 h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.022em;text-wrap:balance;line-height:1.22}
@@ -67,7 +63,6 @@ a{color:inherit;text-decoration:none}
 .up{color:var(--good)} .down{color:var(--bad)} .muted{color:var(--ink-3)}
 .unit{font-size:.48em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0;white-space:nowrap}
 
-/* ── 머리띠 ─────────────────────────────────────────────── */
 .hdr{
   position:sticky;top:0;z-index:40;height:var(--hdr);
   display:flex;align-items:center;gap:14px;
@@ -81,10 +76,10 @@ a{color:inherit;text-decoration:none}
 .home .mark{width:34px;height:34px;flex:none;border-radius:11px;box-shadow:0 6px 16px -8px rgba(91,140,255,.9)}
 .home .nm{min-width:0}
 .home .nm b{display:block;font-size:20px;font-weight:900;letter-spacing:-.04em;line-height:1.12;white-space:nowrap}
-.home .nm small{display:block;font-size:10px;letter-spacing:.3em;color:var(--ink-3);font-weight:700}
+.home .nm small{display:block;font-size:12px;letter-spacing:.3em;color:var(--ink-3);font-weight:700}
 .hdr .sp{flex:1 1 auto}
 .chips{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow:hidden}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink-2);background:var(--s1);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink-2);background:var(--s1);white-space:nowrap}
 a.chip:hover{border-color:var(--line-2);color:var(--ink)}
 .chip svg{width:14px;height:14px;flex:none}
 
@@ -93,10 +88,10 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 
 .sec{scroll-margin-top:84px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-/* 거래 내역 내려받기 단추 — 보는 사람이 우리 숫자를 직접 다시 더해 볼 수 있게 */
+
 .csv-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;cursor:pointer;
   background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.26);color:#a8c2ff;
-  font:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;transition:background .15s,border-color .15s}
+  font:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;transition:background .15s,border-color .15s}
 .csv-btn:hover{background:rgba(91,140,255,.18);border-color:rgba(91,140,255,.44)}
 .csv-btn:active{transform:translateY(1px)}
 .sec-h .ttl{display:flex;align-items:center;gap:11px;min-width:0}
@@ -113,31 +108,27 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .seg a:hover{color:var(--ink-2)}
 .seg a[aria-current="true"]{background:var(--s3);color:var(--ink);font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
 
-/* ── 머리말 ─────────────────────────────────────────────── */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
 .hero h1{font-size:clamp(25px,3.6vw,38px)}
 .hero .tagline{color:var(--ink-2);font-size:15.5px;margin-top:9px;max-width:68ch}
 .hero .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:600;letter-spacing:.01em}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;font-weight:600;letter-spacing:.01em}
 .badge.live{background:rgba(91,140,255,.16);color:#a9c2ff}
 .badge.sim{background:rgba(167,139,250,.15);color:#c4b5fd}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kpi{background:linear-gradient(180deg,#101a2c,var(--s1));border:1px solid var(--line);border-radius:var(--r-m);padding:15px 16px;box-shadow:var(--shadow);min-width:0}
-.kpi .k{font-size:12px;color:var(--ink-3);line-height:1.35;display:flex;align-items:center;gap:6px}
+.kpi .k{font-size:13px;color:var(--ink-3);line-height:1.35;display:flex;align-items:center;gap:6px}
 .kpi .k svg{width:13px;height:13px;flex:none;opacity:.8}
 .kpi .v{font-size:clamp(23px,2.9vw,29px);font-weight:700;margin-top:6px;line-height:1.08;letter-spacing:-.025em}
-.kpi .s{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.45}
-/* 표본이 적을 때 KPI 묶음 아래에 붙는 단서. 승률 100%처럼 보이는 숫자가
-   표본 몇 건에서 나온 것인지 같은 화면에서 읽히게 한다. 숫자만 크게 띄우고
-   그 근거를 작게 두면 읽는 쪽이 과대평가한다. */
+.kpi .s{font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+
 .kpi-note{grid-column:1/-1;display:flex;gap:9px;align-items:flex-start;
   background:rgba(246,70,93,.07);border:1px solid rgba(246,70,93,.2);border-radius:var(--r-m);
-  padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+  padding:12px 14px;font-size:13px;color:var(--ink-2);line-height:1.6}
 .kpi-note svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--down);opacity:.95}
 .kpi-note b{color:var(--ink);font-weight:700}
 
-/* ── 한눈에 보는 띠 — 한 칸이 하루 ──────────────────────── */
 .band-wrap{position:relative;margin-top:14px}
 .band{display:flex;align-items:stretch;gap:2px;height:120px;overflow-x:auto;padding:0 2px 2px;scrollbar-width:thin;
   background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 0 50%/100% 1px no-repeat}
@@ -154,43 +145,41 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .band .d.z .u{background:rgba(255,255,255,.3)}
 .band .d.e .u{background:rgba(255,255,255,.1)}
 .band .d.on{background:rgba(91,140,255,.16);box-shadow:0 0 0 1px rgba(91,140,255,.4) inset}
-.band-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
-.band-leg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin-top:10px;align-items:center}
+.band-ax{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
+.band-leg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:10px;align-items:center}
 .band-leg i{width:11px;height:11px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:4px}
 .band-leg i.g{background:var(--good)} .band-leg i.r{background:var(--bad)}
 .band-leg i.z{background:rgba(255,255,255,.22)} .band-leg i.e{background:rgba(255,255,255,.08)}
-.tip{position:absolute;pointer-events:none;background:#060a14;border:1px solid var(--line-2);border-radius:11px;padding:9px 12px;font-size:12.5px;white-space:nowrap;transform:translate(-50%,-112%);display:none;z-index:5;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.tip{position:absolute;pointer-events:none;background:#060a14;border:1px solid var(--line-2);border-radius:11px;padding:9px 12px;font-size:13px;white-space:nowrap;transform:translate(-50%,-112%);display:none;z-index:5;box-shadow:0 14px 34px rgba(0,0,0,.6)}
 .tip b{font-weight:700;font-variant-numeric:tabular-nums}
 .tip .row{display:flex;justify-content:space-between;gap:16px;margin-top:3px}
 
-/* ── 날짜별 접힌 줄 ─────────────────────────────────────── */
 .dayx{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:rgba(255,255,255,.02);scroll-margin-top:84px}
 .dayx[open]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
 .dayx.hit{box-shadow:0 0 0 1px rgba(91,140,255,.5) inset}
-/* 접기 전 줄은 한 문장으로 읽히게 한다 — 숫자를 흩어 놓지 않는다 */
+
 .dayx>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:13px;align-items:center;padding:13px 15px}
 .dayx>summary::-webkit-details-marker{display:none}
 .dayx>summary:hover{background:rgba(255,255,255,.03)}
 .dx-s{font-size:14px;line-height:1.55;min-width:0;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .dx-s b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-.dx-s .wd{font-size:12px;color:var(--ink-3);font-weight:700}
+.dx-s .wd{font-size:13px;color:var(--ink-3);font-weight:700}
 .dx-s .wd.sat{color:var(--long)} .dx-s .wd.sun{color:var(--bad)}
 .dx-s .pl{font-weight:800}
 .dx-s .cum{color:var(--ink-3);font-size:13px}
-.dx-k{color:var(--ink-3);font-size:12px;transition:transform .18s;text-align:center}
+.dx-k{color:var(--ink-3);font-size:13px;transition:transform .18s;text-align:center}
 .dayx[open] .dx-k{transform:rotate(90deg)}
 .dayx-body{padding:2px 15px 14px;border-top:1px solid var(--line)}
 .dayx.empty-day>summary{opacity:.6}
-.noday{font-size:12.5px;color:var(--ink-3);padding:12px 2px}
+.noday{font-size:13px;color:var(--ink-3);padding:12px 2px}
 
-/* ── 사건 줄 ────────────────────────────────────────────── */
 .evt{display:flex;gap:11px;align-items:flex-start;margin-top:12px;padding:11px 14px;border-radius:var(--r-m);
   border:1px solid var(--line-2);background:var(--s2);border-left-width:3px}
-.evt .ek{font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;flex:none;margin-top:1px}
+.evt .ek{font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;flex:none;margin-top:1px}
 .evt .eb b{display:block;font-size:13.5px;font-weight:700}
-.evt .eacc{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:700;vertical-align:1px;
+.evt .eacc{display:inline-block;margin-left:7px;font-size:12px;font-weight:700;vertical-align:1px;
   padding:1px 7px;border-radius:999px;background:rgba(91,140,255,.16);color:#a9c2ff}
-.evt .eb p{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55}
+.evt .eb p{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.55}
 .evt.k1{border-left-color:var(--warn);background:rgba(251,191,36,.07)}
 .evt.k1 .ek{background:rgba(251,191,36,.18);color:#fcd34d}
 .evt.k2{border-left-color:var(--accent);background:rgba(91,140,255,.08)}
@@ -205,15 +194,14 @@ main{padding:26px clamp(14px,3vw,30px) 72px}
 .evt.k0{border-left-color:var(--ink-3)}
 .evt.k0 .ek{background:rgba(255,255,255,.1);color:var(--ink-2)}
 
-/* ── 표 — 현황판과 같은 칸·같은 꼴 ──────────────────────── */
 .tbl-wrap{overflow-x:auto;margin-top:13px;scrollbar-width:thin}
 table{width:100%;border-collapse:collapse;min-width:680px}
-th{font-size:11.5px;font-weight:600;color:var(--ink-3);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--ink-3);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
 .sym-c{font-weight:700;letter-spacing:-.01em}
-.side-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.side-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .side-pill.s{background:rgba(196,181,253,.15);color:var(--short)}
 .side-pill.l{background:rgba(96,165,250,.15);color:var(--long)}
 .side-pill.b{background:var(--accent-soft);color:#a9c2ff}
@@ -221,59 +209,57 @@ td.r,th.r{text-align:right}
 .empty{padding:26px 6px;color:var(--ink-3);font-size:14px;text-align:center}
 .empty svg{display:block;margin:0 auto 10px;width:28px;height:28px;opacity:.55}
 
-/* ── 고친 기록 ──────────────────────────────────────────── */
 .fix{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:rgba(255,255,255,.02);scroll-margin-top:84px}
 .fix[open]{border-color:var(--line-2);background:rgba(255,255,255,.04)}
 .fix.hit{box-shadow:0 0 0 1px rgba(251,191,36,.55) inset}
 .fix>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:118px 1fr 56px 18px;gap:13px;align-items:center;padding:12px 15px}
 .fix>summary::-webkit-details-marker{display:none}
 .fix>summary:hover{background:rgba(255,255,255,.03)}
-.fx-w{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:700}
-.fx-w span{display:block;font-size:11px;color:var(--ink-3);font-weight:600}
+.fx-w{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:700}
+.fx-w span{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
 .fx-m{min-width:0}
 .fx-m b{display:block;font-size:13.5px;font-weight:700}
-.fx-m .ba{font-size:12.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fx-by{font-size:10.5px;font-weight:800;text-align:center;padding:2px 0;border-radius:999px;white-space:nowrap}
+.fx-m .ba{font-size:13px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-by{font-size:12px;font-weight:800;text-align:center;padding:2px 0;border-radius:999px;white-space:nowrap}
 .fx-by.h{background:rgba(91,140,255,.18);color:#a9c2ff}
 .fx-by.a{background:rgba(167,139,250,.18);color:#c4b5fd}
-.fx-k{color:var(--ink-3);font-size:12px;transition:transform .18s;text-align:center}
+.fx-k{color:var(--ink-3);font-size:13px;transition:transform .18s;text-align:center}
 .fix[open] .fx-k{transform:rotate(90deg)}
 .fix-body{padding:4px 15px 14px;border-top:1px solid var(--line)}
 .ba-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
 .ba-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px 11px;align-items:center;
   padding:9px 13px;background:var(--s2);border:1px solid var(--line);border-radius:var(--r-m);font-size:13px}
 .ba-row .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 정정 전·후는 방향이 아니라 값이다 — 상승·하락 색을 돌려쓰지 않는다 */
+
 .ba-row .bf{color:var(--ink-3);text-decoration:line-through;font-variant-numeric:tabular-nums}
 .ba-row .ar{color:var(--ink-3)}
 .ba-row .af{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-/* 정정 한 건을 '무엇을 · 언제 · 왜 · 어느 쪽으로' 네 줄로 */
+
 .fx4{display:flex;flex-direction:column;gap:2px;margin-top:12px}
 .fx4 .r{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start;
   padding:12px 2px;border-top:1px solid var(--line)}
 .fx4 .r:first-child{border-top:0;padding-top:4px}
-.fx4 .lb{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;padding-top:2px}
+.fx4 .lb{font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;padding-top:2px}
 .fx4 .vl{font-size:13.5px;color:var(--ink-2);line-height:1.68;min-width:0}
 .fx4 .vl b{color:var(--ink)}
 .fx4 .ba-list{margin-top:9px}
-.dir{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:2px 10px;
+.dir{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;padding:2px 10px;
   border-radius:999px;white-space:nowrap;border:1px solid}
 .dir.d{background:rgba(246,70,93,.14);color:var(--down-text,#ff8a99);border-color:rgba(246,70,93,.34)}
 .dir.u{background:rgba(14,203,129,.14);color:#3ee0a0;border-color:rgba(14,203,129,.34)}
 .fx4 .dir{margin-right:8px;vertical-align:1px}
 .fix-why{font-size:13px;color:var(--ink-2);margin-top:13px;line-height:1.65}
 .fix-why b{color:var(--ink)}
-.fix-log{font-size:11.5px;color:var(--ink-3);margin-top:9px;padding:8px 11px;background:rgba(255,255,255,.03);
+.fix-log{font-size:13px;color:var(--ink-3);margin-top:9px;padding:8px 11px;background:rgba(255,255,255,.03);
   border:1px solid var(--line);border-radius:var(--r-s);font-variant-numeric:tabular-nums}
 .nofix{display:flex;align-items:center;gap:11px;padding:18px 18px;font-size:14px;color:var(--ink-2)}
 .nofix svg{width:24px;height:24px;flex:none;color:var(--good)}
 .nofix b{color:var(--ink)}
-.fixmark{all:unset;cursor:pointer;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;
+.fixmark{all:unset;cursor:pointer;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;
   background:rgba(251,191,36,.16);color:#fcd34d;border:1px solid rgba(251,191,36,.3)}
 .fixmark:hover{background:rgba(251,191,36,.3)}
 .inlk{color:#a9c2ff;border-bottom:1px solid rgba(169,194,255,.4)}
 
-/* ── 처음부터 지금까지(시계열) ──────────────────────────── */
 .story{position:relative;margin-top:6px;padding-left:25px}
 .story::before{content:"";position:absolute;left:5px;top:9px;bottom:9px;width:2px;border-radius:2px;
   background:linear-gradient(180deg,rgba(91,140,255,.55),rgba(91,140,255,.1))}
@@ -281,7 +267,7 @@ td.r,th.r{text-align:right}
 .st:last-child{padding-bottom:0}
 .st::before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;
   background:var(--accent);box-shadow:0 0 0 3px rgba(91,140,255,.18)}
-.st .when{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.st .when{font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
 .st .head{font-size:15.5px;font-weight:700;margin-top:3px;line-height:1.45;letter-spacing:-.015em}
 .st .body{font-size:13.5px;color:var(--ink-2);margin-top:7px;line-height:1.72;max-width:78ch}
 .st .body p+p{margin-top:10px}
@@ -294,10 +280,9 @@ td.r,th.r{text-align:right}
 .st.k5 .head,.st.k5 .when{color:#ff8a99}
 .st.now::before{background:var(--good);box-shadow:0 0 0 3px rgba(14,203,129,.2)}
 .st.now .when{color:var(--good)}
-footer{color:var(--ink-3);font-size:12.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:20px;max-width:84ch;display:flex;flex-direction:column;gap:10px}
+footer{color:var(--ink-3);font-size:13px;line-height:1.65;border-top:1px solid var(--line);padding-top:20px;max-width:84ch;display:flex;flex-direction:column;gap:10px}
 footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration:underline}
 
-/* ── 좁은 화면 ──────────────────────────────────────────── */
 @media (max-width:1020px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -313,7 +298,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 @media (max-width:700px){
   .home .nm small{display:none}
   .hdr{gap:8px;padding:0 12px}
-  /* 좁은 화면에서는 '자료 ○○' 딱지를 접는다(만든 때는 맨 아래 줄에도 있다) */
+
   .chips .chip.t-data{display:none}
 }
 @media (max-width:620px){
@@ -321,21 +306,21 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   .hero .tagline{font-size:14.5px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .band{height:96px}
-  /* 표를 카드로 바꾼다 */
+
   .tbl-wrap{overflow:visible}
   table,thead,tbody,tr,td{display:block;width:100%}
   table{min-width:0}
   thead{display:none}
   tr{background:var(--s2);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;margin-bottom:10px}
   td{border:0;padding:3px 0;white-space:normal;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
-  td::before{content:attr(data-k);color:var(--ink-3);font-size:11.5px;flex:none}
+  td::before{content:attr(data-k);color:var(--ink-3);font-size:13px;flex:none}
   td.hd::before{display:none}
   td.hd{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:7px;font-size:15px}
   td[data-k="방향"]{display:none}
   .dayx-body{padding:2px 12px 12px}
   .ba-row{grid-template-columns:auto auto minmax(0,1fr);gap:3px 7px}
   .ba-row .nm{grid-column:1/-1;white-space:normal}
-  /* 정정 네 줄은 좁은 화면에서 이름을 값 위로 올린다 */
+
   .fx4 .r{grid-template-columns:minmax(0,1fr);gap:5px;padding:11px 2px}
   .fx4 .lb{padding-top:0}
   .fx-m .ba{white-space:normal}
@@ -451,11 +436,10 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 (function(){
 "use strict";
 var D = window.SITE_DATA || null;
-var EVENTS = null;           /* events.json — 없으면 조용히 건너뛴다 */
-var FIXES = null;            /* corrections.json — 정정 이력. 없으면 조용히 건너뛴다 */
-var STORY = null;            /* story.json — 개설부터 현재까지의 시계열 기록 */
+var EVENTS = null;
+var FIXES = null;
+var STORY = null;
 
-/* 화면 곳곳이 '모의 계좌'라고 적는데 제목과 갈래 단추만 '데모 계좌'였다(12-15). */
 var ACCS = {demo:"모의 계좌", prop:"프랍 챌린지", live:"실거래 계좌"};
 var acc = (function(){
   var q = (location.search.match(/[?&]acc=([a-z]+)/i) || [])[1];
@@ -470,7 +454,7 @@ function sgn(n, d){ if (n == null || isNaN(n)) return "–"; return (n > 0 ? "+"
 function cls(n){ return n > 0 ? "up" : n < 0 ? "down" : ""; }
 function px(n){ return n == null ? "–" : String(n); }
 function coin(s){ return String(s || "").replace(/USDT$/, ""); }
-/* 엔진 장부에는 전략 이름이 '… 숏팀'처럼 적혀 있다 — 화면에는 '팀'을 떼고 전략 이름만 */
+
 function strat(s){ return String(s == null || s === "" ? "–" : s).replace(/\s*팀$/, ""); }
 function won(u){ if (u == null || isNaN(u)) return "–"; return "약 " + fmt(u * ((D && D.krw_per_usdt) || 1350) / 10000, 0) + "만 원"; }
 function sidePill(s){ var k = s === "숏" ? "s" : s === "롱" ? "l" : "b"; return '<span class="side-pill ' + k + '">' + esc(s) + (k === "s" ? " ↓" : k === "l" ? " ↑" : "") + "</span>"; }
@@ -486,22 +470,19 @@ var dtf = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Seoul", month:"2-digi
 function parts(t){ var o = {}; dtf.formatToParts(new Date(t)).forEach(function(p){ o[p.type] = p.value; }); return o; }
 function tFull(t){ if (!t) return "–"; var p = parts(t); return p.month + "-" + p.day + " " + p.hour + ":" + p.minute; }
 
-/* 'YYYY-MM-DD'(한국 날짜) 다루기 */
 var WD = ["일", "월", "화", "수", "목", "금", "토"];
 function dnum(day){ return new Date(day + "T00:00:00+09:00"); }
-function wd(day){ return WD[dnum(day).getUTCDay()]; }   /* 09:00 +09:00 = 00:00 UTC 기준 요일 */
+function wd(day){ return WD[dnum(day).getUTCDay()]; }
 function dayKo(day){ var a = day.split("-"); return Number(a[1]) + "월 " + Number(a[2]) + "일"; }
 function dayShort(day){ var a = day.split("-"); return a[1] + "-" + a[2]; }
 function spanDays(a, b){ return Math.round((dnum(b) - dnum(a)) / 86400000) + 1; }
 
-/* ── 머리말 ───────────────────────────────────────────── */
 function renderHead(a){
   var bd = a.by_day || [];
   var first = bd.length ? bd[bd.length - 1].day : null, last = bd.length ? bd[0].day : null;
   var openN = a.open_n != null ? a.open_n : (a.open ? a.open.length : 0);
   var net = a.net, netR = a.net_R;
-  /* 표본이 적으면 승률 숫자 옆에 바로 표본 수를 붙인다. 이 카드만 따로
-     잘려 나가도 100%가 몇 건에서 나온 값인지 같이 읽히게 하기 위해서다. */
+
   var wr = a.closed_n
     ? Math.round(a.wins / a.closed_n * 100) + "%" + (a.closed_n < 30 ? " (표본 " + a.closed_n + "건)" : "")
     : "–";
@@ -523,19 +504,15 @@ function renderHead(a){
     kpiNote(a, bd, tradeDays);
 }
 
-/* 표본이 적거나 거래가 끊겨 있으면 KPI 바로 아래에 그 사실을 적는다.
-   30건은 임의로 고른 선이 아니라, 그 아래에서는 승률 한 칸이 우연 한 번에
-   몇 %씩 움직여 숫자를 믿을 수 없기 때문이다(7건이면 한 건이 14%p다).
-   잘 나온 숫자만 크게 보이고 그 근거가 안 보이면 그것이 곧 부풀리기다. */
-var MIN_N = 30;      /* 승률을 숫자로 말해도 되는 최소 표본 */
-var STALE_DAYS = 3;  /* 마지막 청산 뒤 이만큼 지나면 '멈춰 있다'고 적는다 */
+var MIN_N = 30;
+var STALE_DAYS = 3;
 function kpiNote(a, bd, tradeDays){
   var n = a.closed_n || 0;
   if (!n) return "";
   var bits = [];
 
   if (n < MIN_N){
-    var pp = Math.round(1 / n * 1000) / 10;   /* 한 건이 승률을 몇 %p 움직이나 */
+    var pp = Math.round(1 / n * 1000) / 10;
     bits.push("청산 <b>" + n + "건</b>은 승률을 말하기에 적은 표본입니다. 한 건이 뒤집히면 승률이 " +
       pp + "%p 움직입니다. 여기 적힌 승률은 아직 실력의 근거가 되지 못합니다.");
   }
@@ -544,7 +521,6 @@ function kpiNote(a, bd, tradeDays){
       "번 센 것에 가깝습니다.");
   }
 
-  /* 마지막 청산이 언제였나 — 오늘 기준 며칠 전 */
   var lastDay = null;
   for (var i = 0; i < bd.length; i++){ if (bd[i].closed_n){ lastDay = bd[i].day; break; } }
   if (lastDay){
@@ -560,8 +536,6 @@ function kpiNote(a, bd, tradeDays){
     "<div>" + bits.join(" ") + "</div></div>";
 }
 
-/* ── 처음부터 지금까지(story.json) ────────────────────────
-   글은 사람이 쓴 그대로 싣는다. {closed_n} 같은 자리표만 지금 숫자로 채운다. */
 function storyNum(a, k){
   var openN = a.open_n != null ? a.open_n : (a.open ? a.open.length : 0);
   switch (k){
@@ -611,15 +585,14 @@ function renderStory(a){
   }).join("") + "</div></div>";
 }
 
-/* ── 일별 손익 띠 ─────────────────────────────────────── */
 function renderBand(a){
-  var bd = (a.by_day || []).slice().reverse();   /* 옛 날짜부터 왼쪽으로 */
+  var bd = (a.by_day || []).slice().reverse();
   var host = $("#band");
   if (!bd.length){ host.innerHTML = '<div class="empty" style="margin:auto">아직 기록이 없습니다.</div>'; return; }
   var mx = 0;
   bd.forEach(function(x){ mx = Math.max(mx, Math.abs(x.net || 0)); });
   if (!mx) mx = 1;
-  /* 하루가 크게 튀는 날이 있어 제곱근으로 눌러 그린다 — 작은 날도 보이게 */
+
   host.innerHTML = bd.map(function(x){
     var k = !x.closed_n ? "e" : (x.net > 0 ? "p" : x.net < 0 ? "n" : "z");
     var h = !x.closed_n ? 3 : Math.max(5, Math.round(Math.sqrt(Math.abs(x.net || 0) / mx) * 56));
@@ -659,7 +632,7 @@ function jumpTo(day){
   if (el.querySelector(".dayx-body")) el.open = true;
   var was = window.scrollY;
   el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
-  /* 부드럽게 옮기기가 안 듣는 창(뒤에 숨은 탭 같은 곳)에서는 그냥 바로 옮긴다 */
+
   setTimeout(function(){
     if (Math.abs(window.scrollY - was) < 2) el.scrollIntoView({behavior:"auto", block:"center"});
   }, 400);
@@ -668,7 +641,6 @@ function jumpTo(day){
   document.querySelectorAll("#band button.d").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-day") === day); });
 }
 
-/* ── 해당일 청산 내역 표 — 현황판 closedTable 과 같은 칸 ─ */
 function closedTable(rows){
   if (!rows || !rows.length) return '<div class="empty">' + ico(I.empty) + "이 날 청산된 거래가 없습니다.</div>";
   var h = '<div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">실현 손익</th><th class="r">결과</th><th class="r">청산 시각</th></tr></thead><tbody>';
@@ -683,9 +655,6 @@ function closedTable(rows){
   return h + "</tbody></table></div>";
 }
 
-/* ── 운용 이력 줄 ─────────────────────────────────────── */
-/* 색: 장애·중단은 붉은 기운, 잔고 정정은 노란 기운, 엔진 변경·전략 추가는 푸른 기운.
-   파일의 옛 이름과 새 이름을 둘 다 받아, 화면에는 정식 명칭으로만 띄운다. */
 var KINDS = {
   "통맞춤":"k1", "잔고정정":"k1",
   "판바뀜":"k2", "엔진바뀜":"k2",
@@ -700,8 +669,7 @@ var KIND_KO = {
 };
 function eventsOf(day){
   if (!EVENTS || !EVENTS.length) return "";
-  /* 지금 보는 계좌의 이력만. 다만 실거래 이력은 어느 화면에서나 보여 준다
-     — 실거래가 왜 멈춰 있는지가 전체 기록의 한 토막이라서. */
+
   return EVENTS.filter(function(e){
     return e && e.day === day && (!e.acc || e.acc === acc || e.acc === "live");
   }).map(function(e){
@@ -714,22 +682,21 @@ function eventsOf(day){
   }).join("");
 }
 
-/* ── 정정 이력 ────────────────────────────────────────── */
 function myFixes(){
   return (FIXES || []).filter(function(f){ return f && (!f.acc || f.acc === acc); })
     .slice().sort(function(a, b){ return (b.when_ms || 0) - (a.when_ms || 0); });
 }
-/* 해당일 숫자가 정정된 적이 있나 — 이력에 표시가 있거나, 정정 기록이 그 날짜를 가리키거나 */
+
 function fixedOn(day){
   var byEvent = (EVENTS || []).some(function(e){
     return e && e.day === day && e.correction && (!e.acc || e.acc === acc);
   });
   return byEvent || myFixes().some(function(f){ return f.day === day; });
 }
-/* 이 정정이 성적을 낮추는 쪽인지 올리는 쪽인지 — 글에 적힌 대로 읽어 딱지를 붙인다 */
+
 function fixDir(f){
   var s = String((f.direction || "") + " " + (f.why || "") + " " + (f.effect || ""));
-  /* 다른 화면이 모두 '성과'로 적으므로 여기 딱지도 같은 말을 쓴다(12-15). */
+
   if (/하향|낮추|내려/.test(s)) return {k:"d", t:"공개 성과 하향 조정"};
   if (/상향|올려|높이/.test(s)) return {k:"u", t:"공개 성과 상향 조정"};
   return null;
@@ -791,8 +758,6 @@ function jumpFix(day){
   }, 400);
 }
 
-/* ── 일자별 줄 ────────────────────────────────────────────
-   접기 전 줄은 숫자를 흩어 놓지 않고 한 문장으로 읽히게 쓴다. */
 function dayLine(x){
   var w = wd(x.day), wc = w === "토" ? "sat" : w === "일" ? "sun" : "";
   var head = "<b>" + dayKo(x.day) + '</b> <span class="wd ' + wc + '">(' + w + ")</span> — ";
@@ -826,7 +791,6 @@ function renderDays(a){
   }).join("");
 }
 
-/* ── 위·아래 ──────────────────────────────────────────── */
 function renderTop(){
   var c = '<a class="chip" href="board.html?acc=' + acc + '">' + ico('<path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/>', 1.9) + "현황판</a>";
   c += '<span class="chip t-data">자료 ' + tFull(D ? D.updated_ms : null) + "</span>";
@@ -837,8 +801,7 @@ function renderTop(){
 }
 function renderFoot(){
   $("#foot").innerHTML =
-    /* 메인 화면에만 있던 '자금 미수탁' 문장을 여기에도 둔다. 공유 링크로 이 화면에
-       바로 들어오는 사람이 있다(12-15). */
+
     "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 백테스트 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 집계합니다. 집계 기준이나 숫자를 사람이 고친 경우에는 언제 · 왜 고쳤는지를 이 화면의 정정 이력에 남깁니다.</p>" +
     "<p>R은 건당 리스크의 몇 배를 벌거나 잃었는지를 뜻하며, 손절에 닿으면 −1R입니다. 당일 손익은 해당일에 <b>청산된</b> 거래만 합산한 값으로, 보유 중인 포지션의 평가 손익은 포함하지 않습니다. 원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 환산한 참고치입니다.</p>" +
     '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
@@ -849,7 +812,7 @@ function renderAll(){
   var a = D[acc];
   if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했습니다.</div></div>"; renderTop(); renderFoot(); return; }
   renderTop(); renderHead(a); renderStory(a); renderBand(a); renderDays(a); renderFixes(); renderFoot();
-  /* 날짜 줄의 '정정 있음'을 누르면 아래 정정 이력으로 간다(줄은 펴지 않는다) */
+
   document.querySelectorAll(".fixmark").forEach(function(b){
     b.addEventListener("click", function(ev){
       ev.preventDefault(); ev.stopPropagation();
@@ -857,25 +820,21 @@ function renderAll(){
     });
   });
   var h = (location.hash || "").replace(/^#d-/, "");
-  /* 그림이 다 놓인 뒤에 옮겨야 자리가 맞는다 */
+
   if (/^\d{4}-\d{2}-\d{2}$/.test(h)) setTimeout(function(){ jumpTo(h); }, 60);
 }
 
 renderAll();
 
-/* ── 거래 내역 내려받기 ──────────────────────────────────
-   보는 사람이 우리 숫자를 자기 손으로 다시 더해 볼 수 있게, 닫힌 거래를 전부
-   엑셀로 여는 파일(CSV)로 떨군다. 자료는 화면에 쓰는 것과 똑같은 것이다.
-   엑셀이 한글을 깨뜨리지 않도록 맨 앞에 BOM(﻿)을 붙인다. */
 (function(){
   var btn = document.getElementById("csvBtn");
   if (!btn) return;
-  /* 내려받은 파일은 오래 보관하는 것이라 연도까지 적는다(화면에서는 연도를 줄여 쓴다) */
+
   function ymd(ms){
     if (!ms) return "";
-    var d = new Date(ms), p = function(n){ return (n < 10 ? "0" : "") + n; };
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
-           " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    var d = new Date(ms + 9 * 3600 * 1000), p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) +
+           " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
   }
   function cell(v){
     if (v === null || v === undefined) return "";
@@ -886,7 +845,7 @@ renderAll();
     var a = D && D[acc];
     if (!a){ return; }
     var rows = (a.closed || []).slice().sort(function(x, y){ return (x.closed_ms || 0) - (y.closed_ms || 0); });
-    var head = ["번호","진입 시각","청산 시각","종목","방향","전략","진입가","손절","익절",
+    var head = ["번호","진입 시각(KST)","청산 시각(KST)","종목","방향","전략","진입가","손절","익절",
                 "수량","레버리지","건당 리스크(USDT)","실현 손익(USDT)","결과(R)","승패"];
     var out = [head.join(",")];
     rows.forEach(function(c, i){
@@ -896,7 +855,7 @@ renderAll();
         c.sym, c.side, strat(c.team),
         c.entry, c.stop, c.tp,
         c.qty, c.lev, c.risk,
-        c.pnl, c.pnl_R, ((c.pnl || 0) > 0 ? "승" : "패")
+        c.pnl, c.pnl_R, ((c.pnl || 0) > 0 ? "승" : ((c.pnl || 0) < 0 ? "패" : "본전"))
       ].map(cell).join(","));
     });
     var name = (acc === "prop" ? "프랍챌린지" : acc === "live" ? "실거래" : "모의계좌") +
@@ -909,14 +868,12 @@ renderAll();
   });
 })();
 
-/* 시계열 기록(story.json)도 있을 수도 없을 수도 있다 — 없으면 그 칸만 접는다 */
 fetch("story.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
   if (!j) return;
   STORY = j;
   if (D && D[acc]) renderAll();
-}).catch(function(){ /* 파일이 아직 없음 — 그냥 둔다 */ });
+}).catch(function(){  });
 
-/* 운용 이력 파일(events.json)은 있을 수도 없을 수도 있다 — 없으면 조용히 건너뛴다 */
 function loadEvents(names){
   if (!names.length) return;
   fetch(names[0], {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
@@ -927,15 +884,12 @@ function loadEvents(names){
 }
 loadEvents(["events.json"]);
 
-/* 성적 정정 이력도 마찬가지로 — 없으면 조용히 건너뛴다 */
 fetch("corrections.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
   if (!j) return;
   FIXES = Array.isArray(j) ? j : (j.corrections || null);
   if (FIXES && D && D[acc]) renderAll();
-}).catch(function(){ /* 파일이 아직 없음 — 그냥 둔다 */ });
+}).catch(function(){  });
 
-/* 자료가 새로 뽑히면 5분마다 받아 다시 그린다. 첫 화면을 그리는 data.js는
-   GitHub가 최대 10분 캐시하므로, 들어오자마자 한 번 더 받아 와서 맞춘다. */
 function pull(){
   fetch("data.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (j && j.updated_ms && (!D || j.updated_ms > D.updated_ms)){ D = j; renderAll(); }
