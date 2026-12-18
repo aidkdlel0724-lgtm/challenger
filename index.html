@@ -740,6 +740,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
   .sig-demo{grid-template-columns:1fr;padding:14px}
   .acc-chips .cs{white-space:normal}
 }
+/* 12-18: 휴대폰에서 긴 설명 접기 */
+.fold-w{min-width:0;flex:1}
+.fold-b{display:none}
+@media (max-width:760px){
+  .fold{display:block;max-height:8.8em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
+  .fold.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+  .fold-b{all:unset;cursor:pointer;display:inline-block;margin:8px 0 2px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:#a9c2ff}
+  .fold-b:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .acc-f{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -2109,12 +2119,32 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     links.addEventListener("click",function(e){ if(e.target.tagName==="A") links.classList.remove("open"); });
   }
 
+  /* 12-18: 휴대폰에서는 긴 설명의 앞부분만 보이고 '더 보기'로 편다. 세 AI가 똑같이
+     "첫 화면이 너무 길다"고 짚었다. 굵은 첫 문장(결론)은 접힌 상태에서도 보인다.
+     자바스크립트가 꺼져 있으면 접지 않고 전부 보인다. */
+  function fold(){
+    if (window.innerWidth > 760) return;
+    var els = document.querySelectorAll("#honestList .hitem > span, #accRow .acc-f");
+    Array.prototype.forEach.call(els, function(el){
+      if (el.getAttribute("data-fold") || el.scrollHeight < 150) return;
+      el.setAttribute("data-fold", "1"); el.classList.add("fold");
+      var w = document.createElement("div"); w.className = "fold-w";
+      var b = document.createElement("button"); b.type = "button"; b.className = "fold-b";
+      b.textContent = "더 보기"; b.setAttribute("aria-expanded", "false");
+      b.onclick = function(){
+        var o = el.classList.toggle("open");
+        b.textContent = o ? "접기" : "더 보기"; b.setAttribute("aria-expanded", o ? "true" : "false");
+      };
+      el.parentNode.insertBefore(w, el); w.appendChild(el); w.appendChild(b);
+    });
+  }
+
   function refresh(){
     fetch("data.json?t="+Date.now(),{cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
       /* 전략 카드에도 모의 계좌 집계가 들어가므로 같이 다시 그린다. 필터와 펼침 상태는
          teams() 바깥 변수에 있어 그대로 유지된다(12-15). */
-      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); teams(); honest(); } })
+      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); teams(); honest(); fold(); } })
       .catch(function(){});
   }
 
@@ -2251,7 +2281,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         rows.forEach(function(r){ io.observe(r); });
       })();
     })();
-    hero(); accRow(); trades(); curve(); recent(); teams(); honest(); reveal();
+    hero(); accRow(); trades(); curve(); recent(); teams(); honest(); fold(); reveal();
     /* 첫 화면은 data.js로 그린다. 그 파일은 GitHub가 최대 10분 캐시하므로
        들어온 사람이 처음 보는 숫자가 10분 전 값일 수 있다. 바로 한 번 더
        받아 와서 고친다(data.json은 캐시하지 않는다). */
