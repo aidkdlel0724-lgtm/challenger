@@ -1452,8 +1452,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       /* 12-18 대표님: "만달러에서 더하고 빼". 모의 계좌의 돈은 시작 자금에 이긴 거래 합을 더하고
          진 거래 합을 뺀 값이다(site_feed가 그렇게 세어 보낸다). 그 셈을 한 줄로 그대로 보인다. */
       if(p[0]==="demo" && a.win_sum!=null && a.loss_sum!=null){
-        foot += " 시작 자금 "+n(a.start_money,0)+"에 이긴 거래 "+(a.wins||0)+"건의 합 ＋"+n(a.win_sum,2)+
-          "를 더하고 진 거래 "+(a.losses||0)+"건의 합 "+n(Math.abs(a.loss_sum),2)+"를 빼면 "+n(money,2)+" USDT입니다."+
+        foot += " 시작 자금 "+n(a.start_money,0)+"에 이긴 거래 "+(a.wins||0)+"건의 합(＋"+n(a.win_sum,2)+
+          ")을 더하고 진 거래 "+(a.losses||0)+"건의 합("+n(Math.abs(a.loss_sum),2)+")을 빼면 "+n(money,2)+" USDT입니다."+
           (a.set_aside ? " 이 가운데 "+n(a.set_aside,2)+" USDT는 이익에서 따로 떼어 둔 몫(현물 적립분과 출금 가능액)입니다." : "");
         var gap = (a.start_money||0) + (net||0) - (money||0);
         if(Math.abs(gap) > 0.5)
