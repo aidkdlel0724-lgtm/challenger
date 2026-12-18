@@ -201,7 +201,8 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .step-img{position:relative;height:150px;overflow:hidden;flex:none}
 .step-img i{position:absolute;inset:0;display:block;background-size:cover;background-position:center;transition:transform .5s cubic-bezier(.22,.8,.3,1)}
 .step-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.3),rgba(13,21,36,.9) 85%,var(--surface))}
-.step-img.vec{height:176px}
+.step-img.vec{height:auto;aspect-ratio:760/300}
+.step-img.vec i{background-size:100% 100%}
 .step-img.vec::after{background:linear-gradient(180deg,rgba(13,21,36,0) 62%,var(--surface) 100%)}
 .step:hover .step-img.vec i{transform:none}
 .step-img .ic{position:absolute;left:24px;bottom:-22px;z-index:2;margin:0}
