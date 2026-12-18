@@ -8,3 +8,8 @@ fit-3.jpg  https://images.unsplash.com/photo-1713461983836-de0a45009424   모니
 fit-4.jpg  https://images.unsplash.com/photo-1606836591695-4d58a73eba1e   유리 회의실
 
 받은 꼴: ?w=1400&q=72&fm=jpg&fit=crop
+
+--- 12-18 19시 덧붙임
+who-1~4.jpg · hero-bg-ai.jpg = Gemini(Ultra 계정)로 만든 AI 그림. 인물은 가상의 인물. 지금 '이런 분께' 칸은 who-1~4를 쓰고 fit-1~4(Unsplash)는 안 씀(지우지 않고 둠).
+ill-rec · ill-sig · ill-copy · ill-risk.svg = 클로드(작가 계정)가 그린 SVG. 스크립트 · 바깥 주소 없음 확인 후 저장.
+hero-bg.jpg = 12-15부터 쓰던 원래 첫 화면 배경(그대로).
