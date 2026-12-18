@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="a-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="a-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="a-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#5b8cff"/>
+    </linearGradient>
+    <linearGradient id="a-line" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+
+      <stop offset="1" stop-color="#0ecb81"/>
+    </linearGradient>
+    <linearGradient id="a-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0ecb81" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0ecb81" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="a-handle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="a-halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="a-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="300">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="a-lens"><circle cx="310" cy="150" r="58"/></clipPath>
+  </defs>
+
+  <circle cx="310" cy="150" r="100" fill="url(#a-halo)"/>
+
+  <!-- 현황판 -->
+  <rect x="40" y="44" width="300" height="196" rx="18" fill="#0a1124" fill-opacity=".85"/>
+  <rect x="40" y="44" width="300" height="196" rx="18" fill="url(#a-panel)" stroke="url(#a-edge)" stroke-opacity=".6" stroke-width="1.5"/>
+  <circle cx="60" cy="62" r="3.5" fill="#5b8cff" fill-opacity=".8"/>
+  <circle cx="74" cy="62" r="3.5" fill="#22d3ee" fill-opacity=".8"/>
+  <circle cx="88" cy="62" r="3.5" fill="#a78bfa" fill-opacity=".8"/>
+  <path d="M56 80H324" stroke="#5b8cff" stroke-opacity=".25" stroke-width="1.5"/>
+
+  <!-- 거래 내역 표 -->
+
+  <rect x="52" y="106" width="130" height="16" rx="6" fill="#5b8cff" fill-opacity=".1"/>
+  <g>
+    <circle cx="62" cy="98" r="3" fill="#0ecb81"/><rect x="74" y="95.5" width="52" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="95.5" width="26" height="5" rx="2.5" fill="#0ecb81" fill-opacity=".8"/>
+    <circle cx="62" cy="116" r="3" fill="#0ecb81"/><rect x="74" y="113.5" width="40" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="113.5" width="20" height="5" rx="2.5" fill="#0ecb81" fill-opacity=".8"/>
+    <circle cx="62" cy="134" r="3" fill="#f6465d"/><rect x="74" y="131.5" width="56" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="131.5" width="14" height="5" rx="2.5" fill="#f6465d" fill-opacity=".8"/>
+    <circle cx="62" cy="152" r="3" fill="#0ecb81"/><rect x="74" y="149.5" width="46" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="149.5" width="28" height="5" rx="2.5" fill="#0ecb81" fill-opacity=".8"/>
+    <circle cx="62" cy="170" r="3" fill="#0ecb81"/><rect x="74" y="167.5" width="36" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="167.5" width="22" height="5" rx="2.5" fill="#0ecb81" fill-opacity=".8"/>
+    <circle cx="62" cy="188" r="3" fill="#f6465d"/><rect x="74" y="185.5" width="50" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="185.5" width="16" height="5" rx="2.5" fill="#f6465d" fill-opacity=".8"/>
+    <circle cx="62" cy="206" r="3" fill="#0ecb81"/><rect x="74" y="203.5" width="42" height="5" rx="2.5" fill="#9fb4ff" fill-opacity=".35"/><rect x="146" y="203.5" width="26" height="5" rx="2.5" fill="#0ecb81" fill-opacity=".8"/>
+  </g>
+
+  <!-- 손익 곡선 -->
+  <path d="M192 110H326M192 150H326M192 190H326" stroke="#5b8cff" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 5"/>
+  <path d="M192 226H326" stroke="#5b8cff" stroke-opacity=".3" stroke-width="1.5"/>
+  <path d="M192 214C208 212 214 196 228 198S248 178 262 172S290 140 326 102L326 226L192 226Z" fill="url(#a-area)"/>
+  <path d="M192 214C208 212 214 196 228 198S248 178 262 172S290 140 326 102" stroke="url(#a-line)" stroke-width="3" filter="url(#a-glow)"/>
+
+
+  <!-- 돋보기 -->
+  <circle cx="310" cy="150" r="58" fill="#070b16" fill-opacity=".78"/>
+  <g clip-path="url(#a-lens)">
+    <path d="M252 120H368M252 150H368M252 180H368M280 92V208M310 92V208M340 92V208" stroke="#22d3ee" stroke-opacity=".14" stroke-width="1"/>
+    <path d="M244 196C266 192 274 172 296 168S332 132 372 98L372 220L244 220Z" fill="url(#a-area)"/>
+    <path d="M244 196C266 192 274 172 296 168S332 132 372 98" stroke="url(#a-line)" stroke-width="5" filter="url(#a-glow)"/>
+    <circle cx="327" cy="144" r="9" fill="#0ecb81" fill-opacity=".25"/>
+    <circle cx="327" cy="144" r="4.5" fill="#0ecb81" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/>
+  </g>
+  <circle cx="310" cy="150" r="58" stroke="url(#a-ring)" stroke-width="5" filter="url(#a-glow)"/>
+  <path d="M264 122A52 52 0 0 1 296 98" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+  <path d="M351 191L404 244" stroke="url(#a-handle)" stroke-width="13"/>
+  <path d="M356 190L402 236" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+</svg>
