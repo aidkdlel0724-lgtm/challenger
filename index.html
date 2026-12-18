@@ -581,9 +581,10 @@ button.prod:hover .pd-ill img{transform:scale(1.04)}
 #rules .wrap{position:relative}
 .sec-ill{position:absolute;right:28px;top:-34px;width:min(320px,26vw);height:auto;pointer-events:none}
 @media (max-width:1100px){.sec-ill{display:none}}
-.final-bg::before{content:"";position:absolute;inset:0;background:url("images/hero-bg-ai.jpg") right center/cover no-repeat;opacity:.5;
-  mask-image:linear-gradient(90deg,transparent 12%,#000 78%);-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 78%)}
-.final-bg>*{position:relative}
+/* .final::before는 위쪽 빛 번짐이 이미 쓰고 있어 ::after에 그림을 둔다 */
+.final.final-bg::after{content:"";position:absolute;inset:0;background:url("images/hero-bg-ai.jpg") right center/cover no-repeat;opacity:.55;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent 8%,#000 80%);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 80%)}
+.final.final-bg>*{position:relative;z-index:1}
 
 /* 12-18 숫자 네 칸 = 단추. 누르면 아래에서 펼쳐진다(펼침 틀은 상품 카드와 같은 .pd-open). */
 .stats{row-gap:0}
