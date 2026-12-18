@@ -90,6 +90,9 @@ main,header,footer{position:relative;z-index:1}
 .nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 /* 페이지가 13,000픽셀이 넘는데 지금 어디쯤인지 알려 주는 것이 없었다. 메뉴에서 현재 칸을
    밝히고, 머리띠 아래에 진행 막대를 둔다(12-15). */
+/* 12-18: 위 `.nav nav a`의 글자색(흐린 회색)과 hover 바탕이 '현황판 열기' 단추(.btn-p)를 덮어써서
+   단추 글자가 어둡게 보였다(대표님 "왜 이렇게 어둡냐"). 단추는 흰 글자 · 그라데이션 바탕을 지킨다. */
+.nav nav a.btn-p,.nav nav a.btn-p:hover{color:#fff;font-weight:800;background:linear-gradient(135deg,var(--brand),#6f6bf5)}
 .nav nav a.cur{color:var(--ink);background:rgba(91,140,255,.14);box-shadow:inset 0 0 0 1px rgba(91,140,255,.28)}
 .nav .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;pointer-events:none}
 .nav .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));
@@ -481,6 +484,12 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .exs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:920px;margin:0 auto}
 .ex{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
 .ex b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+/* 12-18 거래소 로고(대표님 "로고를 가져다가 넣으라는 거잖음"). 공개 아이콘 묶음 @web3icons/core 4.0.62의
+   exchanges/branded SVG를 그대로 넣었다. OKX는 원본이 검정이라 어두운 바탕에서 흰색으로만 바꿨다. */
+.ex .lg{display:flex;align-items:center;justify-content:center;gap:8px;height:34px}
+.ex .lg svg{height:30px;width:auto;display:block}
+.ex .lg svg.wm{height:24px}
+.ex .lg b{font-size:19px;letter-spacing:.02em}
 .ex em{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink3)}
 .ex em.on{color:var(--up);border-color:rgba(14,203,129,.34);background:rgba(14,203,129,.12)}
 .ex em.test{color:var(--brand2);border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.08)}
@@ -728,10 +737,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
            거래소마다 딱지로 적는다(확인: 12-18 15:4x 엔진 폴더 · 프로세스). 상태가 바뀌면 딱지를 고친다. -->
       <p style="margin-top:34px">연결 거래소 · 같은 엔진을 거래소마다 따로 돌립니다</p>
       <div class="exs">
-        <div class="ex"><b>Binance</b><em class="on">운용 중</em><small>실거래 계좌 · 모의 계좌</small></div>
-        <div class="ex"><b>Bybit</b><em class="on">운용 중</em><small>프랍 계좌(HyroTrader)</small></div>
-        <div class="ex"><b>Bitget</b><em class="test">연결 시험 중</em><small>연결 프로그램 완성 · 모의 주문 시험 단계</small></div>
-        <div class="ex"><b>OKX</b><em>준비 중</em><small>연결 프로그램 개발 예정</small></div>
+        <div class="ex"><div class="lg"><svg viewBox="2 2 20 20" aria-hidden="true"><path fill="#F0B90B" d="m7.068 12-2.03 2.03L3.003 12l2.03-2.03zm4.935-4.935 3.482 3.483 2.03-2.03L12.003 3 6.485 8.518l2.03 2.03zm6.964 2.905L16.937 12l2.03 2.03 2.03-2.03zm-6.964 6.965L8.52 13.452l-2.03 2.03L12.003 21l5.512-5.518-2.03-2.03zm0-2.905 2.03-2.03-2.03-2.03L9.967 12z"/></svg><b style="color:#F0B90B">BINANCE</b></div><em class="on">운용 중</em><small>실거래 계좌 · 모의 계좌</small></div>
+        <div class="ex"><div class="lg"><svg class="wm" viewBox="2.6 8.6 18.8 6.8" role="img" aria-label="Bybit"><path fill="#F6A500" d="M15.829 13.626V9h.93v4.626z"/><path fill="#fff" d="M4.993 15H3v-4.626h1.913c.93 0 1.471.507 1.471 1.3 0 .513-.348.845-.588.955.287.13.655.423.655 1.04 0 .863-.609 1.33-1.458 1.33m-.154-3.82h-.91v1.065h.91c.395 0 .615-.214.615-.533 0-.317-.22-.532-.615-.532m.06 1.877h-.97v1.137h.97c.42 0 .622-.259.622-.571s-.201-.565-.622-.565zm4.388.046V15h-.923v-1.898l-1.431-2.728h1.01l.889 1.864.877-1.864h1.01zM13.355 15h-1.993v-4.626h1.913c.93 0 1.47.507 1.47 1.3 0 .513-.347.845-.588.955.287.13.655.423.655 1.04 0 .863-.608 1.33-1.457 1.33m-.155-3.82h-.91v1.065h.91c.395 0 .616-.214.616-.533 0-.317-.22-.532-.616-.532m.06 1.877h-.97v1.137h.97c.422 0 .622-.259.622-.571s-.2-.565-.622-.565zm6.495-1.876V15h-.929v-3.82h-1.245v-.806H21v.806z"/></svg></div><em class="on">운용 중</em><small>프랍 계좌(HyroTrader)</small></div>
+        <div class="ex"><div class="lg"><svg viewBox="3 2.5 18 19" aria-hidden="true"><path fill="#00F0FF" d="M11.121 9.46h4.283l4.381 4.555a.785.785 0 0 1 .003 1.076L14.17 21H9.757l1.334-1.357 4.898-5.092-4.836-5.092"/><path fill="#00F0FF" d="M12.879 14.54H8.596L4.215 9.986a.785.785 0 0 1-.003-1.076L9.83 3h4.412l-1.334 1.357L8.01 9.449l4.836 5.092"/></svg><b style="color:#00F0FF;letter-spacing:0">Bitget</b></div><em class="test">연결 시험 중</em><small>연결 프로그램 완성 · 모의 주문 시험 단계</small></div>
+        <div class="ex"><div class="lg"><svg class="wm" viewBox="2.6 8.9 18.8 6.2" role="img" aria-label="OKX"><path fill="#fff" d="M8.28 9.3H3.12a.12.12 0 0 0-.12.12v5.16a.12.12 0 0 0 .12.12h5.16a.12.12 0 0 0 .12-.12V9.42a.12.12 0 0 0-.12-.12M6.6 12.78a.12.12 0 0 1-.12.12H4.92a.12.12 0 0 1-.12-.12v-1.56a.12.12 0 0 1 .12-.12h1.56a.12.12 0 0 1 .12.12zm12.481-1.68h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12v-1.56a.12.12 0 0 0-.12-.12M17.28 9.3h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12V9.42a.12.12 0 0 0-.12-.12m3.6 0h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12V9.42a.12.12 0 0 0-.12-.12m-3.6 3.6h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12v-1.56a.12.12 0 0 0-.12-.12m3.6 0h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12v-1.56a.12.12 0 0 0-.12-.12m-6.301-3.6h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12V9.42a.12.12 0 0 0-.12-.12m0 3.6h-1.56a.12.12 0 0 0-.12.12v1.56c0 .066.054.12.12.12h1.56a.12.12 0 0 0 .12-.12v-1.56a.12.12 0 0 0-.12-.12m-1.68-1.681a.12.12 0 0 0-.12-.12h-1.68V9.42a.12.12 0 0 0-.12-.12h-1.56a.12.12 0 0 0-.12.12v5.157a.12.12 0 0 0 .12.12h1.56a.12.12 0 0 0 .12-.12v-1.678h1.68a.12.12 0 0 0 .12-.12z"/></svg></div><em>준비 중</em><small>연결 프로그램 개발 예정</small></div>
       </div>
       <p style="margin-top:26px">함께 쓰는 도구</p>
       <div class="trust-row">
