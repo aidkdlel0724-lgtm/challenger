@@ -2249,7 +2249,11 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
 
         if ((b = t.closest("a[data-pd-open]"))){
           e.preventDefault(); openPd(b.getAttribute("data-pd-open"), true);
-          var pn2 = document.getElementById("pd-"+b.getAttribute("data-pd-open")); ((pn2 && pn2.previousElementSibling) || document.getElementById("products")).scrollIntoView({behavior:"smooth", block:"start"}); return;
+
+          var pn2 = document.getElementById("pd-"+b.getAttribute("data-pd-open"));
+          var row2 = (pn2 && pn2.previousElementSibling) || document.getElementById("products");
+          setTimeout(function(){ window.scrollBy({top: row2.getBoundingClientRect().top - 96, behavior:"smooth"}); }, 460);
+          return;
         }
 
         if ((b = t.closest('a[href="#teams"]'))){ e.preventDefault(); openSt("teams", true); }
