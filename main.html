@@ -33,7 +33,7 @@
   --bg:#070b16;
   --surface:#0d1524; --surface2:#131d31; --surface3:#1a2740;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-  --ink:#eaf0ff; --ink2:#a3b4d4; --ink3:#8798ba;
+  --ink:#eaf0ff; --ink2:#a3b4d4; --ink3:#8798ba; --ink-3:var(--ink3); --warn:#fbbf24;
   --brand:#5b8cff; --brand2:#22d3ee; --violet:#a78bfa;
   /* 상승 / 하락은 거래소가 쓰는 값을 그대로 쓴다. 선물 화면을 매일 보는 사람에게
      이 두 색은 약속된 기호여서, 다른 초록·빨강을 쓰면 먼저 어색하게 읽힌다.
@@ -272,7 +272,7 @@ h3{font-size:19px;font-weight:800;letter-spacing:-.025em;margin:0 0 8px}
 .acc-prev b{color:var(--ink2);font-weight:800}
 .acc-prev .pl{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--ink3);margin-bottom:3px}
 .acc-f{font-size:12.5px;color:var(--ink3);margin-top:5px;font-weight:600;line-height:1.55}
-.acc-st.wait{background:rgba(255,255,255,.07);color:var(--ink3)}
+.acc-st.wait{background:rgba(255,255,255,.09);color:var(--ink2)}
 .acc-off{opacity:.78}
 .acc-off .acc-m,.acc-off .acc-g b{color:var(--ink3)}
 .acc-go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 13px;
@@ -584,7 +584,7 @@ button.prod{font:inherit;text-align:left;cursor:pointer;width:100%;order:1;margi
   background:linear-gradient(135deg,var(--brand),#6f6bf5);box-shadow:0 12px 30px rgba(91,140,255,.32)}
 .who-go span{transition:transform .2s}
 .who-go:hover span{transform:translateX(5px)}
-.who-row.in .who-img{opacity:1;transform:none}
+.who-row.in .who-img,.who-row.in:nth-child(even) .who-img{opacity:1;transform:none}
 .who-row.in .who-img img{transform:scale(1)}
 .who-row.in .who-txt>*{opacity:1;transform:none}
 .who-row.in .who-txt>*:nth-child(2){transition-delay:.12s}
@@ -792,7 +792,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       </svg>
       <span><b>룰로그</b><i>RULELOG</i></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav id="navLinks">
@@ -1530,7 +1530,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     document.getElementById("hcEquity").innerHTML = n(d.engine_money,2) + '<small>USDT</small>';
     var diff = (d.engine_money||0) - (d.start_money||0);
     document.getElementById("hcSub").innerHTML =
-      krw(d.engine_money) + ' · 시작 자금 ' + n(d.start_money,0) + ' 대비 <b class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
+      krw(d.engine_money) + ' · 시작 자금 ' + n(d.start_money,0) + ' 대비 <b style="white-space:nowrap" class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
     document.getElementById("hcOpen").textContent = (d.open||[]).length + "건";
     document.getElementById("hcClosed").textContent = (d.closed_n||0) + "건";
     var u = d.upnl||0;
@@ -1547,7 +1547,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       var prNow = (p.equity!=null?p.equity:p.engine_money);
       var rows = [
         ["실거래", "실제 돈", lvNow, "#0ecb81", lv.closed_n, (lvNow!=null&&lv.start_money!=null)?lvNow-lv.start_money:lv.net],
-        ["프랍", "실계좌", prNow, "#5b8cff", p.closed_n, (prNow!=null&&p.initial!=null)?prNow-p.initial:p.net],
+        ["프랍", "평가 계좌", prNow, "#5b8cff", p.closed_n, (prNow!=null&&p.initial!=null)?prNow-p.initial:p.net],
         ["모의", "가상 자금", d.engine_money, "#fbbf24", d.closed_n, (d.engine_money!=null&&d.start_money!=null)?d.engine_money-d.start_money:d.net]
       ];
       accs.innerHTML = rows.map(function(r){
@@ -2206,8 +2206,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
     window.addEventListener("scroll", onScroll, {passive:true});
     onScroll();
     var btn=document.getElementById("menuBtn"), links=document.getElementById("navLinks");
-    btn.addEventListener("click",function(){ links.classList.toggle("open"); });
-    links.addEventListener("click",function(e){ if(e.target.tagName==="A") links.classList.remove("open"); });
+    btn.addEventListener("click",function(){ var o=links.classList.toggle("open"); btn.setAttribute("aria-expanded", o?"true":"false"); });
+    links.addEventListener("click",function(e){ if(e.target.tagName==="A"){ links.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
   }
 
   /* 12-18: 휴대폰에서는 긴 설명의 앞부분만 보이고 '더 보기'로 편다. 세 AI가 똑같이
@@ -2215,7 +2215,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
      자바스크립트가 꺼져 있으면 접지 않고 전부 보인다. */
   function fold(){
     if (window.innerWidth > 760) return;
-    var els = document.querySelectorAll("#honestList .hitem > span, #accRow .acc-f");
+    var els = document.querySelectorAll("#accRow .acc-f");
     Array.prototype.forEach.call(els, function(el){
       if (el.getAttribute("data-fold") || el.scrollHeight < 150) return;
       el.setAttribute("data-fold", "1"); el.classList.add("fold");

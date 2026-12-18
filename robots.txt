@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aidkdlel0724-lgtm.github.io/challenger/sitemap.xml

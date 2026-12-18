@@ -33,7 +33,7 @@
   --bg:#070b16; --bg-2:#050812;
   --s1:#0d1524; --s2:#131d31; --s3:#18243c;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
-  --ink:#eaf0ff; --ink-2:#a3b4d4; --ink-3:#6c7fa3;
+  --ink:#eaf0ff; --ink-2:#a3b4d4; --ink-3:#8798ba;
   --accent:#5b8cff; --accent-2:#22d3ee; --accent-3:#a78bfa;
   --accent-soft:rgba(91,140,255,.14);
   --long:#60a5fa; --short:#c4b5fd;
@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 .up{color:var(--good)} .down{color:var(--bad)} .muted{color:var(--ink-3)}
-.unit{font-size:.48em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+.unit{font-size:.48em;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0;white-space:nowrap}
 
 /* ── 머리띠 ─────────────────────────────────────────────── */
 .hdr{
@@ -353,6 +353,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
 </style>
 </head>
 <body>
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a3b4d4;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그립니다. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 보이지 않습니다. 자료 원본은 <a href="data.json" style="color:#5b8cff">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#5b8cff">이용 안내</a>에서 보실 수 있습니다.</p></noscript>
 
 <header class="hdr">
   <a class="home" href="index.html" aria-label="메인 페이지로 돌아가기">
@@ -838,7 +839,7 @@ function renderFoot(){
   $("#foot").innerHTML =
     /* 메인 화면에만 있던 '자금 미수탁' 문장을 여기에도 둔다. 공유 링크로 이 화면에
        바로 들어오는 사람이 있다(12-15). */
-    "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 백테스트 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 그대로 집계하며, 사람이 임의로 수정하지 않습니다.</p>" +
+    "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 백테스트 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 집계합니다. 집계 기준이나 숫자를 사람이 고친 경우에는 언제 · 왜 고쳤는지를 이 화면의 정정 이력에 남깁니다.</p>" +
     "<p>R은 건당 리스크의 몇 배를 벌거나 잃었는지를 뜻하며, 손절에 닿으면 −1R입니다. 당일 손익은 해당일에 <b>청산된</b> 거래만 합산한 값으로, 보유 중인 포지션의 평가 손익은 포함하지 않습니다. 원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 환산한 참고치입니다.</p>" +
     '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
 }
