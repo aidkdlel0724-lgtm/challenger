@@ -461,7 +461,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   <button data-go="sec-method">운용 방식</button>
   <button data-go="sec-teams">전략 구성</button>
   <button data-go="sec-upgrades">엔진 업데이트</button>
-  <a class="hist" id="histLink" href="history.html?acc=prop">일자별 기록 보기
+  <a class="hist" id="histLink" href="history.html?acc=demo">일자별 기록 보기
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></nav>
 
@@ -476,8 +476,8 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
         <p class="tagline" id="heroSub">진입가 · 현재가 · 손절 · 익절 · 평가 손익을 거래소 포지션 창과 같은 구성으로 표시합니다.</p>
       </div>
       <div class="seg" role="tablist" aria-label="계좌 선택">
-        <button role="tab" aria-selected="true" data-tab="prop">프랍 챌린지</button>
-        <button role="tab" aria-selected="false" data-tab="demo">모의 계좌</button>
+        <button role="tab" aria-selected="true" data-tab="demo">모의 계좌</button>
+        <button role="tab" aria-selected="false" data-tab="prop">프랍 챌린지</button>
         <button role="tab" aria-selected="false" data-tab="live">실거래</button>
       </div>
     </div>
@@ -584,7 +584,10 @@ var tab = (function(){
   /* acc=live 가 prop 으로 떨어져, 실거래를 보려고 누른 사람에게 프랍 계좌의
      1만 USDT가 나오던 문제를 고쳤다(12-14). 실거래도 엔진 장부 꼴이 모의 계좌와
      같으므로 같은 렌더러를 쓴다. */
-  return (q === "demo" || q === "prop" || q === "live") ? q : "prop";
+  /* 12-18: 계좌를 안 고르고 들어오면 프랍부터 나오던 것을 모의 계좌부터로 바꿨다.
+     첫 화면 머리 카드와 날짜별 기록이 모두 모의 계좌를 먼저 보여 주는데 현황판만 프랍이어서,
+     첫 화면에서 '현황판 열기'를 누르면 방금 본 숫자와 다른 계좌가 나왔다(대표님 지적). */
+  return (q === "demo" || q === "prop" || q === "live") ? q : "demo";
 })();
 var range = 0, masked = false, view = "eq", tlOpen = false, teamF = "all", closedAll = false;
 try{ masked = localStorage.getItem("cu_mask") === "1"; }catch(e){}
