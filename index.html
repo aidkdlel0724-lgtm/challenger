@@ -873,10 +873,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="day-line"></div>
         <div class="day-item"><span class="dn"></span><div><b>24시간 상시 감시</b>
           <p>엔진은 중단 없이 가동됩니다. 전략 27개가 각자 맡은 국면을 감시하다가 진입 조건이 성립하는 순간에만 주문을 냅니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>진입과 동시에 손절·익절 등록</b>
-          <p>체결 직후 손절과 익절 주문을 거래소에 등록합니다. 엔진이나 서버가 멈춰도 손절은 거래소에 남아 작동합니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>동시 보유 포지션 24개</b>
-          <p>증거금을 한 계좌에서 나눠 쓰므로, 한 전략이 슬롯을 많이 차지하면 다른 전략이 쓸 슬롯이 줄어듭니다. 그래서 조건이 맞아도 선별해 진입합니다.</p></div></div>
         <div class="day-item"><span class="dn"></span><div><b>4시간마다 잔고 대조</b>
           <p>거래소 잔고와 장부를 대조하고, 기록 누락이나 증거금 부족이 생기면 알림이 발생합니다. 일일 손실이 한도를 넘으면 당일 신규 진입을 중단합니다.</p></div></div>
         <div class="day-item"><span class="dn"></span><div><b>일 1회 사람이 전수 점검</b>
@@ -910,7 +906,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         </button>
         <div class="pd-open" id="st-gates"><div><div class="st-in">
           <h3>신규 전략 검증 7단계</h3>
-          <p class="st-lead">일곱 단계를 <b>전부</b> 통과해야 후보가 됩니다. 일부만 통과하면 폐기합니다. 통과가 앞으로의 성과를 보장하지는 않았습니다.</p>
+          <p class="st-lead">아래 일곱 가지를 <b>하나도 빠짐없이</b> 넘어야 합니다.</p>
           <div class="gates" id="gateList" style="margin-top:0"></div>
         </div></div></div>
       </div>
@@ -1022,7 +1018,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           <ul>
             <li>실거래 가동 결정은 사람이 직접 내립니다</li>
             <li>모의 계좌는 실거래와 설정을 동기화합니다</li>
-            <li>현재 채택 27개, 검증 중 4개, 목표 40개</li>
           </ul>
           </div>
         </div>
@@ -1059,14 +1054,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
           <div><h3>일일 손실 한도</h3><p>당일 손실이 정해진 한도를 넘으면 그날 신규 진입을 중단합니다. 손실이 난 날 비중을 키워 만회하려는 행동을 구조적으로 차단하기 위해서입니다.</p></div>
         </div>
-        <div class="rule">
-          <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
-          <div><h3>신규 전략은 추가만 합니다</h3><p>전략을 새로 편입한다고 기존 전략을 중단하지 않습니다. 포지션 슬롯을 따로 배정해 위에 얹습니다. 한 전략이 손실을 내는 국면에서 다른 전략이 받쳐 주는 것이 이 구조의 핵심이기 때문입니다.</p></div>
-        </div>
-        <div class="rule">
-          <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 2l-3 3M12 2l3 3"/><rect x="4" y="9" width="16" height="12" rx="3"/><circle cx="12" cy="15" r="2"/></svg></div>
-          <div><h3>실거래 가동은 사람이 결정합니다</h3><p>엔진이 스스로 실거래를 가동할 수 없도록 차단해 두었습니다. 모의 계좌에서 운용하고, 점검 항목을 모두 확인한 뒤, 사람이 직접 가동합니다.</p></div>
-        </div>
       </div>
     </div>
   </section>
@@ -1076,14 +1063,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="sec-head rv">
         <span class="eyebrow">How to read it</span>
         <h2>성과를 읽는 법</h2>
-        <p>운용 성과를 ‘얼마 벌었다’로만 적지 않습니다. 기준이 두 개 있습니다.</p>
+        <p>운용 성과를 ‘얼마 벌었다’로만 적지 않습니다. 백테스트가 기대한 값의 몇 %가 실제로 나왔는지를 같이 봅니다.</p>
       </div>
-      <div class="reads rv">
-        <div class="read">
-          <div class="rbig">R</div>
-          <h3>건당 리스크 = 1R</h3>
-          <p>손익을 건당 리스크의 배수로 환산한 단위입니다. <b>+1R은 허용 손실과 같은 금액을 벌었다</b>는 뜻이고, −1R은 손절에 닿았다는 뜻입니다. 금액 대신 R로 집계하면 자본 규모가 달라져도 동일한 기준으로 성과를 비교할 수 있습니다.</p>
-        </div>
+      <div class="reads rv" style="grid-template-columns:1fr">
         <div class="read">
           <div class="rbig" style="background:linear-gradient(145deg,rgba(167,139,250,.22),rgba(91,140,255,.14));color:var(--violet)">%</div>
           <h3>백테스트 기대값 대비 실현율</h3>
@@ -1092,8 +1074,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       </div>
       <div class="read-note rv">
         2026년 11월 24일부터 12월 18일까지 기대값이 산출된 85건으로 재면 실제 ＋15.2R, 기대 ＋20.76R로 <b>기대값의 약 73%</b>이고, 기여가 가장 큰 더블탑 숏 전략을 제외하면 <b>약 56%</b>입니다(12월 13일 집계에서는 64건에 약 120%였습니다).
-        기간을 나눠 보면 차이가 큽니다. 12월 3일 이전 24건은 <b>＋19.93R</b>, 그 이후 65건은 ＋131.14 USDT이지만 <b class="dn">R 합은 −5.31</b>입니다.
-        최근 구간은 건당 기대값으로 본전에 미치지 못했고, 전체 표본도 89건뿐이라 어느 쪽도 실력으로 단정할 수 없습니다.
+        기간별로 나눈 숫자와 표본의 한계는 <a class="lk" href="#honest"><b>한계와 위험</b></a>에 적어 두었습니다.
       </div>
     </div>
   </section>
@@ -1174,16 +1155,10 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       <div class="wait-box rv">
         <div>
           <h3 style="margin-bottom:6px">열리면 알려 드릴까요?</h3>
-          <p>두 번째·세 번째 길이 열리면 가장 먼저 알려 드립니다. 그때까지는 아무것도 보내지 않습니다.</p>
+          <p>시그널과 카피트레이딩이 열리면 가장 먼저 알려 드립니다. 그때까지는 아무것도 보내지 않습니다.</p>
         </div>
         <a class="btn btn-p" id="waitBtn" href="#join">알림 받기</a>
       </div>
-
-      <p class="j-warn rv">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-        <span>우리는 <b>돈을 받지 않고, 수익을 약속하지 않으며, 원금을 보장하지 않습니다.</b>
-        어떤 경로든 손실이 발생할 수 있고, 과거 성과가 향후 수익을 보장하지 않습니다. 이 사이트는 투자 권유가 아닙니다.</span>
-      </p>
     </div>
   </section>
 
@@ -1257,10 +1232,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
           <p>자금은 어떤 경우에도 맡지 않습니다. 카피트레이딩은 아직 열지 않았고, 열리더라도 돈은 본인 거래소 계좌에 그대로 있으며 복제와 정산은 거래소가 합니다. 지금 쓸 수 있는 것은 운용 기록 열람 하나입니다.</p></details>
         <details class="faq"><summary>주문을 전부 자동으로 내나요?</summary>
           <p>진입과 청산 주문은 엔진이 규칙에 따라 집행합니다. 다만 실거래 가동·중단과 신규 전략의 실제 자금 투입은 사람이 결정합니다. 엔진이 스스로 실거래를 가동할 수 없도록 차단해 두었습니다.</p></details>
-        <details class="faq"><summary>백테스트 성과가 좋으면 실제로도 좋은가요?</summary>
-          <p>저희 데이터로는 아니었습니다. 27개 전략의 건당 기대값은 검증 구간에서 +0.31R이었으나, 검증 제외 구간에서는 +0.156R로 약 49% 수준이었습니다. 7단계 검증을 전부 통과한 전략도 검증 구간에서는 8개, 제외 구간에서는 0개였습니다. 그래서 백테스트는 '최소한 이 정도는 걸러 냈다'는 의미로만 씁니다.</p></details>
-        <details class="faq"><summary>큰 손실 구간도 있나요?</summary>
-          <p>백테스트 기준으로 있습니다. 현재 리스크 규칙을 그대로 적용해 2020년에 돌리면 연 −36%, 최대 낙폭 62%로 손실 한도가 엔진을 정지시킵니다. 2022년과 2023년 낙폭도 50% 내외입니다. 급락 직후 강하게 되돌리는 국면에서 가장 취약합니다.</p></details>
         <!-- 처음 온 사람이 가장 먼저 품는 의심 두 가지인데 답이 어디에도 없었다 — 숫자를
              어디서 가져오는지, 불리한 수치를 지우면 어떻게 아는지(12-15). -->
         <details class="faq"><summary>이 숫자는 어디서 오나요? 직접 적는 건가요?</summary>
@@ -1269,8 +1240,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <details class="faq"><summary>숫자가 달라지면 그냥 고쳐 쓰면 되는 것 아닌가요?</summary>
           <p>정정한 내역을 따로 공개합니다. 날짜별 기록 화면에 언제·왜·어느 방향으로 고쳤는지가 남고,
           공개 성과를 낮추는 정정도 그대로 적습니다. 실제로 12월 3일에 모의 계좌의 운용 규모를 10,000에서 5,000으로 낮춘 건과, 12월 18일에 자금 표기를 '시작 10,000 + 끝난 거래 손익 합'으로 바꾼 건이 그렇게 적혀 있습니다.</p></details>
-        <details class="faq"><summary>전략이 왜 이렇게 많나요?</summary>
-          <p>단일 전략은 한 가지 국면에서만 작동하기 때문입니다. 상승장에서 수익을 내는 전략은 하락장에서 쉬고, 그 구간은 다른 전략이 담당합니다. 신규 전략을 편입할 때도 기존 전략을 중단하지 않고 추가합니다. 현재 27개를 운용 중이고, 4개를 검증 중이며, 목표는 40개입니다.</p></details>
       </div>
 
       <h3 class="rv" style="margin:40px 0 14px;font-size:17px;color:var(--ink2)">여기 나오는 말들</h3>
@@ -1279,8 +1248,6 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
         <div class="term"><b>레버리지 · 증거금</b><p>가진 돈(증거금)보다 큰 금액으로 거래하는 것이 레버리지입니다. 수익도 손실도 그만큼 커지며, 손실이 증거금을 넘으면 포지션이 강제로 정리됩니다.</p></div>
         <div class="term"><b>손절 · 익절</b><p>손절은 '여기까지 잃으면 자동으로 닫는다'고 미리 걸어 둔 가격이고, 익절은 '여기까지 벌면 닫는다'는 가격입니다. 이 시스템은 진입과 동시에 둘 다 거래소에 걸어 둡니다.</p></div>
         <div class="term"><b>백테스트</b><p>만든 규칙을 지난 몇 년의 실제 시세에 그대로 대 보고 성적을 재는 일입니다. 과거에 잘됐다고 앞으로도 잘된다는 보장은 없습니다.</p></div>
-        <div class="term"><b>모의 계좌</b><p>거래소가 제공하는 페이퍼 트레이딩 계좌입니다. 시세와 체결은 실제 시장과 동일하고 자금만 모의입니다. 실거래와 설정을 동기화해 두므로, 같은 규칙이 현재 국면에서 어떻게 작동하는지 확인하는 창구입니다.</p></div>
-        <div class="term"><b>프랍 계좌</b><p>프랍 회사가 자기 자본을 배정하고, 정해진 조건을 지키며 수익을 내면 이익을 배분하는 계좌입니다. 조건을 위반하면 계좌가 종료됩니다.</p></div>
         <div class="term"><b>최대 낙폭 (MDD)</b><p>자본이 고점 대비 가장 크게 줄었던 폭입니다. MDD 62%는 100이 38까지 내려갔던 구간이 있다는 뜻입니다.</p></div>
         <div class="term"><b>검증 제외 구간</b><p>전략을 선별할 때 의도적으로 사용하지 않고 남겨 둔 기간입니다(아웃오브샘플). 결과가 좋게 나오도록 과최적화된 것이 아닌지 확인하기 위해 남깁니다.</p></div>
         <div class="term"><b>포지션 슬롯</b><p>동시에 보유할 수 있는 포지션 수의 한도입니다. 전략별로 자금을 나누지 않고 증거금을 공유하므로, 슬롯이 사실상의 자원 배분 단위가 됩니다.</p></div>
@@ -1971,7 +1938,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:36px 0 46px}
       var m=document.createElement("p");
       m.className="wait-msg";
       m.style.cssText="width:100%;margin:14px 0 0;padding:14px 16px;background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.3);border-radius:12px;font-size:14px;color:#b9cdff;line-height:1.7";
-      m.innerHTML="아직 신청받는 곳을 열지 않았습니다. 두 번째 길(거래소에서 따라가기)을 여는 날 이 자리에 신청 칸이 생깁니다. "+
+      m.innerHTML="아직 신청받는 곳을 열지 않았습니다. 카피트레이딩(거래소 카피)을 여는 날 이 자리에 신청 칸이 생깁니다. "+
                   "그때까지는 <b>현황판 숫자가 쌓이는 것</b>만 보여 드립니다.";
       box.appendChild(m);
     });
