@@ -56,6 +56,9 @@ body{
                    radial-gradient(760px 380px at 92% -4%, rgba(34,211,238,.07), transparent 72%);
   background-repeat:no-repeat;background-attachment:fixed;
 }
+/* 12-18: 한글은 낱말 중간에서 줄이 바뀌지 않게 한다('신호'가 '신 / 호'로 갈리던 것). */
+body{word-break:keep-all;overflow-wrap:break-word}
+
 h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.022em;text-wrap:balance;line-height:1.22}
 p{margin:0}
 a{color:inherit;text-decoration:none}
@@ -420,7 +423,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg></span>
-        <div><h2>일자별 기록</h2><p class="sub" id="daysSub">최근 날짜가 위입니다. 줄을 누르면 해당일 청산 내역이 건별로 펼쳐집니다.</p></div>
+        <div><h2>일자별 기록</h2><p class="sub" id="daysSub">최근 날짜가 위입니다. 줄을 누르면 해당일 청산 내역이 건별로 펼쳐집니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.</p></div>
       </div>
       <button type="button" id="csvBtn" class="csv-btn">청산 내역 내려받기 (CSV)
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
@@ -506,7 +509,7 @@ function renderHead(a){
   document.title = ACCS[acc] + " 운용 기록 · 룰로그";
   $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' +
     (acc === "demo" ? "모의 계좌" : acc === "prop" ? "프랍 평가 계좌" : "실제 자금 계좌") +
-    '</span><span class="muted" style="font-size:13px">' + esc(a.sub || "") + "</span>";
+    '</span><span class="muted" style="font-size:13px">' + esc(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가짜 돈 · 실거래와 같은 엔진과 규칙")) + "</span>";
   $("#heroTtl").textContent = ACCS[acc] + " 운용 기록";
   $("#heroSub").textContent = (first ? dayKo(first) + " ~ " + dayKo(last) + " · 운용 " + spanDays(first, last) + "일 · " : "") +
     "이 중 " + tradeDays + "일에 청산이 있었습니다. 날짜를 누르면 해당일 체결 내역이 건별로 펼쳐집니다.";
@@ -837,7 +840,7 @@ function renderFoot(){
        바로 들어오는 사람이 있다(12-15). */
     "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 백테스트 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 그대로 집계하며, 사람이 임의로 수정하지 않습니다.</p>" +
     "<p>R은 건당 리스크의 몇 배를 벌거나 잃었는지를 뜻하며, 손절에 닿으면 −1R입니다. 당일 손익은 해당일에 <b>청산된</b> 거래만 합산한 값으로, 보유 중인 포지션의 평가 손익은 포함하지 않습니다. 원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 환산한 참고치입니다.</p>" +
-    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
+    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
 }
 
 function renderAll(){
