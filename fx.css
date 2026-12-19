@@ -26,9 +26,12 @@
 .fx .fx-rv.in{opacity:1;transform:none}
 
 /* ── 첫 화면 히어로: 3D 앙상블 코어 + 바닥 격자 + 누운 현황판 ── */
-#fxCore{position:absolute;left:0;top:-76px;width:100%;height:760px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
-#fxCore.on{opacity:1}
-.fx-floor{position:absolute;left:0;bottom:-150px;width:100%;height:520px;z-index:-1;pointer-events:none;
+/* 히어로 배경 덧칠(::after, z-index -1)보다 위 · 글과 현황판(z-index 1)보다 아래에 둔다 */
+.fx .hero.hx>.wrap{position:relative;z-index:1}
+.fx .trust.tx{position:relative;z-index:1}
+#fxCore{position:absolute;left:0;top:-76px;width:100%;height:760px;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+#fxCore.on{opacity:.9}
+.fx-floor{position:absolute;left:0;bottom:-150px;width:100%;height:520px;z-index:0;pointer-events:none;
   perspective:760px;overflow:hidden;
   -webkit-mask-image:radial-gradient(58% 82% at 50% 26%,#000 22%,transparent 76%);mask-image:radial-gradient(58% 82% at 50% 26%,#000 22%,transparent 76%)}
 .fx-floor i{position:absolute;left:-30%;right:-30%;top:0;height:230%;transform-origin:50% 0;transform:rotateX(70deg);
