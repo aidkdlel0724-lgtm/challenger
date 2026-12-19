@@ -175,6 +175,11 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
   var queue = CLOSED.slice(0, 24).filter(function(t){ return byName[t.team] != null; }).reverse(), qi = 0;
   var pulses = [], hitGlow = 0, tNow = 0, last = 0, nextPulse = 1.1;
   var mxT = 0, myT = 0, mxS = 0, myS = 0, hoverI = -1, mpx = -9999, mpy = -9999, running = false, visible = true;
+  var tbL = 0, tbR = 0, tbT = 0, tbB = 0;
+  function tight(e){   /* 글자가 실제로 차지한 네모(가운데 정렬된 줄은 줄 폭이 아니라 글자 폭) */
+    try { var rg = doc.createRange(); rg.selectNodeContents(e); var q = rg.getBoundingClientRect(); if (q.width) return q; } catch (_){}
+    return e.getBoundingClientRect();
+  }
 
   function size(){
     var r = cv.getBoundingClientRect(); if (!r.width) return;
@@ -184,6 +189,13 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     var a = h1 ? h1.getBoundingClientRect() : null, b = tag ? tag.getBoundingClientRect() : a;
     cx = W / 2; cy = a ? ((a.top + b.bottom) / 2 - r.top) : H * 0.3;
     R = Math.min(W * 0.39, 560);
+    /* 글씨 자리(알약 ~ 단추) — 이 네모 안에는 이름표를 안 띄우고, 뒤를 어둡게 깐다 */
+    var top = $(".hx-top", hero), kids = top ? top.children : [], L = 1e9, Rt = -1e9, T = 1e9, B = -1e9;
+    for (var j = 0; j < kids.length; j++){
+      var q = tight(kids[j]); if (!q || !q.width) continue;
+      L = Math.min(L, q.left); Rt = Math.max(Rt, q.right); T = Math.min(T, q.top); B = Math.max(B, q.bottom);
+    }
+    if (Rt > L){ tbL = L - r.left; tbR = Rt - r.left; tbT = T - r.top; tbB = B - r.top; } else { tbL = tbR = tbT = tbB = 0; }
     if (shot && shot.parentNode){
       var w = shot.parentNode.getBoundingClientRect();     /* 현황판은 3D로 누워 있으니 누운 뒤의 네모 말고 제자리 값으로 */
       tx = w.left + shot.offsetLeft + shot.offsetWidth / 2 - r.left; ty = w.top + shot.offsetTop - r.top; sw = shot.offsetWidth;
@@ -226,6 +238,8 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     if (!text || W < 1000 || alpha <= 0.02 || n.sx < 190 || n.sx > W - 190) return;
     var right = n.sx > cx, x0 = n.sx + (right ? 16 : -16);
     ctx.font = "600 13px Pretendard,system-ui,sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = right ? "left" : "right";
+    var w = ctx.measureText(text).width, bx0 = right ? x0 : x0 - w, bx1 = bx0 + w;
+    if (tbR > tbL && bx1 > tbL - 16 && bx0 < tbR + 16 && n.sy + 10 > tbT - 10 && n.sy - 10 < tbB + 10) return;   /* 글씨 위에는 안 띄움 */
     ctx.strokeStyle = "rgba(7,11,22," + (0.9 * alpha).toFixed(3) + ")"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeText(text, x0, n.sy);
     ctx.fillStyle = "rgba(226,234,255," + alpha.toFixed(3) + ")"; ctx.fillText(text, x0, n.sy);
   }
@@ -278,6 +292,14 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       var hg = ctx.createRadialGradient(tx, ty, 0, tx, ty, 220);
       hg.addColorStop(0, "rgba(120,165,255," + (0.5 * hitGlow).toFixed(3) + ")"); hg.addColorStop(1, "rgba(120,165,255,0)");
       ctx.fillStyle = hg; ctx.fillRect(tx - 220, ty - 220, 440, 440);
+    }
+    /* 글씨 뒤 어둠 — 궤도 점 · 빛이 제목 · 설명 글 밑을 지나가도 글이 묻히지 않게 */
+    if (tbR > tbL){
+      var scx = (tbL + tbR) / 2, scy = (tbT + tbB) / 2, srx = (tbR - tbL) / 2 + 90, sry = (tbB - tbT) / 2 + 56;
+      ctx.save(); ctx.translate(scx, scy); ctx.scale(srx, sry);
+      var sc = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      sc.addColorStop(0, "rgba(7,11,22,.80)"); sc.addColorStop(0.6, "rgba(7,11,22,.64)"); sc.addColorStop(1, "rgba(7,11,22,0)");
+      ctx.fillStyle = sc; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 6.2832); ctx.fill(); ctx.restore();
     }
     /* 이름표 */
     for (i = 0; i < N; i++){ n = nodes[i]; if (n.tagT > 0 && n.tag) label(n, n.tag, clamp(n.tagT / 0.4, 0, 1)); }
@@ -397,8 +419,9 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
 (function(){
   var rows = $$(".who-item .who-row"); if (!rows.length) return;
   function frag(i){
-    if (i === 0 && CLOSED.length){
-      return '<h6>최근 끝난 거래</h6>' + CLOSED.slice(0, 3).map(function(t){
+    var WINS = CLOSED.filter(function(t){ return t.pnl_R > 0; });
+    if (i === 0 && WINS.length){
+      return '<h6>최근 익절 거래 · 모의 계좌</h6>' + WINS.slice(0, 3).map(function(t){
         return '<p><b>' + esc(coin(t.sym)) + '</b><em>' + esc(t.side || "") + '</em><span class="' + (t.pnl_R >= 0 ? "u" : "d") + '">' + esc(fmtR(t.pnl_R)) + '</span></p>'; }).join("");
     }
     if (i === 1){
