@@ -1,0 +1,89 @@
+/* 룰로그 공용 모션 층 (12-19 9차) — 네 화면이 같이 쓴다.
+   모든 규칙은 html.fx 아래에만 걸린다. fx.js가 안 돌면 화면은 전과 똑같이 보인다.
+   원칙(Gemini 조언 반영): 선은 1px · 발광은 절제 · 통통 튀는 가속 금지 · 숫자 슬롯머신 금지 · 무한 띠 금지. */
+:root{--fx-e:cubic-bezier(.16,1,.3,1)}
+
+/* 맨 위 스크롤 진행 막대 */
+#fxBar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#5b8cff,#7f8cff 60%,#0ecb81);z-index:130;pointer-events:none;opacity:.9}
+
+/* 카드 스포트라이트 — 요소 하나가 마우스가 올라간 카드 위로 옮겨 다닌다(카드 안에 아무것도 넣지 않는다) */
+#fxSpot{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:45;opacity:0;transition:opacity .28s;border-radius:18px;
+  background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(120,160,255,.12),rgba(120,160,255,.035) 46%,transparent 70%)}
+#fxSpot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(150,185,255,.95),rgba(150,185,255,.18) 55%,transparent 75%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#fxSpot.on{opacity:1}
+.fx-tilt{will-change:transform}
+
+/* 등장 — 낮게 누워 있다가 일어선다 */
+.fx .rv{transform:perspective(1400px) translateY(40px) rotateX(7deg) scale(.985);transform-origin:50% 100%;
+  transition:opacity .8s var(--fx-e),transform .95s var(--fx-e)}
+.fx .rv.in{transform:none}
+.fx .fx-rv{opacity:0;transform:perspective(1400px) translateY(34px) rotateX(6deg) scale(.988);transform-origin:50% 100%;
+  transition:opacity .8s var(--fx-e),transform .95s var(--fx-e)}
+.fx .fx-rv.in{opacity:1;transform:none}
+
+/* ── 첫 화면 히어로: 3D 앙상블 코어 + 바닥 격자 + 누운 현황판 ── */
+#fxCore{position:absolute;left:0;top:-76px;width:100%;height:760px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+#fxCore.on{opacity:1}
+.fx-floor{position:absolute;left:50%;bottom:-150px;width:2000px;height:520px;margin-left:-1000px;z-index:-1;pointer-events:none;
+  perspective:760px;overflow:hidden;
+  -webkit-mask-image:radial-gradient(58% 82% at 50% 26%,#000 22%,transparent 76%);mask-image:radial-gradient(58% 82% at 50% 26%,#000 22%,transparent 76%)}
+.fx-floor i{position:absolute;left:-15%;right:-15%;top:0;height:230%;transform-origin:50% 0;transform:rotateX(70deg);
+  background-image:linear-gradient(rgba(110,150,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(110,150,255,.22) 1px,transparent 1px);
+  background-size:72px 72px;animation:fxFloor 3.6s linear infinite}
+@keyframes fxFloor{to{background-position:0 72px,0 0}}
+.fx .hx .shot{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transform-origin:50% 12%;
+  will-change:transform;transition:transform .35s var(--fx-e),box-shadow .35s}
+.fx-glare{position:absolute !important;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:var(--gl,0);transition:opacity .35s;
+  background:linear-gradient(115deg,transparent 30%,rgba(190,210,255,.10) 46%,rgba(190,210,255,.03) 54%,transparent 68%);
+  background-size:220% 100%;background-position:var(--gx,50%) 0}
+.fx .hx-top>*{animation:fxUp .9s var(--fx-e) both}
+.fx .hx-top>*:nth-child(1){animation-delay:.05s} .fx .hx-top>*:nth-child(2){animation-delay:.13s}
+.fx .hx-top>*:nth-child(3){animation-delay:.22s} .fx .hx-top>*:nth-child(4){animation-delay:.31s} .fx .hx-top>*:nth-child(5){animation-delay:.4s}
+@keyframes fxUp{from{opacity:0;transform:translateY(22px)}}
+.fx .hx .shot{animation:fxShot 1.2s var(--fx-e) .35s both}
+@keyframes fxShot{from{opacity:0;translate:0 60px}}
+
+/* 주 단추 — 빛이 한 번씩 지나간다 */
+.fx .btn-p{position:relative;overflow:hidden;isolation:isolate}
+.fx .btn-p::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:38%;transform:skewX(-20deg);z-index:-1;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);animation:fxShine 5.2s ease-in-out infinite}
+@keyframes fxShine{0%,68%{left:-70%}100%{left:135%}}
+.fx .btn svg{transition:transform .25s var(--fx-e)}
+.fx .btn:hover svg{transform:translateX(4px)}
+
+/* 지금 가입 가능한 요금제 카드 — 테두리를 따라 빛줄기가 천천히 돈다 */
+@property --fx-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.fx .plan.hot{position:relative}
+.fx .plan.hot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--fx-a),transparent 0 74%,rgba(120,160,255,.95) 86%,rgba(14,203,129,.8) 92%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:fxBeam 9s linear infinite}
+@keyframes fxBeam{to{--fx-a:360deg}}
+
+/* 거래 벽 · 월별 막대 — 왼쪽부터 차오른다 */
+.fx .rw-grid.rw-r i{animation:fxTile .7s var(--fx-e) backwards;transform-origin:50% 100%}
+@keyframes fxTile{from{transform:scaleY(0);opacity:0}}
+.fx .mo-bar i{animation:fxGrow 1.2s var(--fx-e) .15s backwards;transform-origin:0 50%}
+@keyframes fxGrow{from{transform:scaleX(0)}}
+/* 아직 화면에 안 들어온 칸에서는 미리 돌지 않게 — 보이는 순간 시작한다 */
+.fx .rv:not(.in) .rw-grid.rw-r i,.fx .rv:not(.in) .mo-bar i,.fx .fx-rv:not(.in) .mo-bar i{animation:none}
+
+/* 새로 들어온 줄 — 잠깐 밝아졌다 사라진다 */
+.fx-new{animation:fxNew 1.6s ease-out}
+@keyframes fxNew{0%{box-shadow:inset 0 0 0 1px rgba(120,160,255,.7),0 0 0 0 rgba(120,160,255,.35);background-color:rgba(91,140,255,.12)}100%{box-shadow:inset 0 0 0 1px transparent,0 0 0 14px transparent}}
+
+/* 섹션 머리 — 위 작은 꼬리표에서 선이 뻗는다 */
+.fx .sec-head.c h2,.fx .sec-h h2{position:relative}
+
+@media (max-width:900px){ #fxCore{height:560px} .fx-floor{display:none} .fx .hx .shot{transform:none} }
+@media (prefers-reduced-motion:reduce){
+  .fx .rv,.fx .fx-rv{opacity:1;transform:none;transition:none}
+  .fx .hx .shot{transform:none;animation:none}
+  .fx-floor i,.fx .btn-p::after,.fx .plan.hot::after,.fx .hx-top>*{animation:none}
+  #fxBar{display:none}
+}
+@media print{ #fxBar,#fxSpot,#fxCore,.fx-floor{display:none !important} .fx .rv,.fx .fx-rv{opacity:1 !important;transform:none !important} }
