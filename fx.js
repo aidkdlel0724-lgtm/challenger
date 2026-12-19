@@ -93,7 +93,7 @@ window.addEventListener("resize", req);
     spot.style.setProperty("--x", (x * 100).toFixed(1) + "%"); spot.style.setProperty("--y", (y * 100).toFixed(1) + "%");
     spot.classList.add("on");
     if (tiltOn){
-      var k = r.width > 420 ? 3.5 : 7;
+      var k = r.width > 420 ? 5 : 9;
       cur.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * k).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * k).toFixed(2) + "deg) translateZ(0)";
     }
   }
@@ -138,7 +138,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
   var gl = el("span", "fx-glare"); gl.setAttribute("aria-hidden", "true"); shot.appendChild(gl);
   var hover = false, mx = 0.5, tmo = 0;
   function apply(){
-    var p = clamp(sY / 640, 0, 1), e = 1 - Math.pow(1 - p, 3);
+    var p = clamp(sY / 640, 0, 1), e = p * p * (3 - 2 * p);   /* 처음과 끝이 느린 곡선 — 현황판이 다 보일 때까지 움직임이 남는다 */
     shot.style.setProperty("--rx", (hover ? 0 : 26 * (1 - e)).toFixed(2) + "deg");
     shot.style.setProperty("--ry", (hover ? 0 : (mx - 0.5) * 8 * (1 - e * 0.7)).toFixed(2) + "deg");
     shot.style.setProperty("--sc", (hover ? 1 : 0.9 + 0.1 * e).toFixed(4));
@@ -223,7 +223,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
   }
   /* 이름표 — 상자 없이 글자만. 신호를 낼 때 잠깐, 또는 마우스를 댔을 때 */
   function label(n, text, alpha){
-    if (!text || W < 1000 || alpha <= 0.02) return;
+    if (!text || W < 1000 || alpha <= 0.02 || n.sx < 190 || n.sx > W - 190) return;
     var right = n.sx > cx, x0 = n.sx + (right ? 16 : -16);
     ctx.font = "600 13px Pretendard,system-ui,sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = right ? "left" : "right";
     ctx.strokeStyle = "rgba(7,11,22," + (0.9 * alpha).toFixed(3) + ")"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeText(text, x0, n.sy);

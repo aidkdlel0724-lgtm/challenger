@@ -1162,7 +1162,8 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
 @media (max-width:1080px){ .sm4{grid-template-columns:1fr 1fr} .hand{grid-template-columns:1fr;gap:26px;padding:28px 24px} .sm-foot{flex-direction:column;align-items:flex-start} }
 @media (max-width:620px){ .sm4{grid-template-columns:1fr} .pick-go{flex-direction:column;align-items:flex-start} .sm-plot{padding:16px 12px 8px} }
 </style>
-<link rel="stylesheet" href="fx.css?v=1219c">
+<script>document.documentElement.classList.add("fx")</script>
+<link rel="stylesheet" href="fx.css?v=1219d">
 </head>
 <body>
 <div class="glow"><i></i><i></i><i></i></div>
@@ -2655,17 +2656,15 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
           io.unobserve(e.target);
         }
       });
-    },{rootMargin:"200px 0px 200px 0px",threshold:0});
+    },{rootMargin:"0px 0px -10% 0px",threshold:0});
     els.forEach(function(e){ io.observe(e); });
 
-    setTimeout(function(){
-      els.forEach(function(e){
-        if(!e.classList.contains("in")){
-          e.classList.add("in");
-          [].slice.call(e.querySelectorAll("[data-count]")).forEach(countUp);
-        }
-      });
-    },3000);
+    var swT=0;
+    function sweep(){ swT=0; var h=window.innerHeight;
+      els.forEach(function(e){ if(!e.classList.contains("in") && e.getBoundingClientRect().top < h*0.9){
+        e.classList.add("in"); [].slice.call(e.querySelectorAll("[data-count]")).forEach(countUp); } }); }
+    window.addEventListener("scroll", function(){ if(!swT) swT=setTimeout(sweep, 350); }, {passive:true});
+    window.addEventListener("hashchange", function(){ setTimeout(sweep, 500); });
   }
 
   var JOIN_FORM_URL = "";
@@ -2885,6 +2884,6 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
   else boot();
 })();
 </script>
-<script src="fx.js?v=1219c"></script>
+<script src="fx.js?v=1219d"></script>
 </body>
 </html>
