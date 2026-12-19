@@ -374,7 +374,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
 
 /* ───────── 거래 벽 — 3D로 떠 있다가 스크롤하면 표로 눕는다 ───────── */
 (function(){
-  var g = $("#rwGrid"); if (!g || RM || !WIDE) return;
+  var g = $("#rwGrid"); if (!g || RM || !WIDE || !$(".hero.hx")) return;   /* 첫 화면만 — 현황판 · 기록에서는 첫 화면에 바로 보이는 자리라 눕히지 않는다 */
   var ok = false;
   function prep(){
     var tiles = $$(".rwr-b i", g); if (!tiles.length) return false;
