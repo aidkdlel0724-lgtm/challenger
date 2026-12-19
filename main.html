@@ -945,6 +945,105 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
   .hcard .heasy,.hcard .hsub{min-height:0}
   .faq2 .terms-d .terms{grid-template-columns:1fr}
 }
+
+.rw{border-radius:22px;border:1px solid var(--line2);background:linear-gradient(175deg,var(--surface2),var(--surface));padding:28px 30px 22px;box-shadow:var(--shadow)}
+.rw-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.rw-t h3{font-size:26px;letter-spacing:-.035em;margin:0 0 4px}
+.rw-t h3 b{font-size:38px;letter-spacing:-.04em;margin:0 2px 0 6px}
+.rw-t span{font-size:14px;color:var(--ink3)}
+.rw-sum{display:flex;gap:26px;flex-wrap:wrap}
+.rw-sum span{display:flex;flex-direction:column;font-size:13px;color:var(--ink3);font-weight:700}
+.rw-sum b{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.rw-sum b.up{color:var(--up)} .rw-sum b.down{color:var(--down)}
+.rw-wrap{position:relative}
+.rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px}
+.rw-grid i{display:block;aspect-ratio:1;border-radius:7px;transition:transform .14s,box-shadow .14s}
+.rw-grid i.up{background:var(--up)} .rw-grid i.down{background:var(--down)}
+.rw-grid i.s1{opacity:.4} .rw-grid i.s2{opacity:.7} .rw-grid i.s3{opacity:1}
+.rw-grid i:hover{transform:scale(1.2);opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px rgba(255,255,255,.55)}
+.rv.in .rw-grid i{animation:rwPop .5s cubic-bezier(.2,.8,.2,1) backwards}
+.rv.in .rw-grid i:nth-child(3n+1){animation-delay:.05s} .rv.in .rw-grid i:nth-child(3n+2){animation-delay:.16s} .rv.in .rw-grid i:nth-child(3n){animation-delay:.27s}
+@keyframes rwPop{from{transform:scale(.3);opacity:0}}
+.rw-tip{position:absolute;left:0;top:0;transform:translate(-50%,-100%);min-width:200px;max-width:236px;padding:11px 14px;border-radius:12px;background:#0a1120;border:1px solid var(--line2);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .12s;z-index:3;text-align:left}
+.rw-tip.on{opacity:1}
+.rw-tip b{display:block;font-size:15px;font-weight:800}
+.rw-tip span{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+.rw-tip em{display:block;font-style:normal;font-size:14px;font-weight:800;margin-top:6px;color:var(--ink)}
+.rw-tip em.up{color:var(--up)} .rw-tip em.down{color:var(--down)}
+.rw-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink3)}
+.rw-lg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink2);font-weight:700}
+.rw-lg i{width:13px;height:13px;border-radius:4px;display:inline-block;margin-left:8px}
+.rw-lg i:first-child{margin-left:0}
+.rw-lg i.up{background:var(--up)} .rw-lg i.down{background:var(--down)}
+.rw-lg em{font-style:normal;font-weight:500;color:var(--ink3);margin-left:10px}
+
+.rec-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px;align-items:stretch}
+.rec-grid .rd{margin-top:0;padding:24px 24px 18px;display:flex;flex-direction:column}
+.rec-grid .rd-top{align-items:flex-start;margin-bottom:18px}
+.db-read{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13.5px;color:var(--ink3);min-height:22px}
+.db-read b{font-size:15px;color:var(--ink);font-weight:800}
+.db-read em{font-style:normal;font-size:17px;font-weight:800;color:var(--ink)}
+.db-read em.up{color:var(--up)} .db-read em.down{color:var(--down)}
+.db{position:relative;padding-left:56px;flex:1;display:flex;flex-direction:column}
+.db-y{position:absolute;left:-56px;top:0;bottom:0;width:46px}
+.db-y span{position:absolute;right:0;transform:translateY(50%);font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-p{position:relative;display:flex;gap:3px;flex:1;min-height:230px}
+.db-z{position:absolute;left:0;right:0;height:1px;background:var(--line2)}
+.db-c{flex:1;min-width:0;position:relative;height:100%;border-radius:6px}
+.db-c.on{background:rgba(255,255,255,.045)}
+.db-c i{position:absolute;left:0;right:0;margin:0 auto;max-width:24px;width:calc(100% - 2px)}
+.db-c i.up{background:var(--up);border-radius:4px 4px 0 0}
+.db-c i.down{background:var(--down);border-radius:0 0 4px 4px}
+.db-c i.nil{height:2px;background:rgba(255,255,255,.2);transform:translateY(1px);max-width:10px}
+.db-x{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);margin-top:10px}
+.rd-bot{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.rd-tbl{flex:1;min-width:240px;font-size:13.5px;color:var(--ink2)}
+.rd-tbl summary{cursor:pointer;font-weight:700;color:var(--ink2);padding:8px 0}
+.rd-tbl[open]{flex-basis:100%;order:2}
+@media(min-width:761px){
+  .rec-days .rd-row{grid-template-columns:86px 1fr 96px 128px}
+  .rec-days .rd-row .rd-bar{display:none}
+}
+#record .rec-grid .dd{margin-top:0}
+.rec-grid .dd{grid-template-columns:1fr 1fr;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:24px}
+.rec-grid .dd-h{margin-bottom:2px}
+.rec-grid .dd-b{background:var(--surface2)}
+.dd-uw{grid-column:1/-1;margin:2px 0 4px}
+.dd-uw svg{display:block;width:100%;height:74px}
+.dd-uw span{display:block;font-size:12.5px;color:var(--ink3);margin-top:6px}
+
+.rec-sub{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 16px}
+.rec-sub h3{font-size:22px;letter-spacing:-.03em;margin:0}
+.rec-sub span{font-size:14px;color:var(--ink3)}
+
+.day3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.d3{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.d3-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.d3-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(91,140,255,.14);color:var(--brand);flex:none}
+.d3-h b{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.d3 h4{font-size:17px;margin:0 0 6px;letter-spacing:-.02em}
+.d3>p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.65}
+.d3 details{margin-top:12px;font-size:13.5px;color:var(--ink3);line-height:1.72}
+.d3 details summary{cursor:pointer;font-weight:700;color:var(--brand)}
+.d3 details p{margin:8px 0 0}
+@media(max-width:980px){
+  .rec-grid{grid-template-columns:1fr}
+  .day3{grid-template-columns:1fr}
+  .rw{padding:22px 18px 18px}
+  .rw-sum{gap:18px}
+}
+@media(max-width:620px){
+  .rw-t h3{font-size:21px} .rw-t h3 b{font-size:30px}
+  .rw-sum b{font-size:21px}
+  .rw-grid{grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px}
+  .rw-grid i{border-radius:5px}
+  .rw-lg em{margin-left:0;flex-basis:100%}
+  .db{padding-left:44px} .db-y{left:-44px;width:38px} .db-p{min-height:180px;gap:2px}
+  .db-read{justify-content:flex-start}
+  .rec-grid .dd{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){ .rv.in .rw-grid i{animation:none} }
 </style>
 </head>
 <body>
@@ -1135,8 +1234,43 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       <div class="sec-head c rv">
         <span class="eyebrow">Track record</span>
         <h2>번 거래도, 잃은 거래도 전부 남깁니다</h2>
-        <p>숫자를 누르면 그 자리에서 펼쳐집니다.</p>
+        <p>한 칸이 거래 한 건입니다. 초록은 이익, 빨강은 손실.</p>
       </div>
+
+      <div class="rw rv">
+        <div class="rw-top">
+          <div class="rw-t"><h3>끝난 거래 <b class="mono" id="rwN">—</b>건</h3><span>모의 계좌 · 첫 거래부터 시간순</span></div>
+          <div class="rw-sum" id="rwSum"></div>
+        </div>
+        <div class="rw-wrap">
+          <div class="rw-grid" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
+          <div class="rw-tip" id="rwTip"></div>
+        </div>
+        <div class="rw-foot">
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래 · 칸에 마우스를 올리면 그 거래가 보입니다</em></span>
+          <a class="lk" href="board.html">전 건 표로 보기 →</a>
+        </div>
+      </div>
+
+      <div class="rec-grid rv">
+        <div class="rd rec-days">
+          <div class="rd-top">
+            <div><h3>날짜별 손익</h3><p>모의 계좌 · 그날 끝난 거래의 합(USDT)</p></div>
+            <div class="db-read mono" id="dbRead"></div>
+          </div>
+          <div class="db" id="dayBars"></div>
+          <div class="rd-bot">
+            <details class="rd-tbl">
+              <summary>최근 7일 표로 보기</summary>
+              <div id="recentDays" class="rd-rows"></div>
+            </details>
+            <a class="btn btn-g btn-sm" href="history.html?acc=demo">전체 날짜 · 정정 이력 · CSV <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="dd" id="ddStats"></div>
+      </div>
+
+      <div class="rec-sub rv"><h3>숫자 뒤에 있는 것</h3><span>누르면 그 자리에서 펼쳐집니다</span></div>
       <div class="stats rv" id="statsBox">
         <button type="button" class="stat" data-st="teams" aria-expanded="false" aria-controls="teams">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
@@ -1147,9 +1281,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         </button>
         <div class="pd-open" id="teams"><div><div class="st-in">
           <h3>전략 27개, 전부 공개합니다</h3>
-          <p class="st-lead">각 전략이 노리는 국면을 한 줄로 적고, <b>그 전략이 모의 계좌에서 실제로 낸 성과</b>를 함께 붙였습니다.
-          손실을 낸 전략도 그대로 둡니다. 체결이 많은 전략부터 나열하며, 손익순으로 정렬하지 않습니다.
-          신규 전략은 기존 전략을 교체하지 않고 <b>추가되는 방식</b>으로 편입됩니다.</p>
+          <p class="st-lead">전략마다 <b>모의 계좌에서 실제로 낸 성과</b>를 붙였습니다. 손실을 낸 전략도 그대로 두고, 손익순이 아니라 체결이 많은 순으로 놓습니다. 새 전략은 교체가 아니라 <b>추가</b>로 들어옵니다.</p>
           <div class="team-tabs" id="teamTabs"></div>
           <div class="teams" id="teamList"></div>
           <div id="teamMore" style="display:flex;justify-content:center;margin-top:22px"></div>
@@ -1164,14 +1296,10 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         </button>
         <div class="pd-open" id="st-run"><div><div class="st-in">
           <h3>하루 운용 흐름</h3>
-      <div class="day">
-        <div class="day-line"></div>
-        <div class="day-item"><span class="dn"></span><div><b>24시간 상시 감시</b>
-          <p>엔진은 24시간 가동을 목표로 돌립니다. 장비 점검이나 장애로 멈춘 시간이 실제로 있었고, 그때도 거래소에 걸어 둔 손절 · 익절은 남아 작동합니다. 전략 27개가 각자 맡은 국면을 감시하다가 진입 조건이 성립하는 순간에만 주문을 냅니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>4시간마다 잔고 대조</b>
-          <p>거래소 잔고와 장부를 대조하고, 기록 누락이나 증거금 부족이 생기면 알림이 발생합니다. 일일 손실이 한도를 넘으면 당일 신규 진입을 중단합니다.</p></div></div>
-        <div class="day-item"><span class="dn"></span><div><b>일 1회 사람이 전수 점검</b>
-          <p>밤사이 체결과 알림을 전부 확인하고, 수정할 항목을 다음 배포에 반영합니다. 엔진을 수정할 때마다 버전을 붙여 기록합니다.</p></div></div>
+      <div class="day3">
+        <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><b class="mono">24시간</b></div><h4>상시 감시</h4><p>조건이 성립하는 순간에만 주문을 냅니다. 멈춘 시간도 실제로 있었습니다.</p><details><summary>자세히</summary><p>엔진은 24시간 가동을 목표로 돌립니다. 장비 점검이나 장애로 멈춘 시간이 실제로 있었고, 그때도 거래소에 걸어 둔 손절 · 익절은 남아 작동합니다. 전략 27개가 각자 맡은 국면을 감시하다가 진입 조건이 성립하는 순간에만 주문을 냅니다.</p></details></div>
+        <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 006 0L5 7zM19 7l-3 7a4 4 0 006 0l-3-7z"/></svg></span><b class="mono">4시간마다</b></div><h4>잔고 대조</h4><p>거래소 잔고와 장부를 맞춰 보고, 어긋나면 알림이 뜹니다.</p><details><summary>자세히</summary><p>거래소 잔고와 장부를 대조하고, 기록 누락이나 증거금 부족이 생기면 알림이 발생합니다. 일일 손실이 한도를 넘으면 당일 신규 진입을 중단합니다.</p></details></div>
+        <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b class="mono">하루 1회</b></div><h4>사람이 전수 점검</h4><p>밤사이 체결과 알림을 전부 확인합니다.</p><details><summary>자세히</summary><p>밤사이 체결과 알림을 전부 확인하고, 수정할 항목을 다음 배포에 반영합니다. 엔진을 수정할 때마다 버전을 붙여 기록합니다.</p></details></div>
       </div>
         </div></div></div>
 
@@ -1205,16 +1333,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
           <div class="gates" id="gateList" style="margin-top:0"></div>
         </div></div></div>
       </div>
-      <div class="dd rv" id="ddStats"></div>
-
-      <div class="rd rv">
-        <div class="rd-top">
-          <div><h3>최근 7일, 날짜별로</h3><p>모의 계좌 · 그날 끝난 거래의 손익입니다. 잃은 날도 그대로 적습니다.</p></div>
-          <a class="btn btn-g btn-sm" href="history.html?acc=demo">전체 날짜 · 정정 이력 · CSV <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div id="recentDays" class="rd-rows"></div>
-      </div>
-      <details class="rv" style="margin-top:6px;color:var(--ink3);font-size:13px;line-height:1.75">
+      <details class="rv" style="margin-top:22px;color:var(--ink3);font-size:13px;line-height:1.75">
         <summary style="cursor:pointer;color:var(--ink2);font-weight:700">이 숫자를 어떻게 셌나 (자세히)</summary>
       <p class="note-s" style="margin-top:8px;color:var(--ink3);font-size:13px;line-height:1.75">
         <b>이 곡선과 위의 성과 수치는 첫 거래 종료(11월 24일)부터 끝난 거래를 모두 셉니다.</b> 모의 계좌의 자금은 <b>시작 자금 10,000 USDT에 이긴 거래의 합을 더하고 진 거래의 합을 뺀 값</b>으로 적습니다(12월 18일부터 이 기준). 12월 3일부터 18일까지는 엔진의 운용 규모를 5,000 USDT 기준으로 낮춰 돌렸기 때문에, 그 기간의 거래는 건당 크기가 그 앞 기간의 절반쯤입니다 — 금액을 볼 때는 이 점을 같이 봐 주십시오. 건당 리스크로 나눈 R 값은 규모와 무관하게 비교할 수 있습니다. 12월 3일 정정 이후 거래만 따로 센 값은 <a class="lk" href="#honest"><b>한계와 위험</b></a> 다섯째 줄에 자료가 올라올 때마다 다시 계산해 적습니다.
@@ -2065,6 +2184,100 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       cl.length + "건뿐이라 어느 쪽도 실력으로 단정할 수 없습니다.";
   }
 
+  var WALL = [], DAYS = [];
+  function wall(){
+    var host = document.getElementById("rwGrid"), a = D && D.demo;
+    if (!host || !a || !a.closed || !a.closed.length) return;
+    var c = a.closed.slice().sort(function(x, y){ return (x.closed_ms||0) - (y.closed_ms||0); });
+
+    var sig = c.length + ":" + (c[c.length - 1].closed_ms || 0);
+    if (host.getAttribute("data-sig") === sig) return;
+    host.setAttribute("data-sig", sig);
+    var w = 0, sumR = 0;
+    host.innerHTML = c.map(function(t, i){
+      var r = +t.pnl_R || 0, up = (t.pnl || 0) > 0, m = Math.abs(r);
+      if (up) w++; sumR += r;
+      return '<i class="' + (up ? "up" : "down") + (m >= 1.2 ? " s3" : (m >= 0.5 ? " s2" : " s1")) + '" data-i="' + i + '"></i>';
+    }).join("");
+    WALL = c;
+    host.setAttribute("aria-label", "끝난 거래 " + c.length + "건을 한 칸씩 그린 그림. 이익 " + w + "건, 손실 " + (c.length - w) + "건.");
+    var nEl = document.getElementById("rwN"), sEl = document.getElementById("rwSum");
+    if (nEl) nEl.textContent = c.length;
+    if (sEl) sEl.innerHTML =
+      '<span><b class="mono">' + w + '</b>이익</span>' +
+      '<span><b class="mono">' + (c.length - w) + '</b>손실</span>' +
+      '<span><b class="mono">' + Math.round(w / c.length * 100) + '%</b>승률</span>' +
+      '<span><b class="mono ' + cls(sumR) + '">' + sgn(sumR, 2) + 'R</b>R 합</span>';
+    if (host.getAttribute("data-on")) return;
+    host.setAttribute("data-on", "1");
+    var tip = document.getElementById("rwTip");
+    host.addEventListener("mouseover", function(e){
+      var el = e.target, i = el && el.getAttribute ? el.getAttribute("data-i") : null;
+      if (i === null || !tip) return;
+      var t = WALL[+i]; if (!t) return;
+      tip.innerHTML = '<b>' + esc(String(t.sym || "").replace("USDT", "")) + ' ' + esc(t.side || "") + '</b>' +
+        '<span>' + dayKo(t.closed_ms) + ' · ' + esc(tname(t.team)) + '</span>' +
+        '<em class="mono ' + cls(t.pnl) + '">' + sgn(+t.pnl_R || 0, 2) + 'R · ' + sgn(t.pnl, 2) + ' USDT</em>';
+      var W = host.offsetWidth, x = el.offsetLeft + el.offsetWidth / 2;
+      tip.style.left = Math.max(118, Math.min(W - 118, x)) + "px";
+      tip.style.top = (el.offsetTop - 10) + "px";
+      tip.classList.add("on");
+    });
+    host.addEventListener("mouseleave", function(){ if (tip) tip.classList.remove("on"); });
+  }
+
+  function dayBars(){
+    var host = document.getElementById("dayBars"), a = D && D.demo;
+    if (!host || !a || !a.by_day || !a.by_day.length) return;
+    var rows = a.by_day.slice().sort(function(x, y){ return x.day < y.day ? -1 : 1; });
+    var f = 0; while (f < rows.length - 1 && !((rows[f].closed_n || 0) > 0)) f++;
+    rows = rows.slice(f);
+    var sig = rows.map(function(r){ return r.net || 0; }).join(",");
+    if (host.getAttribute("data-sig") === sig) return;
+    host.setAttribute("data-sig", sig);
+    var mxP = 0, mxN = 0;
+    rows.forEach(function(r){ var v = r.net || 0; if (v > mxP) mxP = v; if (-v > mxN) mxN = -v; });
+    if (mxP + mxN <= 0) mxP = 1;
+    var tot = mxP + mxN, zero = mxN / tot * 100;
+    function lab(r){ var p = String(r.day).split("-"); return (+p[1]) + "월 " + (+p[2]) + "일"; }
+    function read(r){
+      var has = (r.closed_n || 0) > 0;
+      return '<b>' + lab(r) + '</b>' +
+        (has ? '<span>' + r.closed_n + '건 · ' + (r.wins||0) + '승 ' + (r.losses||0) + '패</span><em class="' + cls(r.net) + '">' + sgn(r.net, 2) + '</em>'
+             : '<span>끝난 거래 없음</span>') +
+        '<span>누적 ' + sgn(r.cum_net, 2) + '</span>';
+    }
+    DAYS = rows;
+    host.innerHTML =
+      '<div class="db-p"><div class="db-y">' +
+        (zero < 88 ? '<span style="bottom:100%">+' + n(mxP, 0) + '</span>' : '') +
+        '<span style="bottom:' + zero.toFixed(1) + '%">0</span>' +
+        (zero > 12 ? '<span style="bottom:0">−' + n(mxN, 0) + '</span>' : '') +
+      '</div>' +
+      '<div class="db-z" style="bottom:' + zero.toFixed(2) + '%"></div>' +
+      rows.map(function(r, i){
+        var v = r.net || 0, h = Math.abs(v) / tot * 100, has = (r.closed_n || 0) > 0 && v !== 0;
+        var bar = has
+          ? '<i class="' + (v > 0 ? "up" : "down") + '" style="' + (v > 0 ? 'bottom:' + zero.toFixed(2) + '%' : 'top:' + (100 - zero).toFixed(2) + '%') + ';height:' + Math.max(h, 1.2).toFixed(2) + '%"></i>'
+          : '<i class="nil" style="bottom:' + zero.toFixed(2) + '%"></i>';
+        return '<div class="db-c" data-i="' + i + '">' + bar + '</div>';
+      }).join("") + '</div>' +
+      '<div class="db-x"><span>' + lab(rows[0]) + '</span><span>' + lab(rows[rows.length - 1]) + '</span></div>';
+    var rd = document.getElementById("dbRead");
+    var last = rows.length - 1; while (last > 0 && !((rows[last].closed_n || 0) > 0)) last--;
+    function show(i){
+      if (rd && DAYS[i]) rd.innerHTML = read(DAYS[i]);
+      [].slice.call(host.querySelectorAll(".db-c")).forEach(function(c, k){ c.classList.toggle("on", k === i); });
+    }
+    show(last);
+    var plot = host.querySelector(".db-p");
+    plot.addEventListener("mouseover", function(e){
+      var el = e.target; while (el && el !== plot && !(el.classList && el.classList.contains("db-c"))) el = el.parentNode;
+      if (el && el !== plot) show(+el.getAttribute("data-i"));
+    });
+    plot.addEventListener("mouseleave", function(){ show(last); });
+  }
+
   function recent(){
     var host = document.getElementById("recentDays"), a = D && D.demo;
     if (!host || !a || !a.by_day) return;
@@ -2085,10 +2298,11 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
     var host = document.getElementById("ddStats"), a = D && D.demo;
     if (!host || !a || !a.closed || !a.closed.length) return;
     var c = a.closed.slice().sort(function(x, y){ return (x.closed_ms||0) - (y.closed_ms||0); });
-    var cum = 0, peak = 0, mdd = 0, cumR = 0, peakR = 0, mddR = 0, st = 0, mst = 0;
+    var cum = 0, peak = 0, mdd = 0, cumR = 0, peakR = 0, mddR = 0, st = 0, mst = 0, uw = [0];
     c.forEach(function(t){
       cum += (t.pnl || 0); cumR += (t.pnl_R || 0);
       if (cum > peak) peak = cum; if (peak - cum > mdd) mdd = peak - cum;
+      uw.push(peak - cum);
       if (cumR > peakR) peakR = cumR; if (peakR - cumR > mddR) mddR = peakR - cumR;
       if ((t.pnl || 0) < 0){ st++; if (st > mst) mst = st; } else st = 0;
     });
@@ -2097,8 +2311,16 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
     var start = a.start_money || 10000, now = peak - cum, nowR = peakR - cumR;
     function box(k, v, s, bad){ return '<div class="dd-b"><em>' + k + '</em><b class="mono' + (bad ? ' down' : '') + '">' + v + '</b><small>' + s + '</small></div>'; }
     var wd = worst ? String(worst.day).split("-") : null;
+    var uwSvg = "";
+    if (mdd > 0 && uw.length > 2){
+      var pts = uw.map(function(v, i){ return (i / (uw.length - 1) * 100).toFixed(2) + "," + (1 + v / mdd * 27).toFixed(2); });
+      uwSvg = '<div class="dd-uw"><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0,1 L' + pts.join(" L") + ' L100,1 Z" fill="rgba(246,70,93,.16)"/>' +
+        '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#f6465d" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>' +
+        '<span>고점에서 내려온 폭 · 첫 거래 → 지금</span></div>';
+    }
     host.innerHTML =
-      '<div class="dd-h"><h3>기록으로 본 위험</h3><p>모의 계좌 · 끝난 거래 ' + c.length + '건을 시간순으로 더해 잰 값입니다. 가상 재현이 아니라 실제로 굴린 기록입니다.</p></div>' +
+      '<div class="dd-h"><h3>기록으로 본 위험</h3><p>모의 계좌 · 끝난 거래 ' + c.length + '건을 시간순으로 더해 잰 값입니다. 가상 재현이 아니라 실제로 굴린 기록입니다.</p></div>' + uwSvg +
       box("고점 대비 최대 낙폭", mdd > 0 ? "−" + n(mdd, 2) : "0", "USDT · 시작 자금의 " + n(mdd / start * 100, 1) + "% · R로는 −" + n(mddR, 2), mdd > 0) +
       box("지금 고점 대비", now > 0.005 ? "−" + n(now, 2) : "고점", now > 0.005 ? "USDT · R로는 −" + n(nowR, 2) : "지금이 누적 최고점입니다", now > 0.005) +
       box("가장 길게 연달아 진 횟수", mst + "건", "손절이 이어진 가장 긴 구간", false) +
@@ -2267,7 +2489,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
     fetch("data.json?t="+Date.now(),{cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
 
-      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); ddStats(); teams(); honest(); cfg(); fold(); } })
+      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); wall(); dayBars(); ddStats(); teams(); honest(); cfg(); fold(); } })
       .catch(function(){});
   }
 
@@ -2405,7 +2627,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         rows.forEach(function(r){ io.observe(r); });
       })();
     })();
-    hero(); accRow(); trades(); curve(); recent(); ddStats(); teams(); honest(); cfg(); fold(); reveal();
+    hero(); accRow(); trades(); curve(); recent(); wall(); dayBars(); ddStats(); teams(); honest(); cfg(); fold(); reveal();
 
     refresh();
     setInterval(refresh, 5*60*1000);
