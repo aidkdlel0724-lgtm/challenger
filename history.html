@@ -441,6 +441,60 @@ details.more-d .note-s{margin-top:8px}
   .cumb svg{height:70px}
   .dayx>summary{padding:13px 14px}
 }
+
+.rw-sum b.warn{color:#fcd34d}
+.sx-ax{position:relative;height:34px;margin:2px 10px 0}
+.sx-ax::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:2px;background:rgba(255,255,255,.1)}
+.sx-ax u{position:absolute;top:13px;height:8px;border-radius:4px;background:rgba(91,140,255,.5);text-decoration:none;cursor:pointer}
+.sx-ax i{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--accent);border:3px solid var(--s2);cursor:pointer;transition:transform .12s}
+.sx-ax i:hover{transform:scale(1.25)}
+.sx-ax i.k1{background:var(--warn)} .sx-ax i.k3,.sx-ax i.k5{background:var(--bad)} .sx-ax i.now{background:var(--good)}
+.sx-axl{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--ink-3);margin:4px 10px 0}
+.sx-axl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px;vertical-align:-1px;background:var(--accent)}
+.sx-axl i.k1{background:var(--warn)} .sx-axl i.k3{background:var(--bad)} .sx-axl i.now{background:var(--good)}
+.sxs{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.sx{display:grid;grid-template-columns:128px 22px minmax(0,1fr);gap:0 16px;align-items:start;scroll-margin-top:110px}
+.sx-d{text-align:right;padding-top:15px}
+.sx-d b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.sx-d span{display:block;font-size:13px;color:var(--ink-3);margin-top:3px;font-weight:600}
+.sx-n{position:relative;align-self:stretch}
+.sx-n::before{content:"";position:absolute;left:50%;top:0;bottom:-12px;width:2px;margin-left:-1px;background:var(--line-2)}
+.sx:first-child .sx-n::before{top:22px}
+.sx:last-child .sx-n::before{bottom:auto;height:22px}
+.sx:first-child:last-child .sx-n::before{display:none}
+.sx-n::after{content:"";position:absolute;left:50%;top:19px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(91,140,255,.18)}
+.sx-c{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:0}
+.sx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sx-tag{font-size:13px;font-weight:800;padding:3px 11px;border-radius:999px;background:rgba(91,140,255,.16);color:#a9c2ff}
+.sx-big{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.sx-big small{font-size:13px;font-weight:700;color:var(--ink-3);margin-left:5px;letter-spacing:0}
+.sx-h{font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.02em;margin-top:10px}
+.sx-more{margin-top:10px;font-size:13.5px}
+.sx-more summary{cursor:pointer;font-weight:700;color:var(--ink-2);width:max-content;max-width:100%}
+.sx-b{font-size:14px;color:var(--ink-2);line-height:1.75;margin-top:8px;max-width:78ch}
+.sx-b p+p{margin-top:10px}
+.sx.k1 .sx-c{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.45)}
+.sx.k1 .sx-n::after{background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.2)}
+.sx.k1 .sx-tag{background:rgba(251,191,36,.2);color:#fcd34d}
+.sx.k1 .sx-h,.sx.k1 .sx-d b{color:#fcd34d}
+.sx.k3 .sx-c,.sx.k5 .sx-c{border-color:rgba(246,70,93,.4);background:rgba(246,70,93,.06)}
+.sx.k3 .sx-n::after,.sx.k5 .sx-n::after{background:var(--bad);box-shadow:0 0 0 4px rgba(246,70,93,.2)}
+.sx.k3 .sx-tag,.sx.k5 .sx-tag{background:rgba(246,70,93,.18);color:#ff8a99}
+.sx.k3 .sx-h,.sx.k5 .sx-h{color:#ff8a99}
+.sx.now .sx-n::after{background:var(--good);box-shadow:0 0 0 4px rgba(14,203,129,.2)}
+.sx.now .sx-tag{background:rgba(14,203,129,.16);color:#5ee0ad}
+.sx.hit .sx-c{box-shadow:0 0 0 2px var(--accent)}
+@media (max-width:620px){
+  .sx{grid-template-columns:18px minmax(0,1fr);gap:0 10px}
+  .sx-n{grid-column:1;grid-row:1 / span 2}
+  .sx-d{grid-column:2;grid-row:1;text-align:left;padding:0 0 6px}
+  .sx-d b,.sx-d span{display:inline;font-size:14px} .sx-d span{margin-left:6px}
+  .sx-c{grid-column:2;grid-row:2;padding:14px 15px}
+  .sx-n::after{top:3px} .sx:first-child .sx-n::before{top:6px} .sx:last-child .sx-n::before{height:6px}
+  .sx-big{font-size:22px} .sx-h{font-size:15.5px}
+  .sx-axl span.lg{display:none}
+}
+@media print{ .sx-c{background:#fff!important;border:1px solid #ccc!important} .sx-ax,.sx-axl{display:none} }
 </style>
 </head>
 <body>
@@ -583,7 +637,30 @@ function cls(n){ return n > 0 ? "up" : n < 0 ? "down" : ""; }
 function px(n){ return n == null ? "–" : String(n); }
 function coin(s){ return String(s || "").replace(/USDT$/, ""); }
 
-function strat(s){ return String(s == null || s === "" ? "–" : s).replace(/\s*팀$/, ""); }
+function stratRaw(s){ return String(s == null || s === "" ? "–" : s).replace(/\s*팀$/, ""); }
+
+var NM = {
+  "큰봉 롱팀":"대형 캔들 롱 전략", "거래량 롱팀":"거래량 롱 전략", "8시간 롱팀":"8시간 롱 전략",
+  "4시간 숏팀":"4시간 숏 전략", "1시간 숏팀":"1시간 숏 전략", "끝까지 숏팀":"추세 추종 숏 전략",
+  "쌍봉 숏팀":"더블탑 숏 전략", "상장 숏팀":"신규 상장 숏 전략", "상폐 숏팀":"상장폐지 숏 전략",
+  "갈림 첫발 숏팀":"디커플링 초기 숏 전략", "값 씻김 롱팀":"급락 반등 롱 전략",
+  "하루 상승 몰림 롱팀":"일간 급등 추종 롱 전략", "숏 덮기 롱팀":"숏 커버링 롱 전략",
+  "잔잔 비대칭 숏팀":"저변동 비대칭 숏 전략", "RSJ 숏팀":"RSJ 숏 전략", "어긋남 숏팀":"다이버전스 숏 전략",
+  "카르포프 숏팀":"카르포프 숏 전략", "잔잔 비대칭 롱팀":"저변동 비대칭 롱 전략", "공지 숏팀":"공지 이벤트 숏 전략",
+  "큰 코인 신고가 롱팀":"대형 코인 신고가 롱 전략", "큰 코인 업스러스트 숏팀":"대형 코인 업스러스트 숏 전략",
+  "AR 내림 숏팀":"AR 하락장 숏 전략", "동조 바뀜 내림 숏팀":"상관관계 전환 하락 숏 전략",
+  "조용한 내림 체결 숏팀":"저변동 하락 숏 전략", "미국 발표 이어감팀":"미국 지표 발표 추종 전략",
+  "항셍 만기 숏팀":"항셍 만기 숏 전략", "목요일 숏팀":"목요일 숏 전략",
+  "시험 1 · 원유재고 발표 따라감":"검증 1 · 원유 재고 발표 추종",
+  "시험 2 · 수요일 조용한 눌림 롱":"검증 2 · 수요일 저변동 눌림목 롱",
+  "시험 3 · 섹터 대장 따라 롱":"검증 3 · 섹터 후발주 롱",
+  "시험 4 · 과열 돌파 롱":"검증 4 · 과열 돌파 롱", "FOMC 넓힘 다리":"FOMC 확장 레그"
+};
+function strat(s){
+  if (s == null || s === "") return "–";
+  s = String(s);
+  return NM[s] || s.replace(/팀$/, " 전략");
+}
 function won(u){ if (u == null || isNaN(u)) return "–"; return "약 " + fmt(u * ((D && D.krw_per_usdt) || 1350) / 10000, 0) + "만 원"; }
 function sidePill(s){ var k = s === "숏" ? "s" : s === "롱" ? "l" : "b"; return '<span class="side-pill ' + k + '">' + esc(s) + (k === "s" ? " ↓" : k === "l" ? " ↑" : "") + "</span>"; }
 function ico(d, w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
@@ -600,7 +677,8 @@ function tFull(t){ if (!t) return "–"; var p = parts(t); return p.month + "-" 
 
 var WD = ["일", "월", "화", "수", "목", "금", "토"];
 function dnum(day){ return new Date(day + "T00:00:00+09:00"); }
-function wd(day){ return WD[dnum(day).getUTCDay()]; }
+
+function wd(day){ return WD[new Date(day + "T12:00:00+09:00").getUTCDay()]; }
 function dayKo(day){ var a = day.split("-"); return Number(a[1]) + "월 " + Number(a[2]) + "일"; }
 function dayShort(day){ var a = day.split("-"); return a[1] + "-" + a[2]; }
 function spanDays(a, b){ return Math.round((dnum(b) - dnum(a)) / 86400000) + 1; }
@@ -694,23 +772,83 @@ function storyWhen(s){
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return dayKo(s) + " (" + wd(s) + ")";
   return s === "현재" ? "오늘" : s;
 }
+function storyDay(s){
+  var d = String((s && (s.from || s.when)) || "").trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
+}
+
+function storyBig(head){
+  var m = String(head).match(/([+＋−\-])\s?([\d,]+(?:\.\d+)?)\s*USDT/);
+  return m ? {t: (m[1] === "-" ? "−" : m[1] === "＋" ? "+" : m[1]) + m[2], up: m[1] === "+" || m[1] === "＋"} : null;
+}
+
 function renderStory(a){
   var sec = $("#sec-story"), host = $("#story");
-  var rows = (STORY && STORY[acc]) || [];
+  var rows = ((STORY && STORY[acc]) || []).filter(function(s){ return s; });
   if (!host || !sec) return;
-  if (!rows.length){ sec.hidden = true; host.innerHTML = ""; return; }
+  if (!rows.length){ sec.hidden = true; host.innerHTML = ""; host.setAttribute("data-sig", ""); return; }
   sec.hidden = false;
-  host.innerHTML = '<div class="card"><div class="story">' + rows.map(function(s){
-    if (!s) return "";
-    var when = s.from ? storyWhen(s.from) + " ~ " + storyWhen(s.to) : storyWhen(s.when);
-    var k = KINDS[String(s.kind || "").replace(/\s/g, "")] || "";
+
+  rows = rows.map(function(s, i){ return {s:s, i:i, d: storyDay(s) || "9999-99-99"}; })
+    .sort(function(x, y){ return x.d < y.d ? -1 : x.d > y.d ? 1 : x.i - y.i; });
+  var bd = a.by_day || [];
+  var today = bd.length ? bd[0].day : new Date(Date.now() + 324e5).toISOString().slice(0, 10);
+  var sig = [acc, rows.length, a.closed_n, a.net, a.net_R, a.open_n, a.upnl, a.engine_money, a.equity, a.wins, today].join("|");
+  if (host.getAttribute("data-sig") === sig) return;
+  host.setAttribute("data-sig", sig);
+  var first = rows[0].d !== "9999-99-99" ? rows[0].d : "";
+  var span = first ? spanDays(first, today) : 0;
+  function pos(day){
+    if (!first || span < 2) return 0;
+    return Math.max(0, Math.min(100, (dnum(day) - dnum(first)) / (dnum(today) - dnum(first)) * 100));
+  }
+  var isDay = function(x){ return /^\d{4}-\d{2}-\d{2}$/.test(String(x || "").trim()); };
+  var nFix = 0, nStop = 0, ax = "";
+  var items = rows.map(function(r, n){
+    var s = r.s, raw = String(s.kind || "").replace(/\s/g, ""), k = KINDS[raw] || "";
+    var cur = String(s.when || "").trim() === "현재", dated = r.d !== "9999-99-99";
+    var range = isDay(s.from) && isDay(s.to);
+    if (k === "k1") nFix++;
+    if (k === "k3" || k === "k5") nStop++;
+    var head = fill(s.head, a), big = storyBig(head);
+    var tag = KIND_KO[raw] || (cur ? "지금" : range ? spanDays(s.from, s.to) + "일간" : n === 0 ? "시작" : "기록");
+    var dcol = range ? "<b>" + dayKo(s.from) + "</b><span>~ " + dayKo(s.to) + "</span>"
+      : dated ? "<b>" + dayKo(r.d) + "</b><span>" + wd(r.d) + "요일</span>"
+      : "<b>오늘</b><span>" + dayKo(today) + "</span>";
     var body = fill(s.body, a).split(/\n{2,}/).filter(function(p){ return p.trim(); })
       .map(function(p){ return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
-    return '<div class="st ' + k + (s.live ? " now" : "") + '">' +
-      '<div class="when">' + esc(when) + "</div>" +
-      '<div class="head">' + esc(fill(s.head, a)) + "</div>" +
-      (body ? '<div class="body">' + body + "</div>" : "") + "</div>";
-  }).join("") + "</div></div>";
+    var tip = esc((range ? dayKo(s.from) + " ~ " + dayKo(s.to) : dated ? dayKo(r.d) : "오늘") + " · " + head);
+    if (first && span >= 2){
+      if (range) ax += '<u style="left:' + pos(s.from).toFixed(2) + "%;width:" + Math.max(1.2, pos(s.to) - pos(s.from)).toFixed(2) + '%" data-go="' + n + '" title="' + tip + '"></u>';
+      else ax += '<i class="' + k + (s.live ? " now" : "") + '" style="left:' + (dated ? pos(r.d) : 100).toFixed(2) + '%" data-go="' + n + '" title="' + tip + '"></i>';
+    }
+    return '<div class="sx ' + k + (s.live ? " now" : "") + '" id="sx-' + n + '">' +
+      '<div class="sx-d">' + dcol + '</div><div class="sx-n" aria-hidden="true"></div>' +
+      '<div class="sx-c"><div class="sx-top"><span class="sx-tag">' + esc(tag) + "</span>" +
+        (big ? '<b class="sx-big num ' + (big.up ? "up" : "down") + '">' + esc(big.t) + "<small>USDT</small></b>" : "") + "</div>" +
+      '<div class="sx-h">' + esc(head) + "</div>" +
+      (body ? '<details class="sx-more"' + (k === "k1" ? " open" : "") + "><summary>자세히</summary><div class=\"sx-b\">" + body + "</div></details>" : "") +
+      "</div></div>";
+  });
+  host.innerHTML = '<div class="rw"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · ' + esc(ACCS[acc]) + " · 처음부터 지금까지</span></div>" +
+    '<div class="rw-in"><div class="rw-top"><div class="rw-t"><h3>기록 <b class="num">' + rows.length + "</b>개</h3><span>" +
+      (first ? dayKo(first) + " ~ 오늘 · " + span + "일째" : "있었던 일을 시간순으로") + "</span></div>" +
+    '<div class="rw-sum">' + (nFix ? '<span><b class="num warn">' + nFix + "</b>숫자 정정</span>" : "") +
+      (nStop ? '<span><b class="num down">' + nStop + "</b>중단 · 장애</span>" : "") + "</div></div>" +
+    (ax ? '<div class="sx-ax">' + ax + '</div><div class="sx-axl"><span>' + dayKo(first) + '</span><span class="lg"><i></i>기록<i class="k1"></i>숫자 정정<i class="k3"></i>중단 · 장애<i class="now"></i>지금</span><span>오늘</span></div>' : "") +
+    '<div class="sxs">' + items.join("") + "</div></div></div>";
+  if (!host._on){
+    host._on = 1;
+    host.addEventListener("click", function(e){
+      var el = e.target, g = el && el.getAttribute ? el.getAttribute("data-go") : null;
+      if (g === null) return;
+      var row = document.getElementById("sx-" + g);
+      if (!row) return;
+      host.querySelectorAll(".sx.hit").forEach(function(x){ x.classList.remove("hit"); });
+      row.classList.add("hit");
+      row.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+    });
+  }
 }
 
 function renderBand(a){
@@ -1067,7 +1205,7 @@ renderAll();
       out.push([
         i + 1,
         ymd(c.opened_ms), ymd(c.closed_ms),
-        c.sym, c.side, strat(c.team),
+        c.sym, c.side, stratRaw(c.team),
         c.entry, c.stop, c.tp,
         c.qty, c.lev, c.risk,
         c.pnl, c.pnl_R, ((c.pnl || 0) > 0 ? "승" : ((c.pnl || 0) < 0 ? "패" : "본전"))

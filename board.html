@@ -502,6 +502,84 @@ details.more-d .note-s{margin-top:8px}
 .subnav .hist{padding:8px 16px;font-weight:700}
 .big{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.04em}
 .more{border-radius:999px;padding:10px 20px;font-weight:700}
+
+.calx{min-width:0}
+.calx-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calx-g>b{font-size:13px;font-weight:700;color:var(--ink-3);text-align:center;padding-bottom:2px}
+.calx-g a,.calx-g>i{display:flex;flex-direction:column;justify-content:space-between;min-height:62px;border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.05);font-style:normal;text-decoration:none;color:var(--ink);min-width:0;transition:transform .12s,box-shadow .12s}
+.calx-g .t{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:13px;font-weight:700;line-height:1;color:rgba(234,240,255,.6);white-space:nowrap}
+.calx-g .ct{font-weight:600}
+.calx-g a em{font-style:normal;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calx-g>i{background:transparent;border:1px dashed rgba(255,255,255,.09)}
+.calx-g>i .t{color:rgba(234,240,255,.25)}
+.calx-g>i.x{visibility:hidden}
+.calx-g a.p1{background:rgba(14,203,129,.16)} .calx-g a.p2{background:rgba(14,203,129,.34)} .calx-g a.p3{background:rgba(14,203,129,.6)}
+.calx-g a.n1{background:rgba(246,70,93,.16)} .calx-g a.n2{background:rgba(246,70,93,.34)} .calx-g a.n3{background:rgba(246,70,93,.62)}
+.calx-g a.z{background:rgba(255,255,255,.14)}
+.calx-g a[class*="p"] .t,.calx-g a[class*="n"] .t{color:rgba(255,255,255,.82)}
+.calx-g a.td{box-shadow:0 0 0 2px var(--accent)}
+.calx-g a:hover,.calx-g a:focus-visible{transform:scale(1.05);box-shadow:0 0 0 2px rgba(255,255,255,.65);outline:0}
+.calx-read{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px;min-height:30px;font-size:14px;color:var(--ink-3)}
+.calx-read b{font-size:16px;color:var(--ink);font-weight:800}
+.calx-read em{font-style:normal;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.calx-read em.up{color:var(--good)} .calx-read em.down{color:var(--bad)}
+.calx-read small{font-size:13px;color:var(--ink-3);margin-left:5px;font-weight:700;letter-spacing:0}
+.calx-lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:12px;align-items:center}
+.calx-lg i{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:5px;background:rgba(255,255,255,.07)}
+.calx-lg i.p1{background:rgba(14,203,129,.2)} .calx-lg i.p3{background:rgba(14,203,129,.6)}
+.calx-lg i.n1{background:rgba(246,70,93,.2)} .calx-lg i.n3{background:rgba(246,70,93,.62)}
+.calx-lg .go{margin-left:auto;color:var(--ink-2);font-weight:700}
+
+.tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tm{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tm-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tm-h b{font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.tm-n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tm-n b{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.tm-n span{font-size:13.5px;color:var(--ink-2);font-weight:600}
+.tm-c{display:flex;flex-wrap:wrap;gap:4px}
+.tm-c i{width:14px;height:14px;border-radius:4px;display:block}
+.tm-c i.up{background:var(--good)} .tm-c i.down{background:var(--bad)}
+.tm-c i.s1{opacity:.4} .tm-c i.s2{opacity:.7} .tm-c i.s3{opacity:1}
+.tm-f{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag.few{border-color:rgba(251,191,36,.42);color:#fcd34d}
+.tm details.more-d{margin-top:0}
+.tm.idle{background:transparent;border-style:dashed}
+.tm.idle .tm-h b{color:var(--ink-2)}
+.tm.idle .tm-n span{color:var(--ink-3);font-weight:500}
+.tm-sep{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--ink-3);padding:16px 2px 2px;border-top:1px solid var(--line);margin-top:8px}
+.tm-sep b{color:var(--ink)}
+
+.upax{position:relative;height:30px;margin:0 8px 6px}
+.upax::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:rgba(255,255,255,.1)}
+.upax i{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--accent);border:3px solid var(--s2)}
+.upaxl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink-3);margin:0 8px 22px}
+.up3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.upc{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
+.upd{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--accent);line-height:1.1}
+.upc h4{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.45;margin:10px 0 0}
+.upc details.more-d{margin-top:12px}
+#timeline:not(:empty){margin-top:16px;border-top:1px solid var(--line)}
+.upr{border-bottom:1px solid var(--line)}
+.upr summary{display:grid;grid-template-columns:70px minmax(0,1fr) 16px;gap:12px;align-items:center;padding:14px 4px;cursor:pointer;list-style:none}
+.upr summary::-webkit-details-marker{display:none}
+.upr .d{font-size:14px;font-weight:800;color:var(--ink-3)}
+.upr summary b{font-size:15px;font-weight:700}
+.upr .k{color:var(--ink-3);transition:transform .15s;font-size:16px}
+.upr[open] .k{transform:rotate(90deg)}
+.upr p{font-size:14px;color:var(--ink-2);line-height:1.7;padding:0 4px 16px 86px;max-width:96ch}
+@media (max-width:860px){ .up3{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:620px){
+  .calx-g{gap:3px}
+  .calx-g a,.calx-g>i{min-height:40px;padding:6px 4px;border-radius:7px}
+  .calx-g a em,.calx-g .ct{display:none}
+  .calx-g .t{justify-content:center;font-size:13px}
+  .calx-lg .go{margin-left:0;flex-basis:100%}
+  .tmg{grid-template-columns:minmax(0,1fr)}
+  .upr summary{grid-template-columns:54px minmax(0,1fr) 14px}
+  .upr p{padding-left:4px}
+}
+@media print{ .tm,.upc{background:#fff!important;border:1px solid #ccc!important} }
 </style>
 </head>
 <body>
@@ -642,7 +720,20 @@ details.more-d .note-s{margin-top:8px}
       </div>
       <div class="seg sm tools" id="teamFilter" role="group" aria-label="전략 필터"></div>
     </div>
-    <div class="teams" id="teamGrid"></div>
+    <div class="rw" id="tmBox">
+      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="tmUrl">RULELOG · 전략 구성</span></div>
+      <div class="rw-in">
+        <div class="rw-top">
+          <div class="rw-t"><h3>전략 <b class="num" id="tmN">–</b>개</h3><span>칸 하나가 끝난 거래 한 건입니다 · 위에서 고른 계좌 · 시간순</span></div>
+          <div class="rw-sum" id="tmSum"></div>
+        </div>
+        <div class="tmg" id="teamGrid"></div>
+        <div class="rw-foot">
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래</em></span>
+          <span>놓인 순서는 도입 순서입니다 · 손익순이 아닙니다</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="sec-upgrades">
@@ -652,7 +743,20 @@ details.more-d .note-s{margin-top:8px}
         <div><span class="eyb">Changelog</span><h2>엔진 업데이트 내역</h2><p class="sub">엔진에 반영한 변경 사항을 최신순으로 표시합니다.</p></div>
       </div>
     </div>
-    <div class="card"><div class="timeline" id="timeline"></div><button class="more" id="tlMore" hidden></button></div>
+    <div class="rw" id="upBox">
+      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 엔진 업데이트 · 최신순</span></div>
+      <div class="rw-in">
+        <div class="rw-top">
+          <div class="rw-t"><h3>업데이트 <b class="num" id="upN">–</b>회</h3><span id="upSpan"></span></div>
+          <div class="rw-sum" id="upSum"></div>
+        </div>
+        <div class="upax" id="upAx" aria-hidden="true"></div>
+        <div class="upaxl" id="upAxl"></div>
+        <div class="up3" id="upTop"></div>
+        <div class="timeline" id="timeline"></div>
+        <button class="more" id="tlMore" hidden></button>
+      </div>
+    </div>
   </section>
 
   <footer id="foot"></footer>
@@ -1125,22 +1229,79 @@ function gauge(title, used, limit, cap, val, tone, color){
 }
 
 var dkf = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"});
-function calendar(dd){
-  if (!dd || !dd.length) return "";
-  var map = {}, vals = [];
-  dd.forEach(function(d){ map[dkf.format(new Date(d[0]))] = d[2]; if (d[2]) vals.push(Math.abs(d[2])); });
-  vals.sort(function(a, b){ return a - b; });
+
+var CALD = {}, WD2 = ["일", "월", "화", "수", "목", "금", "토"];
+function kday(t){ return new Date(t + 324e5).toISOString().slice(0, 10); }
+function noonOf(day){ return Date.parse(day + "T12:00:00+09:00"); }
+function dayKo2(day){ var a = String(day).split("-"); return Number(a[1]) + "월 " + Number(a[2]) + "일 (" + WD2[new Date(noonOf(day)).getUTCDay()] + ")"; }
+function calRead(x, key){
+  if (!x) return "<b>" + dayKo2(key) + "</b><span>기록 없음</span>";
+  return "<b>" + dayKo2(x.day) + "</b>" +
+    (x.closed_n ? "<span>" + x.closed_n + "건 · " + (x.wins || 0) + "승 " + (x.losses || 0) + '패</span><em class="num ' + cls(x.net) + '">' + ms(x.net) + "<small>USDT</small></em>"
+                : "<span>청산 없음</span>");
+}
+function calBig(a){
+  var bd = (a && a.by_day) || [];
+  if (!bd.length) return "";
+  var map = {}, vals = [], pos = 0, neg = 0, tdays = 0, best = null, worst = null, lastX = null, firstDay = null;
+  bd.forEach(function(x){
+    map[x.day] = x;
+    if (!firstDay || x.day < firstDay) firstDay = x.day;
+    if (!x.closed_n) return;
+    tdays++;
+    var v = x.net || 0;
+    if (v) vals.push(Math.abs(v));
+    if (v > 0) pos++; else if (v < 0) neg++;
+    if (!best || v > (best.net || 0)) best = x;
+    if (!worst || v < (worst.net || 0)) worst = x;
+    if (!lastX || x.day > lastX.day) lastX = x;
+  });
+  CALD = map;
+  vals.sort(function(p, q){ return p - q; });
   var q = vals.length ? vals[Math.floor(vals.length * 0.6)] || vals[vals.length - 1] : 1;
-  var end = new Date(), cells = "";
-  var start = new Date(end.getTime() - 83 * 86400000);
-  start = new Date(start.getTime() - new Date(dkf.format(start) + "T00:00:00+09:00").getUTCDay() * 86400000);
-  for (var t = start.getTime(); t <= end.getTime() + 86400000; t += 86400000){
-    var key = dkf.format(new Date(t)), v = map[key], k = "";
-    if (v != null) k = v === 0 ? "z" : (v > 0 ? "p" : "n") + (Math.abs(v) > q * 1.6 ? 3 : Math.abs(v) > q * 0.6 ? 2 : 1);
-    cells += '<i class="' + k + '" title="' + key + (v != null ? " · " + ms(v) + " USDT" : " · 거래 없음") + '"></i>';
+  var today = kday(Date.now()), te = noonOf(today);
+  function monOf(t){ return t - ((new Date(t).getUTCDay() + 6) % 7) * 86400000; }
+
+  var t0 = Math.max(monOf(noonOf(firstDay)), monOf(te) - 49 * 86400000), tEnd = monOf(te) + 6 * 86400000;
+  var weeks = Math.round((tEnd - t0) / 86400000 + 1) / 7;
+  var cells = "<b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b><b>일</b>", i = 0;
+  for (var t = t0; t <= tEnd; t += 86400000, i++){
+    if (t > te){ cells += '<i class="x"></i>'; continue; }
+    var key = kday(t), x = map[key], k = "", md = Number(key.slice(8)), mon = Number(key.slice(5, 7));
+    var dn = (i === 0 || md === 1) ? mon + "/" + md : String(md);
+    if (x && x.closed_n){ var v = x.net || 0; k = v === 0 ? "z" : (v > 0 ? "p" : "n") + (Math.abs(v) > q * 1.6 ? 3 : Math.abs(v) > q * 0.6 ? 2 : 1); }
+    cells += x
+      ? '<a class="' + k + (key === today ? " td" : "") + '" href="history.html?acc=' + tab + "#d-" + key + '" data-d="' + key + '" aria-label="' + dayKo2(key) + (x.closed_n ? " 청산 " + x.closed_n + "건" : " 청산 없음") + '">' +
+          '<span class="t"><span>' + dn + "</span>" + (x.closed_n ? '<span class="ct">' + x.closed_n + "건</span>" : "") + "</span>" +
+          (x.closed_n ? '<em class="num">' + ms(x.net, 0) + "</em>" : "") + "</a>"
+      : '<i data-d="' + key + '"><span class="t"><span>' + dn + "</span></span></i>";
   }
-  return '<div class="cal" role="img" aria-label="최근 12주 일별 손익">' + cells + "</div>" +
-    '<div class="calleg"><span>최근 12주 · 1칸 = 1일</span><span><i class="n3"></i>큰 손실</span><span><i class="n1"></i>작은 손실</span><span><i></i>거래 없음</span><span><i class="p1"></i>작은 이익</span><span><i class="p3"></i>큰 이익</span></div>';
+  var sum = '<span><b class="num">' + pos + "</b>이익인 날</span>" + '<span><b class="num">' + neg + "</b>손실인 날</span>" +
+    (best && (best.net || 0) > 0 ? '<span><b class="num up">' + ms(best.net) + "</b>가장 좋은 날 · " + best.day.slice(5) + "</span>" : "") +
+    (worst && (worst.net || 0) < 0 ? '<span><b class="num down">' + ms(worst.net) + "</b>가장 나쁜 날 · " + worst.day.slice(5) + "</span>" : "");
+  return '<div class="rw calx"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 일별 손익 · 달력</span></div><div class="rw-in">' +
+    '<div class="rw-top"><div class="rw-t"><h3>청산이 있었던 날 <b class="num">' + tdays + "</b>일</h3><span>한 칸이 하루 · 최근 " + weeks + "주 · 금액은 그날 청산 손익(USDT)</span></div>" +
+    '<div class="rw-sum">' + sum + "</div></div>" +
+    '<div class="calx-g" id="calG">' + cells + "</div>" +
+    '<div class="calx-read" id="calRead">' + (lastX ? calRead(lastX, lastX.day) : "") + "</div>" +
+    '<div class="calx-lg"><span><i class="n3"></i>큰 손실</span><span><i class="n1"></i>작은 손실</span><span><i></i>청산 없음</span><span><i class="p1"></i>작은 이익</span><span><i class="p3"></i>큰 이익</span><span class="go">칸을 누르면 그날 기록이 열립니다</span></div>' +
+    '<details class="more-d"><summary>이 그림 읽는 법 (자세히)</summary>' +
+    "<p class='note-s'>1칸이 1일입니다. 초록은 이익, 빨강은 손실이며 진할수록 금액이 큽니다. 빈 칸은 해당일에 청산된 거래가 없었다는 뜻입니다. 점선 칸은 이 계좌를 운용하기 전의 날짜입니다.</p></details>" +
+    "</div></div>";
+}
+function calBind(){
+  var g = $("#calG"), rdo = $("#calRead");
+  if (!g || !rdo) return;
+  var def = rdo.innerHTML;
+  function show(e){
+    var el = e.target && e.target.closest ? e.target.closest("[data-d]") : null;
+    if (!el) return;
+    var k = el.getAttribute("data-d");
+    rdo.innerHTML = calRead(CALD[k], k);
+  }
+  g.addEventListener("mouseover", show);
+  g.addEventListener("focusin", show);
+  g.addEventListener("mouseleave", function(){ rdo.innerHTML = def; });
 }
 function mini(k, v, s, c){ return '<div class="mini"><div class="k">' + esc(k) + '</div><div class="v num ' + (c || "") + '">' + v + '</div><div class="s">' + (s || "") + "</div></div>"; }
 
@@ -1379,8 +1540,7 @@ function renderDemo(){
       '<div class="card"><h3>전략별 성과 <span class="sfx">· 청산 누적 R</span></h3><div class="teambars">' + (bars || '<div class="empty">기록이 없습니다.</div>') + "</div></div></div></div>";
 
   $("#safetyBody").innerHTML =
-    '<div class="grid2"><div class="card"><h3>일별 손익</h3>' + (calendar(d.days) || '<div class="empty">기록이 없습니다.</div>') +
-      "<p class='note-s'>1칸이 1일입니다. 초록은 이익, 빨강은 손실이며 진할수록 금액이 큽니다. 빈 칸은 해당일에 청산된 거래가 없었다는 뜻입니다.</p></div>" +
+    '<div class="grid2">' + (calBig(d) || '<div class="card"><h3>일별 손익</h3><div class="empty">기록이 없습니다.</div></div>') +
     (isLive
       ? '<div class="card"><h3>이 계좌를 읽을 때</h3>' +
 why2(d) + "</div></div>"
@@ -1389,6 +1549,7 @@ why2(d) + "</div></div>"
       (vsp ? "<p class='note-s'>현재까지 모의 계좌 성과는 백테스트 기대치의 약 <b>" + vsp + "%</b>입니다. 표본이 아직 적어 참고용으로만 보셔야 합니다.</p>" : "") +
       "<p class='note-s'>모의 계좌 성과가 실거래에서 재현된다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></div></div>");
 
+  calBind();
   $("#closedBody").innerHTML = closedTable(d.closed);
 
   if (view === "dd"){
@@ -1458,6 +1619,7 @@ function renderWall(a){
 function renderAccount(){
   if (tab === "prop") renderProp(); else renderDemo();
   renderWall(tab === "prop" ? D.prop : tab === "live" ? D.live : D.demo);
+  renderTeams();
   var hl = $("#histLink");
   if (hl) hl.setAttribute("href", "history.html?acc=" + tab);
   var seg = $("#rangeSeg");
@@ -1502,7 +1664,27 @@ function renderFeed(){
   }).join("");
 }
 function renderTeams(){
-  var st = D.static || {}, teams = st.teams || [];
+  var st = D.static;
+  if (!st) return;
+  var teams = st.teams || [];
+  var a = tab === "prop" ? D.prop : tab === "live" ? D.live : D.demo;
+  var accNm = tab === "prop" ? "프랍 챌린지" : tab === "live" ? "실거래 계좌" : "모의 계좌";
+
+  var c = ((a && a.closed) || []).slice().sort(function(x, y){ return (x.closed_ms || 0) - (y.closed_ms || 0); });
+  var by = {}, ev = {}, extra = [];
+  c.forEach(function(t){
+    var k = t.team || "";
+    var o = by[k] || (by[k] = {n:0, w:0, r:0, c:[]});
+    o.n++; if ((t.pnl || 0) > 0) o.w++; o.r += (+t.pnl_R || 0); o.c.push(t);
+  });
+  ((a && a.by_team) || []).forEach(function(x){ ev[x.team] = x.events; });
+  var known = {}; teams.forEach(function(t){ known[t.name] = 1; });
+  Object.keys(by).forEach(function(k){ if (!known[k]) extra.push({name:k, side:"", idea:"", status:"", since:"", extra:true}); });
+  var sig = [tab, teamF, c.length, c.length ? c[c.length - 1].closed_ms : 0, teams.length].join(":");
+  var host = $("#teamGrid");
+  if (host.getAttribute("data-sig") === sig) return;
+  host.setAttribute("data-sig", sig);
+
   var pass = teams.filter(function(t){ return /통과/.test(t.status || ""); }).length;
   var trial = teams.length - pass;
   $("#teamFilter").innerHTML = [["all", "전체 " + teams.length], ["pass", "통과 " + pass], ["trial", "검증 중 " + trial]]
@@ -1510,26 +1692,75 @@ function renderTeams(){
   $("#teamFilter").querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ teamF = b.getAttribute("data-f"); renderTeams(); });
   });
-  var show = teams.filter(function(t){
+  var show = teams.concat(extra).filter(function(t){
     if (teamF === "pass") return /통과/.test(t.status || "");
-    if (teamF === "trial") return !/통과/.test(t.status || "");
+    if (teamF === "trial") return !t.extra && !/통과/.test(t.status || "");
     return true;
   });
+  var active = Object.keys(by).length;
   $("#teamSub").textContent = "각 전략은 독립된 규칙 묶음입니다. 전략명과 대상 시장 국면만 공개하며 세부 파라미터는 공개하지 않습니다.";
-  $("#teamGrid").innerHTML = show.map(function(t){
-    var trialT = !/통과/.test(t.status || "");
+  $("#tmUrl").textContent = "RULELOG · 전략 구성 · " + accNm;
+  $("#tmN").textContent = teams.length;
+  $("#tmSum").innerHTML = '<span><b class="num">' + pass + "</b>통과</span>" + '<span><b class="num">' + trial + "</b>검증 중</span>" +
+    '<span><b class="num">' + active + "</b>" + esc(accNm) + "에서 거래가 끝난 전략</span>";
+  function tile(t){
+    var o = by[t.name], trialT = !t.extra && !/통과/.test(t.status || "");
     var stT = (t.status || "") === "시험" ? "검증 중" : (t.status || "");
-    return '<div class="team"><div class="hd"><b>' + esc(nm(t.name)) + "</b>" + (t.side ? sidePill(t.side) : "") + "</div><p>" + esc(IDEA[t.idea] || tx(t.idea || "")) + '</p><div class="ft"><span class="tag ' + (trialT ? "trial" : "pass") + '">' + esc(stT) + "</span>" + (t.since ? '<span class="tag">' + esc(t.since) + " 도입</span>" : "") + "</div></div>";
-  }).join("") || '<div class="empty">해당하는 전략이 없습니다.</div>';
+    var idea = IDEA[t.idea] || tx(t.idea || "");
+    var h = '<div class="tm' + (o ? "" : " idle") + '"><div class="tm-h"><b>' + esc(nm(t.name)) + "</b>" + (t.side ? sidePill(t.side) : "") + "</div>";
+    if (o){
+      h += '<div class="tm-n"><b class="num ' + cls(o.r) + '">' + sgn(o.r, 2) + "R</b><span>" + o.n + "건 · " + o.w + "승 " + (o.n - o.w) + "패" +
+
+        ((ev[t.name] && ev[t.name] < o.n) ? " · 신호 " + ev[t.name] + "회" : "") + "</span></div>" +
+        '<div class="tm-c" role="img" aria-label="끝난 거래 ' + o.n + "건 · 이익 " + o.w + "건 · 손실 " + (o.n - o.w) + '건">' +
+        o.c.map(function(x){
+          var mg = Math.abs(+x.pnl_R || 0);
+          return '<i class="' + ((x.pnl || 0) > 0 ? "up" : "down") + (mg >= 1.2 ? " s3" : (mg >= 0.5 ? " s2" : " s1")) + '" title="' +
+            esc(coin(x.sym)) + " " + esc(x.side || "") + " · " + tDay(x.closed_ms) + " · " + sgn(+x.pnl_R || 0, 2) + 'R"></i>';
+        }).join("") + "</div>";
+    }
+    h += '<div class="tm-f">' + (t.extra ? '<span class="tag">전략 목록 밖 · 확장</span>' : '<span class="tag ' + (trialT ? "trial" : "pass") + '">' + esc(stT) + "</span>") +
+      (t.since ? '<span class="tag">' + esc(t.since) + " 도입</span>" : "") +
+      (o && o.n < 30 ? '<span class="tag few">표본 적음</span>' : "") + "</div>" +
+      (idea ? '<details class="more-d"><summary>자세히</summary><p class="note-s">' + esc(idea) + "</p></details>" : "") + "</div>";
+    return h;
+  }
+  var on = show.filter(function(t){ return by[t.name]; }), off = show.filter(function(t){ return !by[t.name]; });
+  host.innerHTML = (on.map(tile).join("") +
+    (off.length ? '<div class="tm-sep">' + esc(accNm) + "에서 아직 끝난 거래가 없는 전략 <b>" + off.length + "</b>개</div>" + off.map(tile).join("") : "")) ||
+    '<div class="empty">해당하는 전략이 없습니다.</div>';
 }
 function renderTimeline(){
+
   var ups = (D.static || {}).upgrades || [];
-  var show = tlOpen ? ups : ups.slice(0, 5);
-  $("#timeline").innerHTML = show.map(function(u){
-    return '<div class="tl"><div class="d">' + esc(String(u.date || "").slice(5)) + '</div><div class="ln"></div><div><b>' + esc(UPT[u.title] || tx(u.title)) + "</b><p>" + esc(UPW[u.what] || tx(u.what || "")) + "</p></div></div>";
+  var top = ups.slice(0, 3), rest = ups.slice(3);
+  function tOf(u){ var t = Date.parse(String(u.date || "") + "T12:00:00+09:00"); return isNaN(t) ? null : t; }
+  var ts = ups.map(tOf).filter(function(t){ return t != null; });
+  var t1 = ts.length ? Math.max.apply(null, ts) : null, t0 = ts.length ? Math.min.apply(null, ts) : null;
+  $("#upN").textContent = ups.length;
+  $("#upSpan").textContent = ups.length ? "엔진에 반영한 변경을 최신순으로 적었습니다" : "";
+  var n14 = ts.filter(function(t){ return Date.now() - t <= 14 * 86400000; }).length;
+  $("#upSum").innerHTML = ups.length
+    ? '<span><b class="num">' + esc(String(ups[0].date || "").slice(5)) + "</b>마지막 업데이트</span>" + '<span><b class="num">' + n14 + "</b>최근 14일</span>"
+    : "";
+  var ax = $("#upAx"), axl = $("#upAxl");
+  if (t0 != null && t1 > t0){
+    ax.style.display = ""; axl.style.display = "";
+    ax.innerHTML = ups.map(function(u){ var t = tOf(u); return t == null ? "" : '<i style="left:' + ((t - t0) / (t1 - t0) * 100).toFixed(2) + '%"></i>'; }).join("");
+    axl.innerHTML = "<span>" + esc(kday(t0 - 108e5).slice(5)) + " 첫 기록</span><span>점 하나가 업데이트 한 번</span><span>" + esc(kday(t1 - 108e5).slice(5)) + "</span>";
+  } else { ax.style.display = "none"; axl.style.display = "none"; }
+  $("#upTop").innerHTML = top.map(function(u){
+    var w = UPW[u.what] || tx(u.what || "");
+    return '<div class="upc"><span class="upd num">' + esc(String(u.date || "").slice(5)) + "</span><h4>" + esc(UPT[u.title] || tx(u.title)) + "</h4>" +
+      (w ? '<details class="more-d"><summary>무엇을 바꿨나 (자세히)</summary><p class="note-s">' + esc(w) + "</p></details>" : "") + "</div>";
   }).join("") || '<div class="empty">기록이 없습니다.</div>';
+  $("#timeline").innerHTML = tlOpen ? rest.map(function(u){
+    var w = UPW[u.what] || tx(u.what || "");
+    return '<details class="upr"><summary><span class="d num">' + esc(String(u.date || "").slice(5)) + "</span><b>" + esc(UPT[u.title] || tx(u.title)) + '</b><span class="k">›</span></summary>' +
+      (w ? "<p>" + esc(w) + "</p>" : "") + "</details>";
+  }).join("") : "";
   var b = $("#tlMore");
-  if (ups.length > 5){ b.hidden = false; b.textContent = tlOpen ? "접기" : "이전 내역 " + (ups.length - 5) + "건 더 보기"; }
+  if (rest.length){ b.hidden = false; b.textContent = tlOpen ? "접기" : "이전 내역 " + rest.length + "건 더 보기"; }
   else b.hidden = true;
 }
 function renderStatic(){
