@@ -1082,6 +1082,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
 .sm-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:26px 24px 22px;min-width:0}
 .sm-c em{font-style:normal;display:block;font-size:15.5px;font-weight:700;color:var(--ink2)}
 .sm-c>b{display:block;font-size:clamp(38px,3.9vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:10px 0 8px;color:var(--ink)}
+.sm-c>b{white-space:nowrap} .sm-c>b small{font-size:.46em;font-weight:700;letter-spacing:0;margin-left:2px;color:var(--ink2)}
 .sm-c>b.up{color:var(--up)} .sm-c>b.down{color:var(--down)}
 .sm-c>p{font-size:15px;color:var(--ink2);margin:0 0 16px}
 .sm-c>p b{color:var(--ink)}
@@ -2450,7 +2451,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         '<dl><dt>나빴던 10%</dt><dd class="mono">' + sg(m[1]) + '%</dd><dt>좋았던 10%</dt><dd class="mono">' + sg(m[2]) + '%</dd><dt>플러스로 끝난 구간</dt><dd class="mono">' + m[3].toFixed(0) + '%</dd></dl>' +
         '<span class="sm-oos">2020 ~ 2023년만 보면 ' + sg(o[0]) + '%</span></div>';
     }).join("") +
-      '<div class="sm-c sm-dd"><em>가장 깊었던 낙폭</em><b class="mono">−' + S.all.dd.toFixed(1) + '%p</b>' +
+      '<div class="sm-c sm-dd"><em>가장 깊었던 낙폭</em><b class="mono">−' + S.all.dd.toFixed(1) + '<small>%p</small></b>' +
         '<p>1,000만 원이면 약 <b>' + won(-BASE * S.all.dd / 100) + '</b></p>' +
         '<dl><dt>한 해 평균 손익</dt><dd class="mono">' + sg(S.all.yr) + '%</dd><dt>2020 ~ 2023년만</dt><dd class="mono">' + sg(S.old.yr) + '%</dd><dt>가장 나빴던 해</dt><dd class="mono">' + (function(){ var w = S.years.slice().sort(function(a, b){ return a[1] - b[1]; })[0]; return w[0] + "년 " + sg(w[1], 0) + "%"; })() + '</dd></dl>' +
         '<span class="sm-oos n">이만큼은 버틸 수 있어야 합니다</span></div>';
