@@ -477,6 +477,42 @@ main{padding-top:38px}
 .rw-lg i.up{background:var(--good)} .rw-lg i.down{background:var(--bad)}
 .rw-lg em{font-style:normal;font-weight:500;color:var(--ink-3);margin-left:10px}
 .rw-foot a{color:var(--ink-2);font-weight:700;text-decoration:none}
+
+.rw-grid.rw-r{display:block}
+.rwr{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:18px}
+.rwr+.rwr{margin-top:12px}
+.rwr-l{font-size:14px;font-weight:700;color:var(--ink-3);line-height:1.25}
+.rwr-l b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--good)}
+.rwr.down .rwr-l b{color:var(--bad)}
+.rwr-t{min-width:0}
+.rwr-b{display:flex;gap:2px;height:46px}
+.rw-grid.rw-r i{aspect-ratio:auto;height:100%;flex:1 1 0;min-width:2px;border-radius:4px;opacity:1}
+.rw-grid.rw-r i:hover{transform:scaleY(1.16)}
+.mo-list{display:flex;flex-direction:column;gap:12px}
+.mo{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.mo-k{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.mo-k em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.mo-bar{display:block;height:12px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.mo-bar i{display:block;height:100%;border-radius:99px}
+.mo-bar i.up{background:var(--good)} .mo-bar i.down{background:var(--bad)}
+.mo>b{font-size:24px;font-weight:800;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.mo>b.up{color:var(--good)} .mo>b.down{color:var(--bad)}
+.mo>b small{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-left:5px;letter-spacing:0}
+.mo-s{grid-column:2 / -1;font-size:13.5px;color:var(--ink-3);text-align:right}
+@media (max-width:620px){ .rwr{grid-template-columns:1fr;gap:6px} .rwr-l b{display:inline;margin-left:8px;font-size:19px} .rwr-b{height:36px} .mo{grid-template-columns:64px minmax(0,1fr)} .mo>b{grid-column:1 / -1;text-align:left} .mo-s{grid-column:1 / -1;text-align:left} }
+.mo-cell{min-width:0}
+.mo-card .mo-list{margin-top:14px}
+.mo-card .note-s{margin-top:14px}
+details.cal-d{margin-top:16px}
+details.cal-d>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);font-size:15.5px;font-weight:800;color:var(--ink-2)}
+details.cal-d>summary::-webkit-details-marker{display:none}
+details.cal-d>summary::before{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details.cal-d[open]>summary::before{transform:rotate(90deg)}
+details.cal-d>summary em{font-style:normal;font-weight:500;font-size:13.5px;color:var(--ink-3)}
+details.cal-d>summary:hover{color:var(--ink)}
+details.cal-d[open]>summary{margin-bottom:14px}
+@media print{ details.cal-d>summary{display:none} }
+
 .rw-foot a:hover{color:var(--ink);text-decoration:underline}
 details.more-d{margin-top:14px;font-size:13.5px;color:var(--ink-3);line-height:1.6}
 details.more-d summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
@@ -665,15 +701,15 @@ details.more-d .note-s{margin-top:8px}
       <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
       <div class="rw-in">
         <div class="rw-top">
-          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>고른 계좌 · 첫 거래부터 시간순 · 초록은 이익, 빨강은 손실</span></div>
+          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>고른 계좌 · 윗줄은 이익, 아랫줄은 손실 · 줄 안에서는 시간순</span></div>
           <div class="rw-sum" id="rwSum"></div>
         </div>
         <div class="rw-wrap">
-          <div class="rw-grid" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
+          <div class="rw-grid rw-r" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
           <div class="rw-tip" id="rwTip"></div>
         </div>
         <div class="rw-foot">
-          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래</em></span>
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래 · 두 줄은 같은 눈금</em></span>
           <a href="#sec-closed">청산 내역 표로 보기 ↓</a>
         </div>
       </div>
@@ -1311,7 +1347,8 @@ function calBig(a){
   var sum = '<span><b class="num">' + pos + "</b>이익인 날</span>" + '<span><b class="num">' + neg + "</b>손실인 날</span>" +
     (best && (best.net || 0) > 0 ? '<span><b class="num up">' + ms(best.net) + "</b>가장 좋은 날 · " + best.day.slice(5) + "</span>" : "") +
     (worst && (worst.net || 0) < 0 ? '<span><b class="num down">' + ms(worst.net) + "</b>가장 나쁜 날 · " + worst.day.slice(5) + "</span>" : "");
-  return '<div class="rw calx"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 일별 손익 · 달력</span></div><div class="rw-in">' +
+  return '<div class="mo-cell">' + monthCard(a) + '<details class="cal-d"><summary>일별 손익 달력 펼쳐 보기 <em>한 칸이 하루 · 칸을 누르면 그날 기록</em></summary>' +
+    '<div class="rw calx"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 일별 손익 · 달력</span></div><div class="rw-in">' +
     '<div class="rw-top"><div class="rw-t"><h3>청산이 있었던 날 <b class="num">' + tdays + "</b>일</h3><span>한 칸이 하루 · 최근 " + weeks + "주 · 금액은 그날 청산 손익(USDT)</span></div>" +
     '<div class="rw-sum">' + sum + "</div></div>" +
     '<div class="calx-g" id="calG">' + cells + "</div>" +
@@ -1319,7 +1356,7 @@ function calBig(a){
     '<div class="calx-lg"><span><i class="n3"></i>큰 손실</span><span><i class="n1"></i>작은 손실</span><span><i></i>청산 없음</span><span><i class="p1"></i>작은 이익</span><span><i class="p3"></i>큰 이익</span><span class="go">칸을 누르면 그날 기록이 열립니다</span></div>' +
     '<details class="more-d"><summary>이 그림 읽는 법 (자세히)</summary>' +
     "<p class='note-s'>1칸이 1일입니다. 초록은 이익, 빨강은 손실이며 진할수록 금액이 큽니다. 빈 칸은 해당일에 청산된 거래가 없었다는 뜻입니다. 점선 칸은 이 계좌를 운용하기 전의 날짜입니다.</p></details>" +
-    "</div></div>";
+    "</div></div></details></div>";
 }
 function calBind(){
   var g = $("#calG"), rdo = $("#calRead");
@@ -1616,6 +1653,45 @@ why2(d) + "</div></div>"
   }
 }
 
+function wallHtml(c){
+  var up = [], dn = [], su = 0, sd = 0;
+  c.forEach(function(t, i){
+    var r = Math.abs(+t.pnl_R || 0), win = (t.pnl || 0) > 0;
+    var tile = '<i class="' + (win ? "up" : "down") + '" data-i="' + i + '" style="flex-grow:' + Math.max(3, Math.round(r * 100)) + '"></i>';
+    if (win){ up.push(tile); su += r; } else { dn.push(tile); sd += r; }
+  });
+  var mx = Math.max(su, sd) || 1;
+  function row(k, lab, n, s, tiles, sign){
+    return '<div class="rwr ' + k + '"><span class="rwr-l">' + lab + ' ' + n + '건<b class="num">' + (s > 0 ? sign : "") + s.toFixed(2) + 'R</b></span>' +
+      '<div class="rwr-t"><div class="rwr-b" style="width:' + (s / mx * 100).toFixed(1) + '%">' + tiles.join("") + '</div></div></div>';
+  }
+  return row("up", "이익", up.length, su, up, "+") + row("down", "손실", dn.length, sd, dn, "−");
+}
+
+function monthHtml(c, money){
+  var m = {}, keys = [], mx = 0, now = new Date(Date.now() + 324e5).toISOString().slice(0, 7);
+  c.forEach(function(t){
+    var k = new Date((t.closed_ms || 0) + 324e5).toISOString().slice(0, 7);
+    if (!m[k]){ m[k] = {k: k, n: 0, w: 0, pnl: 0, R: 0}; keys.push(k); }
+    var x = m[k]; x.n++; if ((t.pnl || 0) > 0) x.w++; x.pnl += (t.pnl || 0); x.R += (+t.pnl_R || 0);
+  });
+  keys.sort();
+  keys.forEach(function(k){ mx = Math.max(mx, Math.abs(m[k].pnl)); });
+  return keys.map(function(k){
+    var x = m[k], pct = mx > 0 ? Math.max(2, Math.abs(x.pnl) / mx * 100) : 2;
+    return '<div class="mo"><span class="mo-k">' + (+k.slice(5)) + '월<em>' + k.slice(0, 4) + (k === now ? ' · 진행 중' : '') + '</em></span>' +
+      '<span class="mo-bar"><i class="' + (x.pnl > 0 ? "up" : "down") + '" style="width:' + pct.toFixed(1) + '%"></i></span>' +
+      '<b class="num ' + cls(x.pnl) + '">' + money(x.pnl) + '<small>USDT</small></b>' +
+      '<span class="mo-s">' + sgn(x.R, 2) + 'R · ' + x.n + '건 · ' + (x.n >= 30 ? '승률 ' + Math.round(x.w / x.n * 100) + '%' : x.w + '건 이익') + '</span></div>';
+  }).join("");
+}
+function monthCard(a){
+  var c = ((a && a.closed) || []);
+  if (!c.length) return "";
+  return '<div class="card mo-card"><div class="h-row"><h3>월별 손익 <span class="sfx">· 그 달에 청산된 거래의 합</span></h3></div>' +
+    '<div class="mo-list">' + monthHtml(c, function(v){ return ms(v, 2); }) + '</div>' +
+    "<p class='note-s'>달이 바뀌면 줄이 하나씩 늘어납니다. 일별 · 건별 기록은 아래 달력과 <a class='lk' href='#sec-closed'><b>청산 내역</b></a>에 그대로 있습니다.</p></div>";
+}
 var WALL = [];
 function renderWall(a){
   var box = $("#rwBox"), host = $("#rwGrid");
@@ -1637,10 +1713,7 @@ function renderWall(a){
   var sig = tab + ":" + c.length + ":" + (c[c.length - 1].closed_ms || 0);
   if (host.getAttribute("data-sig") !== sig){
     host.setAttribute("data-sig", sig);
-    host.innerHTML = c.map(function(t, i){
-      var mg = Math.abs(+t.pnl_R || 0);
-      return '<i class="' + ((t.pnl || 0) > 0 ? "up" : "down") + (mg >= 1.2 ? " s3" : (mg >= 0.5 ? " s2" : " s1")) + '" data-i="' + i + '"></i>';
-    }).join("");
+    host.innerHTML = wallHtml(c);
     host.setAttribute("aria-label", "끝난 거래 " + c.length + "건을 한 칸씩 그린 그림. 이익 " + w + "건, 손실 " + (c.length - w) + "건.");
   }
   if (host.getAttribute("data-on")) return;

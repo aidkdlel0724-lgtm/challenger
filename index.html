@@ -978,6 +978,40 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
 .rw-lg i.up{background:var(--up)} .rw-lg i.down{background:var(--down)}
 .rw-lg em{font-style:normal;font-weight:500;color:var(--ink3);margin-left:10px}
 
+.rw-grid.rw-r{display:block}
+.rwr{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:18px}
+.rwr+.rwr{margin-top:12px}
+.rwr-l{font-size:14px;font-weight:700;color:var(--ink3);line-height:1.25}
+.rwr-l b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--up)}
+.rwr.down .rwr-l b{color:var(--down)}
+.rwr-t{min-width:0}
+.rwr-b{display:flex;gap:2px;height:46px}
+.rw-grid.rw-r i{aspect-ratio:auto;height:100%;flex:1 1 0;min-width:2px;border-radius:4px;opacity:1}
+.rw-grid.rw-r i:hover{transform:scaleY(1.16)}
+.mo-list{display:flex;flex-direction:column;gap:12px}
+.mo{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.mo-k{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.mo-k em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink3);letter-spacing:0}
+.mo-bar{display:block;height:12px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.mo-bar i{display:block;height:100%;border-radius:99px}
+.mo-bar i.up{background:var(--up)} .mo-bar i.down{background:var(--down)}
+.mo>b{font-size:24px;font-weight:800;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.mo>b.up{color:var(--up)} .mo>b.down{color:var(--down)}
+.mo>b small{font-size:12.5px;font-weight:600;color:var(--ink3);margin-left:5px;letter-spacing:0}
+.mo-s{grid-column:2 / -1;font-size:13.5px;color:var(--ink3);text-align:right}
+@media (max-width:620px){ .rwr{grid-template-columns:1fr;gap:6px} .rwr-l b{display:inline;margin-left:8px;font-size:19px} .rwr-b{height:36px} .mo{grid-template-columns:64px minmax(0,1fr)} .mo>b{grid-column:1 / -1;text-align:left} .mo-s{grid-column:1 / -1;text-align:left} }
+.rec-grid .mo-list{flex:1;justify-content:center}
+.mo-n{font-size:13.5px;color:var(--ink3);align-self:center}
+.rec-more{margin-top:18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--surface)}
+.rec-more>summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:16px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec-more>summary::-webkit-details-marker{display:none}
+.rec-more>summary::before{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.rec-more[open]>summary::before{transform:rotate(90deg)}
+.rec-more>summary em{font-style:normal;font-weight:500;font-size:13.5px;color:var(--ink3)}
+.rec-more>summary:hover{color:var(--ink)}
+.rec-more .rd{margin-top:0;border:0;border-top:1px solid var(--line);border-radius:0 0 var(--r2) var(--r2);background:transparent;padding:22px 24px 16px}
+.rec-more .db-p{height:230px;flex:none}
+
 .rec-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px;align-items:stretch}
 .rec-grid .rd{margin-top:0;padding:24px 24px 18px;display:flex;flex-direction:column}
 .rec-grid .rd-top{align-items:flex-start;margin-bottom:18px}
@@ -1315,26 +1349,35 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       <div class="sec-head c rv">
         <span class="eyebrow">Track record</span>
         <h2>번 거래도, 잃은 거래도 전부 남깁니다</h2>
-        <p>한 칸이 거래 한 건입니다. 초록은 이익, 빨강은 손실.</p>
+        <p>한 칸이 거래 한 건이고, 칸 너비가 그 거래에서 벌거나 잃은 크기입니다.</p>
       </div>
 
       <div class="rw rv">
         <div class="rw-top">
-          <div class="rw-t"><h3>끝난 거래 <b class="mono" id="rwN">—</b>건</h3><span>모의 계좌 · 첫 거래부터 시간순</span></div>
+          <div class="rw-t"><h3>끝난 거래 <b class="mono" id="rwN">—</b>건</h3><span>모의 계좌 · 윗줄은 이익, 아랫줄은 손실 · 줄 안에서는 시간순</span></div>
           <div class="rw-sum" id="rwSum"></div>
         </div>
         <div class="rw-wrap">
-          <div class="rw-grid" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
+          <div class="rw-grid rw-r" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
           <div class="rw-tip" id="rwTip"></div>
         </div>
         <div class="rw-foot">
-          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래 · 칸에 마우스를 올리면 그 거래가 보입니다</em></span>
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래 · 두 줄은 같은 눈금 · 칸에 마우스를 올리면 그 거래가 보입니다</em></span>
           <a class="lk" href="board.html">전 건 표로 보기 →</a>
         </div>
       </div>
 
       <div class="rec-grid rv">
-        <div class="rd rec-days">
+<div class="rd rec-mo">
+<div class="rd-top"><div><h3>월별 손익</h3><p>모의 계좌 · 그 달에 끝난 거래의 합(USDT)</p></div></div>
+<div class="mo-list" id="moRow"></div>
+<div class="rd-bot"><span class="mo-n">달이 바뀌면 줄이 하나씩 늘어납니다.</span><a class="btn btn-g btn-sm" href="history.html?acc=demo">전체 날짜 · 정정 이력 · CSV <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+<div class="dd" id="ddStats"></div>
+</div>
+<details class="rec-more">
+<summary>날짜별 손익 펼쳐 보기 <em>하루 한 막대 · 최근 7일 표</em></summary>
+<div class="rd rec-days">
           <div class="rd-top">
             <div><h3>날짜별 손익</h3><p>모의 계좌 · 그날 끝난 거래의 합(USDT)</p></div>
             <div class="db-read mono" id="dbRead"></div>
@@ -1345,12 +1388,9 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
               <summary>최근 7일 표로 보기</summary>
               <div id="recentDays" class="rd-rows"></div>
             </details>
-            <a class="btn btn-g btn-sm" href="history.html?acc=demo">전체 날짜 · 정정 이력 · CSV <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
-        <div class="dd" id="ddStats"></div>
-      </div>
-
+</details>
       <div class="rec-sub rv"><h3>숫자 뒤에 있는 것</h3><span>누르면 그 자리에서 펼쳐집니다</span></div>
       <div class="stats rv" id="statsBox">
         <button type="button" class="stat" data-st="teams" aria-expanded="false" aria-controls="teams">
@@ -2299,6 +2339,39 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
   }
 
   var WALL = [], DAYS = [];
+
+  function wallHtml(c){
+    var up = [], dn = [], su = 0, sd = 0;
+    c.forEach(function(t, i){
+      var r = Math.abs(+t.pnl_R || 0), win = (t.pnl || 0) > 0;
+      var tile = '<i class="' + (win ? "up" : "down") + '" data-i="' + i + '" style="flex-grow:' + Math.max(3, Math.round(r * 100)) + '"></i>';
+      if (win){ up.push(tile); su += r; } else { dn.push(tile); sd += r; }
+    });
+    var mx = Math.max(su, sd) || 1;
+    function row(k, lab, n, s, tiles, sign){
+      return '<div class="rwr ' + k + '"><span class="rwr-l">' + lab + ' ' + n + '건<b class="mono">' + (s > 0 ? sign : "") + s.toFixed(2) + 'R</b></span>' +
+        '<div class="rwr-t"><div class="rwr-b" style="width:' + (s / mx * 100).toFixed(1) + '%">' + tiles.join("") + '</div></div></div>';
+    }
+    return row("up", "이익", up.length, su, up, "+") + row("down", "손실", dn.length, sd, dn, "−");
+  }
+
+  function monthHtml(c, money){
+    var m = {}, keys = [], mx = 0, now = new Date(Date.now() + 324e5).toISOString().slice(0, 7);
+    c.forEach(function(t){
+      var k = new Date((t.closed_ms || 0) + 324e5).toISOString().slice(0, 7);
+      if (!m[k]){ m[k] = {k: k, n: 0, w: 0, pnl: 0, R: 0}; keys.push(k); }
+      var x = m[k]; x.n++; if ((t.pnl || 0) > 0) x.w++; x.pnl += (t.pnl || 0); x.R += (+t.pnl_R || 0);
+    });
+    keys.sort();
+    keys.forEach(function(k){ mx = Math.max(mx, Math.abs(m[k].pnl)); });
+    return keys.map(function(k){
+      var x = m[k], pct = mx > 0 ? Math.max(2, Math.abs(x.pnl) / mx * 100) : 2;
+      return '<div class="mo"><span class="mo-k">' + (+k.slice(5)) + '월<em>' + k.slice(0, 4) + (k === now ? ' · 진행 중' : '') + '</em></span>' +
+        '<span class="mo-bar"><i class="' + (x.pnl > 0 ? "up" : "down") + '" style="width:' + pct.toFixed(1) + '%"></i></span>' +
+        '<b class="mono ' + cls(x.pnl) + '">' + money(x.pnl) + '<small>USDT</small></b>' +
+        '<span class="mo-s">' + sgn(x.R, 2) + 'R · ' + x.n + '건 · ' + (x.n >= 30 ? '승률 ' + Math.round(x.w / x.n * 100) + '%' : x.w + '건 이익') + '</span></div>';
+    }).join("");
+  }
   function wall(){
     var host = document.getElementById("rwGrid"), a = D && D.demo;
     if (!host || !a || !a.closed || !a.closed.length) return;
@@ -2308,11 +2381,10 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
     if (host.getAttribute("data-sig") === sig) return;
     host.setAttribute("data-sig", sig);
     var w = 0, sumR = 0;
-    host.innerHTML = c.map(function(t, i){
-      var r = +t.pnl_R || 0, up = (t.pnl || 0) > 0, m = Math.abs(r);
-      if (up) w++; sumR += r;
-      return '<i class="' + (up ? "up" : "down") + (m >= 1.2 ? " s3" : (m >= 0.5 ? " s2" : " s1")) + '" data-i="' + i + '"></i>';
-    }).join("");
+    c.forEach(function(t){ if ((t.pnl || 0) > 0) w++; sumR += (+t.pnl_R || 0); });
+    host.innerHTML = wallHtml(c);
+    var moEl = document.getElementById("moRow");
+    if (moEl) moEl.innerHTML = monthHtml(c, function(v){ return sgn(v, 2); });
     WALL = c;
     host.setAttribute("aria-label", "끝난 거래 " + c.length + "건을 한 칸씩 그린 그림. 이익 " + w + "건, 손실 " + (c.length - w) + "건.");
     var nEl = document.getElementById("rwN"), sEl = document.getElementById("rwSum");
