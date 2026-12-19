@@ -722,9 +722,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     ["m3", "m6", "m12"].forEach(function(k){ var el = $(k === "m3" ? "w3" : k === "m6" ? "w6" : "w12"); el.textContent = sg(o[k].med) + "%"; el.className = "num " + cls(o[k].med); });
     $("bgL1").textContent = "보통의 " + WN[st.win] + " (가운데 값)";
     $("bgV1").textContent = sg(m.med) + "%"; $("bgV1").className = "num " + cls(m.med);
+    var onP = onPreset();
     $("bgS1").innerHTML = st.per === "all"
-      ? '<span class="oos">심사에 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%</span>'
-      : (st.per === "old" ? "전략을 고를 때 보지 않은 기간입니다. 앞날에 더 가까운 숫자로 봅니다." : "전략을 고를 때 본 기간이라 실제보다 좋게 보입니다.");
+      ? '<span class="oos">' + (onP ? '2020 ~ 2023년만 보면 ' + sg(mo.med) + '% · 이 조합을 정할 때 본 기간' : '심사에 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%') + '</span>'
+      : (st.per === "old" ? (onP ? "전략 심사에는 쓰지 않았지만, 이 추천 조합을 정할 때는 본 기간입니다." : "전략을 고를 때 보지 않은 기간입니다. 앞날에 더 가까운 숫자로 봅니다.") : "전략을 고를 때 본 기간이라 실제보다 좋게 보입니다.");
     $("bgV2").textContent = "−" + o.dd.toFixed(1) + "%p"; $("bgV2").className = "num";
     $("bgS2").textContent = "쌓인 손익이 고점에서 가장 많이 내려간 폭입니다(시작 자금 대비 · 끝난 거래 기준). 시작하자마자 올 수도 있습니다.";
     var wd = st.win === "m3" ? 91 : st.win === "m6" ? 182 : 365;
