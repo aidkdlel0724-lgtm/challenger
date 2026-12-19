@@ -419,6 +419,89 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   .chip.ok .dot{animation:pulse 2.6s ease-in-out infinite}
   @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(14,203,129,0)}}
 }
+
+:root{--r-l:22px;--r-m:16px;--r-s:12px}
+main{padding-top:38px}
+.wrap{gap:60px}
+.hero{gap:24px}
+.hero h1{font-size:clamp(32px,4.3vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1.12}
+.hero .tagline{font-size:clamp(15.5px,1.3vw,18px);line-height:1.7;margin-top:12px}
+.hero .who{margin-bottom:12px}
+.kpis{gap:14px}
+.kpi{border-radius:20px;padding:22px 22px 20px;background:linear-gradient(165deg,var(--s2),var(--s1))}
+.kpi .k{font-size:13.5px;font-weight:700}
+.kpi .v{font-size:clamp(27px,2.5vw,36px);font-weight:800;letter-spacing:-.04em;margin-top:10px}
+.kpi .s{font-size:13.5px;margin-top:8px}
+.sec{gap:22px}
+.sec-h .ico{display:none}
+.sec-h h2{font-size:clamp(25px,2.8vw,36px);font-weight:800;letter-spacing:-.035em}
+.sec-h .sub{font-size:15px;line-height:1.65;margin-top:8px;max-width:78ch;color:var(--ink-2)}
+.eyb{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.card>h3{font-size:16px;font-weight:700;color:var(--ink)}
+.shot-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.shot-bar .dots{display:flex;gap:7px}
+.shot-bar .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.16)}
+.shot-bar .url{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.rw{border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(175deg,var(--s2),var(--s1));box-shadow:var(--shadow);overflow:visible}
+.rw[hidden]{display:none}
+.rw .shot-bar{border-radius:22px 22px 0 0}
+.rw-in{padding:26px 28px 20px}
+.rw-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.rw-t h3{font-size:24px;font-weight:800;letter-spacing:-.035em}
+.rw-t h3 b{font-size:38px;letter-spacing:-.04em;margin:0 2px 0 6px}
+.rw-t span{display:block;font-size:14px;color:var(--ink-3);margin-top:4px}
+.rw-sum{display:flex;gap:26px;flex-wrap:wrap}
+.rw-sum span{display:flex;flex-direction:column;font-size:13px;color:var(--ink-3);font-weight:700}
+.rw-sum b{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.15}
+.rw-sum b.up{color:var(--good)} .rw-sum b.down{color:var(--bad)}
+.rw-wrap{position:relative}
+.rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px}
+.rw-grid i{display:block;aspect-ratio:1;border-radius:7px;transition:transform .14s,box-shadow .14s;animation:rwPop .5s cubic-bezier(.2,.8,.2,1) backwards}
+.rw-grid i:nth-child(3n+1){animation-delay:.05s} .rw-grid i:nth-child(3n+2){animation-delay:.16s} .rw-grid i:nth-child(3n){animation-delay:.27s}
+.rw-grid.go i{cursor:pointer}
+.rw-grid i.up{background:var(--good)} .rw-grid i.down{background:var(--bad)}
+.rw-grid i.s1{opacity:.4} .rw-grid i.s2{opacity:.7} .rw-grid i.s3{opacity:1}
+.rw-grid i:hover{transform:scale(1.2);opacity:1;box-shadow:0 0 0 2px var(--s1),0 0 0 4px rgba(255,255,255,.55)}
+@keyframes rwPop{from{transform:scale(.3);opacity:0}}
+.rw-tip{position:absolute;left:0;top:0;transform:translate(-50%,-100%);min-width:200px;max-width:240px;padding:11px 14px;border-radius:12px;background:#0a1120;border:1px solid var(--line-2);
+  box-shadow:0 14px 34px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .12s;z-index:6;text-align:left}
+.rw-tip.on{opacity:1}
+.rw-tip b{display:block;font-size:15px;font-weight:800}
+.rw-tip span{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.rw-tip em{display:block;font-style:normal;font-size:14px;font-weight:800;margin-top:6px;color:var(--ink)}
+.rw-tip em.up{color:var(--good)} .rw-tip em.down{color:var(--bad)}
+.rw-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink-3)}
+.rw-lg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink-2);font-weight:700}
+.rw-lg i{width:13px;height:13px;border-radius:4px;display:inline-block;margin-left:8px}
+.rw-lg i:first-child{margin-left:0}
+.rw-lg i.up{background:var(--good)} .rw-lg i.down{background:var(--bad)}
+.rw-lg em{font-style:normal;font-weight:500;color:var(--ink-3);margin-left:10px}
+.rw-foot a{color:var(--ink-2);font-weight:700;text-decoration:none}
+.rw-foot a:hover{color:var(--ink);text-decoration:underline}
+details.more-d{margin-top:14px;font-size:13.5px;color:var(--ink-3);line-height:1.6}
+details.more-d summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+details.more-d .note-s{margin-top:8px}
+@media (max-width:860px){
+  .wrap{gap:44px}
+  .rw-in{padding:20px 16px 16px}
+  .rw-sum{gap:18px}
+}
+@media (max-width:620px){
+  .kpi{padding:16px 15px 15px;border-radius:16px}
+  .kpi .v{font-size:24px}
+  .rw-t h3{font-size:20px} .rw-t h3 b{font-size:30px}
+  .rw-sum b{font-size:21px}
+  .rw-grid{grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px}
+  .rw-grid i{border-radius:5px}
+  .rw-lg em{margin-left:0;flex-basis:100%}
+  .shot-bar .url{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){ .rw-grid i{animation:none} }
+@media print{ .rw-tip,.shot-bar{display:none!important} .rw{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important} }
+
+.subnav .hist{padding:8px 16px;font-weight:700}
+.big{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.04em}
+.more{border-radius:999px;padding:10px 20px;font-weight:700}
 </style>
 </head>
 <body>
@@ -459,7 +542,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="hero-top">
       <div>
         <div class="who" id="who"></div>
-        <h1 id="heroTtl">보유 포지션</h1>
+        <h1 id="heroTtl">현황판</h1>
         <p class="tagline" id="heroSub">진입가 · 현재가 · 손절 · 익절 · 평가 손익을 거래소 포지션 창과 같은 구성으로 표시합니다.</p>
       </div>
       <div class="seg" role="tablist" aria-label="계좌 선택">
@@ -469,13 +552,30 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="rw" id="rwBox" hidden>
+      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
+      <div class="rw-in">
+        <div class="rw-top">
+          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>고른 계좌 · 첫 거래부터 시간순 · 초록은 이익, 빨강은 손실</span></div>
+          <div class="rw-sum" id="rwSum"></div>
+        </div>
+        <div class="rw-wrap">
+          <div class="rw-grid" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
+          <div class="rw-tip" id="rwTip"></div>
+        </div>
+        <div class="rw-foot">
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래</em></span>
+          <a href="#sec-closed">청산 내역 표로 보기 ↓</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="sec-live">
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.5l2.5-7 4 14 2.5-7H21"/></svg></span>
-        <div><h2>보유 포지션</h2><p class="sub" id="liveSub"></p></div>
+        <div><span class="eyb">Positions</span><h2>보유 포지션</h2><p class="sub" id="liveSub"></p></div>
       </div>
     </div>
     <div id="liveBody" aria-live="polite"></div>
@@ -485,7 +585,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 15l4-4.5 3 3 5-6.5"/></svg></span>
-        <div><h2>성과 추이</h2><p class="sub" id="curveSub"></p></div>
+        <div><span class="eyb">Performance</span><h2>성과 추이</h2><p class="sub" id="curveSub"></p></div>
       </div>
     </div>
     <div id="curveBody"></div>
@@ -495,7 +595,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.3-3.2 7.6-7.5 9-4.3-1.4-7.5-4.7-7.5-9V6z"/><path d="M9.2 12.2l2 2 3.6-4"/></svg></span>
-        <div><h2 id="safetyTtl">리스크 한도</h2><p class="sub" id="safetySub"></p></div>
+        <div><span class="eyb">Risk</span><h2 id="safetyTtl">리스크 한도</h2><p class="sub" id="safetySub"></p></div>
       </div>
     </div>
     <div id="safetyBody"></div>
@@ -505,7 +605,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h16M4 17h8"/><path d="M17 15.5l2 2 3.5-4"/></svg></span>
-        <div><h2>청산 내역</h2><p class="sub" id="closedSub"></p></div>
+        <div><span class="eyb">Closed trades</span><h2>청산 내역</h2><p class="sub" id="closedSub"></p></div>
       </div>
     </div>
     <div id="closedBody"></div>
@@ -515,7 +615,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-        <div><h2>최근 체결</h2><p class="sub">각 계좌의 신규 진입과 청산을 최신순으로 표시합니다.</p></div>
+        <div><span class="eyb">Activity</span><h2>최근 체결</h2><p class="sub">각 계좌의 신규 진입과 청산을 최신순으로 표시합니다.</p></div>
       </div>
     </div>
 
@@ -528,7 +628,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg></span>
-        <div><h2>운용 방식</h2><p class="sub">진입과 청산은 사전에 정한 규칙에 따라 프로그램이 자동 실행합니다.</p></div>
+        <div><span class="eyb">Method</span><h2>운용 방식</h2><p class="sub">진입과 청산은 사전에 정한 규칙에 따라 프로그램이 자동 실행합니다.</p></div>
       </div>
     </div>
     <div class="how" id="how"></div>
@@ -538,7 +638,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19v-1.8a3.8 3.8 0 0 0-3.8-3.7H6.8A3.8 3.8 0 0 0 3 17.2V19"/><circle cx="9.5" cy="8" r="3.2"/><path d="M21 19v-1.8a3.8 3.8 0 0 0-2.9-3.6M16.5 5a3.2 3.2 0 0 1 0 6.1"/></svg></span>
-        <div><h2>전략 구성</h2><p class="sub" id="teamSub"></p></div>
+        <div><span class="eyb">Strategies</span><h2>전략 구성</h2><p class="sub" id="teamSub"></p></div>
       </div>
       <div class="seg sm tools" id="teamFilter" role="group" aria-label="전략 필터"></div>
     </div>
@@ -549,7 +649,7 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></svg></span>
-        <div><h2>엔진 업데이트 내역</h2><p class="sub">엔진에 반영한 변경 사항을 최신순으로 표시합니다.</p></div>
+        <div><span class="eyb">Changelog</span><h2>엔진 업데이트 내역</h2><p class="sub">엔진에 반영한 변경 사항을 최신순으로 표시합니다.</p></div>
       </div>
     </div>
     <div class="card"><div class="timeline" id="timeline"></div><button class="more" id="tlMore" hidden></button></div>
@@ -1250,11 +1350,11 @@ function renderDemo(){
       "<p class='note-s'><b>R</b>은 건당 리스크(손절 도달 시 확정 손실로 설정한 금액)의 배수입니다. 손절 시 약 −1R이며, 계좌 규모와 무관하게 비교할 수 있어 성과를 R로 표기합니다.</p>" +
 
       (isLive
-        ? "<p class='note-s'><b>초기 자본 " + m(d.start_money, 2) + "에 손익 " + ms(d.net) +
+        ? "<details class='more-d'><summary>초기 자본에 손익을 더해도 운용 자금과 맞지 않는 까닭 (자세히)</summary><p class='note-s'><b>초기 자본 " + m(d.start_money, 2) + "에 손익 " + ms(d.net) +
           "를 더해도 현재 운용 자금 " + m(d.engine_money) + "이 되지 않습니다.</b> 초기 자본은 계좌를 연 11월 25일의 값이고 " +
           "위 손익은 기록을 다시 시작한 " + tDay(since) + " 이후만 집계하며, 그 사이 이익 일부를 운용 자금에서 따로 떼어 두는 규칙이 적용돼 있기 때문입니다. " +
-          "<a class='lk' href='history.html?acc=live'><b>날짜별로 보기 →</b></a></p>"
-        : "<p class='note-s'><b>이 화면의 성과 수치는 첫 청산부터 끝난 거래를 모두 집계합니다.</b> 자금은 시작 자금 " + m(d.start_money, 0) +
+          "<a class='lk' href='history.html?acc=live'><b>날짜별로 보기 →</b></a></p></details>"
+        : "<details class='more-d'><summary>이 숫자를 어떻게 셌나 (자세히)</summary><p class='note-s'><b>이 화면의 성과 수치는 첫 청산부터 끝난 거래를 모두 집계합니다.</b> 자금은 시작 자금 " + m(d.start_money, 0) +
           " USDT에 이긴 거래 " + d.wins + "건의 합(＋" + m(d.win_sum) + ")을 더하고 진 거래 " + d.losses + "건의 합(" + m(Math.abs(d.loss_sum || 0)) +
           ")을 뺀 값입니다(12월 18일부터 이 기준)." +
           (d.set_aside ? " 이 가운데 " + m(d.set_aside) + " USDT는 이익에서 따로 떼어 둔 몫입니다." : "") +
@@ -1267,7 +1367,7 @@ function renderDemo(){
             function one(x){ return x.n + "건은 " + x.w + "승 " + (x.n - x.w) + "패 · " + ms(x.p) + " USDT · " + sgn(x.r) + "R"; }
             return "기간을 나누면 12월 3일 이전 " + one(A) + ", 그 이후 " + one(B) + "입니다. ";
           })() +
-          "<a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p>") +
+          "<a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p></details>") +
       (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(R)</span><span class="muted">누적 R 최고치 대비 하락폭입니다.</span></div>'
         : '<div class="legend"><span><i></i>누적 R (청산 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
@@ -1309,8 +1409,55 @@ why2(d) + "</div></div>"
       }});
   }
 }
+
+var WALL = [];
+function renderWall(a){
+  var box = $("#rwBox"), host = $("#rwGrid");
+  if (!box || !host) return;
+  var c = ((a && a.closed) || []).slice().sort(function(x, y){ return (x.closed_ms || 0) - (y.closed_ms || 0); });
+  if (!c.length){ box.hidden = true; host.setAttribute("data-sig", ""); host.innerHTML = ""; return; }
+  box.hidden = false;
+  var w = 0, sumR = 0;
+  c.forEach(function(t){ if ((t.pnl || 0) > 0) w++; sumR += (+t.pnl_R || 0); });
+  WALL = c;
+  $("#rwN").textContent = c.length;
+  $("#rwSum").innerHTML =
+    '<span><b class="num">' + w + '</b>이익</span>' +
+    '<span><b class="num">' + (c.length - w) + '</b>손실</span>' +
+    (c.length >= 30 ? '<span><b class="num">' + Math.round(w / c.length * 100) + '%</b>승률</span>'
+                    : '<span><b class="num">' + w + ' / ' + c.length + '</b>이긴 건 · 표본 적음</span>') +
+    '<span><b class="num ' + cls(sumR) + '">' + sgn(sumR, 2) + 'R</b>R 합</span>';
+
+  var sig = tab + ":" + c.length + ":" + (c[c.length - 1].closed_ms || 0);
+  if (host.getAttribute("data-sig") !== sig){
+    host.setAttribute("data-sig", sig);
+    host.innerHTML = c.map(function(t, i){
+      var mg = Math.abs(+t.pnl_R || 0);
+      return '<i class="' + ((t.pnl || 0) > 0 ? "up" : "down") + (mg >= 1.2 ? " s3" : (mg >= 0.5 ? " s2" : " s1")) + '" data-i="' + i + '"></i>';
+    }).join("");
+    host.setAttribute("aria-label", "끝난 거래 " + c.length + "건을 한 칸씩 그린 그림. 이익 " + w + "건, 손실 " + (c.length - w) + "건.");
+  }
+  if (host.getAttribute("data-on")) return;
+  host.setAttribute("data-on", "1");
+  var tip = $("#rwTip");
+  host.addEventListener("mouseover", function(e){
+    var el = e.target, i = el && el.getAttribute ? el.getAttribute("data-i") : null;
+    if (i === null || !tip) return;
+    var t = WALL[+i]; if (!t) return;
+    tip.innerHTML = '<b>' + esc(coin(t.sym)) + ' ' + esc(t.side || "") + '</b>' +
+      '<span>' + tDay(t.closed_ms) + ' · ' + esc(nm(t.team)) + '</span>' +
+      '<em class="num ' + cls(t.pnl) + '">' + sgn(+t.pnl_R || 0, 2) + 'R · ' + ms(t.pnl) + ' USDT</em>';
+    var W = host.offsetWidth, x = el.offsetLeft + el.offsetWidth / 2;
+    tip.style.left = Math.max(122, Math.min(W - 122, x)) + "px";
+    tip.style.top = (el.offsetTop - 10) + "px";
+    tip.classList.add("on");
+  });
+  host.addEventListener("mouseleave", function(){ if (tip) tip.classList.remove("on"); });
+}
+
 function renderAccount(){
   if (tab === "prop") renderProp(); else renderDemo();
+  renderWall(tab === "prop" ? D.prop : tab === "live" ? D.live : D.demo);
   var hl = $("#histLink");
   if (hl) hl.setAttribute("href", "history.html?acc=" + tab);
   var seg = $("#rangeSeg");
