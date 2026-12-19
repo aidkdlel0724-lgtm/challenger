@@ -174,15 +174,15 @@ window.addEventListener("resize", function(){ if (!ticking){ ticking = true; req
       var X = cx + (x * c - y * s) * k, Y = cy + (x * s + y * c) * k;
       if (first){ ctx.moveTo(X, Y); first = false; } else ctx.lineTo(X, Y);
     }
-    ctx.strokeStyle = back ? "rgba(120,150,230,.07)" : "rgba(130,165,255,.17)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = back ? "rgba(120,150,230,.13)" : "rgba(140,172,255,.34)"; ctx.lineWidth = back ? 1 : 1.25; ctx.stroke();
   }
   function dot(n, back){
     var depth = clamp((R - n.sz) / (2 * R), 0, 1);            /* 1 = 가장 앞 */
-    var rad = (1.6 + 3.4 * depth) * (1 + n.hot * 0.9), al = (back ? 0.16 : 0.34) + 0.56 * depth * (back ? 0.3 : 1);
+    var rad = (2.4 + 5.2 * depth) * (1 + n.hot * 0.8), al = (back ? 0.26 : 0.46) + 0.5 * depth * (back ? 0.3 : 1);
     var c = n.col;
     if (n.hot > 0.02 || !back){
       var g = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, rad * (3.2 + n.hot * 3));
-      g.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (0.20 * depth + 0.5 * n.hot).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+      g.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + (0.30 * depth + 0.5 * n.hot).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad * (3.2 + n.hot * 3), 0, 6.2832); ctx.fill();
     }
     ctx.fillStyle = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + al.toFixed(3) + ")";
@@ -209,8 +209,14 @@ window.addEventListener("resize", function(){ if (!ticking){ ticking = true; req
 
     /* 신호 내보내기 */
     if (!RM && tNow > nextPulse){
-      nextPulse = tNow + 0.45 + Math.random() * 0.8;
+      nextPulse = tNow + 0.28 + Math.random() * 0.5;
       var src = nodes[(Math.random() * N) | 0]; src.hot = 1; pulses.push({n: src, u: 0, v: 0.72 + Math.random() * 0.3});
+    }
+    /* 전략마다 가운데로 이어진 가는 줄 — 가운데(제목 글)에 가까울수록 사라진다 */
+    for (i = 0; i < N; i++){
+      n = nodes[i]; var sg = ctx.createLinearGradient(n.sx, n.sy, cx, cy), sa = n.sz > 0 ? 0.07 : 0.17;
+      sg.addColorStop(0, "rgba(" + n.col[0] + "," + n.col[1] + "," + n.col[2] + "," + sa + ")"); sg.addColorStop(0.62, "rgba(" + n.col[0] + "," + n.col[1] + "," + n.col[2] + ",0)");
+      ctx.strokeStyle = sg; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(n.sx, n.sy); ctx.lineTo(cx, cy); ctx.stroke();
     }
     /* 뒤쪽 궤도 · 점 */
     for (i = 0; i < 3; i++) ringPath(i, yaw, tiltAdd, true);
@@ -219,11 +225,11 @@ window.addEventListener("resize", function(){ if (!ticking){ ticking = true; req
     /* 가운데 — 한 계좌 */
     coreGlow = Math.max(0, coreGlow - dt * 1.4);
     var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.5);
-    cg.addColorStop(0, "rgba(91,140,255," + (0.13 + coreGlow * 0.12).toFixed(3) + ")"); cg.addColorStop(0.55, "rgba(91,140,255,.035)"); cg.addColorStop(1, "rgba(91,140,255,0)");
+    cg.addColorStop(0, "rgba(91,140,255," + (0.20 + coreGlow * 0.14).toFixed(3) + ")"); cg.addColorStop(0.55, "rgba(91,140,255,.05)"); cg.addColorStop(1, "rgba(91,140,255,0)");
     ctx.fillStyle = cg; ctx.fillRect(cx - R * 0.5, cy - R * 0.5, R, R);
     for (i = ripples.length - 1; i >= 0; i--){
       var rp = ripples[i]; rp.u += dt * 0.9; if (rp.u >= 1){ ripples.splice(i, 1); continue; }
-      ctx.strokeStyle = "rgba(140,175,255," + (0.26 * (1 - rp.u)).toFixed(3) + ")"; ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(140,175,255," + (0.42 * (1 - rp.u)).toFixed(3) + ")"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.ellipse(cx, cy, 40 + rp.u * R * 0.5, (40 + rp.u * R * 0.5) * 0.36, 0, 0, 6.2832); ctx.stroke();
     }
     /* 신호 줄기 — 전략에서 가운데로 */
@@ -238,9 +244,9 @@ window.addEventListener("resize", function(){ if (!ticking){ ticking = true; req
       ctx.beginPath(); ctx.moveTo(n.sx, n.sy); ctx.quadraticCurveTo(hx, hy, cx, cy); ctx.stroke();
       var A = at(tail), B = at(e), lg = ctx.createLinearGradient(A[0], A[1], B[0], B[1]);
       lg.addColorStop(0, "rgba(" + n.col[0] + "," + n.col[1] + "," + n.col[2] + ",0)"); lg.addColorStop(1, "rgba(" + n.col[0] + "," + n.col[1] + "," + n.col[2] + ",.95)");
-      ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(A[0], A[1]);
+      ctx.strokeStyle = lg; ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(A[0], A[1]);
       for (var q = 1; q <= 6; q++){ var P = at(tail + (e - tail) * q / 6); ctx.lineTo(P[0], P[1]); } ctx.stroke();
-      ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); ctx.arc(B[0], B[1], 2.2, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); ctx.arc(B[0], B[1], 3, 0, 6.2832); ctx.fill();
     }
     /* 앞쪽 궤도 · 점 · 이름표 */
     for (i = 0; i < 3; i++) ringPath(i, yaw, tiltAdd, false);
