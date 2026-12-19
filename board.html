@@ -1749,11 +1749,16 @@ function renderTimeline(){
     ax.innerHTML = ups.map(function(u){ var t = tOf(u); return t == null ? "" : '<i style="left:' + ((t - t0) / (t1 - t0) * 100).toFixed(2) + '%"></i>'; }).join("");
     axl.innerHTML = "<span>" + esc(kday(t0 - 108e5).slice(5)) + " 첫 기록</span><span>점 하나가 업데이트 한 번</span><span>" + esc(kday(t1 - 108e5).slice(5)) + "</span>";
   } else { ax.style.display = "none"; axl.style.display = "none"; }
-  $("#upTop").innerHTML = top.map(function(u){
-    var w = UPW[u.what] || tx(u.what || "");
-    return '<div class="upc"><span class="upd num">' + esc(String(u.date || "").slice(5)) + "</span><h4>" + esc(UPT[u.title] || tx(u.title)) + "</h4>" +
-      (w ? '<details class="more-d"><summary>무엇을 바꿨나 (자세히)</summary><p class="note-s">' + esc(w) + "</p></details>" : "") + "</div>";
-  }).join("") || '<div class="empty">기록이 없습니다.</div>';
+
+  var upSig = top.map(function(u){ return (u.date || "") + "|" + (u.title || "") + "|" + (u.what || "").length; }).join("§");
+  if ($("#upTop").getAttribute("data-sig") !== upSig){
+    $("#upTop").setAttribute("data-sig", upSig);
+    $("#upTop").innerHTML = top.map(function(u){
+      var w = UPW[u.what] || tx(u.what || "");
+      return '<div class="upc"><span class="upd num">' + esc(String(u.date || "").slice(5)) + "</span><h4>" + esc(UPT[u.title] || tx(u.title)) + "</h4>" +
+        (w ? '<details class="more-d"><summary>무엇을 바꿨나 (자세히)</summary><p class="note-s">' + esc(w) + "</p></details>" : "") + "</div>";
+    }).join("") || '<div class="empty">기록이 없습니다.</div>';
+  }
   $("#timeline").innerHTML = tlOpen ? rest.map(function(u){
     var w = UPW[u.what] || tx(u.what || "");
     return '<details class="upr"><summary><span class="d num">' + esc(String(u.date || "").slice(5)) + "</span><b>" + esc(UPT[u.title] || tx(u.title)) + '</b><span class="k">›</span></summary>' +
