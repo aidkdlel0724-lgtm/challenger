@@ -495,6 +495,26 @@ details.more-d .note-s{margin-top:8px}
   .sx-axl span.lg{display:none}
 }
 @media print{ .sx-c{background:#fff!important;border:1px solid #ccc!important} .sx-ax,.sx-axl{display:none} }
+
+.wrap{gap:104px}
+.sec{gap:0}
+.sec-h{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:22px;max-width:860px;width:100%;margin:0 auto 40px}
+.sec-h .ttl{justify-content:center}
+.eyb{margin-bottom:12px}
+.sec-h h2{font-size:clamp(29px,3.5vw,46px);line-height:1.16}
+.sec-h .sub{font-size:clamp(15.5px,1.3vw,18px);line-height:1.72;margin:16px auto 0;max-width:760px;text-wrap:balance}
+.sec-h details.more-d{margin-top:12px}
+.sec-h details.more-d summary{display:inline-flex;align-items:center;gap:7px;list-style:none}
+.sec-h details.more-d summary::-webkit-details-marker{display:none}
+.sec-h details.more-d summary::before{content:"";width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.sec-h details.more-d[open] summary::before{transform:rotate(90deg)}
+.sec-h details.more-d .note-s{max-width:760px;margin:8px auto 0;font-size:14px;line-height:1.7}
+@media (max-width:860px){ .wrap{gap:72px} .sec-h{margin-bottom:28px;gap:16px} }
+@media (max-width:620px){ .wrap{gap:56px} .sec-h{margin-bottom:22px} }
+@media print{ .wrap{gap:18px} .sec-h{margin-bottom:10px} }
+
+.csv-btn{border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;letter-spacing:0;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line-2);transition:.18s}
+.csv-btn:hover{background:rgba(255,255,255,.1);border-color:var(--line-2)}
 </style>
 </head>
 <body>

@@ -580,6 +580,37 @@ details.more-d .note-s{margin-top:8px}
   .upr p{padding-left:4px}
 }
 @media print{ .tm,.upc{background:#fff!important;border:1px solid #ccc!important} }
+
+.wrap{gap:104px}
+.sec{gap:0}
+.sec-h{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:22px;max-width:860px;width:100%;margin:0 auto 40px}
+.sec-h .ttl{justify-content:center}
+.eyb{margin-bottom:12px}
+.sec-h h2{font-size:clamp(29px,3.5vw,46px);line-height:1.16}
+.sec-h .sub{font-size:clamp(15.5px,1.3vw,18px);line-height:1.72;margin:16px auto 0;max-width:760px;text-wrap:balance}
+.sec-h details.more-d{margin-top:12px}
+.sec-h details.more-d summary{display:inline-flex;align-items:center;gap:7px;list-style:none}
+.sec-h details.more-d summary::-webkit-details-marker{display:none}
+.sec-h details.more-d summary::before{content:"";width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+.sec-h details.more-d[open] summary::before{transform:rotate(90deg)}
+.sec-h details.more-d .note-s{max-width:760px;margin:8px auto 0;font-size:14px;line-height:1.7}
+@media (max-width:860px){ .wrap{gap:72px} .sec-h{margin-bottom:28px;gap:16px} }
+@media (max-width:620px){ .wrap{gap:56px} .sec-h{margin-bottom:22px} }
+@media print{ .wrap{gap:18px} .sec-h{margin-bottom:10px} }
+
+.subnav .hist{padding:9px 15px;border-radius:10px;font-size:14px;font-weight:700;color:#fff;border:1px solid transparent;
+  background:linear-gradient(135deg,var(--accent),#6f6bf5);box-shadow:0 8px 22px rgba(91,140,255,.3);transition:.18s}
+.subnav .hist:hover{color:#fff;border-color:transparent;transform:translateY(-1px);box-shadow:0 12px 28px rgba(91,140,255,.42)}
+.more{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;box-sizing:border-box;margin:22px auto 0;padding:12px 20px;border-radius:12px;
+  font-size:15px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line-2);transition:.18s}
+.more:hover{background:rgba(255,255,255,.1);color:var(--ink);border-color:var(--line-2)}
+.more[hidden]{display:none}
+
+.pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+.pts li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.015em;color:var(--ink)}
+.pts li i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:#a9c2ff;font-size:14px;font-weight:800}
+.pts li small{display:block;font-size:13.5px;font-weight:500;color:var(--ink-3);margin-top:3px;letter-spacing:0}
+@media print{ .subnav .hist,.more{box-shadow:none} }
 </style>
 </head>
 <body>
@@ -673,7 +704,7 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.3-3.2 7.6-7.5 9-4.3-1.4-7.5-4.7-7.5-9V6z"/><path d="M9.2 12.2l2 2 3.6-4"/></svg></span>
-        <div><span class="eyb">Risk</span><h2 id="safetyTtl">리스크 한도</h2><p class="sub" id="safetySub"></p></div>
+        <div><span class="eyb" id="safetyEyb">Risk</span><h2 id="safetyTtl">리스크 한도</h2><p class="sub" id="safetySub"></p></div>
       </div>
     </div>
     <div id="safetyBody"></div>
@@ -683,7 +714,7 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h16M4 17h8"/><path d="M17 15.5l2 2 3.5-4"/></svg></span>
-        <div><span class="eyb">Closed trades</span><h2>청산 내역</h2><p class="sub" id="closedSub"></p></div>
+        <div><span class="eyb">Closed trades</span><h2>청산 내역</h2><p class="sub" id="closedSub"></p><details class="more-d"><summary>건별 순손익을 어떻게 셌나 (자세히)</summary><p class="note-s" id="closedHow"></p></details></div>
       </div>
     </div>
     <div id="closedBody"></div>
@@ -732,6 +763,7 @@ details.more-d .note-s{margin-top:8px}
           <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래</em></span>
           <span>놓인 순서는 도입 순서입니다 · 손익순이 아닙니다</span>
         </div>
+        <details class="more-d"><summary>'건수'와 '신호 N회'는 무엇이 다른가 (자세히)</summary><p class="note-s">일부 전략은 하나의 진입 신호에 여러 종목을 동시에 진입하므로, '건수'와 별도로 '신호 N회'를 함께 적습니다. 독립된 사례 수는 신호 횟수 쪽에 가깝습니다.</p></details>
       </div>
     </div>
   </section>
@@ -1332,11 +1364,13 @@ function renderProp(){
   $("#heroSub").textContent = "프랍 펌 챌린지 계좌입니다. 표의 각 행이 보유 포지션 1건이며, 거래소 포지션 창과 같은 구성입니다.";
   $("#liveSub").textContent = tDay(p.started_ms) + "부터 " + days(p.started_ms) + "일째 · 진입과 동시에 손절·익절 주문을 거래소에 등록합니다.";
   $("#curveSub").textContent = "계좌 평가금 추이와 고점 대비 낙폭을 표시합니다.";
+  $("#safetyEyb").textContent = "Risk";
   $("#safetyTtl").textContent = "챌린지 규칙 대비 잔여 한도";
   $("#safetySub").textContent = "손실 한도에 도달하면 챌린지가 종료됩니다. 엔진은 규칙보다 보수적인 내부 한도를 별도로 운용합니다.";
 
-  $("#closedSub").textContent = "청산 완료된 거래입니다. 건별 순손익은 엔진 장부 기준이며, " +
-    "거래소 수수료와 펀딩비는 계좌 단위로 반영되므로 건별 합은 아래 실현 손익과 조금 다릅니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.";
+  $("#closedSub").textContent = "청산 완료된 거래입니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.";
+  $("#closedHow").textContent = "건별 순손익은 엔진 장부 기준이며, " +
+    "거래소 수수료와 펀딩비는 계좌 단위로 반영되므로 건별 합은 아래 실현 손익과 조금 다릅니다.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '평가금</div><div class="v num">' + m(p.equity) + '<span class="unit">USDT</span></div><div class="s">' + won(p.equity) + "</div></div>" +
@@ -1453,14 +1487,13 @@ function renderDemo(){
   if (!d){ $("#liveBody").innerHTML = '<div class="card empty">' + accNm + ' 데이터를 불러오지 못했습니다.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
   var since = isLive ? (d.since_ms || d.started_ms) : d.started_ms;
   var wr = d.closed_n ? Math.round(d.wins / d.closed_n * 100) + "%" : "–";
-  var mx = 0; (d.by_team || []).forEach(function(b){ mx = Math.max(mx, Math.abs(b.net_R)); });
-  var bars = (d.by_team || []).map(function(b){
-    var w = mx ? Math.abs(b.net_R) / mx * 50 : 0;
-    return '<div class="tb"><div class="nm" title="' + esc(nm(b.team)) + '">' + esc(nm(b.team)) + '</div><div class="lane"><span class="' + (b.net_R >= 0 ? "p" : "n") + '" style="width:' + w + '%"></span></div>' +
-      '<div class="val"><span class="' + cls(b.net_R) + '">' + sgn(b.net_R) + "R</span><small>" + b.n + "건" +
 
-      ((b.events && b.events < b.n) ? ' · <span style="white-space:nowrap">신호 ' + b.events + "회</span>" : "") + "</small></div></div>";
-  }).join("");
+  var ddAll = ddOf(d.r_curve || [], false), ddLow = 0, ddLowT = null, pkR = null, pkT = null, runL = 0, runMax = 0;
+  ddAll.forEach(function(q){ if (q[1] < ddLow){ ddLow = q[1]; ddLowT = q[0]; } });
+  (d.r_curve || []).forEach(function(q){ if (pkR == null || q[1] > pkR){ pkR = q[1]; pkT = q[0]; } });
+  var ddNow = ddAll.length ? ddAll[ddAll.length - 1][1] : 0;
+  (d.closed || []).slice().sort(function(x, y){ return (x.closed_ms || 0) - (y.closed_ms || 0); })
+    .forEach(function(x){ if ((x.pnl || 0) > 0) runL = 0; else { runL++; if (runL > runMax) runMax = runL; } });
   var pts = cut(d.r_curve), vsp = st.demo_record && st.demo_record.vs_expected_pct;
 
   $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:13px">' + esc(String(d.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가짜 돈 · 실거래와 같은 엔진과 규칙")) + "</span>";
@@ -1472,13 +1505,15 @@ function renderDemo(){
        + (!(d.open || []).length ? " 현재 보유 포지션이 없습니다." : ""))
     : (tDay(since) + "부터 " + days(since) + "일째 · 실거래와 동일한 시점에 동일한 종목·방향으로 진입합니다.");
   $("#curveSub").textContent = "청산 시점마다 손익을 R 단위로 누적해 표시합니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.";
-  $("#safetyTtl").textContent = "전략별 성과와 일별 손익";
+  $("#safetyEyb").textContent = "Daily P&L";
+  $("#safetyTtl").textContent = "일별 손익";
 
-  $("#safetySub").textContent = "전략별 누적 성과와 일별 손익을 표시합니다. 일부 전략은 하나의 진입 신호에 여러 종목을 동시에 진입하므로, '건수'와 별도로 '신호 N회'를 함께 적습니다. 독립된 사례 수는 신호 횟수 쪽에 가깝습니다.";
+  $("#safetySub").textContent = "하루 단위 청산 손익을 달력으로 표시합니다. 칸을 누르면 날짜별 기록에서 그날 청산 내역이 열립니다.";
 
-  $("#closedSub").textContent = isLive
-    ? "청산 완료된 거래입니다. 건별 순손익은 거래소 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값입니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다."
-    : "청산 완료된 거래입니다. 건별 순손익은 모의 거래소의 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값입니다. 모의 체결은 실제 거래소보다 유리하게 잡힐 수 있습니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.";
+  $("#closedSub").textContent = "청산 완료된 거래입니다. 여기서 '청산'은 거래를 닫았다는 뜻이며, 거래소의 강제 청산이 아닙니다.";
+  $("#closedHow").textContent = isLive
+    ? "건별 순손익은 거래소 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값입니다."
+    : "건별 순손익은 모의 거래소의 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값입니다. 모의 체결은 실제 거래소보다 유리하게 잡힐 수 있습니다.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (청산 기준)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · 청산 " + d.closed_n + "건 · " + tDay(since) + "부터</div></div>" +
@@ -1537,7 +1572,12 @@ function renderDemo(){
         mini("평가 손익", ms(d.upnl), "미청산 " + (d.open ? d.open.length : 0) + "건", cls(d.upnl)) +
         mini("최고 자본", m(d.peak), "USDT", "") +
         mini("엔진", "실거래와 동일", "동일 코드 · 동일 설정") + "</div></div>" +
-      '<div class="card"><h3>전략별 성과 <span class="sfx">· 청산 누적 R</span></h3><div class="teambars">' + (bars || '<div class="empty">기록이 없습니다.</div>') + "</div></div></div></div>";
+      '<div class="card"><h3>낙폭 <span class="sfx">· 누적 R 최고치 대비</span></h3><div class="pair">' +
+        mini("최대 낙폭", ddAll.length ? sgn(ddLow, 2) + "R" : "–", ddLowT ? tDay(ddLowT) + " 기록" : "낙폭 없음", ddLow < 0 ? "down" : "") +
+        mini("현재 낙폭", ddAll.length ? sgn(ddNow, 2) + "R" : "–", ddNow < 0 ? "최고치 아래" : "지금이 최고치", ddNow < 0 ? "down" : "") +
+        mini("누적 R 최고치", pkR != null ? sgn(pkR, 2) + "R" : "–", pkT ? tDay(pkT) : "", cls(pkR)) +
+        mini("최대 연속 손실", (d.closed || []).length ? runMax + "건" : "–", "청산 순서 기준") + "</div>" +
+        "<p class='note-s'>전략별 성과는 아래 <a class='lk' href='#sec-teams'><b>전략 구성</b></a> 카드에 전략마다 적혀 있습니다.</p></div></div></div>";
 
   $("#safetyBody").innerHTML =
     '<div class="grid2">' + (calBig(d) || '<div class="card"><h3>일별 손익</h3><div class="empty">기록이 없습니다.</div></div>') +
@@ -1545,9 +1585,14 @@ function renderDemo(){
       ? '<div class="card"><h3>이 계좌를 읽을 때</h3>' +
 why2(d) + "</div></div>"
       : '<div class="card"><h3>모의 계좌를 병행 공개하는 이유</h3>' +
-      "<p class='note-s' style='margin-top:12px'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 규칙</b>으로 운용합니다(자금 크기는 서로 다릅니다). 실거래 계좌는 운용 자금이 작아 포지션 크기가 작고, 최소 주문 금액 제약으로 진입이 누락되는 경우가 많습니다. 모의 계좌는 모든 신호를 그대로 받으므로 전략이 의도대로 작동하는지 더 빨리 검증할 수 있습니다.</p>" +
+
+      '<ul class="pts"><li><i>1</i><span>실거래와 같은 코드 · 같은 규칙<small>자금 크기만 서로 다릅니다</small></span></li>' +
+      '<li><i>2</i><span>모든 신호를 그대로 받습니다<small>실거래 계좌는 자금이 작아 진입이 자주 누락됩니다</small></span></li>' +
+      '<li><i>3</i><span>실거래에서 재현된다는 보장은 없습니다<small>실거래에서는 체결가가 불리해질 수 있습니다</small></span></li></ul>' +
+      "<details class='more-d'><summary>자세히</summary>" +
+      "<p class='note-s'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 규칙</b>으로 운용합니다(자금 크기는 서로 다릅니다). 실거래 계좌는 운용 자금이 작아 포지션 크기가 작고, 최소 주문 금액 제약으로 진입이 누락되는 경우가 많습니다. 모의 계좌는 모든 신호를 그대로 받으므로 전략이 의도대로 작동하는지 더 빨리 검증할 수 있습니다.</p>" +
       (vsp ? "<p class='note-s'>현재까지 모의 계좌 성과는 백테스트 기대치의 약 <b>" + vsp + "%</b>입니다. 표본이 아직 적어 참고용으로만 보셔야 합니다.</p>" : "") +
-      "<p class='note-s'>모의 계좌 성과가 실거래에서 재현된다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></div></div>");
+      "<p class='note-s'>모의 계좌 성과가 실거래에서 재현된다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></details></div></div>");
 
   calBind();
   $("#closedBody").innerHTML = closedTable(d.closed);

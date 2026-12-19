@@ -1044,6 +1044,20 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
   .rec-grid .dd{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){ .rv.in .rw-grid i{animation:none} }
+
+.team{display:flex;flex-direction:column;gap:11px;padding:18px 20px}
+.team-h{margin-bottom:0}
+.team-h b{font-size:16.5px}
+.team-n{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.team-n b{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.team-n span{font-size:13.5px;color:var(--ink2);font-weight:600}
+.team-n em{font-style:normal;font-size:13px;font-weight:700;color:var(--warn)}
+.team-n.idle span{color:var(--ink3);font-weight:500}
+.team p.team-1{font-size:14px;color:var(--ink2);line-height:1.5}
+.team .meta{margin-top:auto;padding-top:2px}
+.team-d{font-size:13.5px;color:var(--ink3)}
+.team-d summary{cursor:pointer;font-weight:700;color:var(--ink2);width:max-content;max-width:100%}
+.team-d p{margin-top:8px;font-size:13.5px;line-height:1.62;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -1274,13 +1288,13 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       <div class="stats rv" id="statsBox">
         <button type="button" class="stat" data-st="teams" aria-expanded="false" aria-controls="teams">
           <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
-          <div class="n mono" data-count="27">27<small>개</small></div>
+          <div class="n mono" id="statTeams" data-count="27">27<small>개</small></div>
           <div class="l">엔진에 편입된 전략</div>
-          <div class="d">검증 중인 후보 4개가 더 있고, 목표는 40개입니다.</div>
-          <span class="st-more">전략 27개 전부 보기 <i>▾</i></span>
+          <div class="d">검증 중인 후보 <span data-tc="trial">4</span>개가 더 있고, 목표는 <span data-tc="goal">40</span>개입니다.</div>
+          <span class="st-more">전략 <span data-tc="passed">27</span>개 전부 보기 <i>▾</i></span>
         </button>
         <div class="pd-open" id="teams"><div><div class="st-in">
-          <h3>전략 27개, 전부 공개합니다</h3>
+          <h3>전략 <span data-tc="passed">27</span>개, 전부 공개합니다</h3>
           <p class="st-lead">전략마다 <b>모의 계좌에서 실제로 낸 성과</b>를 붙였습니다. 손실을 낸 전략도 그대로 두고, 손익순이 아니라 체결이 많은 순으로 놓습니다. 새 전략은 교체가 아니라 <b>추가</b>로 들어옵니다.</p>
           <div class="team-tabs" id="teamTabs"></div>
           <div class="teams" id="teamList"></div>
@@ -1297,7 +1311,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         <div class="pd-open" id="st-run"><div><div class="st-in">
           <h3>하루 운용 흐름</h3>
       <div class="day3">
-        <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><b class="mono">24시간</b></div><h4>상시 감시</h4><p>조건이 성립하는 순간에만 주문을 냅니다. 멈춘 시간도 실제로 있었습니다.</p><details><summary>자세히</summary><p>엔진은 24시간 가동을 목표로 돌립니다. 장비 점검이나 장애로 멈춘 시간이 실제로 있었고, 그때도 거래소에 걸어 둔 손절 · 익절은 남아 작동합니다. 전략 27개가 각자 맡은 국면을 감시하다가 진입 조건이 성립하는 순간에만 주문을 냅니다.</p></details></div>
+        <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><b class="mono">24시간</b></div><h4>상시 감시</h4><p>조건이 성립하는 순간에만 주문을 냅니다. 멈춘 시간도 실제로 있었습니다.</p><details><summary>자세히</summary><p>엔진은 24시간 가동을 목표로 돌립니다. 장비 점검이나 장애로 멈춘 시간이 실제로 있었고, 그때도 거래소에 걸어 둔 손절 · 익절은 남아 작동합니다. 전략 <span data-tc="passed">27</span>개가 각자 맡은 국면을 감시하다가 진입 조건이 성립하는 순간에만 주문을 냅니다.</p></details></div>
         <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 006 0L5 7zM19 7l-3 7a4 4 0 006 0l-3-7z"/></svg></span><b class="mono">4시간마다</b></div><h4>잔고 대조</h4><p>거래소 잔고와 장부를 맞춰 보고, 어긋나면 알림이 뜹니다.</p><details><summary>자세히</summary><p>거래소 잔고와 장부를 대조하고, 기록 누락이나 증거금 부족이 생기면 알림이 발생합니다. 일일 손실이 한도를 넘으면 당일 신규 진입을 중단합니다.</p></details></div>
         <div class="d3"><div class="d3-h"><span class="d3-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><b class="mono">하루 1회</b></div><h4>사람이 전수 점검</h4><p>밤사이 체결과 알림을 전부 확인합니다.</p><details><summary>자세히</summary><p>밤사이 체결과 알림을 전부 확인하고, 수정할 항목을 다음 배포에 반영합니다. 엔진을 수정할 때마다 버전을 붙여 기록합니다.</p></details></div>
       </div>
@@ -1343,7 +1357,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         <summary style="cursor:pointer;color:var(--ink2);font-weight:700">백테스트가 기대한 값의 몇 %가 실제로 나왔나 (자세히)</summary>
       <p class="note-s" style="margin-top:8px;color:var(--ink3);font-size:13px;line-height:1.75">
         성과를 '얼마 벌었다'로만 보지 않고, 백테스트로 산출한 건당 기대값 대비 실제 운용이 몇 %를 실현했는지 같이 봅니다. 100%면 백테스트만큼 나온 것이고, 49%면 절반에 못 미친 것입니다.
-        2026년 11월 24일부터 12월 18일까지 끝난 거래 가운데 <b>백테스트 기대값이 있는 85건</b>만 재면(그래서 위의 전체 건수보다 적습니다) 실제 ＋15.2R, 기대 ＋20.76R로 <b>기대값의 약 73%</b>이고, 기여가 가장 큰 더블탑 숏 전략을 제외하면 <b>약 56%</b>입니다(12월 13일 집계에서는 64건에 약 120%였습니다). 이 줄은 사람이 다시 집계할 때만 바뀝니다.
+        2026년 11월 24일부터 12월 18일까지 끝난 거래 가운데 <b>백테스트 기대값이 있는 <span id="vxN">85</span>건</b>만 재면(그래서 위의 전체 건수보다 적습니다) <span class="vx-old">실제 ＋15.2R, 기대 ＋20.76R로 </span><b>기대값의 약 <span id="vxP">73</span>%</b><span class="vx-old">이고, 기여가 가장 큰 더블탑 숏 전략을 제외하면 <b>약 56%</b></span>입니다(12월 13일 집계에서는 64건에 약 120%였습니다). 이 줄은 사람이 다시 집계할 때만 바뀝니다.
       </p>
       </details>
 
@@ -1577,7 +1591,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         <p>보유 포지션, 끝난 거래 전 건, 일별 손익을 현황판에서 그대로 볼 수 있습니다.</p>
         <div class="btns">
           <a class="btn btn-p btn-lg" href="board.html">현황판 열기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-g btn-lg" href="#teams">전략 27개 보기</a>
+          <a class="btn btn-g btn-lg" href="#teams">전략 <span data-tc="passed">27</span>개 보기</a>
         </div>
       </div>
     </div>
@@ -2135,26 +2149,22 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         var wr = Math.round(pf.wins / pf.n * 100);
 
         var evn = pf.events || pf.n;
-        perf = '<div class="team-perf">'+
-          '<span class="pk">모의 계좌</span>'+
-          '<b class="mono">'+pf.n+'건</b>'+
-          (evn < pf.n ? '<span class="pn">신호 '+evn+'회 · 동시 진입</span>' : '')+
-          '<span class="pd">·</span>'+
-          '<b class="mono">승률 '+wr+'%</b><span class="pd">·</span>'+
-          '<b class="mono '+cls(pf.net_R)+'">'+sgn(pf.net_R,2)+'R</b>'+
-          (evn < 10 ? '<span class="pn">표본 적음</span>' : "")+
+        perf = '<div class="team-n"><b class="mono '+cls(pf.net_R)+'">'+sgn(pf.net_R,2)+'R</b>'+
+          '<span>모의 계좌 '+pf.n+'건 · 승률 '+wr+'%'+(evn < pf.n ? ' · 신호 '+evn+'회(동시 진입)' : '')+'</span>'+
+          (evn < 10 ? '<em>표본 적음</em>' : "")+
         '</div>';
       } else {
-        perf = '<div class="team-perf"><span class="pk">모의 계좌</span><span class="pn">아직 체결 없음</span></div>';
+        perf = '<div class="team-n idle"><span>모의 계좌 · 아직 체결 없음</span></div>';
       }
+
       return '<div class="team">'+
         '<div class="team-h"><b>'+esc(tname(t.name))+'</b>'+
         '<span class="side '+sideCls+'">'+sideTxt+'</span></div>'+
-        '<p>'+esc(idea)+'</p>'+
         perf+
-        (when ? '<div class="team-when"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>'+esc(when)+'</span></div>' : "")+
+        '<p class="team-1">'+esc(when || idea)+'</p>'+
         '<div class="meta"><span class="chip '+(ok?"ok":"try")+'">'+(ok?"실거래 통과":"시험 중")+'</span>'+
         '<span class="chip">'+esc(t.since)+'부터</span></div>'+
+        (when && idea ? '<details class="team-d"><summary>자세히</summary><p>'+esc(idea)+'</p></details>' : "")+
       '</div>';
     }).join("");
 
@@ -2347,9 +2357,32 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
     }
   }
 
+  function nums(){
+    var S = (D && D.static) || {}, tc = S.team_count || {}, dr = S.demo_record || {};
+    [].forEach.call(document.querySelectorAll("[data-tc]"), function(el){
+      var v = tc[el.getAttribute("data-tc")]; if (v != null) el.textContent = v;
+    });
+    var stT = document.getElementById("statTeams");
+    if (stT && tc.passed != null){ stT.setAttribute("data-count", tc.passed); stT.innerHTML = tc.passed + "<small>개</small>"; }
+    var vn = document.getElementById("vxN"), vp = document.getElementById("vxP");
+    if (vn && dr.closed_trades != null) vn.textContent = dr.closed_trades;
+    if (vp && dr.vs_expected_pct != null) vp.textContent = dr.vs_expected_pct;
+
+    var stale = (dr.closed_trades != null && dr.closed_trades !== 85) || (dr.vs_expected_pct != null && dr.vs_expected_pct !== 73);
+    [].forEach.call(document.querySelectorAll(".vx-old"), function(el){ el.hidden = !!stale; });
+  }
+
   function honest(){
     var host=document.getElementById("honestList");
 
+    var H6 = (function(){
+      var d = (D && D.demo) || {}, bt = (d.by_team || []).slice().sort(function(a, b){ return (b.n || 0) - (a.n || 0); })[0];
+      if (!bt) return {n:31, r:8.9, e:16, an:26, ar:2.66, day:"12월 18일"};
+      var CUT = Date.UTC(2026, 11, 3, 10, 51), an = 0, ar = 0;
+      (d.closed || []).forEach(function(x){ if (x.team === bt.team && x.closed_ms >= CUT){ an++; ar += (+x.pnl_R || 0); } });
+      return {n:bt.n, r:+bt.net_R || 0, e:bt.events || bt.n, an:an, ar:ar, day:(D && D.updated_ms) ? dayKo(D.updated_ms) : "12월 18일"};
+    })();
+    function fw(x){ return (x > 0 ? "＋" : x < 0 ? "−" : "") + String(Math.round(Math.abs(x) * 100) / 100); }
     var arr=[
       "백테스트와 실제 운용은 다릅니다. 전략 27개의 건당 기대값은 검증 구간(2024년 1월 ~ 2026년 9월)에 +0.31R이었지만, 검증 제외 구간(2023년, 2026년 10월 ~ 12월 7일)에서는 +0.156R로 약 49%까지 내려갔습니다. 2020년 ~ 2023년 네 해를 합치면 +0.09R, 약 29%입니다.",
       "현재 리스크 규칙을 그대로 적용해 2020년 같은 해를 재현하면 연간 −36%, 최대 낙폭 62%에 일일 손실 한도가 엔진을 정지시키는 결과가 나옵니다. 2022년과 2023년 낙폭도 50% 안팎입니다.",
@@ -2357,7 +2390,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       "7단계 검증을 현재 27개 전략에 다시 적용하면, 검증 구간에서도 전부 통과하는 전략은 8개뿐이고 검증 제외 구간에서는 0개입니다. 검증 통과가 향후 성과를 보장하지도 않았습니다.",
       honest5(),
 
-      "가장 표본이 많은 전략도 아직 성과를 입증하지 못했습니다. 12월 18일 기준, 모의 계좌에서 체결이 가장 많은 전략은 시작 자금 정정 전 기간을 포함해 31건으로 ＋8.9R입니다(정정 뒤만 세면 26건 ＋2.66R). 다만 이 31건은 서로 독립적이지 않습니다 — 하나의 진입 신호에 여러 종목을 동시에 진입하므로 독립된 사례는 16회입니다. 사례 단위로 변동성을 어림하면(추정값이며 실측이 아닙니다) 이 ＋8.9R은 0에서 1표준편차에도 못 미치는 값입니다. 통계적으로 '0과 구분되지 않는다'는 뜻이며, 이 전략의 기대값이 변동성을 넘어서려면 어림으로 100회가 넘는 사례가 필요합니다(현재 16회). 추정한 변동성이 실제보다 작을 경우 더 많이 필요합니다."
+      "가장 표본이 많은 전략도 아직 성과를 입증하지 못했습니다. " + H6.day + " 기준, 모의 계좌에서 체결이 가장 많은 전략은 시작 자금 정정 전 기간을 포함해 " + H6.n + "건으로 " + fw(H6.r) + "R입니다(정정 뒤만 세면 " + H6.an + "건 " + fw(H6.ar) + "R). 다만 이 " + H6.n + "건은 서로 독립적이지 않습니다 — 하나의 진입 신호에 여러 종목을 동시에 진입하므로 독립된 사례는 " + H6.e + "회입니다. 12월 18일 집계(31건 · 16회 · ＋8.9R)에서 사례 단위로 변동성을 어림하면(추정값이며 실측이 아닙니다) 그 ＋8.9R은 0에서 1표준편차에도 못 미치는 값이었습니다. 통계적으로 '0과 구분되지 않는다'는 뜻이며, 이 전략의 기대값이 변동성을 넘어서려면 어림으로 100회가 넘는 사례가 필요합니다(현재 " + H6.e + "회). 추정한 변동성이 실제보다 작을 경우 더 많이 필요합니다."
     ];
 
     var easy=[
@@ -2378,7 +2411,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       [VSVG, "급락 직후 급반등 장 · 숏 비중이 높은 구성", ""],
       ["0 / 27", "검증 제외 구간에서 7단계를 전부 통과한 전략", ""],
       [cl5.length ? sgn(bR, 2) + "R" : "—", "12월 3일 이후 " + bN + "건의 R 합 (모의 계좌)", bR < 0 ? " down" : ""],
-      ["16회", "독립 사례 수 · 어림으로 100회 넘게 필요", ""]
+      [H6.e + "회", "독립 사례 수 · 어림으로 100회 넘게 필요", ""]
     ];
     host.innerHTML = arr.map(function(t,i){
       return '<div class="hcard"><span class="hno">0'+(i+1)+'</span>'+
@@ -2489,7 +2522,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
     fetch("data.json?t="+Date.now(),{cache:"no-store"})
       .then(function(r){ return r.ok ? r.json() : null; })
 
-      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); wall(); dayBars(); ddStats(); teams(); honest(); cfg(); fold(); } })
+      .then(function(j){ if(j){ D=j; window.SITE_DATA=j; hero(); accRow(); trades(); curve(); recent(); wall(); dayBars(); ddStats(); teams(); honest(); nums(); cfg(); fold(); } })
       .catch(function(){});
   }
 
@@ -2498,6 +2531,8 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
 
     (function(){
       var CK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+      var NPASS = (D && D.static && D.static.team_count && D.static.team_count.passed) || 27;
       var PLANS = {
         rec: { on:true, st:"운영 중", lead:"프로그램이 실제로 넣은 거래를 그대로 봅니다. 지금 바로 볼 수 있고, 가입이 없습니다.", tiers:[
           { n:"기록 열람", who:"운용 성과를 직접 검증하려는 분", fee:"무료", note:"가입도 결제 수단 등록도 없습니다",
@@ -2506,7 +2541,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
           { n:"라이트", who:"한두 전략부터 따라가 보려는 분", m:19000,
             li:["전략 3개까지 골라서 수신","진입 · 종료 실시간 알림","진입가 · 손절 · 익절 표시","텔레그램 알림","주문 집행은 본인이 합니다"] },
           { n:"스탠다드", pick:true, who:"전략 전체를 받고 골라 쓰려는 분", m:49000,
-            li:["전략 27개 전체 · 받을 전략 선택","진입 · 종료 실시간 알림","진입가 · 손절 · 익절 · 건당 리스크","텔레그램 · 웹 푸시","주문 집행은 본인이 합니다"] },
+            li:["전략 "+NPASS+"개 전체 · 받을 전략 선택","진입 · 종료 실시간 알림","진입가 · 손절 · 익절 · 건당 리스크","텔레그램 · 웹 푸시","주문 집행은 본인이 합니다"] },
           { n:"프로", who:"내 자금 크기에 맞춘 주문 값까지 받으려는 분", m:99000,
             li:["스탠다드의 모든 기능","내 자금 기준 수량 계산(건당 리스크 % 지정)","거래소별 주문 값 표기","주간 성과 요약 리포트","주문 집행은 본인이 합니다"] } ]},
         copy: { st:"오픈 예정", lead:"내 거래소 계좌가 프로그램의 거래를 자동으로 따라 합니다. 따라 하는 방식은 셋이고, 어느 방식이든 돈은 내 거래소 계좌에 있으며 저희가 꺼낼 수 없습니다.", tiers:[
@@ -2627,7 +2662,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
         rows.forEach(function(r){ io.observe(r); });
       })();
     })();
-    hero(); accRow(); trades(); curve(); recent(); wall(); dayBars(); ddStats(); teams(); honest(); cfg(); fold(); reveal();
+    hero(); accRow(); trades(); curve(); recent(); wall(); dayBars(); ddStats(); teams(); honest(); nums(); cfg(); fold(); reveal();
 
     refresh();
     setInterval(refresh, 5*60*1000);
