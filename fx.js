@@ -340,9 +340,8 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
    모의 계좌에서 실제로 끝난 거래 한 건(가장 최근에 이익으로 끝난 것)을 스크롤로 되감는다. 가격 길은 그리지 않는다(자료에 없으므로). */
 (function(){
   var rec = $("#record"); if (!rec || RM || !WIDE || !CLOSED.length) return;
-  var T = null;
-  for (var i = 0; i < CLOSED.length; i++){ var c = CLOSED[i]; if (c.pnl_R > 0.5 && c.entry && c.stop && c.tp && c.entry !== c.stop){ T = c; break; } }
-  if (!T) return;
+  /* 12-20 대표님 '예시인데 왜 실시간으로 하냐': 고정 예시 = 모의 계좌에서 실제로 익절한 12-15 NEAR 숏(+2.82R) */
+  var T = {sym:"NEARUSDT", side:"숏", team:"쌍봉 숏팀", entry:2.689, stop:2.805, tp:2.341, lev:12, pnl:188.01, pnl_R:2.82, opened_ms:1796918524000, closed_ms:1797301922000};
   var rr = Math.abs(T.tp - T.entry) / Math.abs(T.entry - T.stop);         /* 익절까지 몇 R */
   var span = rr + 1, fEntry = 1 / span, fExit = clamp((T.pnl_R + 1) / span, 0, 1);
   var ti = -1; PASSED.forEach(function(t, k){ if (t.name === T.team) ti = k; });

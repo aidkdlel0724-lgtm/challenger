@@ -2781,8 +2781,8 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
       }
 
       function sigDemo(){
-        var cl = ((D && D.demo && D.demo.closed) || []).slice().sort(function(x, y){ return (y.closed_ms||0) - (x.closed_ms||0); });
-        var o = cl[0]; if (!o || !(+o.entry > 0)) return "";
+
+        var o = {sym:"NEARUSDT", side:"숏", team:"쌍봉 숏팀", entry:2.689, stop:2.805, tp:2.341, lev:12, pnl:188.01, pnl_R:2.82, opened_ms:1796918524000, closed_ms:1797301922000};
         var isLong = o.side !== "숏", e = +o.entry, s = +o.stop, tp = +o.tp;
         var ds = Math.abs(e - s) / e * 100, dt = Math.abs(tp - e) / e * 100, rr = Math.abs(e - s) > 0 ? Math.abs(tp - e) / Math.abs(e - s) : 0;
         var sym = esc(String(o.sym||"").replace("USDT","")), R = +o.pnl_R || 0;
@@ -2799,7 +2799,7 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
               '<p class="mono '+cls(R)+'">'+(R>=0?"+":"")+R.toFixed(2)+'R</p></div>'+
           '</div>'+
           '<div class="sig-say"><h4>알림은 이런 모양으로 옵니다</h4>'+
-            '<p>왼쪽은 <b>모의 계좌에서 가장 최근에 끝난 실제 거래</b>('+dayKo(o.closed_ms)+')를 알림 꼴로 그린 예시입니다. 알림 서비스는 아직 열지 않았고, 화면 모양은 개시 전에 바뀔 수 있습니다.</p>'+
+            '<p>왼쪽은 <b>모의 계좌에서 익절로 끝난 실제 거래</b>('+dayKo(o.closed_ms)+')를 알림 꼴로 그린 예시입니다.</p>'+
             '<ul><li>거래를 시작하는 순간 — 코인 · 방향 · 진입가 · 손절 · 익절</li>'+
             '<li>거래가 끝나는 순간 — 익절인지 손절인지와 결과(R)</li>'+
             '<li>잃은 거래도 똑같이 옵니다. 골라서 보내지 않습니다</li></ul></div>'+
@@ -2884,6 +2884,6 @@ details.fr>ul{padding:0 20px 16px 38px !important;margin-top:0 !important}
   else boot();
 })();
 </script>
-<script src="fx.js?v=1219f"></script>
+<script src="fx.js?v=1220a"></script>
 </body>
 </html>
