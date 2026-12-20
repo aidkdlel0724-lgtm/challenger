@@ -424,8 +424,8 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
         return '<p><b>' + esc(coin(t.sym)) + '</b><em>' + esc(t.side || "") + '</em><span class="' + (t.pnl_R >= 0 ? "u" : "d") + '">' + esc(fmtR(t.pnl_R)) + '</span></p>'; }).join("");
     }
     if (i === 1){
-      var o = OPEN[0] || CLOSED[0]; if (!o) return "";
-      return '<h6>알림 예시 · 모의 계좌의 실제 진입</h6><p class="big"><b>' + esc(coin(o.sym)) + '</b><em>' + esc(o.side || "") + ' 진입</em></p><p><span>진입 ' + esc(fmtP(o.entry)) + '</span><span>손절 ' + esc(fmtP(o.stop)) + '</span></p>';
+      /* 12-20 대표님 '예시인데 왜 실시간으로 하냐': 지금 열린 자리(OPEN[0])를 고르지 않고 고정 예시 = 12-15 NEAR 숏(익절 +2.82R · 위 고정 장면 · sigDemo와 같은 거래) */
+      return '<h6>알림 예시 · 모의 계좌 12월 15일 진입</h6><p class="big"><b>NEAR</b><em>숏 진입</em></p><p><span>진입 2.689</span><span>손절 2.805</span></p><p><span>익절로 끝남</span><span class="u">+2.82R</span></p>';
     }
     if (i === 2) return '<h6>같은 주문이 내 계좌에</h6><div class="fx-wire"><span>룰로그 엔진</span><i></i><span>내 거래소 계좌</span></div>';
     if (i === 3) return '<h6>설정 예시</h6><p><b>계좌 A</b><span>전략 27개 · 건당 0.25%</span></p><p><b>계좌 B</b><span>전략 10개 · 건당 0.15%</span></p>';
