@@ -245,6 +245,8 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
   function dot(n, back){
     var depth = clamp((R - n.sz) / (2 * R), 0, 1);            /* 1 = 가장 앞 */
     var rad = (3.5 + 8 * depth) * (1 + n.hot * 0.7), al = (back ? 0.3 : 0.5) + 0.5 * depth * (back ? 0.3 : 1), c = n.col;
+    /* 12-20: 화면이 숨겨진 탭 · 크기 0일 때 좌표가 NaN이 되어 createRadialGradient가 오류를 냄 → 그 점은 건너뜀 */
+    if (!isFinite(n.sx) || !isFinite(n.sy) || !isFinite(rad) || !isFinite(depth)) return;
     if (n.hot > 0.02 || !back){
       var g = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, rad * (3 + n.hot * 3));
       g.addColorStop(0, rgba(c, 0.32 * depth + 0.5 * n.hot)); g.addColorStop(1, rgba(c, 0));
