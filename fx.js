@@ -9,6 +9,26 @@
 "use strict";
 if (window.__RL_FX) return; window.__RL_FX = 2;
 var doc = document, root = doc.documentElement;
+/* 12-20 쪽 넘김(fx.css @view-transition): 넘김이 건너뛰어지면(다음 쪽이 넘김을 안 켬 · 뒤 창 · 크기 바뀜) 브라우저가 그 넘김의 프라미스를 거절한다.
+   받는 곳이 없으면 콘솔에 'Uncaught (in promise) InvalidStateError: Transition was aborted … Page already revealed'가 남는다.
+   ① 떠나는 쪽(pageswap) · 들어오는 쪽(pagereveal)의 프라미스를 여기서 조용히 받는다.
+   ② 넘김을 켜는 쪽(첫 화면 · 현황판 · 날짜별 기록 · 전략 구성)이 아닌 곳(가입 · 요금제 · 로그인 등 서비스 화면 · 이용 안내)으로 갈 때는
+      떠나기 전에 넘김을 건너뛴다 — 받는 쪽엔 우리 스크립트가 없어 그쪽에서 거절된 넘김을 받을 길이 없음(12-20 시험: 요금제 화면을 떠날 때 오류 1줄).
+   사이트 네 화면끼리 오갈 때의 넘김 효과는 그대로. */
+var VT_PAGE = /\/(?:index|main|board|history|sim)?(?:\.html)?$/;
+function quietVT(e){
+  var vt = e && e.viewTransition; if (!vt) return;
+  ["finished", "ready", "updateCallbackDone"].forEach(function(k){
+    try { var p = vt[k]; if (p && typeof p.then === "function") p.then(null, function(){}); } catch (_){}
+  });
+}
+window.addEventListener("pageswap", function(e){
+  quietVT(e);
+  var vt = e && e.viewTransition, act = e && e.activation, to = act && act.entry && act.entry.url;
+  if (!vt || !to) return;
+  try { if (!VT_PAGE.test(new URL(to, location.href).pathname)) vt.skipTransition(); } catch (_){}
+});
+window.addEventListener("pagereveal", quietVT);
 var RM = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
 var FINE = window.matchMedia ? matchMedia("(hover:hover) and (pointer:fine)").matches : true;
 var WIDE = window.innerWidth >= 1000;
