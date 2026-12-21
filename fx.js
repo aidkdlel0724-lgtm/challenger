@@ -239,24 +239,37 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       var X = cx + (x * c - y * s) * k, Y = cy + (x * s + y * c) * k;
       if (first){ ctx.moveTo(X, Y); first = false; } else ctx.lineTo(X, Y);
     }
-    ctx.strokeStyle = back ? "rgba(120,150,230,.20)" : "rgba(150,180,255,.55)"; ctx.lineWidth = back ? 1 : 1.5; ctx.stroke();
+    ctx.strokeStyle = back ? "rgba(120,150,230,.12)" : "rgba(150,180,255,.26)"; ctx.lineWidth = 1; ctx.stroke();
   }
   function rgba(c, a){ return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a.toFixed(3) + ")"; }
+  /* 글씨 자리(알약 ~ 요금 줄) 안으로 들어온 점은 지운다 — 글 옆을 점이 지나가면 읽는 데 걸린다. 0 = 안 보임 · 1 = 다 보임 */
+  function clearOf(n){
+    if (tbR <= tbL) return 1;
+    var dx = Math.max(tbL - n.sx, n.sx - tbR, 0), dy = Math.max(tbT - n.sy, n.sy - tbB, 0);
+    return clamp((Math.sqrt(dx * dx + dy * dy) - 14) / 46, 0, 1);
+  }
   function dot(n, back){
     var depth = clamp((R - n.sz) / (2 * R), 0, 1);            /* 1 = 가장 앞 */
-    var rad = (3.5 + 8 * depth) * (1 + n.hot * 0.7), al = (back ? 0.3 : 0.5) + 0.5 * depth * (back ? 0.3 : 1), c = n.col;
+    var clr = clearOf(n), rad = (2.5 + 3.5 * depth) * (1 + n.hot * 0.9), al = ((back ? 0.25 : 0.45) + 0.4 * depth * (back ? 0.3 : 1)) * clr, c = n.col;
     /* 12-20: 화면이 숨겨진 탭 · 크기 0일 때 좌표가 NaN이 되어 createRadialGradient가 오류를 냄 → 그 점은 건너뜀 */
     if (!isFinite(n.sx) || !isFinite(n.sy) || !isFinite(rad) || !isFinite(depth)) return;
-    if (n.hot > 0.02 || !back){
+    if (clr <= 0.02) return;
+    if (n.hot > 0.02){   /* 빛은 거래가 재생되는 점에만 */
       var g = ctx.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, rad * (3 + n.hot * 3));
-      g.addColorStop(0, rgba(c, 0.32 * depth + 0.5 * n.hot)); g.addColorStop(1, rgba(c, 0));
+      g.addColorStop(0, rgba(c, 0.5 * n.hot * clr)); g.addColorStop(1, rgba(c, 0));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad * (3 + n.hot * 3), 0, 6.2832); ctx.fill();
     }
     ctx.fillStyle = rgba(c, Math.min(1, al)); ctx.beginPath(); ctx.arc(n.sx, n.sy, rad, 0, 6.2832); ctx.fill();
-    if (!back && depth > 0.55){ ctx.strokeStyle = "rgba(255,255,255," + (0.4 * depth).toFixed(3) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 3.5, 0, 6.2832); ctx.stroke(); }
   }
   /* 이름표 — 상자 없이 글자만. 신호를 낼 때 잠깐, 또는 마우스를 댔을 때 */
+  /* 캔버스 글자는 낱말표(top.js)를 거쳐 그린다. 한국어면 그대로 */
+  var trMemo = {};
+  function tr(s){
+    if (!s || window.RL_LANG !== "en") return s;
+    var v = trMemo[s] || (window.RL_T ? window.RL_T(s) : s); if (v !== s) trMemo[s] = v; return v;
+  }
   function label(n, text, alpha){
+    text = tr(text);
     if (!text || W < 1000 || alpha <= 0.02 || n.sx < 190 || n.sx > W - 190) return;
     var right = n.sx > cx, x0 = n.sx + (right ? 16 : -16);
     ctx.font = "600 13px Pretendard,system-ui,sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = right ? "left" : "right";
@@ -282,12 +295,6 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     for (i = 0; i < N; i++){ n = nodes[i]; var keep = n.a; n.a = keep + tNow * RING[n.ring].w * 0.6; proj(n, yaw, tiltAdd); n.a = keep; n.hot = Math.max(0, n.hot - dt * 0.9); n.tagT = Math.max(0, n.tagT - dt); }
     if (!RM && tNow > nextPulse){ nextPulse = tNow + 2.0 + Math.random() * 1.2; fire(); }
 
-    /* 전략마다 현황판 위 가운데로 이어진 가는 줄 */
-    for (i = 0; i < N; i++){
-      n = nodes[i]; var sg = ctx.createLinearGradient(n.sx, n.sy, tx, ty), sa = n.sz > 0 ? 0.10 : 0.26;
-      sg.addColorStop(0, rgba(n.col, sa)); sg.addColorStop(0.8, rgba(n.col, 0));
-      ctx.strokeStyle = sg; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(n.sx, n.sy); ctx.lineTo(tx, ty); ctx.stroke();
-    }
     for (i = 0; i < 3; i++) ringPath(i, yaw, tiltAdd, true);
     for (i = 0; i < N; i++) if (nodes[i].sz > 0) dot(nodes[i], true);
     for (i = 0; i < 3; i++) ringPath(i, yaw, tiltAdd, false);
@@ -331,7 +338,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     /* 무엇을 재생하는지 밝힌다 */
     if (queue.length && sw && W >= 1000){
       ctx.font = "600 12px Pretendard,system-ui,sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "rgba(135,152,186,.9)"; ctx.fillText("모의 계좌의 최근 체결 " + queue.length + "건을 순서대로 재생합니다", tx - sw / 2 + 4, ty - 12);
+      ctx.fillStyle = "rgba(135,152,186,.9)"; ctx.fillText(tr("모의 계좌의 최근 체결 " + queue.length + "건을 순서대로 재생합니다"), tx - sw / 2 + 4, ty - 12);
     }
   }
   function loop(ts){
@@ -362,13 +369,13 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
    모의 계좌에서 실제로 끝난 거래 한 건(가장 최근에 이익으로 끝난 것)을 스크롤로 되감는다. 가격 길은 그리지 않는다(자료에 없으므로). */
 (function(){
   var rec = $("#record"); if (!rec || RM || !WIDE || !CLOSED.length) return;
-  /* 12-20 대표님 '예시인데 왜 실시간으로 하냐': 고정 예시 = 모의 계좌에서 실제로 익절한 12-15 NEAR 숏(+2.82R) */
+  /* 고정 예시 = 모의 계좌에서 실제로 익절한 12-15 NEAR 숏(+2.82R) */
   var T = {sym:"NEARUSDT", side:"숏", team:"쌍봉 숏팀", entry:2.689, stop:2.805, tp:2.341, lev:12, pnl:188.01, pnl_R:2.82, opened_ms:1796918524000, closed_ms:1797301922000};
   var rr = Math.abs(T.tp - T.entry) / Math.abs(T.entry - T.stop);         /* 익절까지 몇 R */
   var span = rr + 1, fEntry = 1 / span, fExit = clamp((T.pnl_R + 1) / span, 0, 1);
   var ti = -1; PASSED.forEach(function(t, k){ if (t.name === T.team) ti = k; });
   var dts = ""; for (var k = 0; k < 27; k++) dts += '<i' + (k === ti ? ' class="on"' : '') + '></i>';
-  function day(ms){ var d = new Date(ms); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function day(ms){ var d = new Date(ms + 324e5); return (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일 " + ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); }
   var hrs = Math.max(0, (T.closed_ms - T.opened_ms) / 3600000), held = hrs >= 48 ? Math.round(hrs / 24) + "일" : hrs >= 1 ? Math.round(hrs) + "시간" : Math.round(hrs * 60) + "분";
   var isShort = (T.side || "").indexOf("숏") >= 0;
   var sec = el("section", "fx-life"); sec.id = "life"; sec.setAttribute("aria-label", "거래 한 건이 기록이 되기까지");
@@ -377,7 +384,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       '<div class="fx-life-tx">' +
         '<h2>거래 한 건이<br>기록이 되기까지</h2>' +
         '<ol class="fx-life-st">' +
-          '<li><b>규칙이 자리를 확인합니다</b><span>전략 27개 가운데 조건이 맞은 하나가 신호를 냅니다.</span></li>' +
+          '<li><b>진입 조건이 맞는지 확인합니다</b><span>전략 27개 가운데 조건이 맞은 하나가 신호를 냅니다.</span></li>' +
           '<li><b>주문과 함께 손절 · 익절을 겁니다</b><span>어디서 끝낼지를 들어갈 때 정합니다.</span></li>' +
           '<li><b>정해 둔 대로 끝납니다</b><span>중간에 사람이 고치지 않습니다.</span></li>' +
           '<li><b>결과는 그대로 남깁니다</b><span>번 거래도 잃은 거래도 같은 칸 하나입니다.</span></li>' +
@@ -446,8 +453,8 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
         return '<p><b>' + esc(coin(t.sym)) + '</b><em>' + esc(t.side || "") + '</em><span class="' + (t.pnl_R >= 0 ? "u" : "d") + '">' + esc(fmtR(t.pnl_R)) + '</span></p>'; }).join("");
     }
     if (i === 1){
-      /* 12-20 대표님 '예시인데 왜 실시간으로 하냐': 지금 열린 자리(OPEN[0])를 고르지 않고 고정 예시 = 12-15 NEAR 숏(익절 +2.82R · 위 고정 장면 · sigDemo와 같은 거래) */
-      return '<h6>알림 예시 · 모의 계좌 12월 15일 진입</h6><p class="big"><b>NEAR</b><em>숏 진입</em></p><p><span>진입 2.689</span><span>손절 2.805</span></p><p><span>익절로 끝남</span><span class="u">+2.82R</span></p>';
+      /* 지금 열린 자리(OPEN[0])를 고르지 않고 고정 예시 = NEAR 숏(12-11 01:02 진입 · 12-15 11:32 익절 +2.82R · 위 고정 장면 · sigDemo와 같은 거래) */
+      return '<h6>알림 예시 · 모의 계좌 12월 11일 진입</h6><p class="big"><b>NEAR</b><em>숏 진입</em></p><p><span>진입 2.689</span><span>손절 2.805</span></p><p><span>12월 15일 익절</span><span class="u">+2.82R</span></p>';
     }
     if (i === 2) return '<h6>같은 주문이 내 계좌에</h6><div class="fx-wire"><span>룰로그 엔진</span><i></i><span>내 거래소 계좌</span></div>';
     if (i === 3) return '<h6>설정 예시</h6><p><b>계좌 A</b><span>전략 27개 · 건당 0.25%</span></p><p><b>계좌 B</b><span>전략 10개 · 건당 0.15%</span></p>';

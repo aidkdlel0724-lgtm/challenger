@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이용 안내 · 위험 고지 · 집계 기준 — 룰로그 RULELOG</title>
 <meta name="description" content="룰로그(RULELOG)가 무엇을 하는 곳이고 무엇을 하지 않는지, 레버리지 거래의 위험, 화면 숫자의 집계 기준과 정정 원칙, 개인정보 처리 방식을 적었습니다.">
@@ -27,16 +29,6 @@ body{margin:0;background:var(--bg);color:var(--ink);
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
 .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,11,22,.9);border-bottom:1px solid var(--line)}
-.nav .wrap{max-width:1180px;display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:flex;align-items:center;gap:11px}
-.logo svg{width:36px;height:36px;flex:none}
-.logo b{font-size:20px;font-weight:900;letter-spacing:-.045em;display:block;line-height:1.1}
-.logo i{font-size:12px;font-style:normal;font-weight:700;color:var(--ink3);letter-spacing:.3em;display:block}
-.nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.nav nav a{padding:9px 13px;border-radius:10px;font-size:14.5px;color:var(--ink2);font-weight:600}
-.nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.nav nav a.p{color:#fff;font-weight:800;background:linear-gradient(135deg,var(--brand),#6f6bf5)}
 header.top{padding:56px 0 26px}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--brand);text-transform:uppercase}
 h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.045em;line-height:1.2;margin:10px 0 12px}
@@ -61,34 +53,46 @@ td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
 a.lk{color:var(--brand);font-weight:700;border-bottom:1px solid rgba(91,140,255,.4)}
 footer{border-top:1px solid var(--line);padding:30px 0 46px;margin-top:20px;font-size:13px;color:var(--ink3)}
 footer a{color:var(--ink2);font-weight:700;margin-right:16px}
-@media (max-width:640px){ .nav nav a:not(.p){display:none} td:first-child{white-space:normal} }
+section[id]{scroll-margin-top:84px}
+@media (max-width:640px){ td:first-child{white-space:normal} }
 </style>
+<link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
+<script src="top.js?v=1222b"></script>
 </head>
 <body>
-<div class="nav"><div class="wrap">
-  <a class="logo" href="./">
-    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill="url(#lg)"/>
-      <path d="M9 27.5l6.5-7.5 4.5 4.5L31 12.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="31" cy="12.5" r="3.6" fill="#fff"/>
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#5b8cff"/><stop offset=".55" stop-color="#6f6bf5"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-    </svg>
-    <span><b>룰로그</b><i>RULELOG</i></span>
-  </a>
-  <nav>
-    <a href="./">첫 화면</a>
-    <a href="history.html">날짜별 기록</a>
-    <a class="p" href="board.html">현황판 열기</a>
-  </nav>
-</div></div>
+<header class="tnav" id="nav">
+  <div class="tnav-in">
+    <a class="tlogo" href="index.html" aria-label="룰로그 첫 화면으로">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="url(#lg)"/>
+        <path d="M9 27.5l6.5-7.5 4.5 4.5L31 12.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="31" cy="12.5" r="3.6" fill="#fff"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#5b8cff"/><stop offset=".55" stop-color="#6f6bf5"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      </svg>
+      <span><b>룰로그</b><i>RULELOG</i></span>
+    </a>
+    <button class="tmenu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="tmenu" id="navLinks" aria-label="주 메뉴">
+      <a href="index.html#products">상품</a>
+      <a href="index.html#plans">요금제</a>
+      <a href="board.html">현황판</a>
+      <a href="history.html">날짜별 기록</a>
+      <a href="sim.html">전략 고르기</a>
+      <a href="index.html#faq">FAQ</a>
+      <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
+      <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
   <header class="top">
-    <span class="eyebrow">Notice</span>
     <h1>이용 안내 · 위험 고지 · 집계 기준</h1>
-    <p class="lead">룰로그가 무엇을 하는 곳이고 무엇을 하지 않는지, 화면의 숫자를 어떻게 세는지 적어 둡니다. 유리한 말보다 불리한 말을 먼저 적습니다.</p>
-    <p class="stamp">마지막 고침 2026년 12월 18일</p>
+    <p class="lead">룰로그가 하는 일과 하지 않는 일, 화면의 숫자를 세는 방법을 적었습니다.</p>
+    <p class="stamp">마지막 고침 2026년 12월 22일</p>
     <div class="toc">
       <a href="#what">1 무엇을 하는 곳인가</a>
       <a href="#risk">2 위험 고지</a>
@@ -135,13 +139,14 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
       <tr><td>실거래 계좌</td><td>운영자 본인의 실제 돈. 바이낸스 선물.</td><td>엔진이 굴리는 실제 자금입니다. <b>기록은 2026년 12월 10일에 새로 시작했습니다.</b> 그 전에 한 실거래는 이 사이트의 숫자와 목록에 들어 있지 않습니다.</td></tr>
     </table>
     <ul>
-      <li><b>끝난 거래</b> — 진입했다가 익절 · 손절 등으로 닫힌 거래입니다. 예전 화면에서 '청산'이라고 적던 것과 같은 뜻이며, 거래소가 강제로 닫는 '강제 청산'과는 다릅니다.</li>
+      <li><b>끝난 거래</b> — 진입했다가 익절 · 손절 등으로 닫힌 거래입니다. 거래소가 강제로 닫는 '강제 청산'과는 다릅니다.</li>
       <li><b>R</b> — 거래 한 건에서 잃어도 된다고 미리 정한 금액(건당 리스크)의 몇 배를 벌거나 잃었는지입니다. 계획대로 손절되면 −1R 근처이지만, 미끄러지면 −1R을 넘습니다.</li>
       <li><b>시작 대비 변화</b> — 첫 화면 계좌 칩의 이 숫자는 '지금 잔고 − 시작 잔고'입니다. 끝난 거래 손익의 합과는 세는 길이 달라(잔고에는 아직 안 끝난 거래의 수수료 · 펀딩과 입출금이 섞입니다) 조금 다를 수 있습니다.</li>
       <li><b>수수료 · 펀딩비</b> — 모의 계좌와 실거래 계좌에서 거래 한 건의 손익은 <b>거래소 체결 손익에서 실제 수수료를 빼고 펀딩비를 반영한 순손익</b>입니다. 프랍 계좌의 건별 손익은 수수료는 빠진 값이지만 펀딩비까지 들어 있는지는 확인하지 못했습니다. 그래서 프랍은 건별 합과 거래소가 알려 준 실현 손익이 조금 다릅니다. 또 모의 거래소의 체결은 실제 거래소보다 유리하게 잡힐 수 있어, 수수료가 들어 있어도 모의 성적을 실제 기대로 그대로 옮기면 안 됩니다.</li>
       <li><b>기대값 대비 %</b> — 끝난 거래 가운데 백테스트 기대값이 있는 전략의 거래만 따로 재므로, 전체 건수보다 적습니다. 이 줄은 사람이 다시 집계할 때만 바뀝니다.</li>
       <li><b>갱신 주기</b> — 5분 간격을 목표로 올립니다. 장비가 멈춘 동안에는 올라오지 않으며, 모든 화면에 마지막으로 올린 시각을 적습니다. 20분 넘게 늦으면 첫 화면에 '자료 갱신 지연'이라고 뜹니다.</li>
       <li><b>거래 시각</b> — 프로그램이 멈춰 있던 동안 거래소에서 닫힌 거래는, 프로그램이 다시 기록을 읽은 시각으로 찍힐 수 있습니다. 그런 경우 날짜가 하루 밀려 보일 수 있습니다.</li>
+      <li><b>날짜 · 시각</b> — 어디에서 보시든 모두 한국 시각(KST, UTC+9)으로 적습니다.</li>
       <li><b>원화 환산</b> — 1 USDT를 약 1,350원으로 어림한 값이며 실제 환율과 다릅니다.</li>
     </ul>
     <p>자료 원본은 <a class="lk" href="data.json">data.json</a>에서 그대로 내려받을 수 있습니다.</p>
@@ -159,9 +164,9 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
   <section id="privacy">
     <h2><span>5</span>개인정보</h2>
     <ul>
-      <li>기록 열람 화면(첫 화면 · 현황판 · 날짜별 기록 · 전략 구성)은 <b>개인정보를 받지 않습니다.</b></li>
+      <li>기록 열람 화면(첫 화면 · 현황판 · 날짜별 기록 · 전략 고르기)은 <b>개인정보를 받지 않습니다.</b></li>
       <li>가입하면 메일 주소 · 비밀번호(해시로만 보관) · 동의 기록 · 결제 기록 · 고른 전략 · 알림 설정을 받습니다. 무엇을 왜 얼마나 보관하는지는 <a class="lk" href="/docs/privacy" data-app="/docs/privacy">개인정보 처리방침</a>에 있고, 내 정보 내려받기 · 동의 철회 · 탈퇴는 가입 뒤 '내 계정'에서 직접 합니다.</li>
-      <li><b>방문 분석 도구를 쓰지 않습니다.</b> 쿠키는 가입 · 로그인 화면에서 로그인을 이어 주는 것만 씁니다.</li>
+      <li><b>방문 분석 도구를 쓰지 않습니다.</b> 쿠키는 가입 · 로그인 화면에서 로그인을 이어 주는 것과, 고른 언어(한국어 · English)를 기억하는 것만 씁니다.</li>
       <li>글꼴은 jsDelivr · Google Fonts에서 불러옵니다(사이트 사본은 GitHub Pages에도 있음). 그곳들이 접속 기록(IP 주소 등)을 자체 정책에 따라 남길 수 있습니다.</li>
     </ul>
   </section>
@@ -178,7 +183,7 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 </main>
 
 <footer><div class="wrap">
-  <a href="./">첫 화면</a><a href="board.html">현황판</a><a href="history.html">날짜별 기록 · 정정 이력</a><a href="data.json">자료 원본(JSON)</a>
+  <a href="index.html">첫 화면</a><a href="board.html">현황판</a><a href="history.html">날짜별 기록 · 정정 이력</a><a href="sim.html">전략 고르기</a><a href="data.json">자료 원본(JSON)</a>
   <p style="margin:12px 0 0;color:var(--ink3)">룰로그 RULELOG — 투자 권유가 아닙니다. 과거 성과가 향후 수익을 보장하지 않습니다.</p>
 </div></footer>
 </body>

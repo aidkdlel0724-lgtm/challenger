@@ -30,9 +30,9 @@
   <path d="M470 114H720" stroke="#eaf0ff" stroke-opacity=".7" stroke-width="2"/>
   <path d="M470 192H720" stroke="#0ecb81" stroke-opacity=".8" stroke-width="2" stroke-dasharray="4 6"/>
   <circle cx="470" cy="114" r="6" fill="#eaf0ff"/>
-  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="700">
+  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="25" font-weight="700">
     <text x="712" y="44" text-anchor="end" fill="#f6465d">손절</text>
     <text x="712" y="106" text-anchor="end" fill="#eaf0ff">진입</text>
-    <text x="712" y="184" text-anchor="end" fill="#0ecb81">익절</text>
+    <text x="712" y="218" text-anchor="end" fill="#0ecb81">익절</text>
   </g>
 </svg>

@@ -15,7 +15,7 @@
   <rect x="60" y="40" width="150" height="18" rx="5" fill="url(#h2-hatch)"/>
   <rect x="214" y="40" width="400" height="18" rx="5" fill="#5b8cff"/>
   <rect x="618" y="40" width="82" height="18" rx="5" fill="url(#h2-hatch)"/>
-  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700">
+  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700">
     <text x="135" y="30" text-anchor="middle" fill="#a3b4d4">검증 제외</text>
     <text x="414" y="30" text-anchor="middle" fill="#eaf0ff">검증 구간</text>
     <text x="659" y="30" text-anchor="middle" fill="#a3b4d4">검증 제외</text>

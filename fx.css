@@ -50,7 +50,7 @@
 .fx .hx-top>*:nth-child(1){animation-delay:.05s} .fx .hx-top>*:nth-child(2){animation-delay:.12s}
 .fx .hx-top>*:nth-child(3){animation-delay:.2s} .fx .hx-top>*:nth-child(4){animation-delay:.28s} .fx .hx-top>*:nth-child(5){animation-delay:.36s}
 @keyframes fxUp{from{opacity:0;transform:translateY(20px)}}
-/* 궤도 위에서도 글이 읽히게 — 글자 그림자 + 설명 글 밝게 (12-19 대표님 '글씨 잘 안 보여') */
+/* 궤도 위에서도 글이 읽히게 — 글자 그림자 + 설명 글 밝게 */
 .fx .hx-top .brand-h1 .bn{text-shadow:0 6px 28px rgba(4,7,16,.9),0 2px 4px rgba(4,7,16,.85)}
 .fx .hx-top .be{color:rgba(214,224,255,.8);text-shadow:0 1px 8px rgba(4,7,16,.95)}
 .fx .hx-top .hero-tag{text-shadow:0 3px 18px rgba(4,7,16,.95),0 1px 3px rgba(4,7,16,.9)}
@@ -113,6 +113,10 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 .who-row.in .fx-ph,.who-item:nth-child(even) .who-row.in .fx-ph{clip-path:inset(0 0 0 0 round 28px)}
 .fx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(91,140,255,.08) 30%,rgba(5,8,18,.62))}
 .fx .who-img.fx-photo img{translate:0 var(--py,0px)}
+/* 사진 넉 장이 같은 밤 · 같은 청록빛으로 보이지 않게 빛을 저마다 다르게 */
+#fits .who-item:nth-child(1) .fx-ph img{filter:sepia(.34) saturate(1.15) brightness(1.14)}
+#fits .who-item:nth-child(3) .fx-ph img{filter:grayscale(.55) contrast(1.06) brightness(1.1)}
+#fits .who-item:nth-child(4) .fx-ph img{filter:sepia(.18) saturate(.85) brightness(1.2)}
 .fx .who-row.in .who-img.fx-photo img{transform:scale(1.12)}
 .fx-frag{position:absolute;z-index:2;right:-28px;bottom:-26px;width:264px;padding:14px 16px 12px;border-radius:14px;text-align:left;
   background:rgba(13,21,36,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);
@@ -134,7 +138,7 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 @keyframes fxWire{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 
 /* ── '거래 한 건이 기록이 되기까지' 고정 장면 ── */
-.fx-life{position:relative;height:340vh}
+.fx-life{position:relative;height:270vh}
 .fx-life-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;
   background:radial-gradient(900px 520px at 72% 52%,rgba(91,140,255,.09),transparent 70%)}
 .fx-life-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center;width:100%}

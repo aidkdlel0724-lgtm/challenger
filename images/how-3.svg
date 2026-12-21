@@ -22,10 +22,10 @@
   <!-- 프랍 계좌 -->
   <circle cx="594" cy="104" r="46" fill="#1b1a3d" stroke="#a78bfa" stroke-width="2.5"/>
   <path d="M574 116l12-14 10 8 16-20" stroke="#a78bfa" stroke-width="3"/>
-  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" font-weight="700" text-anchor="middle">
-    <text x="166" y="184" fill="#a3b4d4">모의 계좌</text>
-    <text x="266" y="150" fill="#eaf0ff" font-size="13">사람이 결정</text>
-    <text x="380" y="188" fill="#eaf0ff">실거래</text>
-    <text x="594" y="184" fill="#c4b5fd">프랍 계좌</text>
+  <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="700" text-anchor="middle">
+    <text x="150" y="190" fill="#a3b4d4">모의 계좌</text>
+    <text x="266" y="156" fill="#eaf0ff" font-size="22">사람이 결정</text>
+    <text x="380" y="192" fill="#eaf0ff">실거래</text>
+    <text x="594" y="190" fill="#c4b5fd">프랍 계좌</text>
   </g>
 </svg>
