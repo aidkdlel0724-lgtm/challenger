@@ -1,19 +1,19 @@
-/* 룰로그 공용 모션 층 (12-19 10차 · 바깥 AI 재평가 반영) — 네 화면이 같이 쓴다.
+/* 룰로그 공용 모션 층 — 네 화면이 같이 쓴다.
    원칙: 가짓수를 줄이고 하나를 크게 · 움직임은 실제 자료에서 나온다(지어낸 체결 없음) · transform / opacity만 움직인다.
    · 히어로: 전략 궤도(앞 호가 현황판 바로 위로 오게 투영) → 최근 체결 순서대로 신호가 현황판 위 테두리에 꽂힌다 → 테두리 빛 + 차트 끝점 파동.
    · 현황판: 안쪽 층이 Z축으로 떠 있는 채 누워 있다가 스크롤하면 내려앉는다. 마우스를 올리면 바로 선다(차트 눈금이 어긋나지 않게).
    · '거래 한 건이 기록이 되기까지' 고정 장면(첫 화면 · 데스크탑): 실제 끝난 거래 한 건을 스크롤로 되감는다.
-   · 거래 벽: 3D로 떠 있다가 스크롤하면 표로 눕는다 · 상품 사진: 닦아내기 등장 + 실제 자료 조각이 겹친다.
+   · 거래 벽: 3D로 떠 있다가 스크롤하면 표로 눕는다 · 상품 사진: 닦아내기 등장.
    · 움직임 줄이기(prefers-reduced-motion)를 켠 기기에서는 정지 화면만 그린다. */
 (function(){
 "use strict";
 if (window.__RL_FX) return; window.__RL_FX = 2;
 var doc = document, root = doc.documentElement;
-/* 12-20 쪽 넘김(fx.css @view-transition): 넘김이 건너뛰어지면(다음 쪽이 넘김을 안 켬 · 뒤 창 · 크기 바뀜) 브라우저가 그 넘김의 프라미스를 거절한다.
+/* 쪽 넘김(fx.css @view-transition): 넘김이 건너뛰어지면(다음 쪽이 넘김을 안 켬 · 뒤 창 · 크기 바뀜) 브라우저가 그 넘김의 프라미스를 거절한다.
    받는 곳이 없으면 콘솔에 'Uncaught (in promise) InvalidStateError: Transition was aborted … Page already revealed'가 남는다.
    ① 떠나는 쪽(pageswap) · 들어오는 쪽(pagereveal)의 프라미스를 여기서 조용히 받는다.
    ② 넘김을 켜는 쪽(첫 화면 · 현황판 · 날짜별 기록 · 전략 구성)이 아닌 곳(가입 · 요금제 · 로그인 등 서비스 화면 · 이용 안내)으로 갈 때는
-      떠나기 전에 넘김을 건너뛴다 — 받는 쪽엔 우리 스크립트가 없어 그쪽에서 거절된 넘김을 받을 길이 없음(12-20 시험: 요금제 화면을 떠날 때 오류 1줄).
+      떠나기 전에 넘김을 건너뛴다 — 받는 쪽엔 이 스크립트가 없어 거절된 넘김을 받을 길이 없다.
    사이트 네 화면끼리 오갈 때의 넘김 효과는 그대로. */
 var VT_PAGE = /\/(?:index|main|board|history|sim)?(?:\.html)?$/;
 function quietVT(e){
@@ -88,11 +88,11 @@ window.addEventListener("resize", req);
   setTimeout(sweep, 400);
 })();
 
-/* ───────── 카드 테두리 스포트라이트(전 카드) + 기울기(요금제 · 상품 사진 · 단계 카드만) ───────── */
+/* ───────── 카드 테두리 스포트라이트(전 카드) + 기울기(단계 카드만 — 값과 단추가 있는 요금 카드는 움직이지 않는다) ───────── */
 (function(){
   if (!FINE || RM) return;
   var SEL = ".prod,.plan,.step,.mo,.sm-c,.d3,.dd-b,.be-g,.who-img,.kpi,.card,.tm,.upc,.mini,.sx-c,.tc,.pz,.bg,.rk,.rd,.rec-more>summary,details.cal-d>summary,.hitem,.custom,.st-acc,.dayx";
-  var TILT = ".plan,.who-img,.step";
+  var TILT = ".step";
   var spot = el("div"); spot.id = "fxSpot"; spot.setAttribute("aria-hidden", "true"); doc.body.appendChild(spot);
   var cur = null, raf = 0, px = 0, py = 0, tiltOn = false;
   function leave(){
@@ -366,7 +366,8 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
 })();
 
 /* ───────── 첫 화면: '거래 한 건이 기록이 되기까지' 고정 장면 ─────────
-   모의 계좌에서 실제로 끝난 거래 한 건(가장 최근에 이익으로 끝난 것)을 스크롤로 되감는다. 가격 길은 그리지 않는다(자료에 없으므로). */
+   모의 계좌에서 실제로 끝난 거래 한 건을 스크롤로 되감는다. 가격 길은 그리지 않는다(자료에 없으므로).
+   알림에 무엇이 담기는지도 이 장면이 보여 주므로, 같은 거래로 그린 알림 예시(#alarm)는 이 장면이 없는 기기에서만 보인다. */
 (function(){
   var rec = $("#record"); if (!rec || RM || !WIDE || !CLOSED.length) return;
   /* 고정 예시 = 모의 계좌에서 실제로 익절한 12-15 NEAR 숏(+2.82R) */
@@ -385,13 +386,14 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
         '<h2>거래 한 건이<br>기록이 되기까지</h2>' +
         '<ol class="fx-life-st">' +
           '<li><b>진입 조건이 맞는지 확인합니다</b><span>전략 27개 가운데 조건이 맞은 하나가 신호를 냅니다.</span></li>' +
-          '<li><b>주문과 함께 손절 · 익절을 겁니다</b><span>어디서 끝낼지를 들어갈 때 정합니다.</span></li>' +
+          '<li><b>주문과 함께 손절 · 익절을 겁니다</b><span>이 순간 알림이 옵니다. 코인 · 방향 · 진입가 · 손절 · 익절이 담깁니다.</span></li>' +
           '<li><b>정해 둔 대로 끝납니다</b><span>중간에 사람이 고치지 않습니다.</span></li>' +
-          '<li><b>결과는 그대로 남깁니다</b><span>번 거래도 잃은 거래도 같은 칸 하나입니다.</span></li>' +
+          '<li><b>결과는 그대로 남깁니다</b><span>잃은 거래도 똑같이 알리고 똑같이 남깁니다. 골라서 보내지 않습니다.</span></li>' +
         '</ol>' +
         '<p class="fx-life-src">모의 계좌에서 실제로 끝난 거래입니다 · ' + esc(day(T.closed_ms)) + '</p>' +
       '</div>' +
       '<div class="fx-life-stage"><div class="fx-life-card">' +
+        '<div class="fx-lc-n"><span>진입 알림</span><span>종료 알림</span></div>' +
         '<div class="fx-lc-h"><div><b>' + esc(coin(T.sym)) + '<small>USDT</small></b><em class="' + (isShort ? "s" : "l") + '">' + esc(T.side || "") + '</em></div><span>' + esc(NMof(T.team)) + '</span></div>' +
         '<div class="fx-lc-dots" aria-hidden="true">' + dts + '</div>' +
         '<div class="fx-lc-bar"><div class="fx-lc-track"><i class="sl"></i><i class="tp"></i><i class="fill"></i><i class="en"></i><i class="mk"></i></div>' +
@@ -401,6 +403,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       '</div></div>' +
     '</div></div>';
   rec.parentNode.insertBefore(sec, rec);
+  var still = $("#alarm"); if (still) still.hidden = true;
   var card = $(".fx-life-card", sec), steps = $$(".fx-life-st li", sec), track = $(".fx-lc-track", sec), lv = $(".fx-lc-lv", sec);
   track.style.setProperty("--fe", (fEntry * 100).toFixed(2) + "%"); lv.style.setProperty("--fe", (fEntry * 100).toFixed(2) + "%");
   var lastPh = -1;
@@ -443,27 +446,12 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
   onScrollFns.push(apply); setTimeout(function(){ if (!ok) ok = prep(); apply(); }, 1200);
 })();
 
-/* ───────── 상품 사진 — 닦아내기 등장 + 실제 자료 조각이 겹친다 ───────── */
+/* ───────── 상품 사진 — 닦아내기 등장 ───────── */
 (function(){
   var rows = $$(".who-item .who-row"); if (!rows.length) return;
-  function frag(i){
-    var WINS = CLOSED.filter(function(t){ return t.pnl_R > 0; });
-    if (i === 0 && WINS.length){
-      return '<h6>최근 익절 거래 · 모의 계좌</h6>' + WINS.slice(0, 3).map(function(t){
-        return '<p><b>' + esc(coin(t.sym)) + '</b><em>' + esc(t.side || "") + '</em><span class="' + (t.pnl_R >= 0 ? "u" : "d") + '">' + esc(fmtR(t.pnl_R)) + '</span></p>'; }).join("");
-    }
-    if (i === 1){
-      /* 지금 열린 자리(OPEN[0])를 고르지 않고 고정 예시 = NEAR 숏(12-11 01:02 진입 · 12-15 11:32 익절 +2.82R · 위 고정 장면 · sigDemo와 같은 거래) */
-      return '<h6>알림 예시 · 모의 계좌 12월 11일 진입</h6><p class="big"><b>NEAR</b><em>숏 진입</em></p><p><span>진입 2.689</span><span>손절 2.805</span></p><p><span>12월 15일 익절</span><span class="u">+2.82R</span></p>';
-    }
-    if (i === 2) return '<h6>같은 주문이 내 계좌에</h6><div class="fx-wire"><span>룰로그 엔진</span><i></i><span>내 거래소 계좌</span></div>';
-    if (i === 3) return '<h6>설정 예시</h6><p><b>계좌 A</b><span>전략 27개 · 건당 0.25%</span></p><p><b>계좌 B</b><span>전략 10개 · 건당 0.15%</span></p>';
-    return "";
-  }
-  rows.forEach(function(row, i){
+  rows.forEach(function(row){
     var box = $(".who-img", row), img = box && $("img", box); if (!img) return;
     var ph = el("span", "fx-ph"); box.insertBefore(ph, img); ph.appendChild(img);
-    var h = frag(i); if (h){ var f = el("div", "fx-frag", h); f.setAttribute("aria-hidden", "true"); box.appendChild(f); }
     box.classList.add("fx-photo");
   });
   if (RM || !WIDE) return;
@@ -473,8 +461,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     boxes.forEach(function(b){
       var r = b.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80) return;
       var t = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
-      b.style.setProperty("--py", (t * -26).toFixed(1) + "px");
-      b.style.setProperty("--fy", (t * 46).toFixed(1) + "px");
+      b.style.setProperty("--py", (t * -12).toFixed(1) + "px");
     });
   }
   onScrollFns.push(apply); apply();

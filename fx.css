@@ -1,4 +1,4 @@
-/* 룰로그 공용 모션 층 (12-19 10차 · 바깥 AI 재평가 반영) — 네 화면이 같이 쓴다.
+/* 룰로그 공용 모션 층 — 네 화면이 같이 쓴다.
    모든 규칙은 html.fx 아래에만 걸린다. fx.js가 안 돌면 화면은 전과 똑같이 보인다.
    원칙: 가짓수는 줄이고 하나를 크게 · transform / opacity만 움직인다 · 호버는 빠르게(.2s) 등장은 .6s · 통통 튀는 가속 · 숫자 굴리기 · 쉬지 않는 띠는 쓰지 않는다. */
 :root{--fx-e:cubic-bezier(.16,1,.3,1);--fx-h:cubic-bezier(.2,.8,.2,1)}
@@ -33,8 +33,10 @@
 .fx-tilt{will-change:transform}
 
 /* ── 등장 — 글은 뒤집지 않고 24px만 올라온다. 섹션 머리는 꼬리표 → 제목 → 설명 차례 ── */
-.fx .fx-rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--fx-e),transform .6s var(--fx-e)}
-.fx .fx-rv.in{opacity:1;transform:none}
+/* 숨어 있는 동안에는 자리를 옮기지 않는다 — 옮겨 두면 메뉴를 눌렀을 때 그만큼 덜 내려가 제목이 메뉴 밑에 가린다 */
+.fx .fx-rv{opacity:0;transition:opacity .6s var(--fx-e)}
+.fx .fx-rv.in{opacity:1;animation:fxRise .6s var(--fx-e)}
+@keyframes fxRise{from{translate:0 24px}}
 .fx .sec-head.rv{opacity:1;transform:none}
 .fx .sec-head.rv>*{opacity:0;transform:translateY(22px);transition:opacity .6s var(--fx-e),transform .7s var(--fx-e)}
 .fx .sec-head.rv>h2{transition-delay:.06s}
@@ -91,16 +93,10 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 @keyframes fxShine{to{transform:translateX(360%) skewX(-20deg)}}
 @keyframes fxShine2{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(360%) skewX(-20deg)}}
 
-/* ── 지금 가입 가능한 요금제 카드 — 테두리를 따라 빛줄기가 천천히 돈다(이 한 곳만) ── */
-@property --fx-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+/* ── 추천 요금제 카드 — 테두리만 또렷하게, 움직이지 않는다 ── */
 .fx .plan.hot{position:relative}
-.fx .plan.hot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
-  background:conic-gradient(from var(--fx-a),transparent 0 80%,rgba(120,160,255,.9) 90%,rgba(14,203,129,.7) 95%,transparent 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:fxBeam 9s linear infinite}
-@keyframes fxBeam{to{--fx-a:360deg}}
 
-/* ── 상품 사진: 닦아내기 등장 + 번호는 글 쪽으로 + 실제 자료 조각이 사진 밖으로 걸친다 ── */
+/* ── 상품 사진: 닦아내기 등장 + 번호는 글 쪽으로 ── */
 .fx .who{counter-reset:w}
 .fx .who-item{counter-increment:w}
 .fx .who-txt .who-for::before{content:"0" counter(w);display:inline-block;margin-right:12px;font-variant-numeric:tabular-nums;color:var(--ink3);font-weight:700;letter-spacing:.04em}
@@ -118,27 +114,9 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 #fits .who-item:nth-child(3) .fx-ph img{filter:grayscale(.55) contrast(1.06) brightness(1.1)}
 #fits .who-item:nth-child(4) .fx-ph img{filter:sepia(.18) saturate(.85) brightness(1.2)}
 .fx .who-row.in .who-img.fx-photo img{transform:scale(1.12)}
-.fx-frag{position:absolute;z-index:2;right:-28px;bottom:-26px;width:264px;padding:14px 16px 12px;border-radius:14px;text-align:left;
-  background:rgba(13,21,36,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 50px -12px rgba(0,0,0,.7);
-  opacity:0;transform:translate3d(0,var(--fy,0px),40px);transition:opacity .6s .55s var(--fx-e)}
-.who-row.in .fx-frag{opacity:1}
-.who-item:nth-child(even) .fx-frag{right:auto;left:-28px}
-.fx-frag h6{margin:0 0 6px;font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.01em}
-.fx-frag p{margin:0;display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.95;color:var(--ink2)}
-.fx-frag p b{color:var(--ink);font-weight:800}
-.fx-frag p em{font-style:normal;font-size:12px;color:var(--ink3)}
-.fx-frag p span{font-variant-numeric:tabular-nums;font-weight:700}
-.fx-frag p b~span{margin-left:auto}
-.fx-frag p span.u{color:var(--up)} .fx-frag p span.d{color:var(--down)}
-.fx-frag p.big b{font-size:19px;letter-spacing:-.02em} .fx-frag p.big em{font-size:13px;color:#9db8ff;font-weight:700}
-.fx-wire{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--ink);padding:4px 0 6px}
-.fx-wire i{flex:1;height:2px;border-radius:2px;background:rgba(91,140,255,.22);position:relative;overflow:hidden}
-.fx-wire i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#7aa7ff);animation:fxWire 1.8s var(--fx-e) infinite}
-@keyframes fxWire{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 
 /* ── '거래 한 건이 기록이 되기까지' 고정 장면 ── */
-.fx-life{position:relative;height:270vh}
+.fx-life{position:relative;height:150vh}
 .fx-life-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;
   background:radial-gradient(900px 520px at 72% 52%,rgba(91,140,255,.09),transparent 70%)}
 .fx-life-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center;width:100%}
@@ -165,6 +143,12 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 .fx-lc-h em{font-style:normal;font-size:13px;font-weight:800;margin-left:12px;padding:3px 9px;border-radius:6px}
 .fx-lc-h em.s{color:#9db8ff;background:rgba(91,140,255,.14)} .fx-lc-h em.l{color:#3ee0a0;background:rgba(14,203,129,.12)}
 .fx-lc-h>span{font-size:15px;color:var(--ink);font-weight:700}
+/* 알림이 오는 두 순간 — 주문할 때와 끝날 때 */
+.fx-lc-n{position:absolute;right:30px;top:-16px;height:32px;transform:translateZ(50px)}
+.fx-lc-n span{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 15px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:800;color:#fff;background:#3f6fe0;
+  opacity:0;translate:0 10px;transition:opacity .3s var(--fx-h),translate .45s var(--fx-e)}
+.fx-lc-n span::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.fx-life-card[data-ph="1"] .fx-lc-n span:first-child,.fx-life-card[data-ph="2"] .fx-lc-n span:first-child,.fx-life-card[data-ph="3"] .fx-lc-n span:last-child{opacity:1;translate:0 0}
 .fx-lc-dots{display:grid;grid-template-columns:repeat(27,1fr);gap:5px;margin-bottom:34px;transform:translateZ(30px)}
 .fx-lc-dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1)}
 .fx-lc-dots i.on{background:var(--brand);box-shadow:0 0 0 4px rgba(91,140,255,.22),0 0 18px rgba(91,140,255,.8)}
@@ -212,12 +196,11 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 .fx-new{animation:fxNew 1.6s ease-out}
 @keyframes fxNew{0%{box-shadow:inset 0 0 0 1px rgba(120,160,255,.7),0 0 0 0 rgba(120,160,255,.35);background-color:rgba(91,140,255,.12)}100%{box-shadow:inset 0 0 0 1px transparent,0 0 0 14px transparent}}
 
-@media (max-width:1000px){ .fx-frag{display:none} .fx .who-img.fx-photo,.fx .who-item:nth-child(even) .who-img.fx-photo{aspect-ratio:4/3} }
+@media (max-width:860px){ .fx .who-img.fx-photo,.fx .who-item:nth-child(even) .who-img.fx-photo{aspect-ratio:16/9} }
 @media (max-width:900px){ #fxCore{height:600px} }
 @media (prefers-reduced-motion:reduce){
-  .fx .fx-rv,.fx .sec-head.rv>*{opacity:1;transform:none;transition:none}
-  .fx .hx .shot,.fx .hx-top>*,.fx .plan.hot::after,.fx-wire i::after,.fx .hx .hero-btns .btn-p::after{animation:none}
+  .fx .fx-rv,.fx .sec-head.rv>*{opacity:1;transform:none;transition:none;animation:none}
+  .fx .hx .shot,.fx .hx-top>*,.fx .hx .hero-btns .btn-p::after{animation:none}
   .fx-ph,.who-item:nth-child(even) .fx-ph{clip-path:none;transition:none}
-  .fx-frag{opacity:1;transition:none}
 }
 @media print{ #fxSpot,#fxCore,.fx-life{display:none !important} .fx .fx-rv,.fx .sec-head.rv>*{opacity:1 !important;transform:none !important} .fx-ph{clip-path:none !important} }

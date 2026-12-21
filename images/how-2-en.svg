@@ -14,9 +14,9 @@
   <rect x="214" y="40" width="400" height="18" rx="5" fill="#5b8cff"/>
   <rect x="618" y="40" width="82" height="18" rx="5" fill="url(#h2-hatch)"/>
   <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" font-weight="700">
-    <text x="135" y="30" text-anchor="middle" fill="#a3b4d4">Out of sample</text>
-    <text x="414" y="30" text-anchor="middle" fill="#eaf0ff">Test period</text>
-    <text x="659" y="30" text-anchor="middle" fill="#a3b4d4">Out of sample</text>
+    <text x="135" y="30" text-anchor="middle" fill="#a3b4d4">Not used</text>
+    <text x="414" y="30" text-anchor="middle" fill="#eaf0ff">Used to select strategies</text>
+    <text x="659" y="30" text-anchor="middle" fill="#a3b4d4">Not used</text>
   </g>
   <path d="M212 66V150M616 66V150" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="4 5"/>
   <path d="M60 132 L100 126 L140 134 L180 124 L212 128" stroke="#a3b4d4" stroke-width="3" stroke-dasharray="6 7"/>

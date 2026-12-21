@@ -64,7 +64,9 @@ main{padding:0 clamp(14px,3vw,30px) 90px}
 .top h1{font-size:clamp(32px,4.2vw,54px);font-weight:900;letter-spacing:-.045em;line-height:1.12}
 .top p{margin:18px auto 0;max-width:62ch;color:var(--ink-2);font-size:clamp(16px,1.35vw,19px);line-height:1.7}
 
-.ctl{display:grid;grid-template-columns:1.15fr 1fr 1fr 1.3fr;gap:14px;margin:8px 0 22px}
+.ctl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:8px 0 22px}
+.ctl-b{grid-column:span 2}
+.ctl-b.w3{grid-column:span 3}
 .ctl-b{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-l);padding:16px 18px 18px;box-shadow:var(--shadow)}
 .ctl-b h3{font-size:13.5px;color:var(--ink-3);font-weight:700;letter-spacing:0;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .ctl-b h3 a{color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap}
@@ -74,6 +76,14 @@ main{padding:0 clamp(14px,3vw,30px) 90px}
 .seg button:hover{color:var(--ink)}
 .seg button.sel{background:var(--s3);color:var(--ink);box-shadow:0 0 0 1px var(--line-2) inset}
 .seg button.sel small{color:var(--ink-2)}
+
+.cap-r{display:flex;align-items:center;gap:18px}
+.cap-in{display:flex;align-items:center;gap:8px;flex:none;background:var(--bg-2);border:1px solid var(--line-2);border-radius:13px;padding:0 16px;height:56px}
+.cap-in:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(91,140,255,.22)}
+.cap-in input{width:7ch;border:0;background:transparent;color:var(--ink);font:inherit;font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;outline:0;font-variant-numeric:tabular-nums}
+.cap-in span{font-size:15px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.cap-o{min-width:0;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.cap-o b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
 
 .cols{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.9fr);gap:22px;align-items:start}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow)}
@@ -253,25 +263,71 @@ main{padding:0 clamp(14px,3vw,30px) 90px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;font-weight:800;font-size:16px;border:1px solid var(--line-2);background:var(--s2)}
 .btn:hover{border-color:#5b8cff}
 .btn.p{background:linear-gradient(135deg,#5b8cff,#6f6bf5);border-color:transparent;color:#fff;box-shadow:0 14px 34px -14px rgba(91,140,255,.9)}
+
+.shot-bar{padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center;font-size:13px;font-weight:700;color:var(--ink-3)}
+.cfg{border-radius:22px;border:1px solid var(--line-2);background:linear-gradient(175deg,var(--s2),var(--s1));
+  box-shadow:0 40px 110px rgba(0,0,0,.5);overflow:hidden}
+.cfg .customs{display:grid;gap:0;grid-template-columns:repeat(3,1fr)}
+.cfg .custom{background:none;border:0;border-radius:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:28px 28px 24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.cfg .custom:nth-child(3n){border-right:0}
+.cfg .custom:nth-child(n+4){border-bottom:0}
+.cfg-h{display:flex;align-items:center;gap:11px}
+.cfg-h h3{margin:0;font-size:18px;flex:1;letter-spacing:-.02em;white-space:nowrap}
+.cfg-h em{font-style:normal;font-size:12.5px;font-weight:800;color:#9db8ff;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.26);
+  padding:3px 10px;border-radius:999px;white-space:nowrap}
+.cfg-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(91,140,255,.13);color:#9db8ff;flex:none}
+.cfg-viz{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.cfg .custom .c-now{margin-top:auto;font-size:13.5px}
+.cfg-dots{display:grid;grid-template-columns:repeat(9,1fr);gap:7px}
+.cfg-dots i{height:26px;border-radius:7px;background:rgba(14,203,129,.72)}
+.cfg-dots i.off{background:rgba(255,255,255,.08)}
+.cfg-slots{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.cfg-slots i{height:30px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.cfg-slots i.on{background:var(--accent);border-color:transparent;box-shadow:none}
+.cfg-big{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.cfg-big small{font-size:13px;color:var(--ink-3);font-weight:600;margin-left:10px;letter-spacing:0}
+.cfg input[type=range]{width:100%;accent-color:var(--accent);margin:0;cursor:pointer}
+.cfg-gl{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-3);font-weight:600}
+.cfg-gauge{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.07);margin-top:22px}
+.cfg-gauge i{position:absolute;left:0;top:0;bottom:0;width:40%;border-radius:999px;background:linear-gradient(90deg,rgba(246,70,93,.3),rgba(246,70,93,.85))}
+.cfg-gauge b{position:absolute;left:74%;top:-8px;bottom:-8px;width:2px;background:var(--bad)}
+.cfg-gauge b::after{content:"한도";position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--bad);white-space:nowrap}
+.cfg-exs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cfg-exs span,.cfg-tg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;font-weight:700}
+.cfg-exs em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-3);white-space:nowrap}
+.cfg-exs em.on{color:var(--good);border-color:rgba(14,203,129,.34);background:rgba(14,203,129,.12)}
+.cfg-exs em.test{color:#f5b84a;border-color:rgba(245,184,74,.36);background:rgba(245,184,74,.1)}
+.cfg-sw{width:40px;height:23px;border-radius:999px;background:var(--accent);position:relative;flex:none}
+.cfg-sw::after{content:"";position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:#fff}
+.cfg-sw.off{background:rgba(255,255,255,.14)}
+.cfg-sw.off::after{right:auto;left:3px}
+.cfg .custom .c-now{font-size:14px;color:var(--ink-3);line-height:1.6;border-top:1px dashed var(--line);padding-top:10px} .cfg .custom .c-now b{color:var(--ink-2)}
+.cfg-note{text-align:center;font-size:14px;color:var(--ink-3);margin:18px 0 0} .cfg-note a{color:var(--ink)} .cfg-note a:hover{text-decoration:underline}
+html.en .cfg-gauge b::after{content:"Limit"}
+@media (max-width:1080px){.cfg .customs{grid-template-columns:repeat(2,1fr)} .cfg .custom:nth-child(3n){border-right:1px solid var(--line)} .cfg .custom:nth-child(2n){border-right:0} .cfg .custom:nth-child(n+4){border-bottom:1px solid var(--line)} .cfg .custom:nth-child(n+5){border-bottom:0}}
+@media (max-width:680px){.cfg .customs{grid-template-columns:minmax(0,1fr)} .cfg .custom{border-right:0 !important;border-bottom:1px solid var(--line) !important;padding:22px 18px} .cfg .custom:last-child{border-bottom:0 !important} .cfg-h h3{white-space:normal}}
 footer{margin:70px auto 0;max-width:1320px;color:var(--ink-3);font-size:13.5px;line-height:1.75;border-top:1px solid var(--line);padding-top:22px}
 footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:underline}
 
-@media (max-width:1240px){ .ctl{grid-template-columns:1fr 1fr} .ps.n4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1240px){ .ctl{grid-template-columns:1fr 1fr} .ctl-b,.ctl-b.w3{grid-column:auto} .ps.n4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:1080px){
-  .cols{grid-template-columns:1fr} .res{position:static}
-  .ctl{grid-template-columns:1fr} .stud{grid-template-columns:1fr} .how{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:minmax(0,1fr)} .res{position:static}
+  .ctl{grid-template-columns:minmax(0,1fr)} .stud{grid-template-columns:minmax(0,1fr)} .how{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
   .grid,.ps,.ps.n4{grid-template-columns:1fr} .grp-h span{display:none}
   .big2{grid-template-columns:1fr} .how{grid-template-columns:1fr}
-  .seg button{font-size:14px;padding:9px 4px}
+  .seg button{font-size:14px;padding:9px 4px} .seg button small{white-space:normal}
+  .cap-r{flex-direction:column;align-items:flex-start;gap:10px}
 }
 </style>
 <script>document.documentElement.classList.add("fx")</script>
-<link rel="stylesheet" href="fx.css?v=1222a">
+<link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1222b"></script>
+<script src="top.js?v=1222c"></script>
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a3b4d4;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그립니다. 지금은 자바스크립트가 꺼져 있어 결과가 보이지 않습니다.</p></noscript>
@@ -322,7 +378,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       </div>
     </div>
     <div class="ctl-b">
-      <h3>한 번 질 때 잃는 크기(건당 위험)</h3>
+      <h3>거래 한 건에 거는 위험(건당 위험)</h3>
       <div class="seg" id="segRisk" role="group" aria-label="건당 위험">
         <button type="button" data-v="0.15">보수<small>0.15%</small></button>
         <button type="button" data-v="0.25">표준<small>0.25%</small></button>
@@ -330,19 +386,26 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       </div>
     </div>
     <div class="ctl-b">
-      <h3>늦게 들어간다면(체결 오차)</h3>
+      <h3>체결 가격이 불리해진다면(체결 오차)</h3>
       <div class="seg" id="segSlip" role="group" aria-label="체결 오차 가정">
         <button type="button" data-v="0">없음<small>그대로</small></button>
         <button type="button" data-v="0.05">조금<small>−0.05R</small></button>
         <button type="button" data-v="0.1">많이<small>−0.1R</small></button>
       </div>
     </div>
-    <div class="ctl-b">
+    <div class="ctl-b w3">
+      <h3><label for="capIn">내 자금</label></h3>
+      <div class="cap-r">
+        <div class="cap-in"><input id="capIn" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="1,000"><span>만 원</span></div>
+        <div class="cap-o" id="capO"></div>
+      </div>
+    </div>
+    <div class="ctl-b w3">
       <h3>어느 기간으로 볼까</h3>
       <div class="seg" id="segPer" role="group" aria-label="기간">
         <button type="button" data-v="all">전체<small>6년 9개월</small></button>
-        <button type="button" data-v="old">2020 ~ 23<small>심사에 안 씀</small></button>
-        <button type="button" data-v="new">2024 ~ 26<small>심사 기간</small></button>
+        <button type="button" data-v="old">2020 ~ 23<small>전략을 고를 때 쓰지 않은 기간</small></button>
+        <button type="button" data-v="new">2024 ~ 26<small>전략을 고를 때 쓴 기간</small></button>
       </div>
     </div>
   </div>
@@ -382,7 +445,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
           <button type="button" data-v="m12"><em>12개월</em><b class="num" id="w12">—</b></button>
         </div>
         <div class="big2">
-          <div class="bg"><em id="bgL1">보통의 12개월</em><b class="num" id="bgV1">—</b><small id="bgS1"></small></div>
+          <div class="bg"><em id="bgL1">12개월 수익률(가운데 값)</em><b class="num" id="bgV1">—</b><small id="bgS1"></small></div>
           <div class="bg"><em>가장 깊었던 낙폭</em><b class="num" id="bgV2">—</b><small id="bgS2"></small></div>
         </div>
         <div class="rng">
@@ -426,8 +489,61 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       <div class="card hw"><b>과거 검증 거래 그대로</b><p>전략마다 2020년 1월부터 2026년 9월까지의 검증 거래 <span id="hwN">18,557</span>건을 싣고, 고른 전략의 거래만 시간순으로 다시 넣어 봅니다. 수수료와 펀딩비는 이미 빠진 값입니다.</p></div>
       <div class="card hw"><b>한 코인 한 포지션 · 동시 24개</b><p>같은 코인에 이미 포지션이 있으면 그 진입은 건너뛰고, 동시에 24개까지만 듭니다. 그래서 전략을 더 켠다고 거래가 그만큼 늘지는 않습니다.</p></div>
       <div class="card hw"><b>단리 · 고정 크기</b><p>번 돈을 다시 얹지 않고 처음 자금 기준으로만 셉니다. 한 건의 크기는 '건당 위험 × 전략 비중'이고, 비중은 엔진이 지금 쓰는 값(×0.25 ~ ×1.5)입니다.</p></div>
-      <div class="card hw"><b>실제와 다른 점</b><p>엔진의 하루 손실 한도, 포지션 규모 합계 상한, 체결이 밀리는 정도는 넣지 않았습니다. 낙폭도 여기서 고른 건당 위험에 단리로 센 값이며, 실거래 엔진의 지금 리스크 규칙으로 2020년을 다시 돌리면 62%입니다. 전략을 고를 때 본 2024 ~ 2026년은 실제보다 좋게 보이니, '심사에 안 쓴 기간'을 같이 보십시오.</p></div>
+      <div class="card hw"><b>실제와 다른 점</b><p>엔진의 하루 손실 한도, 포지션 규모 합계 상한, 체결이 밀리는 정도는 넣지 않았습니다. 낙폭도 여기서 고른 건당 위험에 단리로 센 값이며, 실거래 엔진의 지금 리스크 규칙으로 2020년을 다시 돌리면 62%입니다. 전략을 고를 때 쓴 2024 ~ 2026년은 실제보다 좋게 보이니, 쓰지 않은 기간을 같이 보십시오.</p></div>
     </div>
+  </section>
+
+  <section class="sec" id="setup">
+    <div class="sec-h">
+      <h2>계좌마다 설정을 따로 둡니다</h2>
+      <p>지금도 실거래 · 프랍 · 모의 계좌를 서로 다른 값으로 돌리고 있습니다.</p>
+    </div>
+    <div class="cfg">
+      <div class="shot-bar">계좌 설정 · 예시 화면</div>
+      <div class="customs">
+        <div class="custom">
+          <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><h3>전략 고르기</h3><em>19 / 27 켬</em></div>
+          <div class="cfg-viz"><div class="cfg-dots" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i></div></div>
+          <div class="c-now"><b>지금:</b> 프랍 계좌는 회사 규정에 맞는 전략만 받습니다.</div>
+        </div>
+        <div class="custom">
+          <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="12" r="2.4" fill="currentColor"/><circle cx="7" cy="18" r="2.4" fill="currentColor"/></svg></span><h3>거래 한 건에 거는 위험</h3></div>
+          <div class="cfg-viz">
+            <div class="cfg-big mono" id="cfgRiskV">0.30%<small>건당 위험</small></div>
+            <input type="range" id="cfgRisk" min="0.1" max="2" step="0.05" value="0.3" aria-label="건당 위험 비율 예시">
+            <div class="cfg-gl"><span id="cfgRiskS">자금 10,000 USDT라면 한 건 손실 한도 30 USDT</span></div>
+          </div>
+          <div class="c-now"><b>지금:</b> 프랍 계좌는 건당 0.30%로, 자기 계좌보다 작게 돌립니다.</div>
+        </div>
+        <div class="custom">
+          <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M3 10h18"/></svg></span><h3>동시에 드는 포지션 수</h3><em>9 / 24 사용 중</em></div>
+          <div class="cfg-viz">
+            <div class="cfg-slots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cfg-gl"><span>파란 칸이 쓰고 있는 자리입니다</span></div>
+          </div>
+          <div class="c-now"><b>지금:</b> 동시 24자리 · 포지션 규모 합계에도 상한을 둡니다.</div>
+        </div>
+        <div class="custom">
+          <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span><h3>하루 손실 한도</h3><em>닿으면 멈춤</em></div>
+          <div class="cfg-viz">
+            <div class="cfg-gauge" aria-hidden="true"><i></i><b></b></div>
+            <div class="cfg-gl"><span>오늘 손실</span><span>그날 새 진입 중단</span></div>
+          </div>
+          <div class="c-now"><b>지금:</b> 프랍 계좌는 회사 한도보다 안쪽에서 먼저 멈춥니다.</div>
+        </div>
+        <div class="custom">
+          <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><h3>거래소 고르기</h3></div>
+          <div class="cfg-viz"><div class="cfg-exs"><span>Binance<em class="on">연결 지원</em></span><span>Bybit<em class="on">연결 지원</em></span><span>Bitget<em class="on">연결 지원</em></span><span>OKX<em class="on">연결 지원</em></span><span>Gate<em class="on">연결 지원</em></span><span>MEXC<em class="on">연결 지원</em></span><span>Coinbase<em class="on">연결 지원</em></span></div></div>
+          <div class="c-now"><b>지금:</b> 같은 진입을 계좌 크기에 맞춰 거래소별로 넣습니다.</div>
+        </div>
+        <div class="custom">
+          <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7 2.5 7h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg></span><h3>알림 받는 방식</h3><em>가입 뒤 설정</em></div>
+          <div class="cfg-viz"><div class="cfg-tg">텔레그램<i class="cfg-sw"></i></div><div class="cfg-tg">메일<i class="cfg-sw off"></i></div><div class="cfg-tg">웹 푸시<i class="cfg-sw"></i></div></div>
+          <div class="c-now"><b>지금:</b> 웹 · 텔레그램 · 메일은 모든 요금제, 웹 푸시는 스탠다드부터입니다.</div>
+        </div>
+      </div>
+    </div>
+    <p class="cfg-note">위는 예시 그림입니다. 실제 설정은 가입 뒤 <a href="/strategies" data-app="/strategies"><b>전략 켜기</b></a>(켤 전략 · 건당 위험)와 <a href="/account" data-app="/account"><b>내 계정</b></a>(알림 받는 방식 · 설치형 토큰)에서 합니다.</p>
   </section>
 
   <div class="cta">
@@ -449,10 +565,20 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <script>
 (function(){
   "use strict";
+
+  (function(){
+    var r = document.getElementById("cfgRisk"); if (!r) return;
+    function up(){
+      var v = +r.value || 0;
+      document.getElementById("cfgRiskV").innerHTML = v.toFixed(2) + '%<small>건당 위험</small>';
+      document.getElementById("cfgRiskS").textContent = "자금 10,000 USDT라면 한 건 손실 한도 " + Math.round(v * 100) + " USDT";
+    }
+    r.addEventListener("input", up); up();
+  })();
   var SD = window.SIM_DATA, SS = window.SIM_SUMMARY || null, SP = window.SIM_PRESETS || null;
   if (!SD){ document.getElementById("res").classList.add("none"); document.querySelector("#res .empty").textContent = "자료를 불러오지 못했습니다. 새로 고침해 주세요."; return; }
 
-  var T = SD.teams, NT = T.length, N = SD.E.length, ND = SD.nd, CAP = SD.cap, BASE = 10000000;
+  var T = SD.teams, NT = T.length, N = SD.E.length, ND = SD.nd, CAP = SD.cap;
   var $ = function(id){ return document.getElementById(id); };
 
   var ent = new Float64Array(N), ext = new Float64Array(N), xday = new Int32Array(N), h = 0, nsym = 0;
@@ -462,20 +588,24 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   }
   var R = SD.R, K = SD.K, S = SD.S;
 
-  var st = { plan: 27, risk: 0.25, slip: 0, per: "all", win: "m12", tab: "all", sel: [] };
+  var st = { plan: 27, risk: 0.25, slip: 0, per: "all", win: "m12", tab: "all", cap: 1000, sel: [] };
   for (i = 0; i < NT; i++) st.sel.push(true);
 
+  var CAPMIN = 10, CAPMAX = 1000000;
   function readHash(){
-    var m = /^#(\d+)-([\d.]+)-(all|old|new)-([01]+)$/.exec(location.hash || "");
-    if (!m || m[4].length !== NT) return;
-    var p = +m[1], r = +m[2];
-    if ([10, 15, 27].indexOf(p) < 0 || [0.15, 0.25, 0.5].indexOf(r) < 0) return;
+    var m = /^#(\d+)-([\d.]+)-(all|old|new)-([01]+)(?:-s([\d.]+))?(?:-(m3|m6|m12))?(?:-c(\d+))?$/.exec(location.hash || "");
+    if (!m || m[4].length !== NT) return false;
+    var p = +m[1], r = +m[2], sl = +(m[5] || 0);
+    if ([10, 15, 27].indexOf(p) < 0 || [0.15, 0.25, 0.5].indexOf(r) < 0) return false;
     st.plan = p; st.risk = r; st.per = m[3];
+    st.slip = [0, 0.05, 0.1].indexOf(sl) < 0 ? 0 : sl; st.win = m[6] || "m12";
+    if (m[7]) st.cap = Math.max(CAPMIN, Math.min(CAPMAX, +m[7]));
     var c = 0; for (var j = 0; j < NT; j++){ st.sel[j] = m[4].charAt(j) === "1" && c < p; if (st.sel[j]) c++; }
+    return true;
   }
   function writeHash(){
     var s = ""; for (var j = 0; j < NT; j++) s += st.sel[j] ? "1" : "0";
-    try { history.replaceState(null, "", "#" + st.plan + "-" + st.risk + "-" + st.per + "-" + s); } catch (e) {}
+    try { history.replaceState(null, "", "#" + st.plan + "-" + st.risk + "-" + st.per + "-" + s + "-s" + st.slip + "-" + st.win + "-c" + st.cap); } catch (e) {}
   }
   function count(){ var c = 0; for (var j = 0; j < NT; j++) if (st.sel[j]) c++; return c; }
 
@@ -518,10 +648,16 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 
   function sg(v, d){ var a = Math.abs(v).toFixed(d == null ? 1 : d); return (v > 0 ? "+" : v < 0 ? "−" : "") + a; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "down" : ""; }
+
   function won(v){
-    var a = Math.abs(v), s = v > 0 ? "+" : v < 0 ? "−" : "";
-    if (a >= 100000000) return s + (a / 100000000).toFixed(2).replace(/\.?0+$/, "") + "억 원";
-    return s + Math.round(a / 10000).toLocaleString("ko-KR") + "만 원";
+    var a = Math.abs(v) / 10000, s = v > 0 ? "+" : v < 0 ? "−" : "";
+    return s + (a < 100 ? a.toFixed(1).replace(/\.0$/, "") : Math.round(a).toLocaleString("ko-KR")) + "만 원";
+  }
+  function won0(v){ return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function drawCap(){
+    var one = st.cap * 10000 * st.risk / 100, el = $("capIn");
+    if (document.activeElement !== el) el.value = st.cap.toLocaleString("ko-KR");
+    $("capO").innerHTML = "<b class=\"num\">" + won0(one) + "</b>한 건에서 지면 잃는 금액 (" + st.risk + "%)";
   }
   var WN = { m3: "3개월", m6: "6개월", m12: "12개월" };
   var DAY0 = Date.UTC(2020, 0, 1);
@@ -600,7 +736,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       var s = S[q], on = isSel(p.sel);
       return '<button type="button" class="pz' + (on ? " sel" : "") + '" data-p="' + q + '" aria-pressed="' + on + '">' +
         '<em>전략 ' + p.k + '개</em><b>' + p.name + '</b><p>' + p.say + '</p><dl>' +
-        '<dt class="k">보통의 ' + WN[st.win] + '</dt><dd class="k ' + cls(s.med) + '">' + sg(s.med) + '%</dd>' +
+        '<dt class="k">' + WN[st.win] + ' 수익률(가운데 값)</dt><dd class="k ' + cls(s.med) + '">' + sg(s.med) + '%</dd>' +
         '<dt>최대 낙폭</dt><dd>−' + s.dd.toFixed(1) + '%p</dd>' +
         (st.per === "all" ? '<dt>2020 ~ 23년만</dt><dd class="' + cls(s.old) + '">' + sg(s.old) + '%</dd>' : '') +
         '</dl><span class="go">' + (on ? "지금 켜진 조합" : "이 조합 켜기 →") + '</span></button>';
@@ -662,7 +798,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     var je = SD.oldEnd - d0;
     if (je > 0 && je < n){
       g = '<rect x="' + X(je).toFixed(1) + '" y="' + Tp + '" width="' + (X(n) - X(je)).toFixed(1) + '" height="' + (H - Tp - B) + '" fill="rgba(251,191,36,.055)"/>' +
-          '<text x="' + (X(je) + 6).toFixed(1) + '" y="' + (Tp + 14) + '" font-size="12" fill="#c9b06a">전략 심사 기간</text>' + g;
+          '<text x="' + (X(je) + 6).toFixed(1) + '" y="' + (Tp + 14) + '" font-size="12" fill="#c9b06a">전략을 고를 때 쓴 기간</text>' + g;
     }
     var host = $("plot"), tip = $("tip");
     var old = host.querySelector("svg"); if (old) host.removeChild(old);
@@ -715,7 +851,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     return { n: n, win: win, be: be };
   }
   function refresh(keepList){
-    drawCount(); if (!keepList) { drawTabs(); } drawList(); drawPresets(); writeHash();
+    drawCount(); if (!keepList) { drawTabs(); } drawList(); drawPresets(); writeHash(); drawCap();
     document.querySelectorAll("#segPlan button").forEach(function(b){ b.classList.toggle("sel", +b.dataset.v === st.plan); });
     document.querySelectorAll("#segRisk button").forEach(function(b){ b.classList.toggle("sel", +b.dataset.v === st.risk); });
     document.querySelectorAll("#segSlip button").forEach(function(b){ b.classList.toggle("sel", +b.dataset.v === st.slip); });
@@ -727,25 +863,25 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     var be = drawBE(out.taken, rg[0], rg[1]), months = (rg[1] - rg[0]) / 30.44;
     $("resSub").textContent = "전략 " + c + "개 · 거래 " + be.n.toLocaleString("ko-KR") + "건 (한 달 평균 " + Math.round(be.n / months) + "건)";
     ["m3", "m6", "m12"].forEach(function(k){ var el = $(k === "m3" ? "w3" : k === "m6" ? "w6" : "w12"); el.textContent = sg(o[k].med) + "%"; el.className = "num " + cls(o[k].med); });
-    $("bgL1").textContent = "보통의 " + WN[st.win] + " (가운데 값)";
+    $("bgL1").textContent = WN[st.win] + " 수익률(가운데 값)";
     $("bgV1").textContent = sg(m.med) + "%"; $("bgV1").className = "num " + cls(m.med);
     var onP = onPreset();
     $("bgS1").innerHTML = st.per === "all"
-      ? '<span class="oos">' + (onP ? '2020 ~ 2023년만 보면 ' + sg(mo.med) + '% · 이 조합을 정할 때 본 기간' : '심사에 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%') + '</span>'
-      : (st.per === "old" ? (onP ? "전략 심사에는 쓰지 않았지만, 이 추천 조합을 정할 때는 본 기간입니다." : "전략을 고를 때 보지 않은 기간입니다. 앞날에 더 가까운 숫자로 봅니다.") : "전략을 고를 때 본 기간이라 실제보다 좋게 보입니다.");
+      ? '<span class="oos">' + (onP ? '2020 ~ 2023년만 보면 ' + sg(mo.med) + '% · 이 조합을 정할 때 쓴 기간' : '전략을 고를 때 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%') + '</span>'
+      : (st.per === "old" ? (onP ? "전략을 고를 때는 쓰지 않았지만, 이 추천 조합을 정할 때는 쓴 기간입니다." : "전략을 고를 때 쓰지 않은 기간입니다. 앞날에 더 가까운 숫자로 봅니다.") : "전략을 고를 때 쓴 기간이라 실제보다 좋게 보입니다.");
     $("bgV2").textContent = "−" + o.dd.toFixed(1) + "%p"; $("bgV2").className = "num";
     $("bgS2").textContent = "쌓인 손익이 고점에서 가장 많이 내려간 폭입니다(시작 자금 대비 · 끝난 거래 기준). 시작하자마자 올 수도 있습니다.";
     var wd = st.win === "m3" ? 91 : st.win === "m6" ? 182 : 365;
     $("rngL").textContent = "과거의 모든 " + WN[st.win] + " 구간 (서로 겹침 · 안 겹치게 세면 " + Math.floor((rg[1] - rg[0]) / wd) + "개)";
     $("rngP").textContent = m.pos.toFixed(0) + "%";
     drawRange(m);
-    $("money").innerHTML = '1,000만 원으로 시작했다면 보통의 ' + WN[st.win] + '은 약 <b class="' + cls(m.med) + '">' + won(BASE * m.med / 100) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-BASE * o.dd / 100) + '</b>입니다. <span style="color:var(--ink-3)">(단리 · 수수료 · 펀딩 포함 · 세금 제외)</span>';
+    $("money").innerHTML = st.cap.toLocaleString("ko-KR") + '만 원으로 시작했다면 ' + WN[st.win] + ' 손익은 가운데 값으로 약 <b class="' + cls(m.med) + '">' + won(st.cap * 100 * m.med) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-st.cap * 100 * o.dd) + '</b>입니다. <span style="color:var(--ink-3)">(단리 · 수수료 · 펀딩 포함 · 세금 제외)</span>';
     var wb = $("warnb");
     if (o.dd >= 100){ wb.textContent = "이 설정은 과거에 시작 자금을 모두 잃는 구간이 있었습니다. 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
     else if (o.dd >= 40){ wb.textContent = "이 설정은 과거에 자금이 " + o.dd.toFixed(0) + "%p 줄어든 구간이 있었습니다. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
     else wb.classList.remove("on");
     drawPlot(o, rg[0]); drawYears(out.day, rg[0], rg[1]); rank(c, o.yr, rg);
-    $("fine").innerHTML = '<b>과거 검증 거래를 다시 셈한 값이며 실제 운용 성과가 아닙니다.</b> 같은 시기를 여러 번 겹쳐 세었기 때문에 구간들은 서로 독립이 아닙니다. 전략을 고를 때 본 기간(2024 ~ 2026)은 좋게 보이므로, 계획은 \'심사에 안 쓴 기간\' 숫자나 그보다 낮게 잡는 편이 안전합니다.' + (st.slip ? ' 체결 오차는 거래마다 ' + st.slip + 'R을 더 뺀 값입니다.' : '');
+    $("fine").innerHTML = '<b>과거 검증 거래를 다시 셈한 값이며 실제 운용 성과가 아닙니다.</b> 같은 시기를 여러 번 겹쳐 세었기 때문에 구간들은 서로 독립이 아닙니다. 전략을 고를 때 쓴 기간(2024 ~ 2026)은 좋게 보이므로, 계획은 쓰지 않은 기간의 숫자나 그보다 낮게 잡는 편이 안전합니다.' + (st.slip ? ' 체결 오차는 거래마다 ' + st.slip + 'R을 더 뺀 값입니다.' : '');
   }
 
   var rkCache = {}, rkTok = 0;
@@ -762,7 +898,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       $("rkV").innerHTML = "<b>위에서 " + top + "%</b>";
       $("rkS").innerHTML = v.map(function(x){ return '<i style="left:' + X(x) + '"></i>'; }).join("") + '<u style="left:' + X(mine) + '"></u>';
       var p = $("rkP");
-      if (onPreset()){ p.className = top <= 10 ? "w" : ""; p.textContent = "추천 조합은 2020 ~ 2026년 전체 기록을 보고 정한 구성입니다. 2020 ~ 2023년 숫자도 이 조합에는 '안 본 기간'이 아니므로, 앞날은 더 낮게 잡으십시오. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
+      if (onPreset()){ p.className = top <= 10 ? "w" : ""; p.textContent = "추천 조합은 2020 ~ 2026년 전체 기록을 보고 정한 구성입니다. 2020 ~ 2023년 숫자도 이 조합에는 '쓰지 않은 기간'이 아니므로, 앞날은 더 낮게 잡으십시오. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
       else if (top <= 10){ p.className = "w"; p.textContent = "과거를 보고 좋은 것만 고른 조합은 실제보다 좋아 보입니다. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
       else { p.className = ""; p.textContent = "회색 줄 하나가 무작위 조합 하나의 한 해 손익이고, 흰 막대가 지금 조합입니다. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
       box.classList.add("on");
@@ -793,7 +929,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       return '<div class="card st"><em>' + nm[k] + '</em><h3>전략 ' + k + '개</h3><dl>' +
         '<dt>한 해 손익 (전체 기간)</dt><dd class="' + cls(s.yr[1]) + '">' + sg(s.yr[1]) + '%</dd><div class="bar"><i style="width:' + (s.yr[1] / mx * 100).toFixed(1) + '%"></i></div>' +
         '<dt>가장 깊었던 낙폭</dt><dd>−' + s.dd[1].toFixed(1) + '%p</dd><div class="bar d"><i style="width:' + (s.dd[1] / mxd * 100).toFixed(1) + '%"></i></div>' +
-        '<dt>심사에 안 쓴 2020 ~ 23년 한 해 손익</dt><dd class="' + cls(s.yrOld[1]) + '">' + sg(s.yrOld[1]) + '%</dd>' +
+        '<dt>전략을 고를 때 쓰지 않은 2020 ~ 23년 한 해 손익</dt><dd class="' + cls(s.yrOld[1]) + '">' + sg(s.yrOld[1]) + '%</dd>' +
         '<dt>12개월이 플러스로 끝난 비율</dt><dd>' + s.pos12[1].toFixed(0) + '%</dd>' +
         '<dt>한 해 손익 ÷ 낙폭</dt><dd>' + (s.yr[1] / s.dd[1]).toFixed(2) + '</dd>' +
         '</dl></div>';
@@ -822,6 +958,14 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   $("segRisk").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; st.risk = +b.dataset.v; refresh(true); });
   $("segSlip").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; st.slip = +b.dataset.v; refresh(true); });
   $("segPer").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; st.per = b.dataset.v; refresh(true); });
+  $("capIn").addEventListener("input", function(){
+    var v = parseInt(this.value.replace(/[^\d]/g, ""), 10); if (!v || v < CAPMIN) return;
+    st.cap = Math.min(CAPMAX, v); refresh(true);
+  });
+  $("capIn").addEventListener("focus", function(){ this.select(); });
+  $("capIn").addEventListener("blur", function(){ drawCap(); });
+  $("capIn").addEventListener("keydown", function(ev){ if (ev.key === "Enter") this.blur(); });
+  window.addEventListener("hashchange", function(){ if (readHash()){ st.tab = "all"; refresh(); } });
   $("win").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; st.win = b.dataset.v; refresh(true); });
   document.querySelector(".quick").addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return; var q = b.dataset.q, j, idx = [], lim = st.plan;
@@ -844,6 +988,6 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   readHash(); drawStudy(); refresh();
 })();
 </script>
-<script src="fx.js?v=1222a"></script>
+<script src="fx.js?v=1222c"></script>
 </body>
 </html>

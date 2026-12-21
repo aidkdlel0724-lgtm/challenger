@@ -512,6 +512,15 @@ details.more-d .note-s{margin-top:8px}
 
 .wrap{gap:104px}
 .sec{gap:0}
+#rwBox{margin-top:18px}
+.st-d{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-l,18px);padding:0 24px}
+.st-d>summary{cursor:pointer;padding:20px 0;display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;list-style:none}
+.st-d>summary::-webkit-details-marker{display:none}
+.st-d>summary b{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.st-d>summary span{font-size:15px;color:var(--ink-2)}
+.st-d>summary::after{content:"";margin-left:auto;align-self:center;border-top:7px solid var(--ink-3);border-left:5px solid transparent;border-right:5px solid transparent;transition:transform .2s}
+.st-d[open]>summary::after{transform:rotate(180deg)}
+.st-d #story{padding:4px 0 24px}
 .sec-h{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:22px;max-width:860px;width:100%;margin:0 auto 40px}
 .sec-h .ttl{justify-content:center}
 .eyb{margin-bottom:12px}
@@ -534,10 +543,10 @@ details.more-d .note-s{margin-top:8px}
 @media (max-width:860px){ .hero-r{align-items:flex-start;width:100%} }
 </style>
 <script>document.documentElement.classList.add("fx")</script>
-<link rel="stylesheet" href="fx.css?v=1222a">
+<link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1222b"></script>
+<script src="top.js?v=1222c"></script>
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a3b4d4;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그립니다. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 보이지 않습니다. 자료 원본은 <a href="data.json" style="color:#5b8cff">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#5b8cff">이용 안내</a>에서 보실 수 있습니다.</p></noscript>
@@ -590,40 +599,25 @@ details.more-d .note-s{margin-top:8px}
     </div>
     <div class="kpis" id="kpis"></div>
     <div class="mo-row" id="moRow"></div>
-    <div class="rw" id="rwBox" hidden>
-      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
-      <div class="rw-in">
-        <div class="rw-top">
-          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>윗줄은 이익, 아랫줄은 손실 · 줄 안에서는 시간순</span></div>
-          <div class="rw-sum" id="rwSum"></div>
-        </div>
-        <div class="rw-wrap">
-          <div class="rw-grid rw-r" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
-          <div class="rw-tip" id="rwTip"></div>
-        </div>
-        <div class="rw-foot">
-          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래 · 두 줄은 같은 눈금</em></span>
-          <span>칸을 누르면 아래에서 그날 기록이 열립니다</span>
-        </div>
-      </div>
-    </div>
   </section>
 
-  <section class="sec" id="sec-story" hidden>
+  <section class="sec" id="sec-days">
     <div class="sec-h">
       <div class="ttl">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5v17"/><circle cx="6" cy="7" r="2.2"/><circle cx="6" cy="16.5" r="2.2"/><path d="M11 7h9M11 11h6M11 16.5h9M11 20h5"/></svg></span>
-        <div><h2>처음부터 지금까지</h2><p class="sub">계좌를 개설한 날부터 오늘까지, 있었던 일을 시간순으로 적었습니다.</p></div>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg></span>
+        <div><h2>하루씩 펼쳐 보기</h2><p class="sub" id="daysSub">최근 날짜가 위입니다. 줄을 누르면 그날 끝난 거래가 한 건씩 펼쳐집니다.</p></div>
       </div>
+      <button type="button" id="csvBtn" class="csv-btn">끝난 거래 내려받기 (CSV)
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
     </div>
-    <div id="story"></div>
+    <div id="days" aria-live="polite"></div>
   </section>
 
   <section class="sec" id="sec-band">
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/></svg></span>
-        <div><h2>일별 손익</h2><p class="sub" id="bandSub">한 칸이 하루입니다. 막대를 누르면 아래에서 해당일 기록이 열립니다.</p></div>
+        <div><h2>일별 손익</h2><p class="sub" id="bandSub">한 칸이 하루입니다. 막대를 누르면 위 목록에서 해당일 기록이 열립니다.</p></div>
       </div>
     </div>
     <div class="card band-card">
@@ -643,18 +637,30 @@ details.more-d .note-s{margin-top:8px}
         <svg id="cumSvg" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
     </div>
+      <div class="rw" id="rwBox" hidden>
+      <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
+      <div class="rw-in">
+        <div class="rw-top">
+          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>윗줄은 이익, 아랫줄은 손실 · 줄 안에서는 시간순</span></div>
+          <div class="rw-sum" id="rwSum"></div>
+        </div>
+        <div class="rw-wrap">
+          <div class="rw-grid rw-r" id="rwGrid" role="img" aria-label="끝난 거래를 한 칸씩 그린 그림"></div>
+          <div class="rw-tip" id="rwTip"></div>
+        </div>
+        <div class="rw-foot">
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래 · 두 줄은 같은 눈금</em></span>
+          <span>칸을 누르면 그날 기록이 열립니다</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="sec" id="sec-days">
-    <div class="sec-h">
-      <div class="ttl">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg></span>
-        <div><h2>하루씩 펼쳐 보기</h2><p class="sub" id="daysSub">최근 날짜가 위입니다. 줄을 누르면 그날 끝난 거래가 한 건씩 펼쳐집니다.</p></div>
-      </div>
-      <button type="button" id="csvBtn" class="csv-btn">끝난 거래 내려받기 (CSV)
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
-    </div>
-    <div id="days" aria-live="polite"></div>
+  <section class="sec" id="sec-story" hidden>
+    <details class="st-d">
+      <summary><b>처음부터 지금까지</b><span>계좌를 개설한 날부터 오늘까지, 있었던 일을 시간순으로 적었습니다.</span></summary>
+      <div id="story"></div>
+    </details>
   </section>
 
   <section class="sec" id="sec-fix">
@@ -756,7 +762,7 @@ function renderHead(a){
   document.title = ACCS[acc] + " 운용 기록 · 룰로그";
   $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' +
     (acc === "demo" ? "모의 계좌" : acc === "prop" ? "프랍 평가 계좌" : "실제 자금 계좌") +
-    '</span><span class="muted" style="font-size:13px">' + esc(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가짜 돈 · 실거래와 같은 엔진과 규칙")) + "</span>";
+    '</span><span class="muted" style="font-size:13px">' + esc(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금")) + "</span>";
   $("#heroTtl").textContent = ACCS[acc] + " 운용 기록";
   $("#heroSub").textContent = (first ? dayKo(first) + " ~ " + dayKo(last) + " · 운용 " + spanDays(first, last) + "일 · " : "") +
     "이 중 " + tradeDays + "일에 끝난 거래가 있습니다. 날짜를 누르면 해당일 체결 내역이 건별로 펼쳐집니다.";
@@ -1119,16 +1125,31 @@ function jumpFix(day){
   }, 400);
 }
 
+function stillOpen(day){
+  var a = D && D[acc];
+  return ((a && a.open) || []).filter(function(o){ return o.opened_ms && new Date(o.opened_ms + 324e5).toISOString().slice(0, 10) === day; }).length;
+}
+function openedTxt(x){
+  var n = x.opened_n || 0, o = Math.min(n, stillOpen(x.day));
+  if (!n) return "";
+  return o === n ? " 신규 진입 " + n + "건은 현재 보유 중입니다."
+    : o ? " 신규 진입 " + n + "건 가운데 " + (n - o) + "건은 이후 날짜에 끝났고, " + o + "건은 현재 보유 중입니다."
+    : " 신규 진입 " + n + "건은 이후 날짜에 끝났습니다.";
+}
+function openedTag(x){
+  var o = Math.min(x.opened_n || 0, stillOpen(x.day));
+  return x.opened_n ? ", 신규 진입 " + x.opened_n + "건" + (o ? "(보유 중 " + o + "건)" : "") : "";
+}
 function dayLine(x){
   var w = wd(x.day), wc = w === "토" ? "sat" : w === "일" ? "sun" : "";
   var head = "<b>" + dayKo(x.day) + '</b> <span class="wd ' + wc + '">(' + w + ")</span> — ";
   if (!x.closed_n){
     return head + '<span class="muted">끝난 거래 없음' +
-      (x.opened_n ? ", 신규 진입 " + x.opened_n + "건" : "") + "</span>";
+      openedTag(x) + "</span>";
   }
   return head + "끝난 거래 " + x.closed_n + "건, " + x.wins + "승 " + x.losses + "패, " +
     '<span class="pl ' + cls(x.net) + '">' + sgn(x.net) + " USDT</span>" +
-    (x.opened_n ? ", 신규 진입 " + x.opened_n + "건" : "") +
+    openedTag(x) +
     '. <span class="cum">누적 <span class="' + cls(x.cum_net) + '">' + sgn(x.cum_net) + " USDT · " +
     sgn(x.cum_net_R, 2) + "R</span></span>";
 }
@@ -1142,7 +1163,7 @@ function renderDays(a){
     var op = "";
     if (hasBody && !openedOne){ op = " open"; openedOne = true; }
     var body = evs + (x.closed_n ? closedTable(x.trades)
-      : '<p class="noday">이 날 끝난 거래가 없습니다.' + (x.opened_n ? " 신규 진입 " + x.opened_n + "건은 이후 날짜에 끝났습니다." : (acc === "live" ? " 신규 진입이 없었습니다." : " 진입 조건을 충족한 셋업이 없었습니다.")) + "</p>");
+      : '<p class="noday">이 날 끝난 거래가 없습니다.' + (x.opened_n ? openedTxt(x) : (acc === "live" ? " 신규 진입이 없었습니다." : " 진입 조건을 충족한 셋업이 없었습니다.")) + "</p>");
     var mark = fixedOn(x.day) ? ' <button class="fixmark" data-fix="' + x.day + '" title="이 날 숫자가 정정된 적이 있습니다. 누르면 정정 이력으로 이동합니다">정정 있음</button>' : "";
     var head = "<summary>" +
       '<span class="dx-s">' + dayLine(x) + mark + "</span>" +
@@ -1251,7 +1272,11 @@ function renderFoot(){
     '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
 }
 
+function keepAcc(){
+  document.querySelectorAll('a[href^="board.html"]').forEach(function(a){ if (a.getAttribute("href").indexOf("#") < 0) a.setAttribute("href", "board.html?acc=" + acc); });
+}
 function renderAll(){
+  keepAcc();
   if (!D){ $("#days").innerHTML = '<div class="card"><div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
   var a = D[acc];
   if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했습니다.</div></div>"; renderTop(); renderFoot(); return; }
@@ -1344,6 +1369,6 @@ pull();
 setInterval(pull, 300000);
 })();
 </script>
-<script src="fx.js?v=1222a"></script>
+<script src="fx.js?v=1222c"></script>
 </body>
 </html>
