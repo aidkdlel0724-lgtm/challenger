@@ -13,3 +13,11 @@ fit-4.jpg  https://images.unsplash.com/photo-1606836591695-4d58a73eba1e   유리
 who-1~4.jpg · hero-bg-ai.jpg = Gemini(Ultra 계정)로 만든 AI 그림. 인물은 가상의 인물. 지금 '이런 분께' 칸은 who-1~4를 쓰고 fit-1~4(Unsplash)는 안 씀(지우지 않고 둠).
 ill-rec · ill-sig · ill-copy · ill-risk.svg = 클로드(작가 계정)가 그린 SVG. 스크립트 · 바깥 주소 없음 확인 후 저장.
 hero-bg.jpg = 12-15부터 쓰던 원래 첫 화면 배경(그대로).
+
+--- 12-23 14시 덧붙임
+상품 네 줄 사진을 Unsplash 무료 사진으로 바꿈(Unsplash License · Unsplash+ 아님 · 사진 쪽에서 '무료' 표시 확인). 얼굴이 드러나지 않는 장면만 고르고 16:9(1280x720)로 잘라 씀.
+who-watch.jpg  https://unsplash.com/photos/qYMkkREOHa4   @jeffgry        밤 · 모니터 앞 뒷모습
+who-alert.jpg  https://unsplash.com/photos/ZAJq7XTxaYA   @jessikaarraes  휴대폰 든 손(얼굴 쪽은 잘라 냄)
+who-auto.jpg   https://unsplash.com/photos/LkUDmgMl9fA   @silverkblack   밤 사무실 · 자판 치는 손
+who-team.jpg   https://unsplash.com/photos/_SGKGzupk3E   @silverkblack   밖에서 본 밤 사무실
+who-1~4.jpg(AI 그림)는 이제 안 씀(지우지 않고 둠). 화면 안내 문구도 '사진은 예시 장면이며, 사진 속 인물은 실제 이용자가 아닙니다.'로 바꿈.

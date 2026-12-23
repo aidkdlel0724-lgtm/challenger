@@ -408,7 +408,7 @@ d: {
 "기관 · 프랍 · 견적 신청": "Institutions & prop firms · By quote",
 "여러 계좌를 한 규칙으로 돌리려는 곳에": "For firms running several accounts under one set of rules",
 "계좌마다 다른 설정으로": "Different settings for each account",
-"사진은 AI로 만든 예시 장면이며, 사진 속 인물은 실제 이용자가 아닙니다.": "The photos are AI-made example scenes, and the people in them are not real users.",
+"사진은 예시 장면이며, 사진 속 인물은 실제 이용자가 아닙니다.": "The photos are example scenes, and the people in them are not real users.",
 "요금제와 이용 방식": "Plans & pricing",
 "상품 고르기": "Choose a product",
 "거래 한 건이 기록이 되기까지": "How one trade becomes a record",
