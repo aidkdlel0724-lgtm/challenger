@@ -187,7 +187,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
   for (var i = 0; i < N; i++){
     var tm = PASSED[i] || {}, side = tm.side || "";
     nodes.push({ring: i % 3, a: (Math.floor(i / 3) / 9) * Math.PI * 2 + (i % 3) * 0.41,
-      col: side.indexOf("롱") >= 0 ? [14, 203, 129] : side.indexOf("숏") >= 0 ? [110, 152, 255] : [200, 214, 255],
+      col: side.indexOf("롱") >= 0 ? [14, 203, 129] : side.indexOf("숏") >= 0 ? [110, 152, 255] : [226,224,216],
       raw: tm.name || "", hot: 0, tag: "", tagT: 0, sx: 0, sy: 0, sz: 0, k: 1});
     if (tm.name) byName[tm.name] = i;
   }
@@ -239,7 +239,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       var X = cx + (x * c - y * s) * k, Y = cy + (x * s + y * c) * k;
       if (first){ ctx.moveTo(X, Y); first = false; } else ctx.lineTo(X, Y);
     }
-    ctx.strokeStyle = back ? "rgba(120,150,230,.12)" : "rgba(150,180,255,.26)"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = back ? "rgba(185,166,126,.12)" : "rgba(226,216,192,.26)"; ctx.lineWidth = 1; ctx.stroke();
   }
   function rgba(c, a){ return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a.toFixed(3) + ")"; }
   /* 글씨 자리(알약 ~ 요금 줄) 안으로 들어온 점은 지운다 — 글 옆을 점이 지나가면 읽는 데 걸린다. 0 = 안 보임 · 1 = 다 보임 */
@@ -275,7 +275,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     ctx.font = "600 13px Pretendard,system-ui,sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = right ? "left" : "right";
     var w = ctx.measureText(text).width, bx0 = right ? x0 : x0 - w, bx1 = bx0 + w;
     if (tbR > tbL && bx1 > tbL - 16 && bx0 < tbR + 16 && n.sy + 10 > tbT - 10 && n.sy - 10 < tbB + 10) return;   /* 글씨 위에는 안 띄움 */
-    ctx.strokeStyle = "rgba(7,11,22," + (0.9 * alpha).toFixed(3) + ")"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeText(text, x0, n.sy);
+    ctx.strokeStyle = "rgba(10,10,11," + (0.9 * alpha).toFixed(3) + ")"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeText(text, x0, n.sy);
     ctx.fillStyle = "rgba(226,234,255," + alpha.toFixed(3) + ")"; ctx.fillText(text, x0, n.sy);
   }
   function fire(){
@@ -319,7 +319,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     hitGlow = Math.max(0, hitGlow - dt * 1.6);
     if (hitGlow > 0.01){
       var hg = ctx.createRadialGradient(tx, ty, 0, tx, ty, 220);
-      hg.addColorStop(0, "rgba(120,165,255," + (0.5 * hitGlow).toFixed(3) + ")"); hg.addColorStop(1, "rgba(120,165,255,0)");
+      hg.addColorStop(0, "rgba(206,188,150," + (0.5 * hitGlow).toFixed(3) + ")"); hg.addColorStop(1, "rgba(206,188,150,0)");
       ctx.fillStyle = hg; ctx.fillRect(tx - 220, ty - 220, 440, 440);
     }
     /* 글씨 뒤 어둠 — 궤도 점 · 빛이 제목 · 설명 글 밑을 지나가도 글이 묻히지 않게 */
@@ -327,7 +327,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       var scx = (tbL + tbR) / 2, scy = (tbT + tbB) / 2, srx = (tbR - tbL) / 2 + 90, sry = (tbB - tbT) / 2 + 56;
       ctx.save(); ctx.translate(scx, scy); ctx.scale(srx, sry);
       var sc = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      sc.addColorStop(0, "rgba(7,11,22,.80)"); sc.addColorStop(0.6, "rgba(7,11,22,.64)"); sc.addColorStop(1, "rgba(7,11,22,0)");
+      sc.addColorStop(0, "rgba(10,10,11,.80)"); sc.addColorStop(0.6, "rgba(10,10,11,.64)"); sc.addColorStop(1, "rgba(10,10,11,0)");
       ctx.fillStyle = sc; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 6.2832); ctx.fill(); ctx.restore();
     }
     /* 이름표 */
@@ -338,7 +338,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     /* 무엇을 재생하는지 밝힌다 */
     if (queue.length && sw && W >= 1000){
       ctx.font = "600 12px Pretendard,system-ui,sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "rgba(135,152,186,.9)"; ctx.fillText(tr("모의 계좌의 최근 체결 " + queue.length + "건을 순서대로 재생합니다"), tx - sw / 2 + 4, ty - 12);
+      ctx.fillStyle = "rgba(128,127,123,.9)"; ctx.fillText(tr("모의 계좌의 최근 체결 " + queue.length + "건을 순서대로 재생합니다"), tx - sw / 2 + 4, ty - 12);
     }
   }
   function loop(ts){

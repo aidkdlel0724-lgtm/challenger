@@ -7,9 +7,9 @@
 /* ── 바탕 손질: 전면 격자 · 보라 안개를 걷고, 주 단추는 번지는 빛 대신 윗면 반사광 ── */
 .fx .grid-bg{display:none}
 .fx .glow i:nth-child(2){display:none}
-.fx .btn-p,.fx .who-go{background:linear-gradient(180deg,#6c99ff,#4876f2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 22px -8px rgba(3,7,18,.85),0 2px 6px rgba(91,140,255,.2)}
-.fx .btn-p:hover,.fx .who-go:hover{background:linear-gradient(180deg,#7aa4ff,#5281f5)}
+.fx .btn-p,.fx .who-go{background:linear-gradient(180deg,#d9cdb0,#b9a67e);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 22px -8px rgba(3,7,18,.85),0 2px 6px rgba(206,188,150,.2)}
+.fx .btn-p:hover,.fx .who-go:hover{background:linear-gradient(180deg,#d9cdb0,#b9a67e)}
 .fx .btn,.fx .who-go{transition:transform .2s var(--fx-h),background .2s,border-color .2s,box-shadow .2s}
 .fx .btn:active,.fx .who-go:active{transform:translateY(1px) scale(.985)}
 .fx .who-go.alt{background:transparent;border:1px solid var(--line2);box-shadow:none;color:var(--ink)}
@@ -24,9 +24,9 @@
 
 /* ── 카드 스포트라이트 — 요소 하나가 마우스가 올라간 카드 위로 옮겨 다닌다 ── */
 #fxSpot{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:45;opacity:0;transition:opacity .2s;border-radius:18px;
-  background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(120,160,255,.10),rgba(120,160,255,.03) 46%,transparent 70%)}
+  background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(206,188,150,.10),rgba(206,188,150,.03) 46%,transparent 70%)}
 #fxSpot::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(150,185,255,.95),rgba(150,185,255,.18) 55%,transparent 75%);
+  background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(226,216,192,.95),rgba(226,216,192,.18) 55%,transparent 75%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 #fxSpot.on{opacity:1}
@@ -53,16 +53,16 @@
 .fx .hx-top>*:nth-child(3){animation-delay:.2s} .fx .hx-top>*:nth-child(4){animation-delay:.28s} .fx .hx-top>*:nth-child(5){animation-delay:.36s}
 @keyframes fxUp{from{opacity:0;transform:translateY(20px)}}
 /* 궤도 위에서도 글이 읽히게 — 글자 그림자 + 설명 글 밝게 */
-.fx .hx-top .brand-h1 .bn{text-shadow:0 6px 28px rgba(4,7,16,.9),0 2px 4px rgba(4,7,16,.85)}
-.fx .hx-top .be{color:rgba(214,224,255,.8);text-shadow:0 1px 8px rgba(4,7,16,.95)}
-.fx .hx-top .hero-tag{text-shadow:0 3px 18px rgba(4,7,16,.95),0 1px 3px rgba(4,7,16,.9)}
-.fx .hx-top .lede{color:#d5ddf2;font-weight:500;text-shadow:0 2px 12px rgba(4,7,16,1),0 0 3px rgba(4,7,16,.95)}
+.fx .hx-top .brand-h1 .bn{text-shadow:0 6px 28px rgba(6,6,7,.9),0 2px 4px rgba(6,6,7,.85)}
+.fx .hx-top .be{color:rgba(232,230,224,.8);text-shadow:0 1px 8px rgba(6,6,7,.95)}
+.fx .hx-top .hero-tag{text-shadow:0 3px 18px rgba(6,6,7,.95),0 1px 3px rgba(6,6,7,.9)}
+.fx .hx-top .lede{color:#dcdad4;font-weight:500;text-shadow:0 2px 12px rgba(6,6,7,1),0 0 3px rgba(6,6,7,.95)}
 .fx .hx-top .pill{background:rgba(8,16,24,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .fx .hx .shot{animation:fxShot .8s var(--fx-e) .15s both}
 @keyframes fxShot{from{opacity:0;translate:0 70px}}
 .fx .hx .shot.fx-deck{transform:perspective(1500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transform-origin:50% 0;
   transform-style:preserve-3d;overflow:visible;will-change:transform;transition:transform .12s linear;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 60px 140px rgba(0,0,0,.62),0 -24px 120px rgba(91,140,255,.2)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 60px 140px rgba(0,0,0,.62),0 -24px 120px rgba(206,188,150,.2)}
 .fx .hx .shot.fx-deck.fx-t{transition:transform .5s var(--fx-e)}
 .fx .hx .fx-deck::before{border-radius:inherit}
 .fx .hx .fx-deck .shot-bar{border-radius:21px 21px 0 0}
@@ -76,11 +76,11 @@
 .fx .hx .fx-deck .shot-side .acc-chips>*{transform:translateZ(calc(var(--zk,0)*58px));box-shadow:0 calc(var(--zk,0)*22px) calc(var(--zk,0)*36px) rgba(0,0,0,.45)}
 .fx .hx .fx-deck .shot-side .btn{transform:translateZ(calc(var(--zk,0)*34px))}
 .fx-glare{position:absolute !important;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:var(--gl,0);
-  background:linear-gradient(115deg,transparent 28%,rgba(200,218,255,.22) 46%,rgba(200,218,255,.05) 54%,transparent 68%);
+  background:linear-gradient(115deg,transparent 28%,rgba(236,234,226,.22) 46%,rgba(236,234,226,.05) 54%,transparent 68%);
   background-size:220% 100%;background-position:var(--gx,50%) 0}
 /* 신호가 꽂히는 순간: 위 테두리 가운데에서 빛이 좌우로 번지고, 차트 끝점에서 원이 퍼진다 */
 .fx-rim{position:absolute !important;left:6%;right:6%;top:-1px;height:2px;border-radius:2px;pointer-events:none;opacity:0;z-index:4;
-  background:linear-gradient(90deg,transparent,rgba(150,188,255,1) 50%,transparent);transform:scaleX(.06)}
+  background:linear-gradient(90deg,transparent,rgba(226,216,192,1) 50%,transparent);transform:scaleX(.06)}
 .fx-rim.go{animation:fxRim .75s var(--fx-e)}
 @keyframes fxRim{0%{opacity:1;transform:scaleX(.06)}55%{opacity:.9}100%{opacity:0;transform:scaleX(1)}}
 circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:fxPing .85s ease-out forwards}
@@ -107,7 +107,7 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 .fx-ph{position:absolute;inset:0;overflow:hidden;border-radius:inherit;clip-path:inset(0 100% 0 0 round 28px);transition:clip-path 1s var(--fx-e)}
 .who-item:nth-child(even) .fx-ph{clip-path:inset(0 0 0 100% round 28px)}
 .who-row.in .fx-ph,.who-item:nth-child(even) .who-row.in .fx-ph{clip-path:inset(0 0 0 0 round 28px)}
-.fx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(91,140,255,.08) 30%,rgba(5,8,18,.62))}
+.fx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(206,188,150,.08) 30%,rgba(8,8,9,.62))}
 .fx .who-img.fx-photo img{translate:0 var(--py,0px)}
 /* 사진 넉 장이 같은 밤 · 같은 청록빛으로 보이지 않게 빛을 저마다 다르게 */
 #fits .who-item:nth-child(1) .fx-ph img{filter:sepia(.34) saturate(1.15) brightness(1.14)}
@@ -118,7 +118,7 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 /* ── '거래 한 건이 기록이 되기까지' 고정 장면 ── */
 .fx-life{position:relative;height:150vh}
 .fx-life-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;
-  background:radial-gradient(900px 520px at 72% 52%,rgba(91,140,255,.09),transparent 70%)}
+  background:radial-gradient(900px 520px at 72% 52%,rgba(206,188,150,.09),transparent 70%)}
 .fx-life-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center;width:100%}
 .fx-life-tx h2{font-size:clamp(34px,4vw,54px);line-height:1.14;letter-spacing:-.04em;margin:0 0 30px}
 .fx-life-st{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
@@ -141,17 +141,17 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 .fx-lc-h b{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .fx-lc-h b small{font-size:14px;color:var(--ink3);margin-left:6px;font-weight:700;letter-spacing:0}
 .fx-lc-h em{font-style:normal;font-size:13px;font-weight:800;margin-left:12px;padding:3px 9px;border-radius:6px}
-.fx-lc-h em.s{color:#9db8ff;background:rgba(91,140,255,.14)} .fx-lc-h em.l{color:#3ee0a0;background:rgba(14,203,129,.12)}
+.fx-lc-h em.s{color:#e2d8c0;background:rgba(206,188,150,.14)} .fx-lc-h em.l{color:#3ee0a0;background:rgba(14,203,129,.12)}
 .fx-lc-h>span{font-size:15px;color:var(--ink);font-weight:700}
 /* 알림이 오는 두 순간 — 주문할 때와 끝날 때 */
 .fx-lc-n{position:absolute;right:30px;top:-16px;height:32px;transform:translateZ(50px)}
-.fx-lc-n span{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 15px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:800;color:#fff;background:#3f6fe0;
+.fx-lc-n span{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px;height:32px;padding:0 15px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:800;color:#fff;background:#b9a67e;
   opacity:0;translate:0 10px;transition:opacity .3s var(--fx-h),translate .45s var(--fx-e)}
 .fx-lc-n span::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
 .fx-life-card[data-ph="1"] .fx-lc-n span:first-child,.fx-life-card[data-ph="2"] .fx-lc-n span:first-child,.fx-life-card[data-ph="3"] .fx-lc-n span:last-child{opacity:1;translate:0 0}
 .fx-lc-dots{display:grid;grid-template-columns:repeat(27,1fr);gap:5px;margin-bottom:34px;transform:translateZ(30px)}
 .fx-lc-dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1)}
-.fx-lc-dots i.on{background:var(--brand);box-shadow:0 0 0 4px rgba(91,140,255,.22),0 0 18px rgba(91,140,255,.8)}
+.fx-lc-dots i.on{background:var(--brand);box-shadow:0 0 0 4px rgba(206,188,150,.22),0 0 18px rgba(206,188,150,.8)}
 .fx-lc-bar{opacity:.14;transform:translateZ(46px);transition:opacity .45s var(--fx-h)}
 .fx-life-card[data-ph="1"] .fx-lc-bar,.fx-life-card[data-ph="2"] .fx-lc-bar,.fx-life-card[data-ph="3"] .fx-lc-bar{opacity:1}
 .fx-lc-track{position:relative;height:16px;border-radius:8px;
@@ -194,7 +194,7 @@ circle.fx-ping{fill:none !important;stroke:#fff;stroke-width:1.5;transform-box:f
 
 /* ── 새로 들어온 줄 — 잠깐 밝아졌다 사라진다 ── */
 .fx-new{animation:fxNew 1.6s ease-out}
-@keyframes fxNew{0%{box-shadow:inset 0 0 0 1px rgba(120,160,255,.7),0 0 0 0 rgba(120,160,255,.35);background-color:rgba(91,140,255,.12)}100%{box-shadow:inset 0 0 0 1px transparent,0 0 0 14px transparent}}
+@keyframes fxNew{0%{box-shadow:inset 0 0 0 1px rgba(206,188,150,.7),0 0 0 0 rgba(206,188,150,.35);background-color:rgba(206,188,150,.12)}100%{box-shadow:inset 0 0 0 1px transparent,0 0 0 14px transparent}}
 
 @media (max-width:860px){ .fx .who-img.fx-photo,.fx .who-item:nth-child(even) .who-img.fx-photo{aspect-ratio:16/9} }
 @media (max-width:900px){ #fxCore{height:600px} }

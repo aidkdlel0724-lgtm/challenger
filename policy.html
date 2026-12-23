@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이용 안내 · 위험 고지 · 집계 기준 — 룰로그 RULELOG</title>
 <meta name="description" content="룰로그(RULELOG)가 무엇을 하는 곳이고 무엇을 하지 않는지, 레버리지 거래의 위험, 화면 숫자의 집계 기준과 정정 원칙, 개인정보 처리 방식을 적었습니다.">
-<meta name="theme-color" content="#070b16">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://aidkdlel0724-lgtm.github.io/challenger/policy.html">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -16,10 +16,10 @@
 
 :root{
   color-scheme: dark;
-  --bg:#070b16; --surface:#0d1524; --surface2:#131d31;
+  --bg:#0a0a0b; --surface:#101012; --surface2:#151518;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-  --ink:#eaf0ff; --ink2:#a3b4d4; --ink3:#8798ba;
-  --brand:#5b8cff; --brand2:#22d3ee; --up:#0ecb81; --down:#f6465d; --warn:#fbbf24;
+  --ink:#f2f1ee; --ink2:#a8a7a3; --ink3:#807f7b;
+  --brand:#cebc96; --brand2:#e2d8c0; --up:#0ecb81; --down:#f6465d; --warn:#fbbf24;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 14px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
 th{color:var(--ink3);font-size:13px;font-weight:800;letter-spacing:.02em}
 td:first-child{color:var(--ink);font-weight:700;white-space:nowrap}
-a.lk{color:var(--brand);font-weight:700;border-bottom:1px solid rgba(91,140,255,.4)}
+a.lk{color:var(--brand);font-weight:700;border-bottom:1px solid rgba(206,188,150,.4)}
 footer{border-top:1px solid var(--line);padding:30px 0 46px;margin-top:20px;font-size:13px;color:var(--ink3)}
 footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 section[id]{scroll-margin-top:84px}
@@ -65,6 +65,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
 <script src="top.js?v=1222c"></script>
+<link rel="stylesheet" href="lux.css?v=1223d">
 </head>
 <body>
 <header class="tnav" id="nav">
@@ -74,7 +75,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
         <rect width="40" height="40" rx="11" fill="url(#lg)"/>
         <path d="M9 27.5l6.5-7.5 4.5 4.5L31 12.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="31" cy="12.5" r="3.6" fill="#fff"/>
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#5b8cff"/><stop offset=".55" stop-color="#6f6bf5"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#cebc96"/><stop offset=".55" stop-color="#b9a67e"/><stop offset="1" stop-color="#e2d8c0"/></linearGradient></defs>
       </svg>
       <span><b>룰로그</b><i>RULELOG</i></span>
     </a>
@@ -87,8 +88,8 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <a href="board.html">현황판</a>
       <a href="history.html">날짜별 기록</a>
       <a href="sim.html">전략 고르기</a>
-      <a href="index.html#promo">홍보관</a>
-      <a href="index.html#workshop">코드 제작소</a>
+      <a href="about.html">작동 방식</a>
+      <a href="index.html#more">다른 서비스</a>
       <a href="index.html#faq">FAQ</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
@@ -244,8 +245,9 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 </main>
 
 <footer><div class="wrap">
-  <a href="index.html">첫 화면</a><a href="board.html">현황판</a><a href="history.html">날짜별 기록 · 정정 이력</a><a href="sim.html">전략 고르기</a><a href="data.json">자료 원본(JSON)</a>
+  <a href="index.html">첫 화면</a><a href="board.html">현황판</a><a href="history.html">날짜별 기록 · 정정 이력</a><a href="sim.html">전략 고르기</a><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><a href="data.json">자료 원본(JSON)</a>
   <p style="margin:12px 0 0;color:var(--ink3)">룰로그 RULELOG — 투자 권유가 아닙니다. 과거 성과가 향후 수익을 보장하지 않습니다.</p>
 </div></footer>
+<script src="lux.js?v=1223d" defer></script>
 </body>
 </html>
