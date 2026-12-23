@@ -530,7 +530,14 @@ button.prod{font:inherit;text-align:left;cursor:pointer;width:100%;order:1;margi
 .bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin:0 0 26px}
 .bill button{font-family:inherit;font-size:13.5px;font-weight:800;color:var(--ink2);background:transparent;border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
 .bill button.sel{background:var(--surface3);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
-.bill button small{margin-left:6px;font-size:12.5px;font-weight:800;color:var(--up);background:rgba(14,203,129,.14);padding:2px 7px;border-radius:999px}
+.bill button small{margin-left:8px;font-size:13px;font-weight:800;color:#0a0a0b;background:#cebc96;padding:3px 9px;border-radius:999px}
+.plan .p-fee .p-was{font-size:17px;font-weight:600;color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px;font-variant-numeric:tabular-nums;margin-right:2px}
+.plan .p-note.tight{margin-bottom:10px;min-height:0}
+.plan .p-note b{color:#cebc96;font-weight:700}
+.plan .p-save{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:7px 13px;border-radius:8px;font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.4;color:#cebc96;background:rgba(206,188,150,.09);border:1px solid rgba(206,188,150,.3);text-align:left;align-self:flex-start}
+.plan .p-save b{font-weight:800;color:#e9dcbb}
+.plan button.p-save{cursor:pointer}
+.plan button.p-save:hover{background:rgba(206,188,150,.17);border-color:rgba(206,188,150,.5)}
 
 .who{display:grid;gap:clamp(64px,9vw,128px);margin-top:26px}
 .who-row{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(28px,5vw,76px);align-items:center}
@@ -2739,17 +2746,24 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         return '<b>₩'+won(v)+'</b><span>/ '+(y?"year":"month")+' · ≈ US$'+Math.round(v/((D&&D.krw_per_usdt)||1350))+'</span>';
       }
       function card(t, p){
-        var soon = !p.on, fee, note = t.note || "";
+        var soon = !p.on, fee, note = t.note || "", save = "";
         if (t.m){
-          if (bill==="y"){ fee = price(t.m*10, 1); note = '월 약 '+won(Math.round(t.m*10/12/100)*100)+'원꼴 · 2개월분 할인 · 부가세 별도'; }
-          else { fee = price(t.m); note = '부가세 별도 · 연 결제 시 2개월분 할인'; }
+          var EN = window.RL_LANG === "en";
+          if (bill==="y"){
+            fee = '<s class="p-was">'+(EN ? '₩'+won(t.m*12) : won(t.m*12)+'원')+'</s>'+price(t.m*10, 1);
+            note = '월 약 '+won(Math.round(t.m*10/12/100)*100)+'원꼴 · 부가세 별도';
+            save = '<p class="p-save"><b>2개월 무료</b> · '+won(t.m*2)+'원 절약</p>';
+          } else {
+            fee = price(t.m); note = '부가세 별도';
+            save = '<button type="button" class="p-save" data-bill="y">연간 결제 시 <b>2개월 무료</b> →</button>';
+          }
         } else fee = '<b>'+t.fee+'</b>';
         var st = t.tag || p.st;
         if (t.wide){
           var S3 = PLANS.sig.tiers, to = function(q){ return 'data-app="'+(t.app+q).replace(/&/g,"&amp;")+'" href="'+(APP+t.app+q).replace(/&/g,"&amp;")+'"'; };
           return '<div class="plan hot pick wide"><span class="plan-tag live">'+st+' · 추천</span>'+
             '<div class="w-l"><h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+(window.RL_LANG === "en" ? price(S3[0].m).replace("<b>", "<b>From ") : '<b>월 '+won(S3[0].m)+'원부터</b>')+'</div>'+
-              '<p class="p-note">부가세 별도 · 연 결제 시 2개월분 할인</p><a class="p-btn go" '+to("")+'>'+t.cta+' →</a></div>'+
+              '<p class="p-note">부가세 별도 · 연간 결제 시 <b>2개월 무료</b></p><a class="p-btn go" '+to("")+'>'+t.cta+' →</a></div>'+
             '<div class="w-r"><div class="w-opt">'+t.opt.map(function(o, i){
                 return '<a '+to("&plan="+o[0])+'><span>'+S3[i].n+'</span><b>전략 '+o[1]+'개'+(o[1]<NPASS?'까지':' 전부')+'</b><em>월 '+won(S3[i].m)+'원</em></a>'; }).join("")+'</div>'+
               '<ul>'+t.li.map(function(x){ return '<li>'+CK+'<span>'+x+'</span></li>'; }).join("")+'</ul></div></div>';
@@ -2758,7 +2772,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         var path = t.app ? t.app + (t.m ? '&months='+(bill==="y"?12:1) : '') : '';
         return '<div class="plan'+(soon?' soon':' hot')+(t.pick?' pick':'')+'">'+
           '<span class="plan-tag '+(soon?'wait':'live')+'">'+st+(t.pick?' · 추천':'')+'</span>'+
-          '<h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+fee+'</div><p class="p-note">'+note+'</p>'+
+          '<h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+fee+'</div><p class="p-note'+(save?' tight':'')+'">'+note+'</p>'+save+
           '<ul>'+t.li.map(function(x){ return '<li>'+CK+'<span>'+x+'</span></li>'; }).join("")+'</ul>'+
           (t.go ? '<a class="p-btn go" href="'+t.go[0]+'">'+t.go[1]+'</a>'
                 : path ? '<a class="p-btn go" data-app="'+path.replace(/&/g,"&amp;")+'" href="'+(APP+path).replace(/&/g,"&amp;")+'">'+(t.cta||st)+' →</a>'
@@ -2797,7 +2811,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
           (p.bill ? '<div class="pk-r"><div>'+q(2, '전략을 몇 개 켤까요?')+'<a class="lk" href="sim.html"><b>10 · 15 · '+NPASS+'개가 어떻게 다른지 보기 →</b></a></div>'+
             '<div>'+q(3, '기간')+'<div class="bill" role="group" aria-label="결제 주기">'+
             '<button type="button" data-bill="m" class="'+(bill==="m"?"sel":"")+'" aria-pressed="'+(bill==="m")+'">월간</button>'+
-            '<button type="button" data-bill="y" class="'+(bill==="y"?"sel":"")+'" aria-pressed="'+(bill==="y")+'">연간<small>17% 절약</small></button></div></div></div>'
+            '<button type="button" data-bill="y" class="'+(bill==="y"?"sel":"")+'" aria-pressed="'+(bill==="y")+'">연간<small>2개월 무료</small></button></div></div></div>'
            : k==="copy" ? '<div class="pk-r"><div>'+q(2, '어떤 방식으로 따라 할까요?')+'</div></div>' : '')+
           '<div class="plans '+(p.tiers.length===1?"t1":"t3")+'">'+p.tiers.map(function(t){ return card(t,p); }).join("")+'</div>';
       }
@@ -2824,7 +2838,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       document.addEventListener("click", function(e){
         var t = e.target, b;
         if (!t.closest) return;
-        if ((b = t.closest(".bill button"))){
+        if ((b = t.closest(".bill button, .p-save[data-bill]"))){
           bill = b.getAttribute("data-bill"); draw();
           var nb = document.querySelector('.bill button[data-bill="'+bill+'"]'); if (nb) nb.focus({preventScroll:true});
           return;
