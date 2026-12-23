@@ -996,3 +996,22 @@ body:has(#setup) #ps button.pz dd:not(.k){font-size:18px !important}
 /* 1. 현황판 'R로 보기' 단추: 옆 단추(기간 · 보기)와 같은 글자 크기 */
 body:has(#subnav) #unitSeg button{font-size:15.5px !important}
 /* 12-24 공개 9 끝 */
+
+/* 12-24 공개 10 */
+/* 1. 현황판 '금액 | R' 고르개: 쪽 안 메뉴 줄 오른쪽(날짜별 기록 단추 왼쪽) 한 곳. 줄이 붙어 다니므로 어디서든 보임.
+      좁은 화면(메뉴 줄이 옆으로 밀릴 때)에는 줄 맨 끝에 붙어 있게 해서 밀려 사라지지 않게 */
+body:has(#subnav) #subnav #unitSeg{margin-left:auto;flex:none;align-self:center;padding:3px;gap:3px}
+body:has(#subnav) #subnav #unitSeg+.hist{margin-left:10px}
+body:has(#subnav) #subnav #unitSeg button{font-size:15.5px !important;min-width:62px;padding:0 16px;box-sizing:border-box}
+body:has(#subnav) #subnav #unitSeg button[aria-pressed="false"]{color:var(--ink2)}
+body:has(#subnav) #subnav #unitSeg button:disabled{opacity:.45;cursor:not-allowed}
+/* 2. 전략 구성 카드: 금액 보기의 'USDT' 꼬리표를 숫자와 띄움 */
+body:has(#subnav) #teamGrid .tm-n b small{margin-left:6px;font-weight:600;letter-spacing:0;color:var(--ink3)}
+@media (max-width:1100px){ body:has(#subnav) #subnav #unitSeg{order:99;position:sticky;right:0;z-index:2;background:#111113;box-shadow:-16px 0 14px -2px #0a0a0b} }
+/* 3. 세 계좌 표: 'R 합' 칸이 빠져 자리가 남음 → 데스크탑 한국어는 링크 둘을 나란히(줄 높이 줄임). 영어는 위아래 그대로 */
+@media (min-width:1000px){
+  html:not(.en) :is(body.lx-home,body.lx-deep) .at-go{white-space:nowrap}
+  html:not(.en) :is(body.lx-home,body.lx-deep) .at-go a{display:inline-flex !important}
+  html:not(.en) :is(body.lx-home,body.lx-deep) .at-go a+a{margin-left:18px !important}
+}
+/* 12-24 공개 10 끝 */

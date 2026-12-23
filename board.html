@@ -647,8 +647,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224g"></script>
-<link rel="stylesheet" href="lux.css?v=1224g">
+<script src="top.js?v=1224h"></script>
+<link rel="stylesheet" href="lux.css?v=1224h">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 숫자가 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -702,7 +702,7 @@ details.more-d .note-s{margin-top:8px}
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
-    <div class="goband"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있어요.</b><span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
+    <div class="goband"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있어요.</b> <span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
     <div class="rw" id="rwBox" hidden>
       <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
       <div class="rw-in">
@@ -733,6 +733,7 @@ details.more-d .note-s{margin-top:8px}
   <button data-go="sec-teams">전략 구성</button>
   <button data-go="sec-upgrades">엔진 업데이트</button>
   </span></span>
+  <div class="seg sm" id="unitSeg" role="group" aria-label="보는 단위"><button type="button" data-unit="u" aria-pressed="true">금액</button><button type="button" data-unit="r" aria-pressed="false" title="R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.">R</button></div>
   <a class="hist" id="histLink" href="history.html?acc=demo">날짜별 기록 보기
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></nav>
@@ -847,7 +848,7 @@ details.more-d .note-s{margin-top:8px}
     </div>
   </details></section>
 
-  <div class="goband end"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있어요.</b><span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
+  <div class="goband end"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있어요.</b> <span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
   <footer id="foot"></footer>
 </div>
 </main>
@@ -1181,8 +1182,14 @@ function ddOf(pts, pct){
   });
 }
 
-function unitSeg(){
-  return '<div class="seg sm" id="unitSeg" role="group" aria-label="단위"><button type="button" data-unit="r" aria-pressed="' + useR() + '">R로 보기</button></div>';
+function syncUnit(){
+
+  var r = useR();
+  document.querySelectorAll("#unitSeg button").forEach(function(b){
+    var isR = b.getAttribute("data-unit") === "r";
+    b.setAttribute("aria-pressed", String(isR === r));
+    if (!isR) b.disabled = !!masked;
+  });
 }
 function perTxt(){ return range ? "최근 " + range + "일" : "전체 기간"; }
 function viewSeg(a, b){
@@ -1485,7 +1492,7 @@ function renderProp(){
   $("#liveBody").innerHTML = livePanel(p.open, p);
 
   $("#curveBody").innerHTML =
-    '<div class="card f4-main"><div class="h-row"><h3>평가금 추이</h3><div class="tools">' + viewSeg("평가금", "낙폭") + rangeSeg() + unitSeg() + "</div></div>" +
+    '<div class="card f4-main"><div class="h-row"><h3>평가금 추이</h3><div class="tools">' + viewSeg("평가금", "낙폭") + rangeSeg() + "</div></div>" +
       bigP +
       '<details class="calc"><summary>평가금 산출 내역</summary><dl>' +
         "<dt>초기 자본</dt><dd>" + m(p.initial, 0) + "</dd>" +
@@ -1639,6 +1646,9 @@ function renderDemo(){
   var uR = useR(), ptsUAll = (d.r_curve || []).map(function(q){ return [q[0], q[2], q[1]]; }), ptsU = cut(ptsUAll);
   var ddUAll = ddOf(ptsUAll, false), ddU = cut(ddUAll) || [], ddULow = ddU.length ? Math.min.apply(null, ddU.map(function(q){ return q[1]; })) : 0;
   var ddUNow = ddUAll.length ? ddUAll[ddUAll.length - 1][1] : 0;
+  var uLow = 0, uLowT = null, pkU = null, pkUT = null;
+  ddUAll.forEach(function(q){ if (q[1] < uLow){ uLow = q[1]; uLowT = q[0]; } });
+  ptsUAll.forEach(function(q){ if (pkU == null || q[1] > pkU){ pkU = q[1]; pkUT = q[0]; } });
   function usdBig(){
     return view === "dd"
       ? '<p class="big-k">' + perTxt() + ' 최대 낙폭</p><div class="big num ' + cls(ddULow) + '">' + ms(ddULow, 2) + '<span class="unit">USDT</span></div>' +
@@ -1701,7 +1711,7 @@ function renderDemo(){
     livePanel(d.open, d);
 
   $("#curveBody").innerHTML =
-    '<div class="card f4-main"><div class="h-row"><h3>누적 성과 (' + (uR ? "R" : "USDT") + ')</h3><div class="tools">' + viewSeg(uR ? "누적 R" : "누적 손익", "낙폭") + rangeSeg() + unitSeg() + "</div></div>" +
+    '<div class="card f4-main"><div class="h-row"><h3>누적 성과 (' + (uR ? "R" : "USDT") + ')</h3><div class="tools">' + viewSeg(uR ? "누적 R" : "누적 손익", "낙폭") + rangeSeg() + "</div></div>" +
       (!uR ? usdBig() : view === "dd"
         ? '<p class="big-k">' + perTxt() + ' 최대 낙폭</p><div class="big num ' + cls(ddDLow) + '">' + sgn(ddDLow, 2) + '<span class="unit">R</span></div>' +
           '<div class="under"><span>지금 낙폭 <b class="' + cls(ddNow) + '">' + sgn(ddNow, 2) + 'R</b></span><span>누적 R 최고치 대비</span><span>전체 누적 <b class="' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + "R</b></span></div>"
@@ -1742,10 +1752,15 @@ function renderDemo(){
         mini("평가 손익", ms(d.upnl), "열린 거래 " + (d.open ? d.open.length : 0) + "건", cls(d.upnl)) +
         mini("최고 자본", m(d.peak), "USDT", "") +
         mini("엔진", "실거래와 동일", "동일 코드 · 동일 설정") + "</div></div>" +
-      '<div class="card"><h3>낙폭 <span class="sfx">· 누적 R 최고치 대비</span></h3><div class="pair">' +
+      (uR ? '<div class="card"><h3>낙폭 <span class="sfx">· 누적 R 최고치 대비</span></h3><div class="pair">' +
         mini("최대 낙폭", ddAll.length ? sgn(ddLow, 2) + "R" : "–", ddLowT ? tDay(ddLowT) + " 기록" : "낙폭 없음", ddLow < 0 ? "down" : "") +
         mini("현재 낙폭", ddAll.length ? sgn(ddNow, 2) + "R" : "–", ddNow < 0 ? "최고치 아래" : "지금이 최고치", ddNow < 0 ? "down" : "") +
-        mini("누적 R 최고치", pkR != null ? sgn(pkR, 2) + "R" : "–", pkT ? tDay(pkT) : "", cls(pkR)) +
+        mini("누적 R 최고치", pkR != null ? sgn(pkR, 2) + "R" : "–", pkT ? tDay(pkT) : "", cls(pkR))
+
+      : '<div class="card"><h3>낙폭 <span class="sfx">· 누적 손익 최고치 대비, USDT</span></h3><div class="pair">' +
+        mini("최대 낙폭", ddUAll.length ? ms(uLow, 2) : "–", uLowT ? tDay(uLowT) + " 기록" : "낙폭 없음", uLow < 0 ? "down" : "") +
+        mini("현재 낙폭", ddUAll.length ? ms(ddUNow, 2) : "–", ddUNow < 0 ? "최고치 아래" : "지금이 최고치", ddUNow < 0 ? "down" : "") +
+        mini("누적 손익 최고치", pkU != null ? ms(pkU, 2) : "–", pkUT ? tDay(pkUT) : "", cls(pkU))) +
         mini("최대 연속 손실", (d.closed || []).length ? runMax + "건" : "–", "끝난 순서 기준") + "</div>" +
         "<p class='note-s'>전략별 성과는 아래 <a class='lk' href='#sec-teams'><b>전략 구성</b></a> 카드에 전략마다 적혀 있어요.</p></div></div>");
 
@@ -1834,7 +1849,7 @@ function monthHtml(c, money){
     return '<div class="mo"><span class="mo-k">' + (+k.slice(5)) + '월<em>' + k.slice(0, 4) + (k === now ? ' · 진행 중' : '') + '</em></span>' +
       '<span class="mo-bar"><i class="' + (x.pnl > 0 ? "up" : "down") + '" style="width:' + pct.toFixed(1) + '%"></i></span>' +
       '<b class="num ' + cls(x.pnl) + '">' + money(x.pnl) + '<small>USDT</small></b>' +
-      '<span class="mo-s">' + sgn(x.R, 2) + 'R · ' + x.n + '건 · ' + (x.n >= 30 ? '승률 ' + Math.round(x.w / x.n * 100) + '%' : x.w + '건 이익') + '</span></div>';
+      '<span class="mo-s">' + (useR() ? sgn(x.R, 2) + 'R · ' : '') + x.n + '건 · ' + (x.n >= 30 ? '승률 ' + Math.round(x.w / x.n * 100) + '%' : x.w + '건 이익') + '</span></div>';
   }).join("");
 }
 function monthCard(a){
@@ -1911,10 +1926,7 @@ function renderAccount(){
   if (vs) vs.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ view = b.getAttribute("data-view"); renderAccount(); });
   });
-  var us = $("#unitSeg");
-  if (us) us.querySelectorAll("button").forEach(function(b){
-    b.addEventListener("click", function(){ unitR = !useR(); renderAccount(); });
-  });
+  syncUnit();
   var cm = $("#closedMore");
   if (cm) cm.addEventListener("click", function(){ closedAll = !closedAll; renderAccount(); });
 }
@@ -1950,7 +1962,7 @@ function renderFeed(){
     return o.some(function(p){ return p.sym === e.sym && p.side === e.side && Math.abs((p.opened_ms || 0) - e.ms) < 5 * 60000; });
   }
   $("#feed").innerHTML = ev.slice(0, 14).map(function(e){
-    var tail = e.kind === "닫힘" ? '<span class="p ' + cls(e.pnl) + '">' + ms(e.pnl) + (e.pnl_R != null ? " · " + sgn(e.pnl_R) + "R" : "") + "</span>" : '<span class="p muted">' + (stillOpen(e) ? "보유 중" : "종료됨") + "</span>";
+    var tail = e.kind === "닫힘" ? '<span class="p ' + cls(e.pnl) + '">' + ms(e.pnl) + (e.pnl_R != null && useR() ? " · " + sgn(e.pnl_R) + "R" : "") + "</span>" : '<span class="p muted">' + (stillOpen(e) ? "보유 중" : "종료됨") + "</span>";
     return '<div class="ev"><span class="t">' + tFull(e.ms) + '</span><span class="a">' + esc(accTxt(e.acc)) + '</span><span class="m"><b>' + esc(coin(e.sym)) + "</b> " + esc(e.side) + " " + esc(kindTxt(e.kind)) + "<small>" + esc(nm(e.team || "")) + "</small></span>" + tail + "</div>";
   }).join("");
 }
@@ -1965,13 +1977,13 @@ function renderTeams(){
   var by = {}, ev = {}, extra = [];
   c.forEach(function(t){
     var k = t.team || "";
-    var o = by[k] || (by[k] = {n:0, w:0, r:0, c:[]});
-    o.n++; if ((t.pnl || 0) > 0) o.w++; o.r += (+t.pnl_R || 0); o.c.push(t);
+    var o = by[k] || (by[k] = {n:0, w:0, r:0, p:0, c:[]});
+    o.n++; if ((t.pnl || 0) > 0) o.w++; o.r += (+t.pnl_R || 0); o.p += (t.pnl || 0); o.c.push(t);
   });
   ((a && a.by_team) || []).forEach(function(x){ ev[x.team] = x.events; });
   var known = {}; teams.forEach(function(t){ known[t.name] = 1; });
   Object.keys(by).forEach(function(k){ if (!known[k]) extra.push({name:k, side:"", idea:"", status:"", since:"", extra:true}); });
-  var sig = [tab, teamF, c.length, c.length ? c[c.length - 1].closed_ms : 0, teams.length].join(":");
+  var sig = [tab, teamF, c.length, c.length ? c[c.length - 1].closed_ms : 0, teams.length, useR() ? "r" : "u"].join(":");
   var host = $("#teamGrid");
   if (host.getAttribute("data-sig") === sig) return;
   host.setAttribute("data-sig", sig);
@@ -2000,14 +2012,14 @@ function renderTeams(){
     var idea = IDEA[t.idea] || tx(t.idea || "");
     var h = '<div class="tm' + (o ? "" : " idle") + '"><div class="tm-h"><b>' + esc(nm(t.name)) + "</b>" + (t.side ? sidePill(t.side) : "") + "</div>";
     if (o){
-      h += '<div class="tm-n"><b class="num ' + cls(o.r) + '">' + sgn(o.r, 2) + "R</b><span>" + o.n + "건 · " + o.w + "승 " + (o.n - o.w) + "패" +
+      h += '<div class="tm-n"><b class="num ' + cls(useR() ? o.r : o.p) + '">' + (useR() ? sgn(o.r, 2) + "R" : ms(o.p, 2) + "<small>USDT</small>") + "</b><span>" + o.n + "건 · " + o.w + "승 " + (o.n - o.w) + "패" +
 
         ((ev[t.name] && ev[t.name] < o.n) ? " · 신호 " + ev[t.name] + "회" : "") + "</span></div>" +
         '<div class="tm-c" role="img" aria-label="끝난 거래 ' + o.n + "건 · 이익 " + o.w + "건 · 손실 " + (o.n - o.w) + '건">' +
         o.c.map(function(x){
           var mg = Math.abs(+x.pnl_R || 0);
           return '<i class="' + ((x.pnl || 0) > 0 ? "up" : "down") + (mg >= 1.2 ? " s3" : (mg >= 0.5 ? " s2" : " s1")) + '" title="' +
-            esc(coin(x.sym)) + " " + esc(x.side || "") + " · " + tDay(x.closed_ms) + " · " + sgn(+x.pnl_R || 0, 2) + 'R"></i>';
+            esc(coin(x.sym)) + " " + esc(x.side || "") + " · " + tDay(x.closed_ms) + " · " + (useR() ? sgn(+x.pnl_R || 0, 2) + 'R' : ms(x.pnl, 2) + ' USDT') + '"></i>';
         }).join("") + "</div>";
     }
     h += '<div class="tm-f">' + (t.extra ? '<span class="tag">전략 목록 밖 · 확장</span>' : '<span class="tag ' + (trialT ? "trial" : "pass") + '">' + esc(stT) + "</span>") +
@@ -2089,6 +2101,15 @@ document.querySelectorAll('[role="tablist"] button').forEach(function(b){
     document.querySelectorAll('[role="tablist"] button').forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
     accUrl();
     if (D) renderAccount();
+  });
+});
+
+document.querySelectorAll("#unitSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var want = b.getAttribute("data-unit") === "r";
+    if (masked || want === unitR) return;
+    unitR = want;
+    if (D){ renderAccount(); renderFeed(); }
   });
 });
 document.querySelectorAll("#subnav button[data-go]").forEach(function(b){

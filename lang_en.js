@@ -3144,3 +3144,15 @@ Object.assign(window.RL_EN.d, {
 "—가 이익으로 끝났어요": "— ended in profit",
 });
 /* 12-24 공개 9 끝 */
+
+/* 12-24 공개 10(apply_pub10.py) */
+Object.assign(window.RL_EN.d, {
+"보는 단위": "Unit shown",
+"금액": "Amount",
+"#건 · #건 이익": "#1 closed · #2 won",
+"#건 · 승률 #%": "#1 closed · win rate #2%",
+"낙폭 <1>· 누적 손익 최고치 대비, USDT</1>": "Drawdown <1>· from the cumulative P&L peak, USDT</1>",
+"· 누적 손익 최고치 대비, USDT": "· from the cumulative P&L peak, USDT",
+"누적 손익 최고치": "Cumulative P&L peak",
+});
+/* 12-24 공개 10 끝 */

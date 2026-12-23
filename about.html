@@ -1386,8 +1386,8 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224g"></script>
-<link rel="stylesheet" href="lux.css?v=1224g">
+<script src="top.js?v=1224h"></script>
+<link rel="stylesheet" href="lux.css?v=1224h">
 </head>
 <body class="lx-deep">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -2294,8 +2294,6 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
           nt.push("현재 보유 포지션이 없어요. 진입 조건이 맞을 때까지 기다려요.");
           if(last) nt.push("마지막 거래는 "+ago(last)+"이에요.");
         }
-
-        if(net && a.net_R && (net > 0) !== (a.net_R > 0)) nt.push("거래마다 건 크기가 달라 금액 합과 R 합의 부호가 달라요.");
         if(p[0]==="demo" && a.win_sum!=null && a.loss_sum!=null){
           nt.push("시작 자금 "+n(a.start_money,0)+"에 이긴 거래 "+(a.wins||0)+"건의 합(＋"+n(a.win_sum,2)+")을 더하고 진 거래 "+(a.losses||0)+"건의 합("+n(Math.abs(a.loss_sum),2)+")을 빼면 "+n(money,2)+" USDT예요.");
           if(a.set_aside) nt.push("이 가운데 "+n(a.set_aside,2)+" USDT는 이익에서 따로 떼어 둔 몫(현물 적립분과 출금 가능액)이에요.");
@@ -2315,11 +2313,10 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         '<td class="mono" data-k="보유 포지션">'+openN+'건</td>'+
         '<td class="mono" data-k="끝난 거래">'+(a.closed_n||0)+'건</td>'+
         '<td class="mono" data-k="끝난 거래 손익"><b class="'+cls(net)+'">'+sgn(net,2)+'</b></td>'+
-        '<td class="mono" data-k="R 합"><b class="'+cls(a.net_R)+'">'+(a.net_R!=null?sgn(a.net_R,2)+'R':"—")+'</b></td>'+
         '<td class="at-go"><a href="board.html?acc='+p[0]+'">'+({demo:"모의 계좌 현황판",prop:"평가 계좌 현황판",live:"실거래 현황판"}[p[0]]||"현황판")+'</a><a href="history.html?acc='+p[0]+'">날짜별 기록</a></td></tr>';
       notes += '<div><h4>'+esc(p[0]==="prop"?p[1]:(a.name||p[1]))+'</h4>'+nt.map(function(x){ return '<p>'+x+'</p>'; }).join("")+'</div>';
     });
-    host.innerHTML = '<table><thead><tr><th>계좌</th><th>상태</th><th>자금</th><th>보유 포지션</th><th>끝난 거래</th><th>끝난 거래 손익</th><th>R 합</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    host.innerHTML = '<table><thead><tr><th>계좌</th><th>상태</th><th>자금</th><th>보유 포지션</th><th>끝난 거래</th><th>끝난 거래 손익</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<details class="at-d"'+(opened?' open':'')+'><summary>계좌마다 지금 상태와 자금 계산 보기</summary><div class="at-n">'+notes+'</div></details>';
   }
 
