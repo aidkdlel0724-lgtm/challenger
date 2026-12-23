@@ -4,7 +4,7 @@
    어느 언어인지: 주소의 ?lang=en · ko → 저장된 선택(rl_lang) → 브라우저 언어(한국어면 한국어, 아니면 영어). */
 (function () {
   "use strict";
-  var doc = document, root = doc.documentElement, V = "1224e";
+  var doc = document, root = doc.documentElement, V = "1224f";
 
   function saved() {
     var m = /(?:^|;\s*)rl_lang=(ko|en)\b/.exec(doc.cookie || ""); if (m) return m[1];
@@ -249,3 +249,21 @@
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* 12-24 공개 8 */
+/* 쪽 넘김 효과(fx.css @view-transition)를 받지 않는 쪽(이용 안내 · 홍보관 · 코드 제작소 · 서비스 화면)으로 갈 때 넘김을 건너뛰는 처리가
+   쪽 끝의 fx.js 에만 있어, 쪽이 다 뜨기 전에 다른 쪽을 누르면 받는 쪽에 'InvalidStateError … opt-in disabled'가 남았다(헤드리스에서 재현).
+   같은 처리를 머리에서 먼저 붙인다(fx.js 의 것과 같은 규칙 · 두 번 붙어도 해 없음). 넘김 효과가 도는 네 화면끼리는 그대로. */
+(function () {
+  var VT = /\/(?:index|main|board|history|sim)?(?:\.html)?$/;
+  function q(e) { var v = e && e.viewTransition; if (!v) return;
+    ["finished", "ready", "updateCallbackDone"].forEach(function (k) { try { var p = v[k]; if (p && typeof p.then === "function") p.then(null, function () {}); } catch (_) {} }); }
+  window.addEventListener("pageswap", function (e) {
+    q(e);
+    var v = e && e.viewTransition, a = e && e.activation, to = a && a.entry && a.entry.url;
+    if (!v || !to) return;
+    try { if (!VT.test(new URL(to, location.href).pathname)) v.skipTransition(); } catch (_) {}
+  });
+  window.addEventListener("pagereveal", q);
+})();
+/* 12-24 공개 8 끝 */

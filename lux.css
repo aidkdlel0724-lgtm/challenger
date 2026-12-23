@@ -940,3 +940,49 @@ body:has(#shop) .card .nums .avg small{white-space:normal}
 }
 @media (max-width:560px){ body:has(#shop) .wf-pack ul{grid-template-columns:minmax(0,1fr)} }
 /* 12-24 공개 7 끝 */
+
+/* 12-24 공개 8 */
+/* 1. 강조색: 손익 숫자가 아닌 곳의 초록을 금색 하나로(손익 숫자 · 손익 막대 · 달력 · 곡선의 초록 · 빨강은 그대로) */
+body:has(#setup) .tc-w .mg{background:transparent !important;border:1px solid rgba(206,188,150,.42);color:var(--brand2) !important;font-weight:600;padding:2px 8px}
+body:has(#setup) .tc-w .mg.z,body:has(#setup) .tc.off .tc-w .mg{border-color:var(--line2);color:var(--ink3) !important}
+body:has(#setup) .cfg-dots i:not(.off){background:rgba(206,188,150,.55)}
+body:has(#setup) .cfg-exs em.on{color:var(--brand2);border-color:rgba(206,188,150,.42);background:transparent}
+.plan-tag.live{background:rgba(206,188,150,.12) !important;color:var(--brand2) !important;border-color:rgba(206,188,150,.4) !important}
+.live-tag{color:var(--brand2) !important;background:rgba(206,188,150,.08) !important;border-color:rgba(206,188,150,.3) !important}
+.gate2 .gn{background:rgba(206,188,150,.16) !important;color:var(--brand2) !important}
+.acc-st.on{background:rgba(206,188,150,.14) !important;color:var(--brand2) !important}
+:is(body.lx-home,body.lx-deep) .chip.ok{background:rgba(206,188,150,.1) !important;color:var(--brand2) !important;border-color:rgba(206,188,150,.3) !important}
+body:has(#subnav) .chip.ok{border-color:rgba(206,188,150,.34) !important}
+.chip.ok .dot{background:var(--brand) !important;box-shadow:0 0 0 4px rgba(206,188,150,.14) !important}
+body:has(#cumBox) .dir.u{background:transparent !important;color:var(--brand2) !important;border-color:rgba(206,188,150,.42) !important}
+:is(body:has(#shop),body:has(#report)) .price small{color:var(--brand2) !important}
+/* 2. 숫자: 고정폭 숫자를 모든 쪽에 같게(현황판 · 전략 고르기 쪽은 원래 이 값) */
+body{font-variant-numeric:tabular-nums}
+/* 2. 큰 숫자 한 단계(데스크탑). 첫 화면 현황판 그림 · 전략 고르기 결과 · 현황판 성과 추이 · 전략 27개 셈. 현황판 · 날짜별 기록 첫 줄 카드 넷은 카드 숫자 단계(36px) 그대로(44px면 평가 계좌 9,944.74USDT가 칸을 넘침). 휴대폰 크기는 쪽마다 있던 값 그대로 */
+@media (min-width:901px){
+  .shot .big-num,body:has(#setup) .bg b,body:has(#subnav) .big,.sm-c>b{font-size:44px !important;letter-spacing:-.035em !important;line-height:1.08 !important}
+  .shot #curveNow b{font-size:28px !important}
+}
+/* 2. 제목 세 단계: 쪽 제목 · 칸 제목 · 카드 제목(20px 아래의 작은 이름표 줄은 본문 크기라 그대로) */
+:root{--t1:clamp(32px,3.34vw,48px);--t2:clamp(27px,2.78vw,40px);--t3:clamp(19px,1.53vw,22px)}
+h1:not(.brand-h1),.lx-h1,.hx .hero-kind{font-size:var(--t1) !important;font-weight:650 !important;letter-spacing:-.035em !important;line-height:1.18 !important}
+:is(main,header.top) h2{font-size:var(--t2) !important;font-weight:650 !important;letter-spacing:-.035em !important;line-height:1.22 !important}
+main h3:not(:is(.pk-q,.ctl-b h3,.cfg-h h3,.ps-h h3,.ch-t h3,.step-body h3,.band-h h3,.h-row h3,#prep h3)),body:has(#setup) :is(.pick-h,.res-h) h2,body:has(#risk) main section h2{font-size:var(--t3) !important;font-weight:700 !important;letter-spacing:-.02em !important;line-height:1.35 !important}
+#fits .who-txt h3{font-size:var(--t2) !important;font-weight:650 !important;letter-spacing:-.035em !important;line-height:1.22 !important}
+/* 5. 세 계좌 표: 링크 이름이 길어져(계좌 이름을 붙임) 데스크탑에서 표 오른쪽이 잘리던 것(원래도 80px 잘림 · .at overflow:hidden)을 영어 화면과 같은 짜임으로 풂: 링크 둘을 위아래로 · 칸 여백 11px · 상태 줄 접힘 */
+@media (min-width:1000px){ :is(body.lx-home,body.lx-deep) .at-go a{display:flex !important} :is(body.lx-home,body.lx-deep) .at-go a+a{margin:0 !important} :is(body.lx-home,body.lx-deep) .at tbody th,:is(body.lx-home,body.lx-deep) .at td,:is(body.lx-home,body.lx-deep) .at thead th{padding-left:11px;padding-right:11px} :is(body.lx-home,body.lx-deep) .at th:first-child{padding-left:24px} :is(body.lx-home,body.lx-deep) .at .at-go{padding-right:20px} :is(body.lx-home,body.lx-deep) .at .at-s small{white-space:normal;max-width:170px;line-height:1.45} }
+/* 3. 전략 고르기 추천 조합 카드: 숫자 둘(가운데 값 · 가장 깊었던 낙폭) · 이름표 한 줄 */
+body:has(#setup) #ps button.pz dl{display:grid !important;grid-template-columns:minmax(0,1fr) !important;row-gap:2px !important}
+body:has(#setup) #ps button.pz :is(dt,dd){grid-column:1/-1 !important;text-align:left !important;white-space:nowrap !important}
+body:has(#setup) #ps button.pz dt:not(.k){margin-top:4px}
+body:has(#setup) #ps button.pz dd:not(.k){font-size:18px !important}
+/* 4. 첫 화면 현황판 그림: 끝난 거래 손익 줄이 문장이 되어 길어짐 → 숫자와 문장을 왼쪽 맞춤(아래로 떨어진 자리) */
+.shot .cv-now{text-align:left}
+/* 6. (넣었을 때만 보임) 상품 둘째 줄 사진 구석의 알림 예시 카드: 알림 제목 · 본문 두 줄 · 움직임 없음 · 560px 아래 숨김 */
+.who-img .who-ui.wu8{position:absolute;left:18px;bottom:18px;width:min(330px,calc(100% - 36px));padding:13px 15px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(14,14,16,.93);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:left;z-index:2}
+.who-img .who-ui.wu8 p{margin:0}
+.who-img .who-ui.wu8 .wu-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:15px;line-height:1.45;font-weight:700;color:var(--ink)}
+.who-img .who-ui.wu8 .wu-bar em{flex:none;font-style:normal;font-weight:600;font-size:15px;color:var(--ink3);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:0 6px}
+.who-img .who-ui.wu8 .wu-s{margin-top:5px !important;font-size:15px;line-height:1.5;color:var(--ink2);white-space:pre-line}
+@media (max-width:560px){ .who-img .who-ui.wu8{display:none} }
+/* 12-24 공개 8 끝 */

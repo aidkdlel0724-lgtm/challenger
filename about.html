@@ -1386,8 +1386,8 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224e"></script>
-<link rel="stylesheet" href="lux.css?v=1224e">
+<script src="top.js?v=1224f"></script>
+<link rel="stylesheet" href="lux.css?v=1224f">
 </head>
 <body class="lx-deep">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1458,7 +1458,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         <div class="shot-bar">
           <span class="dots"><i></i><i></i><i></i></span>
           <span class="url">룰로그 현황판</span>
-          <span class="live-tag"><span style="width:6px;height:6px;border-radius:50%;background:#0ecb81;display:inline-block"></span> 실시간</span>
+          <span class="live-tag"><span style="width:6px;height:6px;border-radius:50%;background:#cebc96;display:inline-block"></span> 실시간</span>
         </div>
         <div class="shot-body">
           <div class="shot-main">
@@ -1541,7 +1541,8 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         </div>
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img src="images/who-alert.jpg" alt="" loading="lazy" width="1280" height="720"></div>
+            <div class="who-img"><img src="images/who-alert.jpg" alt="" loading="lazy" width="1280" height="720"><div class="who-ui wu8" aria-hidden="true"><p class="wu-bar"><span>[룰로그] ZECUSDT 숏 진입 · 저변동 비대칭 숏 전략</span><em>예시</em></p><p class="wu-s">진입 769 · 손절 835.39 · 익절 603.03 ·
+2026-12-23 09:09</p></div></div>
             <div class="who-txt">
               <p class="who-for">사고파는 때를 참고하고 직접 주문할 분께</p>
               <h3>알림 받고 직접 따라 하기</h3>
@@ -2056,7 +2057,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     document.getElementById("hcEquity").innerHTML = n(d.engine_money,2) + '<small>USDT</small>';
     var diff = (d.engine_money||0) - (d.start_money||0);
     document.getElementById("hcSub").innerHTML =
-      krw(d.engine_money) + ' · 시작 자금 ' + n(d.start_money,0) + ' 대비 <b style="white-space:nowrap" class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b>';
+      krw(d.engine_money) + '이에요. 시작 자금 ' + n(d.start_money,0) + ' USDT' + (diff ? '에서 <b style="white-space:nowrap" class="'+cls(diff)+'">' + sgn(diff,2) + ' USDT</b> ' + (diff > 0 ? '늘었어요.' : '줄었어요.') : ' 그대로예요.');
     document.getElementById("hcOpen").innerHTML = (d.open||[]).length + "<small>건</small>";
     document.getElementById("hcClosed").innerHTML = (d.closed_n||0) + "<small>건</small>";
     var u = d.upnl||0;
@@ -2199,7 +2200,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     bigCurve(document.getElementById("bigCurve"), pts);
     var el=document.getElementById("curveNow");
     if(el) el.innerHTML = '<b class="'+cls(a.net)+'">'+sgn(a.net,2)+'<small style="font-size:13px;color:var(--ink3);margin-left:5px">USDT</small></b>'+
-      '<span>'+krw(a.net)+' · 끝난 거래 '+(a.closed_n||0)+'건 손익</span>';
+      '<span>끝난 거래 '+(a.closed_n||0)+'건을 합한 손익이고, '+krw(a.net)+'이에요.</span>';
     var f=document.getElementById("cvFrom"), t=document.getElementById("cvTo");
     if(pts.length){
       if(f) f.textContent = dayKo(pts[0][0]) + " 첫 거래";
@@ -2316,7 +2317,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         '<td class="mono" data-k="끝난 거래">'+(a.closed_n||0)+'건</td>'+
         '<td class="mono" data-k="끝난 거래 손익"><b class="'+cls(net)+'">'+sgn(net,2)+'</b></td>'+
         '<td class="mono" data-k="R 합"><b class="'+cls(a.net_R)+'">'+(a.net_R!=null?sgn(a.net_R,2)+'R':"—")+'</b></td>'+
-        '<td class="at-go"><a href="board.html?acc='+p[0]+'">현황판</a><a href="history.html?acc='+p[0]+'">날짜별 기록</a></td></tr>';
+        '<td class="at-go"><a href="board.html?acc='+p[0]+'">'+({demo:"모의 계좌 현황판",prop:"평가 계좌 현황판",live:"실거래 현황판"}[p[0]]||"현황판")+'</a><a href="history.html?acc='+p[0]+'">날짜별 기록</a></td></tr>';
       notes += '<div><h4>'+esc(a.name||p[1])+'</h4>'+nt.map(function(x){ return '<p>'+x+'</p>'; }).join("")+'</div>';
     });
     host.innerHTML = '<table><thead><tr><th>계좌</th><th>상태</th><th>자금</th><th>보유 포지션</th><th>끝난 거래</th><th>끝난 거래 손익</th><th>R 합</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
