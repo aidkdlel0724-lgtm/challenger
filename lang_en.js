@@ -88,6 +88,7 @@ d: {
 "견적 신청 <1>→</1>": "Request a quote <1>→</1>",
 "운용 방식 보기 <1>→</1>": "See how it runs <1>→</1>",
 "결제 전에 결제 화면에서 <1>최종 금액</1>을 한 번 더 보여 드리고, 자동 갱신은 없습니다.": "Before you pay, the payment screen shows the <1>final amount</1> once more. There is no auto-renewal.",
+"처음 가입하면 <1>스탠다드 첫 달이 무료</1>예요. 결제 정보 없이 시작하고, 자동 갱신도 없어요.": "New members get the <1>first month of Standard free</1>. No payment details needed, and nothing renews automatically.",
 "거래 한 건이<br>기록이 되기까지": "How one trade<br>becomes a record",
 "손절<1>#</1>": "Stop-loss<1>#1</1>",
 "진입<1>#</1>": "Entry<1>#1</1>",
