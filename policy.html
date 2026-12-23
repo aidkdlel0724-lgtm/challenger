@@ -68,8 +68,8 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 </style>
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224c"></script>
-<link rel="stylesheet" href="lux.css?v=1224c">
+<script src="top.js?v=1224d"></script>
+<link rel="stylesheet" href="lux.css?v=1224d">
 </head>
 <body>
 <header class="tnav" id="nav">
@@ -94,7 +94,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <a href="sim.html">전략 고르기</a>
       <a href="about.html">작동 방식</a>
       <a href="index.html#more">다른 서비스</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="about.html#faq">FAQ</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
     </nav>
@@ -103,7 +103,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 
 <main class="wrap">
   <header class="top">
-    <h1>이용 안내 · 위험 고지 · 집계 기준</h1>
+    <h1>이용 안내, 위험 고지, 세는 기준</h1>
     <p class="lead">룰로그가 하는 일과 하지 않는 일, 화면의 숫자를 세는 방법을 적었습니다.</p>
     <p class="stamp">마지막 고침 2026년 12월 22일</p>
     <div class="toc">
@@ -116,7 +116,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <a href="#fix">7 정정 원칙</a>
       <a href="#privacy">8 개인정보</a>
       <a href="#marks">9 상표</a>
-      <a href="#who">10 운영자 · 문의</a>
+      <a href="#who">10 운영자와 문의</a>
     </div>
   </header>
 
@@ -138,10 +138,10 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <tr><th>거래소</th><th>선물 종류</th><th>시험용 계좌</th><th>키를 만들 때 확인할 것</th><th>거래소 카피</th></tr>
       <tr><td>Binance</td><td>USDT 무기한</td><td>테스트넷 · 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>리드 계좌부터 신청</td></tr>
       <tr><td>Bybit</td><td>USDT 무기한</td><td>테스트넷 · 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>신청 때 안내</td></tr>
-      <tr><td>OKX</td><td>USDT 무기한</td><td>데모</td><td>출금은 끔 · 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
-      <tr><td>Bitget</td><td>USDT 무기한</td><td>데모</td><td>출금은 끔 · 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
+      <tr><td>OKX</td><td>USDT 무기한</td><td>데모</td><td>출금은 끄고, 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
+      <tr><td>Bitget</td><td>USDT 무기한</td><td>데모</td><td>출금은 끄고, 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
       <tr><td>Gate</td><td>USDT 무기한</td><td>테스트넷</td><td>선물 읽기 · 쓰기만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
-      <tr><td>MEXC</td><td>USDT 무기한</td><td>없음</td><td>출금 끔 · IP 묶음을 직접 확인해야 켜짐</td><td>신청 때 안내</td></tr>
+      <tr><td>MEXC</td><td>USDT 무기한</td><td>없음</td><td>출금은 끄고, IP 묶음을 직접 확인해야 켜짐</td><td>신청 때 안내</td></tr>
       <tr><td>Deribit</td><td>무기한 선물 · USDC 정산</td><td>테스트넷</td><td>거래 권한만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
     </table></div>
     <p>내 계좌 연결은 신청을 받아 메일로 안내합니다. MEXC는 설치형으로만 연결합니다.</p>
@@ -209,7 +209,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <li><b>R</b> — 거래 한 건에서 잃어도 된다고 미리 정한 금액(건당 리스크)의 몇 배를 벌거나 잃었는지입니다. 계획대로 손절되면 −1R 근처이지만, 미끄러지면 −1R을 넘습니다.</li>
       <li><b>시작 자금 대비</b> — 첫 화면 큰 숫자 아래의 이 값은 '모의 계좌 장부 금액 − 시작 자금'입니다. 계좌마다 적은 손익은 끝난 거래만 더한 값이며, 열려 있는 거래의 평가 손익은 따로 적습니다.</li>
       <li><b>수수료 · 펀딩비</b> — 모의 계좌와 실거래 계좌에서 거래 한 건의 손익은 <b>거래소 체결 손익에서 실제 수수료를 빼고 펀딩비를 반영한 순손익</b>입니다. 프랍 계좌의 건별 손익은 수수료는 빠진 값이지만 펀딩비까지 들어 있는지는 확인하지 못했습니다. 그래서 프랍은 건별 합과 거래소가 알려 준 실현 손익이 조금 다릅니다. 또 모의 거래소의 체결은 실제 거래소보다 유리하게 잡힐 수 있어, 수수료가 들어 있어도 모의 성적을 실제 기대로 그대로 옮기면 안 됩니다.</li>
-      <li><b>기대값 대비 %</b> — 끝난 거래 가운데 과거 검증 기대값이 있는 전략의 거래만 따로 재므로, 전체 건수보다 적습니다. 이 줄은 사람이 다시 집계할 때만 바뀝니다.</li>
+      <li><b>기대값 대비 %</b> — 끝난 거래 가운데 과거 검증 기대값이 있는 전략의 거래만 따로 재므로, 전체 건수보다 적습니다. 이 줄은 사람이 다시 셀 때만 바뀝니다.</li>
       <li><b>갱신 주기</b> — 5분 간격을 목표로 올립니다. 장비가 멈춘 동안에는 올라오지 않으며, 모든 화면에 마지막으로 올린 시각을 적습니다. 20분 넘게 늦으면 첫 화면에 '자료 갱신 지연'이라고 뜹니다.</li>
       <li><b>거래 시각</b> — 프로그램이 멈춰 있던 동안 거래소에서 닫힌 거래는, 프로그램이 다시 기록을 읽은 시각으로 찍힐 수 있습니다. 그런 경우 날짜가 하루 밀려 보일 수 있습니다.</li>
       <li><b>날짜 · 시각</b> — 어디에서 보시든 모두 한국 시각(KST, UTC+9)으로 적습니다.</li>
@@ -223,7 +223,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
     <ul>
       <li>숫자를 고치면 <b>언제 · 왜 · 어느 방향으로</b> 고쳤는지를 <a class="lk" href="history.html">날짜별 기록</a>의 정정 이력에 남깁니다.</li>
       <li>공개 성과를 <b>낮추는 정정도 그대로</b> 적습니다. 불리한 거래를 지우거나 기간을 유리하게 자르지 않습니다. 예외는 하나입니다 — 실거래 계좌는 2026년 12월 10일에 기록을 새로 시작했고, 그 전 거래는 이 사이트에 싣지 않습니다(위 6번).</li>
-      <li>이 글(집계 기준)을 바꾸면 맨 위 '마지막 고침' 날짜를 고칩니다.</li>
+      <li>이 글(세는 기준)을 바꾸면 맨 위 '마지막 고침' 날짜를 고칩니다.</li>
     </ul>
   </section>
 
@@ -243,7 +243,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
   </section>
 
   <section id="who">
-    <h2><span>10</span>운영자 · 문의</h2>
+    <h2><span>10</span>운영자와 문의</h2>
     <p><b>운영자 정보(상호 · 대표자 · 사업장 주소 · 사업자 등록 번호 · 통신판매업 신고 번호 · 문의 메일)</b>는 가입 · 결제 화면 맨 아래에 적습니다. 상품 문의는 <a class="lk" href="/apply" data-app="/apply">신청 화면</a>에서, 결제 · 계정 문의는 그 문의 메일로 받습니다.</p>
   </section>
 </main>

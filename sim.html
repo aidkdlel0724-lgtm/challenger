@@ -332,8 +332,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224c"></script>
-<link rel="stylesheet" href="lux.css?v=1224c">
+<script src="top.js?v=1224d"></script>
+<link rel="stylesheet" href="lux.css?v=1224d">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
@@ -360,7 +360,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       <a href="sim.html" aria-current="page">전략 고르기</a>
       <a href="about.html">작동 방식</a>
       <a href="index.html#more">다른 서비스</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="about.html#faq">FAQ</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
     </nav>
@@ -443,7 +443,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-q="none">전부 끄기</button>
       </div>
       <div class="tabs" id="tabs" role="tablist"></div>
-      <p class="lg"><b>큰 숫자</b>는 과거 승률, 막대의 <b>흰 선</b>은 본전 승률, <b>초록 딱지</b>는 승률이 본전보다 얼마나 위인지예요.</p>
+      <p class="lg"><b>큰 숫자</b>는 과거 승률이에요. <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률이고, 막대의 흰 선이에요. <b>초록 딱지</b>는 과거 승률이 본전 승률보다 얼마나 높은지 보여 줘요. <b>비중</b>은 그 전략 한 건에 거는 크기예요. ×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반을 걸어요.</p>
       <div class="list" id="list"></div>
     </section>
 
@@ -566,7 +566,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   </div>
 
   <footer>
-    이 화면의 숫자는 <b>과거 검증 거래를 다시 셈한 값</b>이며 실제 운용 성과가 아닙니다. 과거의 결과가 앞으로의 수익을 보장하지 않으며, 선물 거래는 원금을 잃을 수 있습니다. 실제로 굴린 기록은 <a href="board.html">현황판</a>과 <a href="history.html">날짜별 기록</a>에, 집계 기준은 <a href="policy.html">이용 안내</a>에 있습니다. 투자 권유가 아닙니다.
+    이 화면의 숫자는 <b>과거 검증 거래를 다시 셈한 값</b>이며 실제 운용 성과가 아닙니다. 과거의 결과가 앞으로의 수익을 보장하지 않으며, 선물 거래는 원금을 잃을 수 있습니다. 실제로 굴린 기록은 <a href="board.html">현황판</a>과 <a href="history.html">날짜별 기록</a>에, 세는 기준은 <a href="policy.html">이용 안내</a>에 있습니다. 투자 권유가 아닙니다.
   </footer>
 </div>
 </main>
@@ -687,13 +687,15 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   }
 
   var GR = [["롱", "롱 전략", "값이 오를 때 사는 쪽"], ["숏", "숏 전략", "값이 내릴 때 파는 쪽"], ["양방향", "양방향 전략", "오르든 내리든 움직이는 쪽을 따라감"]];
+
+  var CONDSAY = { "오름·내림 흔들림이 아래쪽으로 치우쳐 있을 때": "오를 때는 조금, 내릴 때는 크게 움직이는 코인에서 내릴 쪽에 걸어요." };
   function card(t, j){
     var on = st.sel[j], w = Math.round(t.win), b = Math.round(t.be), m = w - b;
     return '<div class="tc ' + sideCls(t.side) + (on ? " on" : " off") + '" data-j="' + j + '">' +
-      '<div class="tc-top"><div class="tc-nm"><b>' + t.name + '</b><span>' + t.cond + '</span></div>' +
+      '<div class="tc-top"><div class="tc-nm"><b>' + t.name + '</b><span>' + (CONDSAY[t.cond] || t.cond) + '</span></div>' +
         '<button type="button" class="sw" role="switch" aria-checked="' + on + '" aria-label="' + t.name + ' 켜기"></button></div>' +
-      '<div class="tc-w" title="큰 숫자가 과거 승률, 딱지는 승률에서 본전 승률을 뺀 값이에요"><small>승률</small><b class="num">' + w + '%</b><span class="bev">본전 ' + b + '%</span>' +
-        '<span class="mg' + (m > 0 ? "" : " z") + '">본전보다 ' + (m > 0 ? "+" : m < 0 ? "−" : "") + Math.abs(m) + '%p</span></div>' +
+      '<div class="tc-w" title="큰 숫자가 과거 승률, 딱지는 승률에서 본전 승률을 뺀 값이에요"><small>승률</small><b class="num">' + w + '%</b><span class="bev">본전 승률 ' + b + '%</span>' +
+        '<span class="mg' + (m > 0 ? "" : " z") + '">' + (m ? "본전 승률보다 " + Math.abs(m) + "%p " + (m > 0 ? "높아요" : "낮아요") : "본전 승률과 같아요") + '</span></div>' +
       '<div class="tc-b"><div class="g"><i style="width:' + Math.min(100, t.win / 0.7).toFixed(1) + '%"></i><u style="left:' + Math.min(100, t.be / 0.7).toFixed(1) + '%"></u></div>' +
         '<span>과거 ' + t.n.toLocaleString("ko-KR") + '건 · 비중 ×' + t.w + '</span></div>' +
     '</div>';

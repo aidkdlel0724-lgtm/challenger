@@ -551,11 +551,11 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224c"></script>
-<link rel="stylesheet" href="lux.css?v=1224c">
+<script src="top.js?v=1224d"></script>
+<link rel="stylesheet" href="lux.css?v=1224d">
 </head>
 <body>
-<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
 
 <header class="tnav" id="nav">
   <div class="tnav-in">
@@ -579,7 +579,7 @@ details.more-d .note-s{margin-top:8px}
       <a href="sim.html">전략 고르기</a>
       <a href="about.html">작동 방식</a>
       <a href="index.html#more">다른 서비스</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="about.html#faq">FAQ</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
     </nav>
@@ -600,7 +600,7 @@ details.more-d .note-s{margin-top:8px}
       <div class="chips" id="chips"></div>
       <div class="seg" role="group" aria-label="계좌 고르기">
         <a href="history.html?acc=demo" data-acc="demo">모의 계좌</a>
-        <a href="history.html?acc=prop" data-acc="prop">프랍 챌린지</a>
+        <a href="history.html?acc=prop" data-acc="prop">평가 계좌</a>
         <a href="history.html?acc=live" data-acc="live">실거래</a>
       </div>
       </div>
@@ -699,7 +699,7 @@ function subSay(s){ return ({"바이낸스 선물 모의 · 가상 자금 · 실
   "HyroTrader · Bybit · 1만 USDT 계좌": "HyroTrader의 Bybit 계좌이고, 크기는 1만 USDT예요."})[s] || s; }
 var STORY = null;
 
-var ACCS = {demo:"모의 계좌", prop:"프랍 챌린지", live:"실거래 계좌"};
+var ACCS = {demo:"모의 계좌", prop:"평가 계좌", live:"실거래 계좌"};
 var acc = (function(){
   var q = (location.search.match(/[?&]acc=([a-z]+)/i) || [])[1];
   q = q ? q.toLowerCase() : "";
@@ -776,14 +776,16 @@ function renderHead(a){
     (acc === "demo" ? "모의 계좌" : acc === "prop" ? "프랍 평가 계좌" : "실제 자금 계좌") +
     '</span><span class="muted" style="font-size:13px">' + esc(subSay(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금"))) + "</span>";
   $("#heroTtl").textContent = ACCS[acc] + " 운용 기록";
-  $("#heroSub").textContent = (first ? dayKo(first) + " ~ " + dayKo(last) + " · 운용 " + spanDays(first, last) + "일 · " : "") +
+  var firstT = bd.filter(function(x){ return x.closed_n; }).map(function(x){ return x.day; }).sort()[0];
+  $("#heroSub").textContent = (first ? (acc === "live" ? dayKo(first) + "부터 " + dayKo(last) + "까지 " + spanDays(first, last) + "일 동안의 기록이에요. "
+      : dayKo(first) + "에 켰고, " + (firstT ? "첫 거래는 " + dayKo(firstT) + "에 끝났어요. " : "아직 끝난 거래가 없어요. ") + "오늘까지 " + spanDays(first, last) + "일째예요. ") : "") +
     "이 중 " + tradeDays + "일에 끝난 거래가 있어요. 날짜를 누르면 그날 체결 내역이 건별로 펼쳐져요.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.cal) + '운용 기간</div><div class="v num">' + (first ? spanDays(first, last) : "–") + '<span class="unit">일</span></div><div class="s">' + (first ? dayShort(first) + " ~ " + dayShort(last) : "기록 없음") + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '끝난 거래</div><div class="v num">' + (a.closed_n || 0) + '<span class="unit">건</span></div><div class="s">' + (a.wins || 0) + "승 " + (a.losses || 0) + "패 · 승률 " + wr + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.up) + '누적 실현 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div><div class=\"s r-say\">R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.</div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.wallet) + '보유 포지션</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.wallet) + '열린 거래</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>" +
     kpiNote(a, bd, tradeDays);
 }
 
@@ -1154,7 +1156,7 @@ function openedTag(x){
 }
 function dayLine(x){
   var w = wd(x.day), wc = w === "토" ? "sat" : w === "일" ? "sun" : "";
-  var head = "<b>" + dayKo(x.day) + '</b> <span class="wd ' + wc + '">(' + w + ")</span> — ";
+  var head = "<b>" + dayKo(x.day) + '</b> <span class="wd ' + wc + '">(' + w + ")</span>, ";
   if (!x.closed_n){
     return head + '<span class="muted">끝난 거래 없음' +
       openedTag(x) + "</span>";
@@ -1279,9 +1281,9 @@ function renderTop(){
 function renderFoot(){
   $("#foot").innerHTML =
 
-    "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 집계합니다. 집계 기준이나 숫자를 사람이 고친 경우에는 언제 · 왜 고쳤는지를 이 화면의 정정 이력에 남깁니다.</p>" +
+    "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 셉니다. 세는 기준이나 숫자를 사람이 고친 경우에는 언제 · 왜 고쳤는지를 이 화면의 정정 이력에 남깁니다.</p>" +
     "<p>R은 건당 리스크의 몇 배를 벌거나 잃었는지를 뜻하며, 손절에 닿으면 −1R입니다. 당일 손익은 해당일에 <b>끝난</b> 거래만 합산한 값으로, 보유 중인 포지션의 평가 손익은 포함하지 않습니다. 원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 환산한 참고치입니다.</p>" +
-    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 보기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
+    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 보기</a> · <a class="lk" href="policy.html">세는 기준과 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
 }
 
 function keepAcc(){
