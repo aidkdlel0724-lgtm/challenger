@@ -1315,9 +1315,50 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 @media (max-width:1080px){.pr-cards,.pp{grid-template-columns:repeat(2,minmax(0,1fr))} .pr-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.pr-cards,.pp,.pr-legend,.pr-steps,.pr-low,.pr-no ul{grid-template-columns:minmax(0,1fr)} .pr-rep{grid-template-columns:minmax(0,1fr);grid-template-areas:'k' 'h' 'p' 's' 'b';row-gap:4px} .pr-rep-steps{margin:4px 0 16px} .pr-cards{padding:14px 14px 4px} .pr-legend{padding:12px 14px 16px} .pr-bar-note{display:none} .pr-rep .btn{justify-self:stretch;justify-content:center}}
 @media (max-width:620px){.hx-price a{padding:10px 14px} .hx-price span{font-size:13px;white-space:normal} .hx-price b{font-size:16px;white-space:normal} .hx-price em{white-space:normal;line-height:1.4} .ptabs button{font-size:14.5px;padding:10px 14px} .plan-box .plan{padding:26px 20px 22px} .plan-box .plan .p-for,.plan-box .plan .p-note{min-height:0} .plan-box .sig-demo{padding:14px} .plan-box .plans.t3{grid-template-columns:1fr}}
+
+.wk-band{border-top:1px solid rgba(91,140,255,.18);background:linear-gradient(180deg,rgba(91,140,255,.04),rgba(255,255,255,0) 40%)}
+.wk-band .sec-head.c{margin-bottom:34px}
+.wk-one{font-size:clamp(17px,1.5vw,19.5px) !important;color:var(--ink) !important;max-width:800px;margin:0 auto !important;text-wrap:balance}
+.wk-one b{color:#a9c1ff}
+.wk-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wk-k{display:flex;flex-direction:column;gap:10px;padding:24px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2)}
+.wk-k h3{margin:0;font-size:19px;letter-spacing:-.03em}
+.wk-k>p{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.6}
+.wk-tier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 0}
+.wk-tier span{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14.5px;color:var(--ink3)}
+.wk-tier b{font-size:17.5px;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.wk-k small{font-size:15px;color:var(--ink3);line-height:1.5}
+.wk-flow{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.wk-flow li{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.wk-flow .no{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:900;color:var(--brand);background:rgba(91,140,255,.15)}
+.wk-flow b{display:block;font-size:16.5px;margin-bottom:2px}
+.wk-flow p{margin:0;font-size:15px;color:var(--ink2);line-height:1.55}
+.wk-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.wk-cta .btn{min-height:52px}
+.wk-shop-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:56px 0 18px}
+.wk-shop-h h3{margin:0;font-size:24px;letter-spacing:-.03em}
+.wk-shop-h p{margin:6px 0 0;font-size:16px;color:var(--ink2)}
+.wk-price{display:flex;gap:10px;flex-wrap:wrap}
+.wk-price span{padding:10px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--surface);font-size:15px;color:var(--ink2)}
+.wk-price b{font-size:19px;color:var(--ink);margin-left:4px}
+.wk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wk-c{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--surface2),var(--surface) 70%)}
+.wk-c h4{margin:0;font-size:21px;letter-spacing:-.03em}
+.wk-c>p{margin:0;font-size:15.5px;color:var(--ink2);line-height:1.6}
+.wk-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wk-nums span{display:flex;flex-direction:column;gap:2px}
+.wk-nums em{font-style:normal;font-size:14.5px;color:var(--ink3);font-weight:700}
+.wk-nums strong{font-size:23px;letter-spacing:-.02em}
+.wk-nums small{font-size:14.5px;color:var(--ink2)}
+.wk-c .wk-per{font-size:14.5px;color:var(--ink3)}
+.wk-demo{margin:0;padding:10px 14px;border-radius:12px;background:rgba(14,203,129,.08);border:1px solid rgba(14,203,129,.28);font-size:15px;color:var(--ink)}
+.wk-c .btn{margin-top:auto;min-height:52px;justify-content:center}
+.wk-note{margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wk-note p{margin:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);font-size:15px;color:var(--ink2);line-height:1.6}
+@media (max-width:1080px){.wk-kinds,.wk-cards{grid-template-columns:repeat(2,minmax(0,1fr))} .wk-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.wk-kinds,.wk-cards,.wk-flow,.wk-note{grid-template-columns:minmax(0,1fr)} .wk-c .btn{justify-content:center}}
 </style>
-<script>document.documentElement.classList.add("fx")</script>
-<link rel="stylesheet" href="fx.css?v=1222c">
+<script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
 <script src="top.js?v=1222c"></script>
@@ -1347,6 +1388,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       <a href="history.html">날짜별 기록</a>
       <a href="sim.html">전략 고르기</a>
       <a href="#promo">홍보관</a>
+      <a href="#workshop">코드 제작소</a>
       <a href="#faq">FAQ</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
@@ -1875,6 +1917,75 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     </div>
   </section>
 
+  <section class="sec wk-band" id="workshop">
+    <div class="wrap">
+      <div class="sec-head c rv">
+        <span class="eyebrow">코드 제작소 · 내 규칙을 프로그램으로</span>
+        <h2>내 매매 규칙을<br>알림봇 · 자동 주문 프로그램으로 만들어 드립니다</h2>
+        <p class="wk-one">주문서를 쓰시면 <b>견적(값 · 기간 · 만들 것)</b>을 보내 드리고, 마음에 드실 때만 냅니다. 룰로그가 재 본 <b>거래법 코드</b>도 바로 살 수 있습니다.</p>
+        <div class="wk-cta">
+          <a class="btn btn-p btn-lg" href="/build/order" data-app="/build/order">주문서 쓰기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-g btn-lg" href="/build" data-app="/build">코드 제작소 둘러보기</a>
+        </div>
+      </div>
+
+      <div class="wk-kinds rv">
+        <div class="wk-k"><h3>알림봇</h3><p>정한 조건이 되면 텔레그램 · 메일로 알려 드립니다. 주문은 넣지 않습니다.</p>
+          <div class="wk-tier"><span>기본<b>9.9만 원</b></span><span>중간<b>19.9만 원</b></span><span>최고<b>39.9만 원</b></span></div><small>받는 것: 프로그램 파일 · 설치 설명서</small></div>
+        <div class="wk-k"><h3>백테스트 리포트</h3><p>적어 주신 규칙을 지난 시세에 대 보고 성적표(승률 · 건당 손익 · 가장 깊은 내림)를 만들어 드립니다.</p>
+          <div class="wk-tier"><span>기본<b>15만 원</b></span><span>중간<b>39만 원</b></span><span>최고<b>89만 원</b></span></div><small>받는 것: 성적표 파일 · 거래 목록</small></div>
+        <div class="wk-k"><h3>트레이딩뷰 → 자동 주문</h3><p>트레이딩뷰 알림이 오면 내 거래소 계정에 주문을 넣습니다. 내 PC에서 내 키로 돕니다.</p>
+          <div class="wk-tier"><span>기본<b>19만 원</b></span><span>중간<b>49만 원</b></span><span>최고<b>99만 원</b></span></div><small>받는 것: 프로그램 파일 · 알림 문구 · 설치 설명서</small></div>
+        <div class="wk-k"><h3>맞춤 자동매매</h3><p>적어 주신 규칙대로 시세를 보고 주문까지 넣습니다. 거래소 손절 · 비상 멈춤 단추가 들어갑니다.</p>
+          <div class="wk-tier"><span>기본<b>39만 원</b></span><span>중간<b>89만 원</b></span><span>최고<b>189만 원</b></span></div><small>받는 것: 프로그램 파일 · 연습장(테스트넷)에서 해 보는 법</small></div>
+      </div>
+
+      <ol class="wk-flow rv">
+        <li><span class="no">1</span><div><b>주문서 쓰기</b><p>쉬운 말로 적습니다. 모르는 칸은 '잘 모르겠어요'.</p></div></li>
+        <li><span class="no">2</span><div><b>견적 받기</b><p>운영자가 읽고 값 · 기간 · 만들 것을 메일로 보냅니다.</p></div></li>
+        <li><span class="no">3</span><div><b>결제</b><p>견적이 마음에 들 때만 냅니다.</p></div></li>
+        <li><span class="no">4</span><div><b>만들기</b><p>견적에 적힌 기간 안에 만듭니다.</p></div></li>
+        <li><span class="no">5</span><div><b>받기 · 고치기</b><p>내 계정에서 받고, 정한 횟수만큼 고쳐 달라고 합니다.</p></div></li>
+      </ol>
+
+      <div class="wk-shop-h rv">
+        <div><h3>이미 만든 거래법 코드 사기</h3><p>설명서 · 소스코드 · 백테스트 스크립트를 바로 내려받습니다. 받은 자료로 같은 성적을 직접 다시 낼 수 있습니다.</p></div>
+        <div class="wk-price"><span>낱개<b>79,000원</b></span><span>3개 묶음<b>190,000원</b></span></div>
+      </div>
+      <div class="wk-cards rv">
+        <article class="wk-c">
+          <h4>4시간 쌍봉 숏</h4>
+          <p>비슷한 높이의 꼭대기가 두 번 생긴 뒤 바닥선 아래로 떨어지면, 내릴 쪽에 겁니다.</p>
+          <div class="wk-nums"><span><em>과거 셈 거래</em><strong class="mono">1,347건</strong></span><span><em>승률</em><strong class="mono">33.4%</strong><small>본전 28.4%</small></span><span><em>건당</em><strong class="mono pc-up">+0.187R</strong></span></div>
+          <p class="wk-per">과거 셈 2020-06 ~ 2025-12 · 코인 29개 · 수수료 · 미끄러짐 뺀 값</p>
+          <p class="wk-demo" data-team="쌍봉 숏팀" hidden></p>
+          <a class="btn btn-p" href="/code/item?slug=double-top-4h" data-app="/code/item?slug=double-top-4h">자세히 보고 사기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="wk-c">
+          <h4>8시간 큰봉 롱</h4>
+          <p>8시간 차트에 평소보다 두 배 넘게 큰 양봉이 나오면, 그 힘이 이어진다고 보고 오를 쪽에 겁니다.</p>
+          <div class="wk-nums"><span><em>과거 셈 거래</em><strong class="mono">834건</strong></span><span><em>승률</em><strong class="mono">43.3%</strong><small>본전 37.9%</small></span><span><em>건당</em><strong class="mono pc-up">+0.148R</strong></span></div>
+          <p class="wk-per">과거 셈 2020-06 ~ 2025-12 · 코인 29개 · 수수료 · 미끄러짐 뺀 값</p>
+          <p class="wk-demo" data-team="8시간 롱팀" hidden></p>
+          <a class="btn btn-p" href="/code/item?slug=big-candle-8h" data-app="/code/item?slug=big-candle-8h">자세히 보고 사기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="wk-c">
+          <h4>RSJ120 숏</h4>
+          <p>지난 5일 동안 값이 오른 쪽으로만 크게 쏠려 달아오르면, 곧 식는다고 보고 내릴 쪽에 겁니다.</p>
+          <div class="wk-nums"><span><em>과거 셈 거래</em><strong class="mono">447건</strong></span><span><em>승률</em><strong class="mono">50.3%</strong><small>본전 42.2%</small></span><span><em>건당</em><strong class="mono pc-up">+0.179R</strong></span></div>
+          <p class="wk-per">과거 셈 2020-06 ~ 2025-12 · 코인 28개 · 수수료 · 미끄러짐 뺀 값</p>
+          <p class="wk-demo" data-team="RSJ 숏팀" hidden></p>
+          <a class="btn btn-p" href="/code/item?slug=rsj-120" data-app="/code/item?slug=rsj-120">자세히 보고 사기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+      <div class="wk-note rv">
+        <p><b>본전 승률</b> — 손익비로 셈한, 본전이 되는 승률입니다. 승률이 이보다 높으면 지난 시세에서 남았다는 뜻입니다. <b>R</b>은 한 번 손절할 때 잃기로 정한 돈입니다.</p>
+        <p>교육 · 참고용 코드입니다. 수익을 약속하지 않고, 지난 성적은 앞날을 보장하지 않습니다. 사는 코드는 주문을 넣지 않습니다.</p>
+        <p>거래소 키와 계좌는 쓰시는 분 PC에만 둡니다. 룰로그는 손님 돈을 맡지 않고, 개별 투자 상담 · 종목 추천을 하지 않습니다. 지금은 코인만 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="faq">
     <div class="wrap faq2">
       <div class="faq-l rv">
@@ -1977,6 +2088,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         <a href="sim.html">전략 고르기 · 조합 미리 보기</a>
         <a href="#honest">한계와 위험</a>
         <a href="#promo">홍보관 · 광고 자리</a>
+        <a href="#workshop">코드 제작소 · 맞춤 제작 · 거래법 코드</a>
         <a href="history.html">날짜별 기록 · 정정 이력</a>
         <a href="policy.html">이용 안내 · 위험 고지 · 개인정보</a>
         <a href="data.json">자료 원본(JSON)</a>
@@ -1989,8 +2101,22 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 </footer>
 
 <script src="data.js"></script>
-<script src="sim_summary.js"></script>
 <script>
+
+(function(){
+  var D = window.SITE_DATA || {}, T = ((D.demo || {}).by_team) || [];
+  var els = document.querySelectorAll(".wk-demo[data-team]");
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i], name = el.getAttribute("data-team"), row = null;
+    for (var j = 0; j < T.length; j++) { if (T[j] && T[j].team === name) { row = T[j]; break; } }
+    if (!row || !(row.n >= 10)) continue;
+    var w = row.wins || 0;
+    el.innerHTML = "<b>데모 계좌 기록</b> 끝난 거래 " + row.n + "건 · 이긴 거래 " + w + "건(승률 " + Math.round(w * 100 / row.n) + "%) · 가짜 돈 연습 계좌";
+    el.hidden = false;
+  }
+})();
+</script>
+<script src="sim_summary.js"></script><script>
 (function(){
   "use strict";
   var D = window.SITE_DATA || null;
