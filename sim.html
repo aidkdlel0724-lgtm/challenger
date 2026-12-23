@@ -19,6 +19,10 @@
 <meta name="theme-color" content="#0a0a0b">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap"></noscript>
 <style>
 
 :root{
@@ -327,8 +331,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223j"></script>
-<link rel="stylesheet" href="lux.css?v=1223j">
+<script src="top.js?v=1223k"></script>
+<link rel="stylesheet" href="lux.css?v=1223k">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
@@ -458,6 +462,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <div class="rng">
           <div class="rng-t"><span id="rngL">과거의 모든 12개월 구간</span><span><b id="rngP">—</b> 가 플러스로 끝남</span></div>
           <div class="rb" id="rb"></div>
+          <p class="rng-n">가운데 값은 과거의 모든 구간을 수익률 순서로 줄 세웠을 때 한가운데에 오는 값이에요.</p>
         </div>
         <div class="rk" id="rk"><div class="rk-t"><span id="rkL"></span><span id="rkV"></span></div><div class="rk-s" id="rkS"></div><p id="rkP"></p></div>
         <p class="money" id="money"></p>
@@ -540,7 +545,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         </div>
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><h3>거래소 고르기</h3></div>
-          <div class="cfg-viz"><div class="cfg-exs"><span>Binance<em class="on">연결 지원</em></span><span>Bybit<em class="on">연결 지원</em></span><span>Bitget<em class="on">연결 지원</em></span><span>OKX<em class="on">연결 지원</em></span><span>Gate<em class="on">연결 지원</em></span><span>MEXC<em class="on">연결 지원</em></span><span>Coinbase<em class="on">연결 지원</em></span></div></div>
+          <div class="cfg-viz"><div class="cfg-exs"><span>Binance<em class="on">연결 지원</em></span><span>Bybit<em class="on">연결 지원</em></span><span>Bitget<em class="on">연결 지원</em></span><span>OKX<em class="on">연결 지원</em></span><span>Gate<em class="on">연결 지원</em></span><span>MEXC<em class="on">연결 지원</em></span><span>Deribit<em class="on">연결 지원</em></span></div></div>
           <div class="c-now"><b>지금:</b> 같은 진입을 계좌 크기에 맞춰 거래소마다 넣어요.</div>
         </div>
         <div class="custom">
@@ -779,7 +784,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   }
   var plotState = null;
   function drawPlot(o, d0){
-    var c = o.c, n = c.length - 1, W = 640, H = 230, L = 46, Rr = 10, Tp = 12, B = 26;
+    var c = o.c, n = c.length - 1, W = Math.max(300, Math.round($("plot").clientWidth || 640)), H = 236, L = 58, Rr = 10, Tp = 12, B = 28;
     var mn = 0, mx = 0, pts = [], step = Math.max(1, Math.round(n / 360));
     for (var i = 0; i <= n; i += step){ pts.push([i, c[i]]); if (c[i] < mn) mn = c[i]; if (c[i] > mx) mx = c[i]; }
     if (pts[pts.length - 1][0] !== n){ pts.push([n, c[n]]); if (c[n] < mn) mn = c[n]; if (c[n] > mx) mx = c[n]; }
@@ -793,19 +798,19 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     var g = "", v0 = Math.ceil(mn / nice) * nice;
     for (var v = v0; v <= mx; v += nice){
       g += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="' + (Math.abs(v) < 1e-9 ? "rgba(255,255,255,.26)" : "rgba(255,255,255,.07)") + '" stroke-width="1"/>' +
-           '<text x="' + (L - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#807f7b">' + sg(v, 0) + '%</text>';
+           '<text x="' + (L - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" font-size="14" fill="#a19f99">' + sg(v, 0) + '%</text>';
     }
 
     var y0 = new Date(DAY0 + d0 * 86400000).getUTCFullYear();
     for (var y = y0; y <= 2027; y++){
       var di = (Date.UTC(y, 0, 1) - DAY0) / 86400000 - d0; if (di < 0 || di > n) continue;
       g += '<line x1="' + X(di).toFixed(1) + '" x2="' + X(di).toFixed(1) + '" y1="' + Tp + '" y2="' + (H - B) + '" stroke="rgba(255,255,255,.05)" stroke-width="1"/>' +
-           '<text x="' + (X(di) + 4).toFixed(1) + '" y="' + (H - 8) + '" font-size="12" fill="#807f7b">' + y + '</text>';
+           '<text x="' + (X(di) + 4).toFixed(1) + '" y="' + (H - 8) + '" font-size="14" fill="#a19f99">' + y + '</text>';
     }
     var je = SD.oldEnd - d0;
     if (je > 0 && je < n){
       g = '<rect x="' + X(je).toFixed(1) + '" y="' + Tp + '" width="' + (X(n) - X(je)).toFixed(1) + '" height="' + (H - Tp - B) + '" fill="rgba(251,191,36,.055)"/>' +
-          '<text x="' + (X(je) + 6).toFixed(1) + '" y="' + (Tp + 14) + '" font-size="12" fill="#c9b06a">전략을 고를 때 쓴 기간</text>' + g;
+          ((X(n) - X(je)) > 164 ? '<text x="' + (X(je) + 6).toFixed(1) + '"' : '<text text-anchor="end" x="' + (X(je) - 6).toFixed(1) + '"') + ' y="' + (Tp + 16) + '" font-size="14" fill="#c9b06a">전략을 고를 때 쓴 기간</text>' + g;
     }
     var host = $("plot"), tip = $("tip");
     var old = host.querySelector("svg"); if (old) host.removeChild(old);

@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap");
-
 :root{
   --bg:#0a0a0b;
   --surface:#101012; --surface2:#151518; --surface3:#1c1c20;
@@ -668,3 +666,55 @@ body:is(:has(#report),:has(#shop)) header.top .cta{gap:12px;margin-top:36px}
 body:is(:has(#report),:has(#shop)) header.top .cta .btn{min-height:60px;padding:15px 26px;border-radius:12px;font-size:16.5px;font-weight:650;letter-spacing:-.012em}
 body:is(:has(#report),:has(#shop)) header.top .cta .btn-t{border:1px solid rgba(255,255,255,.13);background:transparent;color:#f2f1ee}
 body:is(:has(#report),:has(#shop)) header.top .cta .btn-t:hover{border-color:rgba(255,255,255,.3)}
+
+/* 12-23 공개 2 */
+/* 1. 색: 전략 고르기 · 현황판 · 날짜별 기록에 남은 남색을 첫 화면과 같은 검정 + 샴페인으로(상승 · 하락 · 롱 · 숏 색은 그대로) */
+:is(body:has(#setup),body:has(#subnav),body:has(#cumBox)){--s3:#1c1c20;--bg-2:#070708}
+:is(body:has(#subnav),body:has(#cumBox)) :is(.card,.kpi,.team,.stats .mini){background:linear-gradient(180deg,#151518,#101012)}
+body:has(#setup) .seg button.sel,
+body:has(#subnav) .seg button:is([aria-selected="true"],[aria-pressed="true"]),
+body:has(#cumBox) .seg a[aria-current="true"]{background:rgba(206,188,150,.17);color:#f2f1ee;box-shadow:inset 0 0 0 1px #cebc96}
+body:has(#setup) .seg button.sel small{color:#e2d8c0}
+body:has(#setup) .win button.sel{background:rgba(206,188,150,.12);border-color:#cebc96;box-shadow:inset 0 0 0 1px #cebc96}
+body:has(#setup) :is(.toast,.tip),:is(body:has(#subnav),body:has(#cumBox)) .tip{background:#18181b}
+body:has(#setup) .tip,:is(body:has(#subnav),body:has(#cumBox)) .tip{font-size:15px}
+/* 2. 현황판 선 그래프 눈금 글(SVG) */
+body:has(#subnav) .chart text{font-size:14px}
+/* 3. 작은 글: 날짜별 기록(프랍 · 실거래 머리) · 전략 고르기 무작위 견줌 칸 */
+body:has(#cumBox) #who span.badge{font-size:15.5px !important}
+body:has(#cumBox) .kpi-note,body:has(#cumBox) .kpi-note :is(div,b,span){font-size:17px !important;line-height:1.6}
+body:has(#cumBox) .nofix,body:has(#cumBox) .nofix :is(span,b){font-size:17px !important;line-height:1.6}
+body:has(#setup) #rk .rk-t :is(span,b){font-size:16px !important}
+body:has(#setup) #rk p{font-size:17px !important;line-height:1.6}
+/* 4. 작동 방식 '거래 한 건' 그림: 값 글(손절 · 진입 · 익절)은 늘 읽히게, 흐린 것은 막대만 */
+body.lx-deep .fx-lc-bar{opacity:1 !important}
+body.lx-deep .fx-lc-track{opacity:.3;transition:opacity .45s}
+body.lx-deep .fx-life-card:is([data-ph="1"],[data-ph="2"],[data-ph="3"]) .fx-lc-track{opacity:1}
+/* 5. 좁은 화면 추천 조합 카드: 이름과 값을 한 줄씩 */
+@media (max-width:900px){
+  body:has(#setup) #ps button.pz dl{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px}
+  body:has(#setup) #ps button.pz :is(dt.k,dd.k){grid-column:1/-1}
+}
+/* 9. '가운데 값' 풀이 한 줄 */
+body:has(#setup) p.rng-n{margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--ink-2)}
+/* 13. 코드 상품 카드: '과거 검증 거래'로 이름이 길어져 숫자와 '건'이 갈라지지 않게 */
+body:has(#shop) .nums{column-gap:16px}
+html:not([lang="en"]) body:has(#shop) .nums strong{white-space:nowrap}
+body:has(#shop) .nums em{word-break:keep-all}
+/* 15. 현황판 위 길잡이: 앞 넷 + '더 보기'(넓은 화면). 좁은 화면은 예전처럼 한 줄에 다 보임 */
+body:has(#subnav) #subnav .sn-mb{display:inline-flex;align-items:center;gap:9px}
+body:has(#subnav) #subnav .sn-mb::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+body:has(#subnav) #subnav .sn-mb[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+body:has(#subnav) #subnav .sn-more:has(.sn-pop button.on) .sn-mb,body:has(#subnav) #subnav .sn-mb[aria-expanded="true"]{background:var(--accent-soft);border-color:rgba(206,188,150,.32);color:#e2d8c0;font-weight:600}
+@media (min-width:1101px){
+  body:has(#subnav) .subnav .in{overflow:visible}
+  body:has(#subnav) #subnav .sn-more{position:relative;display:inline-flex;flex:none}
+  body:has(#subnav) #subnav .sn-pop{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:60;flex-direction:column;gap:4px;min-width:240px;padding:8px;background:#141416;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 22px 48px rgba(0,0,0,.65)}
+  body:has(#subnav) #subnav .sn-mb[aria-expanded="true"]+.sn-pop{display:flex}
+  body:has(#subnav) #subnav .sn-pop button{width:100%;box-sizing:border-box;justify-content:flex-start;border-radius:10px}
+}
+@media (max-width:1100px){
+  body:has(#subnav) #subnav :is(.sn-more,.sn-pop){display:contents}
+  body:has(#subnav) #subnav .sn-mb{display:none}
+}
+/* 12-23 공개 2 끝 */
