@@ -790,3 +790,37 @@ body:has(#report) p.pc-rec span.mono{font-weight:600 !important;color:var(--ink2
   body.lx-home div.hero-btns>a.btn{font-size:15px}
 }
 /* 12-24 공개 4 끝 */
+
+/* 12-24 공개 5 */
+/* 나-1. 상품 사진 넷: 받는 동안 검은 판 대신 사진 색에 맞춘 어두운 바탕(사진 평균색을 조금 어둡게) */
+#fits .who-item:nth-child(1) :is(.who-img,.fx-ph){background-color:#33241d}
+#fits .who-item:nth-child(2) :is(.who-img,.fx-ph){background-color:#41372f}
+#fits .who-item:nth-child(3) :is(.who-img,.fx-ph){background-color:#332c2f}
+#fits .who-item:nth-child(4) :is(.who-img,.fx-ph){background-color:#373a36}
+/* 나-2. 곡선: 스크롤을 기다렸다가 1.4초 동안 닦아내던 등장(fx-wipe)은 끔(현황판 · 전략 고르기 곡선은 처음부터 보임).
+   첫머리 곡선만 처음 그릴 때 0.4초 안에 그려지고, 끝 점은 선이 다 그려진 뒤에 보임 */
+.fx .fx-wipe svg{animation:none !important}
+.f5-draw svg{animation:f5Wipe .4s cubic-bezier(.22,.8,.3,1) both}
+.f5-draw .bc-last{animation:f5Late .4s steps(1,end) both}
+@keyframes f5Wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes f5Late{from{visibility:hidden}to{visibility:visible}}
+@media (prefers-reduced-motion:reduce){ .f5-draw svg,.f5-draw .bc-last{animation:none} }
+/* 마-1. 요금 안쪽 말(설치형)은 작은 괄호로 */
+.hx-price b small,.buy-l.steps3 p small{font-size:15px;font-weight:500;color:var(--ink3);margin-left:3px;letter-spacing:0}
+/* 다. 현황판 일별 손익(넓은 화면): 달력 머리의 숫자 넷을 왼쪽 월별 카드 아래 2 × 2로 옮김. 1020px 아래는 그대로(달력 머리) */
+body:has(#subnav) #safetyBody .f5-days{display:none}
+@media (min-width:1021px){
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card){grid-template-rows:auto auto 1fr}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card) .f5-days{display:block;grid-column:1;grid-row:2}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card) .f5-days .rw-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card) details.cal-d{grid-row:1 / span 3}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card)>details.f4-box{grid-row:3}
+  body:has(#subnav) #safetyBody:has(.f5-days) details.cal-d .rw-sum{display:none}
+}
+/* 라-1. 칸 통째로 접은 줄(최근 체결 · 운용 방식 · 전략 구성 · 엔진 업데이트): 연 칸의 끝과 다음 줄 사이 12px → 24px(닫힌 줄끼리는 그대로 12px) */
+body:has(#subnav) .wrap>section.sec-f4:has(>details.f4-sec[open])+section.sec-f4{margin-top:-80px}
+@media (max-width:860px){ body:has(#subnav) .wrap>section.sec-f4:has(>details.f4-sec[open])+section.sec-f4{margin-top:-48px} }
+@media (max-width:620px){ body:has(#subnav) .wrap>section.sec-f4:has(>details.f4-sec[open])+section.sec-f4{margin-top:-32px} }
+/* 마-4. 날짜별 기록 머리 칸의 R 풀이 한 줄(현황판과 같은 꼴) */
+body:has(#cumBox) #kpis div.s.r-say{margin-top:6px;font-size:15px;line-height:1.5}
+/* 12-24 공개 5 끝 */

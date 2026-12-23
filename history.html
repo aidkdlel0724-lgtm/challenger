@@ -551,8 +551,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224b"></script>
-<link rel="stylesheet" href="lux.css?v=1224b">
+<script src="top.js?v=1224c"></script>
+<link rel="stylesheet" href="lux.css?v=1224c">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -695,7 +695,8 @@ var EVENTS = null;
 var FIXES = null;
 
 function subSay(s){ return ({"바이낸스 선물 모의 · 가상 자금 · 실거래와 같은 엔진과 규칙": "바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌려요.",
-  "바이낸스 선물 · 실제 자금 · 12-10부터 재집계": "바이낸스 선물에서 실제 자금으로 거래하고, 기록은 12월 10일부터 다시 세요."})[s] || s; }
+  "바이낸스 선물 · 실제 자금 · 12-10부터 재집계": "바이낸스 선물에서 실제 자금으로 거래하고, 기록은 12월 10일부터 다시 세요.",
+  "HyroTrader · Bybit · 1만 USDT 계좌": "HyroTrader의 Bybit 계좌이고, 크기는 1만 USDT예요."})[s] || s; }
 var STORY = null;
 
 var ACCS = {demo:"모의 계좌", prop:"프랍 챌린지", live:"실거래 계좌"};
@@ -781,7 +782,7 @@ function renderHead(a){
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.cal) + '운용 기간</div><div class="v num">' + (first ? spanDays(first, last) : "–") + '<span class="unit">일</span></div><div class="s">' + (first ? dayShort(first) + " ~ " + dayShort(last) : "기록 없음") + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '끝난 거래</div><div class="v num">' + (a.closed_n || 0) + '<span class="unit">건</span></div><div class="s">' + (a.wins || 0) + "승 " + (a.losses || 0) + "패 · 승률 " + wr + "</div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 실현 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 실현 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div><div class=\"s r-say\">R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '보유 포지션</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>" +
     kpiNote(a, bd, tradeDays);
 }
