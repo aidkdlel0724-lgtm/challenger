@@ -1382,7 +1382,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1222c"></script>
+<script src="top.js?v=1223h"></script>
 <link rel="stylesheet" href="lux.css?v=1223g">
 </head>
 <body class="lx-home">
@@ -1613,7 +1613,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       <div class="sec-head c rv">
         <span class="eyebrow">모의 계좌 운용 기록</span>
         <h2>끝난 거래를 빠짐없이 공개해요</h2>
-        <p>한 칸이 거래 한 건이고, 칸 너비는 그 거래에서 벌거나 잃은 크기예요.</p>
+        <p>한 칸이 거래 한 건이고, 칸 너비는 그 거래에서 벌거나 잃은 크기예요. (1R = 한 번 거래에서 잃기로 정한 금액)</p>
       </div>
 
       <div class="rw rv">
@@ -1941,7 +1941,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     if (!row || !(row.n >= 10)) continue;
     var w = row.wins || 0, r = Number(row.net_R);
     var rs = isFinite(r) ? " · 합 " + (r > 0 ? "+" : (r < 0 ? "−" : "")) + Math.abs(r).toFixed(2) + "R" : "";
-    el.innerHTML = "<b>데모 계좌 기록</b> 끝난 거래 " + row.n + "건 · 이긴 거래 " + w + "건(승률 " + Math.round(w * 100 / row.n) + "%)" + rs + " · 실제 돈을 쓰지 않는 모의 계좌";
+    el.innerHTML = "<b>모의 계좌 기록</b> 끝난 거래 " + row.n + "건 · 이긴 거래 " + w + "건(승률 " + Math.round(w * 100 / row.n) + "%)" + rs + " · 실제 돈은 쓰지 않아요";
     el.hidden = false;
   }
 })();
@@ -2063,7 +2063,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       var prNow = (p.equity!=null?p.equity:p.engine_money);
       var rows = [
         ["실거래", "실제 돈", lvNow, "#0ecb81", lv.closed_n, lv.net, "장부 금액"],
-        ["프랍", "평가 계좌", prNow, "#cebc96", p.closed_n, p.realized!=null?p.realized:p.net, "잔고"],
+        ["프랍", "평가 계좌(회사 자금으로 거래)", prNow, "#cebc96", p.closed_n, p.realized!=null?p.realized:p.net, "잔고"],
         ["모의", "가상 자금", d.engine_money, "#fbbf24", d.closed_n, d.net, "장부 금액"]
       ];
       accs.innerHTML = rows.map(function(r){
@@ -2258,7 +2258,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     var host=document.getElementById("accRow"); if(!host||!D) return;
     var was = host.querySelector("details"), opened = !!(was && was.open);
     var rows="", notes="";
-    [["demo","모의 계좌","가상 자금"],["prop","프랍 챌린지","평가 계좌"],["live","실거래 계좌","실제 돈"]].forEach(function(p){
+    [["demo","모의 계좌","가상 자금"],["prop","프랍 챌린지","평가 계좌(회사 자금으로 거래)"],["live","실거래 계좌","실제 돈"]].forEach(function(p){
       var a=D[p[0]]; if(!a) return;
       var isLive=p[0]==="live", isProp=p[0]==="prop", openN=(a.open||[]).length;
       var money = isProp ? a.equity : (a.engine_money||0), net = isProp ? a.realized : a.net;
@@ -2879,7 +2879,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
   else boot();
 })();
 </script>
-<script src="fx.js?v=1222c"></script>
+<script src="fx.js?v=1223h"></script>
 <script>window.addEventListener('load',function(){var h=location.hash,e=(h==='#promo'||h==='#workshop'||h==='#more')&&document.getElementById(h.slice(1));if(e)setTimeout(function(){e.scrollIntoView({block:'start',behavior:'instant'})},80);});</script>
 <script src="lux.js?v=1223d" defer></script>
 </body>

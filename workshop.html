@@ -91,7 +91,7 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 </style>
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1222c"></script>
+<script src="top.js?v=1223h"></script>
 <link rel="stylesheet" href="lux.css?v=1223g">
 </head>
 <body>
@@ -229,7 +229,7 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
     if (!row || !(row.n >= 10)) continue;
     var w = row.wins || 0, r = Number(row.net_R);
     var rs = isFinite(r) ? " · 합 " + (r > 0 ? "+" : (r < 0 ? "−" : "")) + Math.abs(r).toFixed(2) + "R" : "";
-    el.innerHTML = "<b>데모 계좌 기록</b> 끝난 거래 " + row.n + "건 · 이긴 거래 " + w + "건(승률 " + Math.round(w * 100 / row.n) + "%)" + rs + " · 실제 돈을 쓰지 않는 모의 계좌";
+    el.innerHTML = "<b>모의 계좌 기록</b> 끝난 거래 " + row.n + "건 · 이긴 거래 " + w + "건(승률 " + Math.round(w * 100 / row.n) + "%)" + rs + " · 실제 돈은 쓰지 않아요";
     el.hidden = false;
   }
 })();

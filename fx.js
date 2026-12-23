@@ -338,7 +338,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
     /* 무엇을 재생하는지 밝힌다 */
     if (queue.length && sw && W >= 1000){
       ctx.font = "600 12px Pretendard,system-ui,sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "rgba(128,127,123,.9)"; ctx.fillText(tr("모의 계좌의 최근 체결 " + queue.length + "건을 순서대로 재생합니다"), tx - sw / 2 + 4, ty - 12);
+      ctx.fillStyle = "rgba(128,127,123,.9)"; ctx.fillText(tr("모의 계좌의 최근 체결 " + queue.length + "건을 순서대로 재생해요"), tx - sw / 2 + 4, ty - 12);
     }
   }
   function loop(ts){
@@ -385,12 +385,12 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
       '<div class="fx-life-tx">' +
         '<h2>거래 한 건이<br>기록이 되기까지</h2>' +
         '<ol class="fx-life-st">' +
-          '<li><b>진입 조건이 맞는지 확인합니다</b><span>전략 27개 가운데 조건이 맞은 하나가 신호를 냅니다.</span></li>' +
-          '<li><b>주문과 함께 손절 · 익절을 겁니다</b><span>이 순간 알림이 옵니다. 코인 · 방향 · 진입가 · 손절 · 익절이 담깁니다.</span></li>' +
-          '<li><b>정해 둔 대로 끝납니다</b><span>중간에 사람이 고치지 않습니다.</span></li>' +
-          '<li><b>결과는 그대로 남깁니다</b><span>잃은 거래도 똑같이 알리고 똑같이 남깁니다. 골라서 보내지 않습니다.</span></li>' +
+          '<li><b>진입 조건이 맞는지 확인해요</b><span>전략 27개 가운데 조건이 맞은 하나가 신호를 내요.</span></li>' +
+          '<li><b>주문과 함께 손절과 익절을 걸어요</b><span>이 순간 알림이 와요. 코인, 방향, 진입가, 손절, 익절이 담겨요.</span></li>' +
+          '<li><b>정해 둔 대로 끝나요</b><span>중간에 사람이 고치지 않아요.</span></li>' +
+          '<li><b>결과는 그대로 남겨요</b><span>잃은 거래도 똑같이 알리고 똑같이 남겨요. 골라서 보내지 않아요.</span></li>' +
         '</ol>' +
-        '<p class="fx-life-src">모의 계좌에서 실제로 끝난 거래입니다 · ' + esc(day(T.closed_ms)) + '</p>' +
+        '<p class="fx-life-src">모의 계좌에서 실제로 끝난 거래예요 · ' + esc(day(T.closed_ms)) + '</p>' +
       '</div>' +
       '<div class="fx-life-stage"><div class="fx-life-card">' +
         '<div class="fx-lc-n"><span>진입 알림</span><span>종료 알림</span></div>' +
