@@ -5,7 +5,7 @@
 
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>날짜별 기록 · 룰로그</title>
+<title>날짜별 기록 — RULELOG</title>
 <meta name="description" content="룰로그 — 계좌 개설일부터 오늘까지의 운용 기록. 날짜별 끝난 거래 목록과 손익, 그리고 숫자가 달라진 사유를 시간순으로 공개합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="룰로그 · 운용 기록">
@@ -546,8 +546,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223i"></script>
-<link rel="stylesheet" href="lux.css?v=1223i">
+<script src="top.js?v=1223j"></script>
+<link rel="stylesheet" href="lux.css?v=1223j">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -762,7 +762,7 @@ function renderHead(a){
     : "–";
   var tradeDays = bd.filter(function(x){ return x.closed_n; }).length;
 
-  document.title = ACCS[acc] + " 운용 기록 · 룰로그";
+  document.title = "날짜별 기록(" + ACCS[acc] + ") — RULELOG";
   $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' +
     (acc === "demo" ? "모의 계좌" : acc === "prop" ? "프랍 평가 계좌" : "실제 자금 계좌") +
     '</span><span class="muted" style="font-size:13px">' + esc(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금")) + "</span>";

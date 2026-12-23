@@ -638,3 +638,33 @@ body.lx-home #rwSum>span:nth-child(4),body.lx-home #rwGrid .rwr-l b{display:none
 /* 1 Deribit 은 그림 없이 글자로 */
 .tx .ex.ex-txt .lg b{font-size:17px;letter-spacing:.01em}
 /* 12-23 홈 고침 끝 */
+
+/* 12-23 딴 쪽 고침 */
+/* 전략 고르기: 처음엔 요금제와 내 자금만, 건당 위험 · 체결 오차 · 기간은 '설정 더 보기' 안에 */
+body:has(#setup) details.ctl-more{grid-column:1/-1;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow)}
+body:has(#setup) details.ctl-more>summary{list-style:none;cursor:pointer;min-height:56px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 20px}
+body:has(#setup) details.ctl-more>summary::-webkit-details-marker{display:none}
+body:has(#setup) details.ctl-more>summary b{font-size:17px;font-weight:700;color:var(--ink)}
+body:has(#setup) details.ctl-more>summary span{font-size:16px;color:var(--ink-2)}
+body:has(#setup) details.ctl-more>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+body:has(#setup) details.ctl-more[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+body:has(#setup) .ctl-more-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 14px 14px}
+body:has(#setup) .ctl-more-in>.ctl-b{grid-column:auto;box-shadow:none}
+body:has(#setup) .ctl-more-in>.ctl-b:last-child{grid-column:1/-1}
+@media (max-width:760px){ body:has(#setup) .ctl-more-in{grid-template-columns:minmax(0,1fr)} body:has(#setup) details.ctl-more>summary{flex-wrap:wrap;row-gap:2px} }
+/* 전략 켜기 스위치: 단추 자체를 48×48로(보이는 모양 44×26 · 자리는 그대로) · 카드 어디를 눌러도 켜고 꺼짐 */
+body:has(#setup) .tc{cursor:pointer}
+body:has(#setup) button.sw{width:48px;height:48px;margin:-11px -2px;background:transparent;border:0;border-radius:12px}
+body:has(#setup) button.sw[aria-checked="true"]{background:transparent}
+body:has(#setup) button.sw::before{content:"";position:absolute;inset:auto;left:2px;top:11px;width:44px;height:26px;box-sizing:border-box;border-radius:99px;background:var(--s3);border:1px solid var(--line-2);transition:background .16s,border-color .16s}
+body:has(#setup) button.sw[aria-checked="true"]::before{background:rgba(206,188,150,.32);border-color:#cebc96}
+body:has(#setup) button.sw::after{top:14px;left:5px}
+body:has(#setup) button.sw:focus-visible{outline:2px solid #cebc96;outline-offset:-2px}
+/* 홍보관 · 코드 제작소 머리: 첫 화면과 같은 글자 · 여백 · 단추 꼴(새 장식 없음) */
+body:is(:has(#report),:has(#shop)) header.top{padding:96px 0 64px}
+body:is(:has(#report),:has(#shop)) header.top h1{font-weight:600;letter-spacing:-2px;line-height:1.2}
+body:is(:has(#report),:has(#shop)) header.top .lead{line-height:1.75}
+body:is(:has(#report),:has(#shop)) header.top .cta{gap:12px;margin-top:36px}
+body:is(:has(#report),:has(#shop)) header.top .cta .btn{min-height:60px;padding:15px 26px;border-radius:12px;font-size:16.5px;font-weight:650;letter-spacing:-.012em}
+body:is(:has(#report),:has(#shop)) header.top .cta .btn-t{border:1px solid rgba(255,255,255,.13);background:transparent;color:#f2f1ee}
+body:is(:has(#report),:has(#shop)) header.top .cta .btn-t:hover{border-color:rgba(255,255,255,.3)}

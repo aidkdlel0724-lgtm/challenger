@@ -5,7 +5,7 @@
 
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>현황판 · 룰로그</title>
+<title>현황판 — RULELOG</title>
 <meta name="description" content="룰로그 — 보유 포지션, 손절·익절까지의 거리, 계좌 성과를 한 화면에서 확인하는 현황판.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="룰로그 · 현황판">
@@ -642,8 +642,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223i"></script>
-<link rel="stylesheet" href="lux.css?v=1223i">
+<script src="top.js?v=1223j"></script>
+<link rel="stylesheet" href="lux.css?v=1223j">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 숫자가 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -1301,7 +1301,7 @@ function livePanel(rows, acc){
       (eq ? '<span class="lv muted">총 명목 규모 계좌 대비 ' + fmt(tot / eq, 2) + "배</span>" : "") + "</div>" : "") +
     (noStop ? '<div class="warnline">' + ico(I.warn) + "손절가를 확인하지 못한 포지션 " + noStop + "건은 위 집계에서 뺐어요.</div>" : "") +
     "</div>" +
-    '<div style="margin-top:13px">' + openTable(rows) + "</div>";
+    '<p class="tbl-cap" style="margin:13px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2)">표의 한 줄이 보유 포지션 1건이고, 거래소 포지션 창과 같은 모양이에요.</p><div style="margin-top:13px">' + openTable(rows) + "</div>";
   return h;
 }
 
@@ -1433,11 +1433,11 @@ function renderProp(){
       '<div class="under"><span>' + won(p.equity) + '</span><span>' + tDay(p.started_ms) + " ~ " + tDay(D.updated_ms) + ' · 끝난 거래 ' + p.closed_n + '건</span><span>초기 자본 대비 <b class="' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + "%</b></span></div>";
 
   $("#who").innerHTML = '<span class="badge live">프랍 챌린지 계좌</span><span class="muted" style="font-size:13px">' + esc(p.sub) + "</span>";
-  $("#heroSub").textContent = "프랍 회사 챌린지 계좌예요. 표의 한 줄이 보유 포지션 1건이고, 거래소 포지션 창과 같은 모양이에요.";
+  $("#heroSub").textContent = "프랍 회사 챌린지 계좌예요.";
   $("#liveSub").textContent = tDay(p.started_ms) + "부터 " + days(p.started_ms) + "일째 · 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요.";
   $("#curveSub").textContent = "계좌 평가금 흐름과 고점 대비 낙폭을 보여 줘요.";
 
-  $("#safetyTtl").textContent = "챌린지 규칙 대비 잔여 한도"; $("#safetyNav").textContent = "잔여 한도";
+  $("#safetyTtl").textContent = "챌린지 규칙과 남은 한도"; $("#safetyNav").textContent = "남은 한도";
   $("#safetySub").textContent = "손실 한도에 닿으면 챌린지가 끝나요. 엔진은 규칙보다 더 엄격한 자체 한도를 따로 둬요.";
 
   $("#closedSub").textContent = "익절이나 손절 등으로 닫힌 거래예요. 거래소가 강제로 닫는 '강제 청산'과는 달라요.";
@@ -1552,6 +1552,16 @@ function why2(a){
   return s;
 }
 
+function rmWhy(d){
+  var c = d.closed || [], w = [], l = [], i, r;
+  if (!d.net || !d.net_R || d.net * d.net_R >= 0 || c.length !== d.closed_n) return "";
+  for (i = 0; i < c.length; i++){ r = +c[i].risk; if (!(r > 0)) return ""; ((c[i].pnl || 0) > 0 ? w : l).push(r); }
+  if (!w.length || !l.length) return "";
+  function av(a){ var s = 0; a.forEach(function(x){ s += x; }); return s / a.length; }
+  return "<p class='note-s'><b>R과 금액의 방향이 다른 까닭</b> 거래마다 1R(손절에 닿으면 잃도록 정한 금액)의 크기가 달랐어요. 이긴 " + w.length +
+    "건은 1R이 평균 " + m(av(w)) + " USDT였고, 진 " + l.length + "건은 평균 " + m(av(l)) + " USDT였어요. 그래서 R 합은 " + sgn(d.net_R, 2) +
+    "R인데 금액 합은 " + ms(d.net) + " USDT예요.</p>";
+}
 function renderDemo(){
   var isLive = (tab === "live");
   var d = isLive ? D.live : D.demo, st = D.static || {};
@@ -1580,8 +1590,8 @@ function renderDemo(){
 
   $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:13px">' + esc(String(d.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금")) + "</span>";
   $("#heroSub").textContent = isLive
-    ? "실제 자금으로 운용하는 계좌예요. 표의 한 줄이 보유 포지션 1건이고, 거래소 포지션 창과 같은 모양이에요."
-    : "실거래와 같은 코드와 설정으로 거래소 모의 계좌에서 돌려요. 표의 한 줄이 보유 포지션 1건이고, 거래소 포지션 창과 같은 모양이에요.";
+    ? "실제 자금으로 운용하는 계좌예요."
+    : "실거래와 같은 코드와 설정으로 거래소 모의 계좌에서 돌려요.";
   $("#liveSub").textContent = isLive
     ? (tDay(since) + "부터 " + days(since) + "일째 · 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요."
        + (!(d.open || []).length ? " 현재 보유 포지션이 없어요." : ""))
@@ -1632,6 +1642,7 @@ function renderDemo(){
           '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>끝난 거래 ' + d.closed_n + "건 · " + tDay(since) + " ~ " + tDay(D.updated_ms) + "</span>" +
           (!isLive && vsp && vsd ? "<span>백테스트 기대치의 약 <b>" + vsp + "%</b> (" + vsd + " 집계 · " + dr.closed_trades + "건)</span>" : "") + "</div>") +
       "<p class='note-s'><b>R</b>은 건당 리스크(손절에 닿으면 잃도록 정한 금액)의 몇 배인지예요. 손절하면 약 −1R이고, 계좌 크기와 상관없이 견줄 수 있어서 성과를 R로 적어요.</p>" +
+      rmWhy(d) +
 
       (isLive
         ? "<details class='more-d'><summary>초기 자본에 손익을 더해도 운용 자금과 맞지 않는 까닭 (자세히)</summary><p class='note-s'><b>초기 자본 " + m(d.start_money, 2) + "에 손익 " + ms(d.net) +

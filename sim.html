@@ -5,7 +5,7 @@
 
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전략 고르기 · 조합 미리 보기 · 룰로그</title>
+<title>전략 고르기 — RULELOG</title>
 <meta name="description" content="룰로그 — 전략 27개 가운데 원하는 것만 켜고, 그 조합이 과거 검증 기간에 어땠는지 3 · 6 · 12개월 단위로 바로 다시 셈해 봅니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="룰로그 · 전략 고르기">
@@ -327,8 +327,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223i"></script>
-<link rel="stylesheet" href="lux.css?v=1223i">
+<script src="top.js?v=1223j"></script>
+<link rel="stylesheet" href="lux.css?v=1223j">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
@@ -372,7 +372,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   </section>
 
   <div class="ctl">
-    <div class="ctl-b">
+    <div class="ctl-b w3">
       <h3>요금제 — 켤 수 있는 전략 수 <a href="index.html#plans">요금제 보기 →</a></h3>
       <div class="seg" id="segPlan" role="group" aria-label="요금제">
         <button type="button" data-v="10">라이트<small>10개까지</small></button>
@@ -380,6 +380,16 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-v="27">프로<small>27개 전부</small></button>
       </div>
     </div>
+    <div class="ctl-b w3">
+      <h3><label for="capIn">내 자금</label></h3>
+      <div class="cap-r">
+        <div class="cap-in"><input id="capIn" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="1,000"><span>만 원</span></div>
+        <div class="cap-o" id="capO"></div>
+      </div>
+    </div>
+    <details class="ctl-more" id="ctlMore">
+      <summary><b>설정 더 보기</b><span>건당 위험, 체결 오차, 보는 기간</span></summary>
+      <div class="ctl-more-in">
     <div class="ctl-b">
       <h3>거래 한 건에 거는 위험(건당 위험)</h3>
       <div class="seg" id="segRisk" role="group" aria-label="건당 위험">
@@ -396,14 +406,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-v="0.1">많이<small>−0.1R</small></button>
       </div>
     </div>
-    <div class="ctl-b w3">
-      <h3><label for="capIn">내 자금</label></h3>
-      <div class="cap-r">
-        <div class="cap-in"><input id="capIn" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="1,000"><span>만 원</span></div>
-        <div class="cap-o" id="capO"></div>
-      </div>
-    </div>
-    <div class="ctl-b w3">
+    <div class="ctl-b">
       <h3>어느 기간으로 볼까</h3>
       <div class="seg" id="segPer" role="group" aria-label="기간">
         <button type="button" data-v="all">전체<small>6년 9개월</small></button>
@@ -411,6 +414,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-v="new">2024 ~ 26<small>전략을 고를 때 쓴 기간</small></button>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 
   <div class="cols">
@@ -423,7 +428,6 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       <div id="psWrap" style="display:none">
         <div class="ps-h"><h3>추천 조합</h3><span id="psSub">누르면 그 구성이 바로 켜져요</span></div>
         <div class="ps" id="ps"></div>
-        <p class="ps-n">추천 조합은 전략마다 2020 ~ 2026년 성적으로 순서를 매겨 담았어요. 2020 ~ 2023년 기록도 보고 정한 구성이니, 앞날은 이 숫자보다 낮게 보세요.</p>
       </div>
       <div class="quick">
         <span class="q-l">직접 채우기</span>
@@ -499,7 +503,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   <section class="sec" id="setup">
     <div class="sec-h">
       <h2>계좌마다 설정을 따로 둬요</h2>
-      <p>지금도 실거래, 프랍(회사 자금으로 거래하는 평가 계좌), 모의 계좌를 서로 다른 값으로 돌리고 있어요.</p>
+      <p>지금도 실거래, 프랍(회사 자금으로 거래하는 평가 계좌), 모의 계좌를 서로 다른 값으로 돌려요.</p>
     </div>
     <div class="cfg">
       <div class="shot-bar">계좌 설정 · 예시 화면</div>
@@ -878,7 +882,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     $("rngL").textContent = "과거의 모든 " + WN[st.win] + " 구간 (서로 겹침 · 안 겹치게 세면 " + Math.floor((rg[1] - rg[0]) / wd) + "개)";
     $("rngP").textContent = m.pos.toFixed(0) + "%";
     drawRange(m);
-    $("money").innerHTML = st.cap.toLocaleString("ko-KR") + '만 원으로 시작했다면 ' + WN[st.win] + ' 손익은 가운데 값으로 약 <b class="' + cls(m.med) + '">' + won(st.cap * 100 * m.med) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-st.cap * 100 * o.dd) + '</b>예요. <span style="color:var(--ink-3)">(단리 · 수수료 · 펀딩 포함 · 세금 제외)</span>';
+    $("money").innerHTML = st.cap.toLocaleString("ko-KR") + '만 원으로 시작했다면 ' + WN[st.win] + ' 손익은 가운데 값으로 약 <b class="' + cls(m.med) + '">' + won(st.cap * 100 * m.med) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-st.cap * 100 * o.dd) + '</b>이에요. <span style="color:var(--ink-3)">(단리 · 수수료 · 펀딩 포함 · 세금 제외)</span>';
     var wb = $("warnb");
     if (o.dd >= 100){ wb.textContent = "이 설정은 과거에 시작 자금을 모두 잃는 구간이 있었어요. 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
     else if (o.dd >= 40){ wb.textContent = "이 설정은 과거에 자금이 " + o.dd.toFixed(0) + "%p 줄어든 구간이 있었어요. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
@@ -988,7 +992,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   document.querySelectorAll("[data-nt]").forEach(function(e){ e.textContent = NT; });
   $("hwN").textContent = N.toLocaleString("ko-KR");
   var yrs = ND / 365.25; $("spanY").textContent = Math.floor(yrs) + "년 " + Math.round((yrs - Math.floor(yrs)) * 12) + "개월";
-  readHash(); drawStudy(); refresh();
+  readHash(); if (st.risk !== 0.25 || st.slip || st.per !== "all") $("ctlMore").open = true; drawStudy(); refresh();
 })();
 </script>
 <script src="fx.js?v=1223h"></script>
