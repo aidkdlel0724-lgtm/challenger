@@ -68,8 +68,8 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 </style>
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224d"></script>
-<link rel="stylesheet" href="lux.css?v=1224d">
+<script src="top.js?v=1224e"></script>
+<link rel="stylesheet" href="lux.css?v=1224e">
 </head>
 <body>
 <header class="tnav" id="nav">
@@ -126,7 +126,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
     <ul>
       <li><b>기록 열람은 무료이고, 가입 없이 볼 수 있습니다.</b></li>
       <li><b>시그널(알림) · 설치형</b>은 <a class="lk" href="/signup" data-app="/signup">가입</a>하고 요금제를 고른 뒤 결제가 확인되면 바로 씁니다. 결제 전에 결제 화면에서 최종 금액을 다시 보여 드리며, 자동 갱신은 없습니다.
-        <b>카피트레이딩(거래소 카피 · 내 계좌 연결) · 기관 · 프랍</b>은 <a class="lk" href="/apply" data-app="/apply">신청</a>을 받아 순서 · 요금을 메일로 안내합니다.</li>
+        <b>카피트레이딩(거래소 카피, 내 계좌 연결), 기관, 프랍</b>은 <a class="lk" href="/apply" data-app="/apply">신청</a>을 받아 순서와 요금을 메일로 안내합니다.</li>
       <li>룰로그는 <b>남의 돈을 맡지 않습니다.</b> 투자 자문 · 일임 · 매매 권유를 하지 않으며, 이 사이트의 어떤 숫자도 특정 거래를 하라는 뜻이 아닙니다.</li>
     </ul>
   </section>
@@ -136,13 +136,13 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
     <p>설치형 프로그램은 아래 일곱 곳 모두에서 씁니다. <b>시험용 계좌</b>는 실제 돈 없이 주문을 먼저 확인하는 곳입니다.</p>
     <div class="tw"><table class="ex-t">
       <tr><th>거래소</th><th>선물 종류</th><th>시험용 계좌</th><th>키를 만들 때 확인할 것</th><th>거래소 카피</th></tr>
-      <tr><td>Binance</td><td>USDT 무기한</td><td>테스트넷 · 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>리드 계좌부터 신청</td></tr>
-      <tr><td>Bybit</td><td>USDT 무기한</td><td>테스트넷 · 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>신청 때 안내</td></tr>
+      <tr><td>Binance</td><td>USDT 무기한</td><td>테스트넷, 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>리드 계좌부터 신청</td></tr>
+      <tr><td>Bybit</td><td>USDT 무기한</td><td>테스트넷, 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>신청 때 안내</td></tr>
       <tr><td>OKX</td><td>USDT 무기한</td><td>데모</td><td>출금은 끄고, 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
       <tr><td>Bitget</td><td>USDT 무기한</td><td>데모</td><td>출금은 끄고, 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
-      <tr><td>Gate</td><td>USDT 무기한</td><td>테스트넷</td><td>선물 읽기 · 쓰기만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
+      <tr><td>Gate</td><td>USDT 무기한</td><td>테스트넷</td><td>선물 읽기와 쓰기만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
       <tr><td>MEXC</td><td>USDT 무기한</td><td>없음</td><td>출금은 끄고, IP 묶음을 직접 확인해야 켜짐</td><td>신청 때 안내</td></tr>
-      <tr><td>Deribit</td><td>무기한 선물 · USDC 정산</td><td>테스트넷</td><td>거래 권한만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
+      <tr><td>Deribit</td><td>무기한 선물(USDC 정산)</td><td>테스트넷</td><td>거래 권한만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
     </table></div>
     <p>내 계좌 연결은 신청을 받아 메일로 안내합니다. MEXC는 설치형으로만 연결합니다.</p>
   </section>
@@ -156,7 +156,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <li><b>포지션 모드</b> — 단방향이어야 합니다. 양방향(헤지) 모드이거나 그 코인에 이미 포지션이 있으면 들어가지 않습니다.</li>
       <li><b>연결 토큰</b> — '내 계정'에서 만들고, 30일마다 새로 만듭니다.</li>
       <li><b>실제 돈으로 바꾸기</b> — 처음에는 시험용 계좌로 켜집니다. 설정 파일에 확인 문장을 직접 적어야 실제 돈으로 주문합니다.</li>
-      <li><b>처음 한도</b> — 걸 돈 300 USDT · 건당 위험 0.25% · 동시에 3자리로 맞춰져 있고, 설정 파일에서 직접 바꿉니다.</li>
+      <li><b>처음 한도</b>는 걸 돈 300 USDT, 건당 위험 0.25%, 동시에 3자리로 맞춰져 있고, 설정 파일에서 직접 바꿉니다.</li>
     </ul>
     <h3>쓰는 동안</h3>
     <table class="q-t">
@@ -249,7 +249,7 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 </main>
 
 <footer><div class="wrap">
-  <a href="index.html">첫 화면</a><a href="board.html">현황판</a><a href="history.html">날짜별 기록 · 정정 이력</a><a href="sim.html">전략 고르기</a><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><a href="data.json">자료 원본(JSON)</a>
+  <a href="index.html">첫 화면</a><a href="board.html">현황판</a><a href="history.html">날짜별 기록과 정정 이력</a><a href="sim.html">전략 고르기</a><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><a href="data.json">자료 원본(JSON)</a>
   <p style="margin:12px 0 0;color:var(--ink3)">룰로그 RULELOG는 투자를 권유하지 않습니다. 과거 성과가 향후 수익을 보장하지 않습니다.</p>
 </div></footer>
 <script src="lux.js?v=1223d" defer></script>

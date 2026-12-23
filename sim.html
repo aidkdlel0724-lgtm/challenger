@@ -332,8 +332,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224d"></script>
-<link rel="stylesheet" href="lux.css?v=1224d">
+<script src="top.js?v=1224e"></script>
+<link rel="stylesheet" href="lux.css?v=1224e">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
@@ -443,7 +443,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-q="none">전부 끄기</button>
       </div>
       <div class="tabs" id="tabs" role="tablist"></div>
-      <p class="lg"><b>큰 숫자</b>는 과거 승률이에요. <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률이고, 막대의 흰 선이에요. <b>초록 딱지</b>는 과거 승률이 본전 승률보다 얼마나 높은지 보여 줘요. <b>비중</b>은 그 전략 한 건에 거는 크기예요. ×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반을 걸어요.</p>
+      <p class="lg"><b>큰 숫자</b>는 과거 승률이에요. <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률이고, 막대의 흰 선이에요. <b>초록 딱지</b>는 100번 거래했을 때 본전 승률보다 몇 번 더 이겼는지 보여 줘요. <b>비중</b>은 그 전략 한 건에 거는 크기예요. ×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반을 걸어요.</p>
       <div class="list" id="list"></div>
     </section>
 
@@ -474,7 +474,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
           <div class="yrs" id="yrs"></div>
         </div>
         <div class="be">
-          <div class="be-t"><span>이 조합의 승률</span><span><b id="beW">—</b> · 본전 승률 <b id="beB">—</b></span></div>
+          <div class="be-t"><span>이 조합의 승률</span><span><b id="beW">—</b>, 본전 승률 <b id="beB">—</b></span></div>
           <div class="bg2" id="beG"></div>
           <p id="beP"></p>
         </div>
@@ -688,16 +688,16 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 
   var GR = [["롱", "롱 전략", "값이 오를 때 사는 쪽"], ["숏", "숏 전략", "값이 내릴 때 파는 쪽"], ["양방향", "양방향 전략", "오르든 내리든 움직이는 쪽을 따라감"]];
 
-  var CONDSAY = { "오름·내림 흔들림이 아래쪽으로 치우쳐 있을 때": "오를 때는 조금, 내릴 때는 크게 움직이는 코인에서 내릴 쪽에 걸어요." };
+  var CONDSAY = { "5일 동안 오르는 쪽으로만 크게 쏠렸을 때": "지난 5일 동안 값이 오른 쪽으로만 크게 쏠려 달아오르면, 곧 식는다고 보고 내릴 쪽에 걸어요." };
   function card(t, j){
     var on = st.sel[j], w = Math.round(t.win), b = Math.round(t.be), m = w - b;
     return '<div class="tc ' + sideCls(t.side) + (on ? " on" : " off") + '" data-j="' + j + '">' +
       '<div class="tc-top"><div class="tc-nm"><b>' + t.name + '</b><span>' + (CONDSAY[t.cond] || t.cond) + '</span></div>' +
         '<button type="button" class="sw" role="switch" aria-checked="' + on + '" aria-label="' + t.name + ' 켜기"></button></div>' +
-      '<div class="tc-w" title="큰 숫자가 과거 승률, 딱지는 승률에서 본전 승률을 뺀 값이에요"><small>승률</small><b class="num">' + w + '%</b><span class="bev">본전 승률 ' + b + '%</span>' +
-        '<span class="mg' + (m > 0 ? "" : " z") + '">' + (m ? "본전 승률보다 " + Math.abs(m) + "%p " + (m > 0 ? "높아요" : "낮아요") : "본전 승률과 같아요") + '</span></div>' +
+      '<div class="tc-w" title="큰 숫자가 과거 승률이고, 딱지는 100번 거래했을 때 본전보다 몇 번 더 이겼는지예요"><small>승률</small><b class="num">' + w + '%</b><span class="bev">본전 승률 ' + b + '%</span>' +
+        '<span class="mg' + (m > 0 ? "" : " z") + '">' + (m ? "본전보다 100번에 " + Math.abs(m) + "번 " + (m > 0 ? "더" : "덜") + " 이겼어요" : "본전 승률과 같아요") + '</span></div>' +
       '<div class="tc-b"><div class="g"><i style="width:' + Math.min(100, t.win / 0.7).toFixed(1) + '%"></i><u style="left:' + Math.min(100, t.be / 0.7).toFixed(1) + '%"></u></div>' +
-        '<span>과거 ' + t.n.toLocaleString("ko-KR") + '건 · 비중 ×' + t.w + '</span></div>' +
+        '<span>과거 ' + t.n.toLocaleString("ko-KR") + '건, 비중 ×' + t.w + '</span></div>' +
     '</div>';
   }
   function drawList(){
