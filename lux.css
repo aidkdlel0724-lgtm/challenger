@@ -59,13 +59,13 @@ body{color:var(--ink);letter-spacing:-.012em}
 
 .hero.hx{padding:84px 0 60px}
 .hx .pill{order:0;margin-bottom:40px;background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--ink2);font-weight:500;font-size:14px}
-.hx h1.brand-h1{order:1;margin:0 0 30px}
+.hx h1.brand-h1{order:1;margin:0 0 18px}
 .hx .brand-h1 .bn,.brand-h1 .bn{font-family:var(--wm);font-size:clamp(64px,8.4vw,128px);font-weight:500;letter-spacing:.115em;margin-right:-.115em;line-height:.92;color:var(--ink);padding:0;text-transform:uppercase;display:block}
 .brand-h1 .be{display:none !important}
-.hx .hero-tag{order:2;font-size:clamp(26px,2.5vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.hx .hero-tag{order:2;font-size:clamp(15px,1.25vw,18px);font-weight:500;letter-spacing:.01em;line-height:1.5;margin:0 0 54px;color:var(--ink2)}
 .hero-tag .g,.hx .hero-tag .g{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;-webkit-text-fill-color:currentColor !important;color:var(--brand) !important}
-.hx .hero-kind{order:3;font-size:17px;font-weight:500;letter-spacing:0;line-height:1.6;color:var(--ink2);margin:0}
-.hx .lede{order:4;font-size:17px;line-height:1.6;color:var(--ink2);margin:0 0 30px}
+.hx .hero-kind{order:3;font-size:clamp(32px,3.5vw,50px);font-weight:600;letter-spacing:-.04em;line-height:1.2;color:var(--ink);margin:0 0 16px}
+.hx .lede{order:4;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.65;color:var(--ink2);margin:0 0 32px}
 .hx .hero-btns{order:5;margin-bottom:34px}
 .hx-price{order:6;background:rgba(16,16,18,.78) !important;border-color:var(--line2) !important;border-radius:14px !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;margin-bottom:44px}
 .hx-price a:hover{background:rgba(255,255,255,.045) !important}

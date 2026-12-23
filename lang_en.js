@@ -1610,6 +1610,8 @@ d: {
 "손절가를 확인하지 못한 포지션 #건은 위 집계에서 제외했습니다.": "#1 position{s1} without a confirmed stop-loss price {s1} left out of the totals above.",
 "코인 선물 자동매매": "Automated crypto futures trading",
 "알림을 받아 직접 주문하거나, 내 거래소 계좌가 자동으로 따라 하게 할 수 있습니다.": "Get signals and place the orders yourself, or have your own exchange account follow automatically.",
+"정해 둔 규칙대로 프로그램이 알아서 사고팔아요.<br>알림만 받아 직접 주문해도 되고, 내 거래소 계좌에 연결해 자동으로 거래할 수도 있어요.": "A program buys and sells by fixed rules.<br>Just get the alerts and place the orders yourself, or connect your own exchange account and let it trade automatically.",
+"월 #원부터 시작하기": "Start from {krw1} / month",
 "가입 없이 볼 수 있습니다": "No sign-up needed",
 "저희 계좌는 Binance(실거래 · 모의)와 Bybit(프랍)에서 돌고 있습니다. 제휴 · 후원 관계는 아닙니다. <1><2>거래소마다 되는 것 보기 →</2></1>": "Our own accounts run on Binance (live and demo) and Bybit (prop). We are not affiliated with or sponsored by any exchange. <1><2>See what works on each exchange →</2></1>",
 "<1>시그널 이용권</1>알림을 받습니다. 주문은 직접 넣습니다.": "<1>Signals plan</1>You get the alerts and place the orders yourself.",
