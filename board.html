@@ -22,6 +22,7 @@
 <link rel="canonical" href="https://aidkdlel0724-lgtm.github.io/challenger/board.html">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="claude:search" content="룰로그 자동매매의 현황판입니다. 프랍 챌린지 계좌와 모의 계좌의 보유 포지션별 손절가 · 현재가 · 익절가, 평가금 추이, 고점 대비 낙폭, 손실 한도 게이지, 일별 손익, 전략별 성과, 끝난 거래 목록, 엔진 업데이트 내역을 담은 트레이딩 대시보드입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Crect x='7' y='7' width='8.5' height='8.5' fill='%23f2f1ee'/%3E%3Crect x='16.5' y='7' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='7' y='16.5' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='16.5' y='16.5' width='8.5' height='8.5' fill='%23cebc96'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -646,8 +647,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223k"></script>
-<link rel="stylesheet" href="lux.css?v=1223k">
+<script src="top.js?v=1224a"></script>
+<link rel="stylesheet" href="lux.css?v=1224a">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 숫자가 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -1072,15 +1073,31 @@ function drawLine(host, pts, opt){
     s += '<text x="' + X(tx) + '" y="' + (H - 6) + '" text-anchor="' + (j === 0 ? "start" : j === nx ? "end" : "middle") + '">' + lab + "</text>";
   }
 
-  var lastY = Y(pts[pts.length - 1][1]), used = [lastY];
+  var lastY = Y(pts[pts.length - 1][1]), boxes = [];
+  var sp = pts.map(function(p){ return [X(p[0]), Y(p[1])]; });
+  function yAt(x){ if (x <= sp[0][0]) return sp[0][1]; for (var i2 = 1; i2 < sp.length; i2++){ if (sp[i2][0] >= x){ var a0 = sp[i2 - 1], b0 = sp[i2]; return opt.step ? a0[1] : a0[1] + (b0[1] - a0[1]) * ((x - a0[0]) / ((b0[0] - a0[0]) || 1)); } } return sp[sp.length - 1][1]; }
+  function far(x0, x1, top, bot){ var g = 1e9, k, yy; function d(v){ return v < top ? top - v : v > bot ? v - bot : 0; }
+    for (k = 0; k <= 20; k++){ yy = yAt(x0 + (x1 - x0) * k / 20); g = Math.min(g, d(yy)); }
+    for (k = 1; k < sp.length; k++){ if (sp[k][0] >= x0 && sp[k - 1][0] <= x1){ g = Math.min(g, d(sp[k][1]), d(sp[k - 1][1])); } }
+    return g; }
   refs.forEach(function(q){
     var y = Y(q.v);
     s += '<line x1="' + m2.l + '" x2="' + (W - m2.r) + '" y1="' + y + '" y2="' + y + '" stroke="' + q.color + '" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
     if (q.tag){
-      var ty = y - 6, guard = 0;
-      while (used.some(function(u){ return Math.abs(u - ty) < 18; }) && guard++ < 12) ty += 18;
-      used.push(ty);
-      s += '<text x="' + (W - m2.r - 2) + '" y="' + ty + '" text-anchor="end" fill="' + q.color + '">' + esc(q.tag) + "</text>";
+      var tw2 = Math.max(80, q.tag.length * 14) + 8, pick = null, best = null;
+      [["R", -7], ["L", -7], ["M", -7], ["R", 20], ["L", 20], ["M", 20]].forEach(function(c){
+        if (pick) return;
+        var ty = y + c[1], x1 = c[0] === "R" ? W - m2.r - 2 : c[0] === "L" ? m2.l + 8 + tw2 : Math.round((m2.l + W - m2.r + tw2) / 2), x0 = x1 - tw2, top = ty - 15, bot = ty + 4;
+        if (top < 2 || bot > H - m2.b - 2) return;
+        var sc = far(x0 - 4, x1 + 12, top, bot);
+        if (c[0] === "R" && lastY > top - 14 && lastY < bot + 14) sc = 0;
+        boxes.forEach(function(bx){ if (x0 < bx[2] + 6 && x1 > bx[0] - 6 && top < bx[3] + 2 && bot > bx[1] - 2) sc = -1; });
+        var o = {sc: sc, x: x1, ty: ty, b: [x0, top, x1, bot]};
+        if (sc >= 8) pick = o; else if (!best || sc > best.sc) best = o;
+      });
+      pick = pick || best || {x: W - m2.r - 2, ty: y - 7, b: [0, 0, 0, 0]};
+      boxes.push(pick.b);
+      s += '<text x="' + pick.x + '" y="' + pick.ty + '" text-anchor="end" fill="' + q.color + '">' + esc(q.tag) + "</text>";
     }
   });
 
@@ -1296,15 +1313,15 @@ function livePanel(rows, acc){
   var h = '<div class="card"><div class="sum">' +
     '<div class="box"><div class="k">보유 포지션</div><div class="v num">' + n + '<span class="unit">건</span></div><div class="s">숏 ' + sh + " · 롱 " + (n - sh) + "</div></div>" +
     '<div class="box"><div class="k">평가 손익</div><div class="v num ' + cls(up) + '">' + ms(up) + '</div><div class="s">USDT · 열린 거래</div></div>' +
-    '<div class="box"><div class="k">전 포지션 손절 시</div><div class="v num down">' + ms(loss) + '</div><div class="s">진입가 기준' + (eq ? " · 계좌 대비 " + fmt(Math.abs(loss) / eq * 100, 2) + "%" : "") + "</div></div>" +
-    '<div class="box"><div class="k">전 포지션 익절 시</div><div class="v num up">' + ms(win) + '</div><div class="s">' + (eq ? "계좌 대비 " + fmt(Math.abs(win) / eq * 100, 2) + "%" : "USDT") + " · 추정</div></div></div>" +
+    '<div class="box"><div class="k">열린 거래가 모두 손절되면</div><div class="v num down">' + ms(loss) + '</div><div class="s">진입가 기준' + (eq ? " · 계좌 대비 " + fmt(Math.abs(loss) / eq * 100, 2) + "%" : "") + "</div></div>" +
+    '<div class="box"><div class="k">열린 거래가 모두 익절되면</div><div class="v num up">' + ms(win) + '</div><div class="s">' + (eq ? "계좌 대비 " + fmt(Math.abs(win) / eq * 100, 2) + "%" : "USDT") + " · 추정</div></div></div>" +
 
     (noStop ? "" : '<p class="rr-read" style="margin:12px 0 0">지금 모두 손절가에 닿으면 평가 손익이 <b class="' + cls(up) + '">' + ms(up) +
       '</b>에서 <b class="down">' + ms(loss) + '</b>로 바뀌어요. 지금보다 <b>' + m(fromNow) + "</b> USDT 줄어드는 셈이고, 실제 체결 가격에 따라 달라질 수 있어요.</p>") +
-    (tot > 0 ? '<div class="lean"><span class="lb2">롱·숏 명목 비중</span><div class="bar2">' +
+    (tot > 0 ? '<div class="lean"><span class="lb2">롱과 숏 거래 크기</span><div class="bar2">' +
       '<span class="l" style="width:' + (notl / tot * 100) + '%"></span><span class="s" style="width:' + (nots / tot * 100) + '%"></span></div>' +
       '<span class="lv">롱 ' + Math.round(notl / tot * 100) + "% · 숏 " + Math.round(nots / tot * 100) + "%</span>" +
-      (eq ? '<span class="lv muted">총 명목 규모 계좌 대비 ' + fmt(tot / eq, 2) + "배</span>" : "") + "</div>" : "") +
+      (eq ? '<span class="lv muted">열린 거래 크기 합이 자금의 ' + fmt(tot / eq, 2) + "배</span>" : "") + "</div>" : "") +
     (noStop ? '<div class="warnline">' + ico(I.warn) + "손절가를 확인하지 못한 포지션 " + noStop + "건은 위 집계에서 뺐어요.</div>" : "") +
     "</div>" +
     '<p class="tbl-cap" style="margin:13px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2)">표의 한 줄이 보유 포지션 1건이고, 거래소 포지션 창과 같은 모양이에요.</p><div style="margin-top:13px">' + openTable(rows) + "</div>";
@@ -1568,6 +1585,10 @@ function rmWhy(d){
     "건은 1R이 평균 " + m(av(w)) + " USDT였고, 진 " + l.length + "건은 평균 " + m(av(l)) + " USDT였어요. 그래서 R 합은 " + sgn(d.net_R, 2) +
     "R인데 금액 합은 " + ms(d.net) + " USDT예요.</p>";
 }
+
+function subSay(s){ return ({"바이낸스 선물 모의 · 가상 자금 · 실거래와 같은 엔진과 규칙": "바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌려요.",
+  "바이낸스 선물 · 실제 자금 · 12-10부터 재집계": "바이낸스 선물에서 실제 자금으로 거래하고, 기록은 12월 10일부터 다시 세요."})[s] || s; }
+function kD3(t){ if (!t) return "–"; var p = parts(t); return Number(p.month) + "월 " + Number(p.day) + "일"; }
 function renderDemo(){
   var isLive = (tab === "live");
   var d = isLive ? D.live : D.demo, st = D.static || {};
@@ -1594,14 +1615,14 @@ function renderDemo(){
     if (m && +m[3] === +dr.closed_trades) vsd = Number(m[1]) + "월 " + Number(m[2]) + "일";
   });
 
-  $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:16px">' + esc(String(d.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금")) + "</span>";
+  $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span><span class="muted" style="font-size:16px">' + esc(subSay(String(d.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금"))) + "</span>";
   $("#heroSub").textContent = isLive
     ? "실제 자금으로 운용하는 계좌예요."
     : "실거래와 같은 코드와 설정으로 거래소 모의 계좌에서 돌려요.";
   $("#liveSub").textContent = isLive
-    ? (tDay(since) + "부터 " + days(since) + "일째 · 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요."
+    ? (kD3(since) + "부터 " + days(since) + "일째예요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요."
        + (!(d.open || []).length ? " 현재 보유 포지션이 없어요." : ""))
-    : (tDay(since) + "부터 " + days(since) + "일째 · 실거래와 같은 때에 같은 종목, 같은 방향으로 들어가요.");
+    : (kD3(since) + "에 시작해 " + days(since) + "일째예요. 실거래와 같은 때에 같은 종목, 같은 방향으로 들어가요.");
   $("#curveSub").textContent = "거래가 끝날 때마다 손익을 R 단위로 쌓아 보여 줘요. R은 건당 리스크의 몇 배를 벌거나 잃었는지 나타내요.";
 
   $("#safetyTtl").textContent = "일별 손익"; $("#safetyNav").textContent = "일별 손익";
@@ -1614,13 +1635,13 @@ function renderDemo(){
     : "건별 순손익은 모의 거래소의 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값이에요. 모의 체결은 실제 거래소보다 유리하게 잡힐 수 있어요.";
 
   $("#kpis").innerHTML =
-    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (끝난 거래)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + '<span class="unit">R</span></div><div class="s">' + ms(d.net) + " USDT · 끝난 거래 " + d.closed_n + "건 · " + tDay(since) + "부터</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (끝난 거래)</div><div class="v num ' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + '<span class="unit">R</span></div><div class="s r-say">R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.</div><div class="s">' + ms(d.net) + " USDT · 끝난 거래 " + d.closed_n + "건 · " + kD3(since) + (isLive ? "부터" : " 시작") + "</div></div>" +
 
     '<div class="kpi"><div class="k">' + ico(I.wallet) + (isLive ? '운용 자금 (엔진 장부)' : '자금 (시작 자금 + 끝난 거래 손익)') + '</div><div class="v num">' + m(d.engine_money) + '<span class="unit">USDT</span></div><div class="s">' +
       (isLive || d.win_sum == null ? '초기 자본 ' + m(d.start_money, isLive ? 2 : 0)
         : m(d.start_money, 0) + ' <span class="up">＋' + m(d.win_sum) + '</span> <span class="down">−' + m(Math.abs(d.loss_sum)) + '</span>') + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '보유 포지션</div><div class="v num">' + (d.open ? d.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(d.upnl) + '">' + ms(d.upnl) + "</span></div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패 · 표본 " + d.closed_n + "건 · " + tDay(since) + "부터</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패 · 표본 " + d.closed_n + "건 · " + kD3(since) + (isLive ? "부터" : " 시작") + "</div></div>" +
     (d.closed_n && d.closed_n < 30
       ? '<div class="kpi-warn">' + ico(I.warn) + "<div>끝난 거래 <b>" + d.closed_n +
         "건</b>으로 계산한 승률이에요. 한 건이 뒤집히면 승률이 " +

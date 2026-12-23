@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://aidkdlel0724-lgtm.github.io/challenger/sim.html">
 <meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Crect x='7' y='7' width='8.5' height='8.5' fill='%23f2f1ee'/%3E%3Crect x='16.5' y='7' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='7' y='16.5' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='16.5' y='16.5' width='8.5' height='8.5' fill='%23cebc96'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -331,8 +332,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223k"></script>
-<link rel="stylesheet" href="lux.css?v=1223k">
+<script src="top.js?v=1224a"></script>
+<link rel="stylesheet" href="lux.css?v=1224a">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
@@ -749,7 +750,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       return '<button type="button" class="pz' + (on ? " sel" : "") + '" data-p="' + q + '" aria-pressed="' + on + '">' +
         '<em>전략 ' + p.k + '개</em><b>' + p.name + '</b><p>' + p.say + '</p><dl>' +
         '<dt class="k">' + WN[st.win] + ' 수익률(가운데 값)</dt><dd class="k ' + cls(s.med) + '">' + sg(s.med) + '%</dd>' +
-        '<dt>최대 낙폭</dt><dd>−' + s.dd.toFixed(1) + '%p</dd>' +
+        '<dt>최대 낙폭</dt><dd>−' + s.dd.toFixed(1) + '%</dd>' +
         (st.per === "all" ? '<dt>2020 ~ 23년만</dt><dd class="' + cls(s.old) + '">' + sg(s.old) + '%</dd>' : '') +
         '</dl><span class="go">' + (on ? "지금 켜진 조합" : "이 조합 켜기 →") + '</span></button>';
     }).join("");
@@ -881,7 +882,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     $("bgS1").innerHTML = st.per === "all"
       ? '<span class="oos">' + (onP ? '2020 ~ 2023년만 보면 ' + sg(mo.med) + '% · 이 조합을 정할 때 쓴 기간' : '전략을 고를 때 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%') + '</span>'
       : (st.per === "old" ? (onP ? "전략을 고를 때는 안 썼지만, 이 추천 조합을 정할 때는 쓴 기간이에요." : "전략을 고를 때 쓰지 않은 기간이에요. 앞날에 더 가까운 숫자로 봐요.") : "전략을 고를 때 쓴 기간이라 실제보다 좋게 보여요.");
-    $("bgV2").textContent = "−" + o.dd.toFixed(1) + "%p"; $("bgV2").className = "num";
+    $("bgV2").textContent = "−" + o.dd.toFixed(1) + "%"; $("bgV2").className = "num";
     $("bgS2").textContent = "쌓인 손익이 고점에서 가장 많이 내려간 폭이에요(시작 자금 대비 · 끝난 거래 기준). 시작하자마자 올 수도 있어요.";
     var wd = st.win === "m3" ? 91 : st.win === "m6" ? 182 : 365;
     $("rngL").textContent = "과거의 모든 " + WN[st.win] + " 구간 (서로 겹침 · 안 겹치게 세면 " + Math.floor((rg[1] - rg[0]) / wd) + "개)";
@@ -890,7 +891,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     $("money").innerHTML = st.cap.toLocaleString("ko-KR") + '만 원으로 시작했다면 ' + WN[st.win] + ' 손익은 가운데 값으로 약 <b class="' + cls(m.med) + '">' + won(st.cap * 100 * m.med) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-st.cap * 100 * o.dd) + '</b>이에요. <span style="color:var(--ink-3)">(단리 · 수수료 · 펀딩 포함 · 세금 제외)</span>';
     var wb = $("warnb");
     if (o.dd >= 100){ wb.textContent = "이 설정은 과거에 시작 자금을 모두 잃는 구간이 있었어요. 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
-    else if (o.dd >= 40){ wb.textContent = "이 설정은 과거에 자금이 " + o.dd.toFixed(0) + "%p 줄어든 구간이 있었어요. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
+    else if (o.dd >= 40){ wb.textContent = "이 설정은 과거에 자금이 " + o.dd.toFixed(0) + "% 줄어든 구간이 있었어요. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
     else wb.classList.remove("on");
     drawPlot(o, rg[0]); drawYears(out.day, rg[0], rg[1]); rank(c, o.yr, rg);
     $("fine").innerHTML = '<b>과거 검증 거래를 다시 셈한 값이며 실제 운용 성과가 아닙니다.</b> 같은 시기를 여러 번 겹쳐 세었기 때문에 구간들은 서로 독립이 아닙니다. 전략을 고를 때 쓴 기간(2024 ~ 2026)은 좋게 보이므로, 계획은 쓰지 않은 기간의 숫자나 그보다 낮게 잡는 편이 안전합니다.' + (st.slip ? ' 체결 오차는 거래마다 ' + st.slip + 'R을 더 뺀 값입니다.' : '');
@@ -940,7 +941,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       var s = SS.study[k];
       return '<div class="card st"><em>' + nm[k] + '</em><h3>전략 ' + k + '개</h3><dl>' +
         '<dt>한 해 손익 (전체 기간)</dt><dd class="' + cls(s.yr[1]) + '">' + sg(s.yr[1]) + '%</dd><div class="bar"><i style="width:' + (s.yr[1] / mx * 100).toFixed(1) + '%"></i></div>' +
-        '<dt>가장 깊었던 낙폭</dt><dd>−' + s.dd[1].toFixed(1) + '%p</dd><div class="bar d"><i style="width:' + (s.dd[1] / mxd * 100).toFixed(1) + '%"></i></div>' +
+        '<dt>가장 깊었던 낙폭</dt><dd>−' + s.dd[1].toFixed(1) + '%</dd><div class="bar d"><i style="width:' + (s.dd[1] / mxd * 100).toFixed(1) + '%"></i></div>' +
         '<dt>전략을 고를 때 쓰지 않은 2020 ~ 23년 한 해 손익</dt><dd class="' + cls(s.yrOld[1]) + '">' + sg(s.yrOld[1]) + '%</dd>' +
         '<dt>12개월이 플러스로 끝난 비율</dt><dd>' + s.pos12[1].toFixed(0) + '%</dd>' +
         '<dt>한 해 손익 ÷ 낙폭</dt><dd>' + (s.yr[1] / s.dd[1]).toFixed(2) + '</dd>' +

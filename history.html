@@ -22,6 +22,7 @@
 <link rel="canonical" href="https://aidkdlel0724-lgtm.github.io/challenger/history.html">
 <meta name="theme-color" content="#0a0a0b">
 <meta name="claude:search" content="룰로그 자동매매의 일자별 운용 기록입니다. 맨 위에 계좌 개설부터 현재까지의 시계열 기록이 있고, 하루 한 칸짜리 막대로 일별 손익을 본 뒤, 날짜 줄을 펴면 그날 끝난 거래 표와 그날의 운용 이력(잔고 정정 · 엔진 변경 · 운용 중단 · 전략 추가 · 장애)이 나옵니다. 어두운 남색 바탕의 트레이딩 기록 화면입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Crect x='7' y='7' width='8.5' height='8.5' fill='%23f2f1ee'/%3E%3Crect x='16.5' y='7' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='7' y='16.5' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='16.5' y='16.5' width='8.5' height='8.5' fill='%23cebc96'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -550,8 +551,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1223k"></script>
-<link rel="stylesheet" href="lux.css?v=1223k">
+<script src="top.js?v=1224a"></script>
+<link rel="stylesheet" href="lux.css?v=1224a">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -692,6 +693,9 @@ details.more-d .note-s{margin-top:8px}
 var D = window.SITE_DATA || null;
 var EVENTS = null;
 var FIXES = null;
+
+function subSay(s){ return ({"바이낸스 선물 모의 · 가상 자금 · 실거래와 같은 엔진과 규칙": "바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌려요.",
+  "바이낸스 선물 · 실제 자금 · 12-10부터 재집계": "바이낸스 선물에서 실제 자금으로 거래하고, 기록은 12월 10일부터 다시 세요."})[s] || s; }
 var STORY = null;
 
 var ACCS = {demo:"모의 계좌", prop:"프랍 챌린지", live:"실거래 계좌"};
@@ -769,7 +773,7 @@ function renderHead(a){
   document.title = "날짜별 기록(" + ACCS[acc] + ") — RULELOG";
   $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' +
     (acc === "demo" ? "모의 계좌" : acc === "prop" ? "프랍 평가 계좌" : "실제 자금 계좌") +
-    '</span><span class="muted" style="font-size:13px">' + esc(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금")) + "</span>";
+    '</span><span class="muted" style="font-size:13px">' + esc(subSay(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금"))) + "</span>";
   $("#heroTtl").textContent = ACCS[acc] + " 운용 기록";
   $("#heroSub").textContent = (first ? dayKo(first) + " ~ " + dayKo(last) + " · 운용 " + spanDays(first, last) + "일 · " : "") +
     "이 중 " + tradeDays + "일에 끝난 거래가 있어요. 날짜를 누르면 그날 체결 내역이 건별로 펼쳐져요.";

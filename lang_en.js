@@ -2726,3 +2726,26 @@ Object.assign(window.RL_EN.d, {
 "INIT 숏 @ 전략 잔잔비대칭숏 → 잔잔 비대칭 숏팀 외 #곳": "INIT Short @1 · strategy LowVolAsymmetryShort → Low-Volatility Asymmetry Short team, and #1 more",
 });
 /* 12-23 공개 2 끝 */
+
+/* 12-23 공개 3(apply_pub3.py) */
+Object.assign(window.RL_EN.d, {
+"이 설정은 과거에 자금이 #% 줄어든 구간이 있었습니다. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요.": "With these settings there was a stretch when funds fell by #1%. If that is hard to sit through, lower the risk per trade.",
+"사진 출처(Unsplash): Pawel Czerwinski · Agence Olloweb · Vishnu Mohanan · Anders Jildén · Milad Fakurian · Peter Gargiulo": "Photo credits (Unsplash): Pawel Czerwinski · Agence Olloweb · Vishnu Mohanan · Anders Jildén · Milad Fakurian · Peter Gargiulo",
+"이 설정은 과거에 자금이 #% 줄어든 구간이 있었어요. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요.": "With these settings there was a stretch when funds fell by #1%. If that is hard to sit through, lower the risk per trade.",
+"<1>룰로그 RULELOG</1>는 여러 전략을 함께 돌리는 프로그램으로 코인 선물을 자동매매하고, 그 기록을 공개하는 사이트입니다. 숫자는 엔진의 장부와 기록에서 가져온 것이며, 투자 권유가 아닙니다. 과거 성과가 향후 수익을 보장하지 않습니다.": "<1>RULELOG</1> trades crypto futures automatically with a program that runs many strategies together, and publishes the record. The numbers come from the engine's ledger and logs and are not investment advice. Past performance does not guarantee future profits.",
+"첫 달 무료로 시작하기": "Start with a free first month",
+"처음 가입하면 <1>스탠다드 첫 달이 무료</1>예요. 결제 정보 없이 시작하고, 자동 갱신도 없어요. 무료 한 달이 끝나면 요금제는 월 #원부터예요.": "New members get the <1>first month of Standard free</1>. No payment details needed, and nothing renews automatically. After the free month, plans start from {krw1} a month.",
+"모의 계좌는 바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌려요.": "The demo account runs the same engine and rules as live, with simulated funds on Binance Futures demo trading.",
+"바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌려요.": "Runs the same engine and rules as live, with simulated funds on Binance Futures demo trading.",
+"바이낸스 선물에서 실제 자금으로 거래하고, 기록은 @부터 다시 세요.": "Trades real funds on Binance Futures; the record restarts from @1.",
+"@에 시작해 #일째예요. 실거래와 같은 때에 같은 종목, 같은 방향으로 들어가요.": "Started on @1, day #1 now. Enters the same symbols in the same direction at the same time as live.",
+"@부터 #일째예요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요.": "Day #1 since @1. Stop-loss and take-profit orders are placed at the exchange as each trade opens.",
+"@부터 #일째예요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요. 현재 보유 포지션이 없어요.": "Day #1 since @1. Stop-loss and take-profit orders are placed at the exchange as each trade opens. No open positions now.",
+"@ 시작": "started @1",
+"R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.": "R is a multiple of the amount set to be lost if the stop-loss is hit.",
+"열린 거래가 모두 손절되면": "If every open trade hits its stop-loss",
+"열린 거래가 모두 익절되면": "If every open trade hits its take-profit",
+"롱과 숏 거래 크기": "Long vs short trade size",
+"열린 거래 크기 합이 자금의 #배": "Open trades add up to #1× the funds",
+});
+/* 12-23 공개 3 끝 */

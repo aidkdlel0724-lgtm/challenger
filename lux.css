@@ -718,3 +718,31 @@ body:has(#subnav) #subnav .sn-more:has(.sn-pop button.on) .sn-mb,body:has(#subna
   body:has(#subnav) #subnav .sn-mb{display:none}
 }
 /* 12-23 공개 2 끝 */
+
+/* 12-23 공개 3 */
+/* 1. 스크롤 등장: 처음부터 보이게(투명도 1). 글은 10px만 올라오고, 사진은 움직이지 않는다(닦아내기 등장 없앰). 사진 칸은 aspect-ratio 로 자리가 먼저 잡힘 */
+body .rv{opacity:1 !important;transform:translateY(10px);transition:transform .5s cubic-bezier(.22,.8,.3,1)}
+body .rv.in{transform:none}
+.fx .fx-rv{opacity:1 !important;animation:none !important;transition:translate .5s cubic-bezier(.22,.8,.3,1)}
+.fx .fx-rv:not(.in){translate:0 10px}
+.fx .sec-head.rv>*{opacity:1 !important}
+.fx .sec-head.rv:not(.in)>*{transform:translateY(8px)}
+body .who-img{opacity:1 !important;transform:none !important}
+body .fx-ph{clip-path:none !important;transition:none !important}
+body .who-txt>*{opacity:1 !important;transform:translateY(10px)}
+body .who-row.in .who-txt>*{transform:none}
+/* 5. 현황판 읽기: 차트 눈금 15px(전략 고르기 차트도) · 달력 칸 대비 4.5:1 넘게 · R 풀이 한 줄 · 좁은 화면 누르는 칸 48px */
+body:has(#subnav) .chart text{font-size:15px}
+body:has(#setup) #plot svg text{font-size:15px}
+body:has(#subnav) #calG a.p3,body:has(#subnav) .calx-lg i.p3{background:rgba(14,203,129,.46)}
+body:has(#subnav) #calG a em{color:#fff}
+body:has(#subnav) #kpis div.s.r-say{margin-top:6px;font-size:15px;line-height:1.5}
+@media (max-width:900px){
+  body:has(#subnav) #calG a,body:has(#subnav) #calG>i{min-height:48px;box-sizing:border-box}
+}
+.tmenu-btn{min-width:48px;min-height:48px}
+body:has(#cumBox) button.fixmark{min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}
+/* 8. 코드 제작소 영어 카드: 숫자 칸이 좁아 '1,347 / trades'처럼 갈리지 않게, 칸 단위로만 줄을 넘김 */
+html[lang="en"] body:has(#shop) .nums{display:flex;flex-wrap:wrap;column-gap:22px}
+html[lang="en"] body:has(#shop) .nums>span{white-space:nowrap}
+/* 12-23 공개 3 끝 */
