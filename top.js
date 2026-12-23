@@ -4,7 +4,7 @@
    어느 언어인지: 주소의 ?lang=en · ko → 저장된 선택(rl_lang) → 브라우저 언어(한국어면 한국어, 아니면 영어). */
 (function () {
   "use strict";
-  var doc = document, root = doc.documentElement, V = "1224f";
+  var doc = document, root = doc.documentElement, V = "1224g";
 
   function saved() {
     var m = /(?:^|;\s*)rl_lang=(ko|en)\b/.exec(doc.cookie || ""); if (m) return m[1];
@@ -267,3 +267,28 @@
   window.addEventListener("pagereveal", q);
 })();
 /* 12-24 공개 8 끝 */
+
+/* 12-24 공개 9 */
+/* 쪽 넘김이 겹칠 때: 메뉴를 이어 누르면, 이 쪽이 들어올 때의 넘김이 끝나기 전에 다음 넘김이 시작된다.
+   ① 들어올 때의 넘김이 아직 돌고 있으면 이번에 떠나는 넘김은 건너뛴다(다음 쪽은 그대로 바로 뜸 · 넘김 효과만 생략).
+   ② 브라우저가 쪽을 이미 그린 뒤에 넘김을 넘겨받으면('… Page already revealed') 그 넘김은 스크립트에 오지 않아 받을 곳이 없다.
+      쪽 넘김의 InvalidStateError · AbortError 거절만 조용히 받는다(다른 오류는 그대로 콘솔에 남음). */
+(function () {
+  if (window.__RL_VT9) return; window.__RL_VT9 = 1;
+  var settling = false;
+  window.addEventListener("pagereveal", function (e) {
+    var v = e && e.viewTransition; if (!v) return;
+    settling = true;
+    var done = function () { settling = false; };
+    try { v.finished.then(done, done); } catch (_) { settling = false; }
+  });
+  window.addEventListener("pageswap", function (e) {
+    var v = e && e.viewTransition; if (!v || !settling) return;
+    try { v.skipTransition(); } catch (_) {}
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = e && e.reason;
+    if (r && (r.name === "InvalidStateError" || r.name === "AbortError") && /transition/i.test(String(r.message || ""))) e.preventDefault();
+  });
+})();
+/* 12-24 공개 9 끝 */

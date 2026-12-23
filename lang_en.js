@@ -3111,3 +3111,36 @@ Object.assign(window.RL_EN.d, {
 "진입 # · 손절 # · 익절 # · @": "Entry #1 · Stop-loss #2 · Take-profit #3 · @1",
 });
 /* 12-24 공개 8 끝 */
+
+/* 12-24 공개 9(apply_pub9.py) */
+Object.assign(window.RL_EN.d, {
+"R로 보기": "Show in R",
+"단위": "Unit",
+"누적 성과 (USDT)": "Cumulative result (USDT)",
+"누적 손익": "Cumulative P&L",
+"거래가 끝날 때마다 손익을 USDT로 쌓아 보여 줘요.": "P&L is added up in USDT each time a trade closes.",
+"지금 낙폭 <1># USDT</1>": "Drawdown now <1>#1 USDT</1>",
+"누적 손익 최고치 대비": "vs. the cumulative P&L peak",
+"전체 누적 <1># USDT</1>": "All-time total <1>#1 USDT</1>",
+"고점 대비 낙폭(USDT)": "Drawdown from peak (USDT)",
+"누적 손익 최고치에서 떨어진 폭이에요.": "How far it has fallen from the cumulative P&L peak.",
+"누적 손익 (USDT, 끝난 시점 기준)": "Cumulative P&L (USDT, at close)",
+"모의 계좌 누적 손익 추이": "Demo account cumulative P&L",
+"실거래 계좌 누적 손익 추이": "Live account cumulative P&L",
+"모의 계좌 고점 대비 낙폭(USDT)": "Demo account drawdown from peak (USDT)",
+"실거래 계좌 고점 대비 낙폭(USDT)": "Live account drawdown from peak (USDT)",
+"최대 낙폭 #": "Maximum drawdown #1",
+"손익 합(USDT)": "Total P&L (USDT)",
+"합": "Total",
+"<1/>누적 손익 (USDT, 끝난 시점 기준)": "<1/>Cumulative P&L (USDT, at close)",
+"<1/>고점 대비 낙폭(USDT)": "<1/>Drawdown from peak (USDT)",
+"<1>#</1>손익 합(USDT)": "<1>#1</1>Total P&L (USDT)",
+"<1>#R</1>합": "<1>#1R</1>Total",
+"이익 #건<1>#</1>": "#1 win{s1}<1>#2</1>",
+"손실 #건<1>#</1>": "#1 loss{es1}<1>#2</1>",
+"회사 자금으로 거래": "Trades with the firm's money",
+"진입 # · 손절 # · 익절 #": "Entry #1 · Stop #2 · Target #3",
+"<1>#%</1>가 이익으로 끝났어요": "<1>#1%</1> ended in profit",
+"—가 이익으로 끝났어요": "— ended in profit",
+});
+/* 12-24 공개 9 끝 */

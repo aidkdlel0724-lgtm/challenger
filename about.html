@@ -1386,8 +1386,8 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224f"></script>
-<link rel="stylesheet" href="lux.css?v=1224f">
+<script src="top.js?v=1224g"></script>
+<link rel="stylesheet" href="lux.css?v=1224g">
 </head>
 <body class="lx-deep">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1541,8 +1541,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         </div>
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img src="images/who-alert.jpg" alt="" loading="lazy" width="1280" height="720"><div class="who-ui wu8" aria-hidden="true"><p class="wu-bar"><span>[룰로그] ZECUSDT 숏 진입 · 저변동 비대칭 숏 전략</span><em>예시</em></p><p class="wu-s">진입 769 · 손절 835.39 · 익절 603.03 ·
-2026-12-23 09:09</p></div></div>
+            <div class="who-img"><img src="images/who-alert.jpg" alt="" loading="lazy" width="1280" height="720"><div class="who-ui wu8" aria-hidden="true"><p class="wu-bar"><span>[룰로그] ZECUSDT 숏 진입 · 저변동 비대칭 숏 전략</span><em>예시</em></p><p class="wu-s">진입 769 · 손절 835.39 · 익절 603.03</p><p class="wu-s wu-t">2026-12-23 09:09</p></div></div>
             <div class="who-txt">
               <p class="who-for">사고파는 때를 참고하고 직접 주문할 분께</p>
               <h3>알림 받고 직접 따라 하기</h3>
@@ -2268,7 +2267,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     var host=document.getElementById("accRow"); if(!host||!D) return;
     var was = host.querySelector("details"), opened = !!(was && was.open);
     var rows="", notes="";
-    [["demo","모의 계좌","가상 자금"],["prop","프랍 챌린지","평가 계좌(회사 자금으로 거래)"],["live","실거래 계좌","실제 돈"]].forEach(function(p){
+    [["demo","모의 계좌","가상 자금"],["prop","평가 계좌","회사 자금으로 거래"],["live","실거래 계좌","실제 돈"]].forEach(function(p){
       var a=D[p[0]]; if(!a) return;
       var isLive=p[0]==="live", isProp=p[0]==="prop", openN=(a.open||[]).length;
       var money = isProp ? a.equity : (a.engine_money||0), net = isProp ? a.realized : a.net;
@@ -2310,7 +2309,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       }
       var sms = isLive ? a.since_ms : (a.made_ms || a.started_ms), when = "";
       if(sms) when = dayKo(sms) + (isLive ? "부터 다시 기록" : " 시작") + " · " + daysOn(sms) + "일째";
-      rows += '<tr><th scope="row"><b>'+esc(a.name||p[1])+'</b><small>'+p[2]+'</small></th>'+
+      rows += '<tr><th scope="row"><b>'+esc(p[0]==="prop"?p[1]:(a.name||p[1]))+'</b><small>'+p[2]+'</small></th>'+
         '<td class="at-s"><span class="acc-st '+(on?"on":(isLive?"wait":"idle"))+'"><i></i>'+st+'</span><small>'+when+'</small></td>'+
         '<td class="at-m mono" data-k="자금"><b>'+n(money,2)+'<em>USDT</em></b><small>'+krw(money)+'</small></td>'+
         '<td class="mono" data-k="보유 포지션">'+openN+'건</td>'+
@@ -2318,7 +2317,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         '<td class="mono" data-k="끝난 거래 손익"><b class="'+cls(net)+'">'+sgn(net,2)+'</b></td>'+
         '<td class="mono" data-k="R 합"><b class="'+cls(a.net_R)+'">'+(a.net_R!=null?sgn(a.net_R,2)+'R':"—")+'</b></td>'+
         '<td class="at-go"><a href="board.html?acc='+p[0]+'">'+({demo:"모의 계좌 현황판",prop:"평가 계좌 현황판",live:"실거래 현황판"}[p[0]]||"현황판")+'</a><a href="history.html?acc='+p[0]+'">날짜별 기록</a></td></tr>';
-      notes += '<div><h4>'+esc(a.name||p[1])+'</h4>'+nt.map(function(x){ return '<p>'+x+'</p>'; }).join("")+'</div>';
+      notes += '<div><h4>'+esc(p[0]==="prop"?p[1]:(a.name||p[1]))+'</h4>'+nt.map(function(x){ return '<p>'+x+'</p>'; }).join("")+'</div>';
     });
     host.innerHTML = '<table><thead><tr><th>계좌</th><th>상태</th><th>자금</th><th>보유 포지션</th><th>끝난 거래</th><th>끝난 거래 손익</th><th>R 합</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<details class="at-d"'+(opened?' open':'')+'><summary>계좌마다 지금 상태와 자금 계산 보기</summary><div class="at-n">'+notes+'</div></details>';
@@ -2332,7 +2331,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     if(!D){ host.innerHTML='<div class="p-none">자료를 읽지 못했어요.</div>'; return; }
     var rows=[];
     ((D.live&&D.live.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.live.name||"실거래"); rows.push(c); });
-    ((D.prop&&D.prop.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.prop.name||"프랍"); rows.push(c); });
+    ((D.prop&&D.prop.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc="평가 계좌"; rows.push(c); });
     ((D.demo&&D.demo.open)||[]).forEach(function(o){ var c={}; for(var k in o) c[k]=o[k]; c.acc=(D.demo.name||"모의"); rows.push(c); });
     var more=document.getElementById("tradeMore"); if(more) more.innerHTML = '<a class="tl-more" href="board.html">'+(rows.length>4?'모의 계좌 열린 거래 '+((D.demo&&D.demo.open)||[]).length+'건과 끝난 거래 전부 보기':'끝난 거래까지 전부 보기')+' <span>→</span></a>';
     if(!rows.length){

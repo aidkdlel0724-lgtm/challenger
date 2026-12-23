@@ -986,3 +986,13 @@ body:has(#setup) #ps button.pz dd:not(.k){font-size:18px !important}
 .who-img .who-ui.wu8 .wu-s{margin-top:5px !important;font-size:15px;line-height:1.5;color:var(--ink2);white-space:pre-line}
 @media (max-width:560px){ .who-img .who-ui.wu8{display:none} }
 /* 12-24 공개 8 끝 */
+
+/* 12-24 공개 9 */
+/* 2. 알림 예시 카드: '예시' 딱지는 불투명 바탕 위 밝은 글(사진이 비쳐 대비가 4.38까지 내려가던 것) · 시각 줄은 값 줄 바로 아래(카드 높이 그대로) */
+.who-img .who-ui.wu8 .wu-bar em{color:var(--ink2);background:#151517}
+.who-img .who-ui.wu8 .wu-s.wu-t{margin-top:0 !important}
+/* 5. 첫 화면: 칸 제목('네 가지 방법으로 쓸 수 있어요' 40px)과 상품 제목이 같은 크기 → 상품 제목을 한 단계 아래(32px) */
+#fits .who-txt h3{font-size:clamp(24px,2.23vw,32px) !important}
+/* 1. 현황판 'R로 보기' 단추: 옆 단추(기간 · 보기)와 같은 글자 크기 */
+body:has(#subnav) #unitSeg button{font-size:15.5px !important}
+/* 12-24 공개 9 끝 */

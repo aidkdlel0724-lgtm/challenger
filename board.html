@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://aidkdlel0724-lgtm.github.io/challenger/images/og.jpg">
 <link rel="canonical" href="https://aidkdlel0724-lgtm.github.io/challenger/board.html">
 <meta name="theme-color" content="#0a0a0b">
-<meta name="claude:search" content="룰로그 자동매매의 현황판입니다. 프랍 챌린지 계좌와 모의 계좌의 보유 포지션별 손절가 · 현재가 · 익절가, 평가금 추이, 고점 대비 낙폭, 손실 한도 게이지, 일별 손익, 전략별 성과, 끝난 거래 목록, 엔진 업데이트 내역을 담은 트레이딩 대시보드입니다.">
+<meta name="claude:search" content="룰로그 자동매매의 현황판입니다. 평가 계좌와 모의 계좌의 보유 포지션별 손절가 · 현재가 · 익절가, 평가금 추이, 고점 대비 낙폭, 손실 한도 게이지, 일별 손익, 전략별 성과, 끝난 거래 목록, 엔진 업데이트 내역을 담은 트레이딩 대시보드입니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Crect x='7' y='7' width='8.5' height='8.5' fill='%23f2f1ee'/%3E%3Crect x='16.5' y='7' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='7' y='16.5' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='16.5' y='16.5' width='8.5' height='8.5' fill='%23cebc96'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -647,8 +647,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224f"></script>
-<link rel="stylesheet" href="lux.css?v=1224f">
+<script src="top.js?v=1224g"></script>
+<link rel="stylesheet" href="lux.css?v=1224g">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 숫자가 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -863,7 +863,8 @@ var tab = (function(){
 
   return (q === "demo" || q === "prop" || q === "live") ? q : "demo";
 })();
-var range = 0, masked = false, view = "eq", tlOpen = false, teamF = "pass", closedAll = false;
+var range = 0, masked = false, view = "eq", tlOpen = false, teamF = "pass", closedAll = false, unitR = false;
+function useR(){ return unitR || masked; }
 try{ masked = localStorage.getItem("cu_mask") === "1"; }catch(e){}
 if (/[?&]mask=1/.test(location.search)) masked = true;
 
@@ -1180,6 +1181,9 @@ function ddOf(pts, pct){
   });
 }
 
+function unitSeg(){
+  return '<div class="seg sm" id="unitSeg" role="group" aria-label="단위"><button type="button" data-unit="r" aria-pressed="' + useR() + '">R로 보기</button></div>';
+}
 function perTxt(){ return range ? "최근 " + range + "일" : "전체 기간"; }
 function viewSeg(a, b){
   return '<div class="seg sm" id="viewSeg" role="group" aria-label="보기 전환">' +
@@ -1236,7 +1240,7 @@ function openTable(rows){
   var h = '<div class="card"><div class="tbl-wrap"><table class="t-wide"><thead><tr>' +
     "<th>종목</th><th>방향</th><th>전략</th>" +
     '<th class="r">진입가</th><th class="r">현재가</th><th class="r">손절 / 익절</th>' +
-    '<th class="r">평가 손익</th><th class="r">평가 R</th><th class="r">진입 시각</th>' +
+    '<th class="r">평가 손익</th>' + (useR() ? '<th class="r">평가 R</th>' : '') + '<th class="r">진입 시각</th>' +
     "</tr></thead><tbody>";
   rows.forEach(function(o){
     h += "<tr><td class='hd'><span class='sym-c'>" + esc(coin(o.sym)) + "</span>" +
@@ -1246,7 +1250,7 @@ function openTable(rows){
       '<td data-k="현재가" class="r">' + px(o.mark) + "</td>" +
       '<td data-k="손절 / 익절" class="r muted">' + px(o.stop) + " / " + px(o.tp) + "</td>" +
       '<td data-k="평가 손익" class="r"><span class="' + cls(o.upnl) + '">' + ms(o.upnl) + "</span></td>" +
-      '<td data-k="평가 R" class="r"><span class="' + cls(o.upnl_R) + '">' + (o.upnl_R != null ? sgn(o.upnl_R) + "R" : "–") + "</span></td>" +
+      (useR() ? '<td data-k="평가 R" class="r"><span class="' + cls(o.upnl_R) + '">' + (o.upnl_R != null ? sgn(o.upnl_R) + "R" : "–") + "</span></td>" : "") +
       '<td data-k="진입 시각" class="r muted">' + tFull(o.opened_ms) + "</td></tr>";
   });
   return h + "</tbody></table></div></div>";
@@ -1424,13 +1428,13 @@ function mini(k, v, s, c){ return '<div class="mini"><div class="k">' + esc(k) +
 function closedTable(rows){
   if (!rows || !rows.length) return '<div class="card"><div class="empty">' + ico(I.empty) + "끝난 거래가 아직 없어요.</div></div>";
   var lim = closedAll ? rows.length : 15, show = rows.slice(0, lim);
-  var h = '<div class="card"><div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">순손익</th><th class="r">결과</th><th class="r">끝난 시각</th></tr></thead><tbody>';
+  var h = '<div class="card"><div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">순손익</th>' + (useR() ? '<th class="r">결과</th>' : '') + '<th class="r">끝난 시각</th></tr></thead><tbody>';
   show.forEach(function(c){
     h += "<tr><td class='hd'><span class='sym-c'>" + esc(coin(c.sym)) + "</span> " + sidePill(c.side) + "</td>" +
       '<td data-k="방향">' + sidePill(c.side) + "</td><td data-k='전략'>" + esc(nm(c.team || "–")) + "</td>" +
       '<td data-k="진입가" class="r">' + px(c.entry) + '</td><td data-k="손절 / 익절" class="r muted">' + px(c.stop) + " / " + px(c.tp) + "</td>" +
       '<td data-k="순손익" class="r"><span class="' + cls(c.pnl) + '">' + ms(c.pnl) + "</span></td>" +
-      '<td data-k="결과" class="r"><span class="' + cls(c.pnl_R) + '">' + (c.pnl_R != null ? sgn(c.pnl_R) + "R" : "–") + "</span></td>" +
+      (useR() ? '<td data-k="결과" class="r"><span class="' + cls(c.pnl_R) + '">' + (c.pnl_R != null ? sgn(c.pnl_R) + "R" : "–") + "</span></td>" : "") +
       '<td data-k="끝난 시각" class="r muted">' + tFull(c.closed_ms) + "</td></tr>";
   });
   h += "</tbody></table></div>";
@@ -1481,7 +1485,7 @@ function renderProp(){
   $("#liveBody").innerHTML = livePanel(p.open, p);
 
   $("#curveBody").innerHTML =
-    '<div class="card f4-main"><div class="h-row"><h3>평가금 추이</h3><div class="tools">' + viewSeg("평가금", "낙폭") + rangeSeg() + "</div></div>" +
+    '<div class="card f4-main"><div class="h-row"><h3>평가금 추이</h3><div class="tools">' + viewSeg("평가금", "낙폭") + rangeSeg() + unitSeg() + "</div></div>" +
       bigP +
       '<details class="calc"><summary>평가금 산출 내역</summary><dl>' +
         "<dt>초기 자본</dt><dd>" + m(p.initial, 0) + "</dd>" +
@@ -1632,6 +1636,21 @@ function renderDemo(){
   (d.closed || []).forEach(function(x){ if ((x.closed_ms || 0) >= fromT){ perN++; perR += (+x.pnl_R || 0); perP += (x.pnl || 0); } });
   var ddD = cut(ddAll) || [], ddDLow = ddD.length ? Math.min.apply(null, ddD.map(function(q){ return q[1]; })) : 0;
 
+  var uR = useR(), ptsUAll = (d.r_curve || []).map(function(q){ return [q[0], q[2], q[1]]; }), ptsU = cut(ptsUAll);
+  var ddUAll = ddOf(ptsUAll, false), ddU = cut(ddUAll) || [], ddULow = ddU.length ? Math.min.apply(null, ddU.map(function(q){ return q[1]; })) : 0;
+  var ddUNow = ddUAll.length ? ddUAll[ddUAll.length - 1][1] : 0;
+  function usdBig(){
+    return view === "dd"
+      ? '<p class="big-k">' + perTxt() + ' 최대 낙폭</p><div class="big num ' + cls(ddULow) + '">' + ms(ddULow, 2) + '<span class="unit">USDT</span></div>' +
+        '<div class="under"><span>지금 낙폭 <b class="' + cls(ddUNow) + '">' + ms(ddUNow, 2) + ' USDT</b></span><span>누적 손익 최고치 대비</span><span>전체 누적 <b class="' + cls(d.net) + '">' + ms(d.net) + " USDT</b></span></div>"
+      : range
+      ? '<p class="big-k">' + perTxt() + ' 성과</p><div class="big num ' + cls(perP) + '">' + (perN ? ms(perP, 2) : "0.00") + '<span class="unit">USDT</span></div>' +
+        '<div class="under"><span>' + won(perP) + "</span><span>끝난 거래 " + perN + "건 · " + tDay(Math.max(fromT, since || 0)) + " ~ " + tDay(D.updated_ms) + '</span><span>전체 누적 <b class="' + cls(d.net) + '">' + ms(d.net) + " USDT</b></span></div>"
+      : '<p class="big-k">전체 누적</p><div class="big num ' + cls(d.net) + '">' + ms(d.net) + '<span class="unit">USDT</span></div>' +
+        '<div class="under"><span>' + won(d.net) + '</span><span>끝난 거래 ' + d.closed_n + "건 · " + tDay(since) + " ~ " + tDay(D.updated_ms) + "</span>" +
+        (!isLive && vsp && vsd ? "<span>과거 검증 기대치의 약 <b>" + vsp + "%</b> (" + vsd + "에 셈, " + dr.closed_trades + "건)</span>" : "") + "</div>";
+  }
+
   var vsd = "";
   ((st.method && st.method.honest_notes) || (st.honest_notes) || []).concat().forEach(function(x){
     var m = /^데모 성적\(\d\d-\d\d ~ (\d\d)-(\d\d), 기대값이 있는 (\d+)건\)/.exec(x);
@@ -1647,7 +1666,7 @@ function renderDemo(){
     ? (kD3(since) + "부터 " + days(since) + "일째예요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요."
        + (!(d.open || []).length ? " 지금 열린 거래가 없어요." : ""))
     : ("오늘로 " + days(since) + "일째예요. 실거래와 같은 때에 같은 종목, 같은 방향으로 들어가요.");
-  $("#curveSub").textContent = "거래가 끝날 때마다 손익을 R 단위로 쌓아 보여 줘요.";
+  $("#curveSub").textContent = useR() ? "거래가 끝날 때마다 손익을 R 단위로 쌓아 보여 줘요." : "거래가 끝날 때마다 손익을 USDT로 쌓아 보여 줘요.";
 
   $("#safetyTtl").textContent = "일별 손익"; $("#safetyNav").textContent = "일별 손익";
 
@@ -1682,8 +1701,8 @@ function renderDemo(){
     livePanel(d.open, d);
 
   $("#curveBody").innerHTML =
-    '<div class="card f4-main"><div class="h-row"><h3>누적 성과 (R)</h3><div class="tools">' + viewSeg("누적 R", "낙폭") + rangeSeg() + "</div></div>" +
-      (view === "dd"
+    '<div class="card f4-main"><div class="h-row"><h3>누적 성과 (' + (uR ? "R" : "USDT") + ')</h3><div class="tools">' + viewSeg(uR ? "누적 R" : "누적 손익", "낙폭") + rangeSeg() + unitSeg() + "</div></div>" +
+      (!uR ? usdBig() : view === "dd"
         ? '<p class="big-k">' + perTxt() + ' 최대 낙폭</p><div class="big num ' + cls(ddDLow) + '">' + sgn(ddDLow, 2) + '<span class="unit">R</span></div>' +
           '<div class="under"><span>지금 낙폭 <b class="' + cls(ddNow) + '">' + sgn(ddNow, 2) + 'R</b></span><span>누적 R 최고치 대비</span><span>전체 누적 <b class="' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + "R</b></span></div>"
         : range
@@ -1692,8 +1711,8 @@ function renderDemo(){
         : '<p class="big-k">전체 누적</p><div class="big num ' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + '<span class="unit">R</span></div>' +
           '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>끝난 거래 ' + d.closed_n + "건 · " + tDay(since) + " ~ " + tDay(D.updated_ms) + "</span>" +
           (!isLive && vsp && vsd ? "<span>과거 검증 기대치의 약 <b>" + vsp + "%</b> (" + vsd + "에 셈, " + dr.closed_trades + "건)</span>" : "") + "</div>") +
-      f4("rnote", "R로 적는 까닭", "<p class='note-s'><b>R</b>은 건당 리스크(손절에 닿으면 잃도록 정한 금액)의 몇 배인지예요. 손절하면 약 −1R이고, 계좌 크기와 상관없이 견줄 수 있어서 성과를 R로 적어요.</p>", "s") +
-      rmWhy(d) +
+      (uR ? f4("rnote", "R로 적는 까닭", "<p class='note-s'><b>R</b>은 건당 리스크(손절에 닿으면 잃도록 정한 금액)의 몇 배인지예요. 손절하면 약 −1R이고, 계좌 크기와 상관없이 견줄 수 있어서 성과를 R로 적어요.</p>", "s") +
+      rmWhy(d) : "") +
 
       (isLive
         ? "<details class='more-d'><summary>초기 자본에 손익을 더해도 운용 자금과 맞지 않는 까닭</summary><p class='note-s'><b>초기 자본 " + m(d.start_money, 2) + "에 손익 " + ms(d.net) +
@@ -1714,7 +1733,8 @@ function renderDemo(){
             return "기간을 나누면 12월 3일 이전 " + one(A) + ", 그 이후 " + one(B) + "이에요. ";
           })() +
           "<a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p></details>") +
-      (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(R)</span><span class="muted">누적 R 최고치에서 떨어진 폭이에요.</span></div>'
+      (!uR ? (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(USDT)</span><span class="muted">누적 손익 최고치에서 떨어진 폭이에요.</span></div>' : '<div class="legend"><span><i></i>누적 손익 (USDT, 끝난 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>')
+        : view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(R)</span><span class="muted">누적 R 최고치에서 떨어진 폭이에요.</span></div>'
         : '<div class="legend"><span><i></i>누적 R (끝난 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
     f4("curve", "요약과 낙폭 보기", '<div class="grid2 f4-two"><div class="card"><h3>요약</h3><div class="pair">' +
@@ -1747,7 +1767,25 @@ why2(d) + "</div>")
   calBind();
   $("#closedBody").innerHTML = closedTable(d.closed);
 
-  if (view === "dd"){
+  if (!uR){
+
+    if (view === "dd"){
+      var lowU = ddU.length ? Math.min.apply(null, ddU.map(function(q){ return q[1]; })) : 0;
+      drawLine($("#chartA"), ddU, {id:"d", step:true, base:0, endTag: ddU.length ? ms(ddU[ddU.length - 1][1], 0) : "",
+        refs:[{v:0, color:"#75746f", tag:"고점"}, {v:lowU, color:"#f6465d", tag:"최대 낙폭 " + ms(lowU, 0)}],
+        label:(isLive?"실거래 계좌":"모의 계좌")+" 고점 대비 낙폭(USDT)", yfmt:function(v){ return ms(v, 0); },
+        tip:function(q){ return '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">고점 대비</span><b class="' + (q[1] < 0 ? "down" : "") + '">' + ms(q[1], 2) + " USDT</b></div>"; }});
+    } else {
+      drawLine($("#chartA"), ptsU, {id:"d", step:true, base:0, endTag: ms(d.net, 0),
+        refs:[{v:0, color:"#cebc96", tag:"손익분기"}], label:(isLive?"실거래 계좌":"모의 계좌")+" 누적 손익 추이",
+        yfmt:function(v){ return ms(v, 0); },
+        tip:function(q, prev){
+          var h = '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">누적</span><b class="' + cls(q[1]) + '">' + ms(q[1]) + " USDT</b></div>";
+          if (prev) h += '<div class="row"><span class="muted">이 거래</span><b class="' + cls(q[1] - prev[1]) + '">' + ms(q[1] - prev[1]) + " USDT</b></div>";
+          return h;
+        }});
+    }
+  } else if (view === "dd"){
     var dd = cut(ddOf(d.r_curve, false)), low = Math.min.apply(null, dd.map(function(q){ return q[1]; }));
     drawLine($("#chartA"), dd, {id:"d", step:true, base:0, endTag: fmt(dd[dd.length - 1][1], 1) + "R",
       refs:[{v:0, color:"#75746f", tag:"고점"}, {v:low, color:"#f6465d", tag:"최대 낙폭 " + fmt(low, 1) + "R"}],
@@ -1766,16 +1804,17 @@ why2(d) + "</div>")
   }
 }
 
-function wallHtml(c){
+function wallHtml(c, uR){
+
   var up = [], dn = [], su = 0, sd = 0;
   c.forEach(function(t, i){
-    var r = Math.abs(+t.pnl_R || 0), win = (t.pnl || 0) > 0;
-    var tile = '<i class="' + (win ? "up" : "down") + '" data-i="' + i + '" style="flex-grow:' + Math.max(3, Math.round(r * 100)) + '"></i>';
+    var r = uR ? Math.abs(+t.pnl_R || 0) : Math.abs(t.pnl || 0), win = (t.pnl || 0) > 0;
+    var tile = '<i class="' + (win ? "up" : "down") + '" data-i="' + i + '" style="flex-grow:' + Math.max(3, Math.round(uR ? r * 100 : r)) + '"></i>';
     if (win){ up.push(tile); su += r; } else { dn.push(tile); sd += r; }
   });
   var mx = Math.max(su, sd) || 1;
   function row(k, lab, n, s, tiles, sign){
-    return '<div class="rwr ' + k + '"><span class="rwr-l">' + lab + ' ' + n + '건<b class="num">' + (s > 0 ? sign : "") + s.toFixed(2) + 'R</b></span>' +
+    return '<div class="rwr ' + k + '"><span class="rwr-l">' + lab + ' ' + n + '건<b class="num">' + (s > 0 ? sign : "") + (uR ? s.toFixed(2) + 'R' : m(s, 2)) + '</b></span>' +
       '<div class="rwr-t"><div class="rwr-b" style="width:' + (s / mx * 100).toFixed(1) + '%">' + tiles.join("") + '</div></div></div>';
   }
   return row("up", "이익", up.length, su, up, "+") + row("down", "손실", dn.length, sd, dn, "−");
@@ -1812,8 +1851,8 @@ function renderWall(a){
   var c = ((a && a.closed) || []).slice().sort(function(x, y){ return (x.closed_ms || 0) - (y.closed_ms || 0); });
   if (!c.length){ box.hidden = true; host.setAttribute("data-sig", ""); host.innerHTML = ""; return; }
   box.hidden = false;
-  var w = 0, sumR = 0;
-  c.forEach(function(t){ if ((t.pnl || 0) > 0) w++; sumR += (+t.pnl_R || 0); });
+  var w = 0, sumR = 0, sumP = 0, uR = useR();
+  c.forEach(function(t){ if ((t.pnl || 0) > 0) w++; sumR += (+t.pnl_R || 0); sumP += (t.pnl || 0); });
   WALL = c;
   $("#rwN").textContent = c.length;
   $("#rwSum").innerHTML =
@@ -1821,12 +1860,12 @@ function renderWall(a){
     '<span><b class="num">' + (c.length - w) + '</b>손실</span>' +
     (c.length >= 30 ? '<span><b class="num">' + Math.round(w / c.length * 100) + '%</b>승률</span>'
                     : '<span><b class="num">' + w + ' / ' + c.length + '</b>이긴 건 · 표본 적음</span>') +
-    '<span><b class="num ' + cls(sumR) + '">' + sgn(sumR, 2) + 'R</b>R 합</span>';
+    (uR ? '<span><b class="num ' + cls(sumR) + '">' + sgn(sumR, 2) + 'R</b>합</span>' : '<span><b class="num ' + cls(sumP) + '">' + ms(sumP, 2) + '</b>손익 합(USDT)</span>');
 
-  var sig = tab + ":" + c.length + ":" + (c[c.length - 1].closed_ms || 0);
+  var sig = tab + ":" + c.length + ":" + (c[c.length - 1].closed_ms || 0) + ":" + (uR ? "r" : "u");
   if (host.getAttribute("data-sig") !== sig){
     host.setAttribute("data-sig", sig);
-    host.innerHTML = wallHtml(c);
+    host.innerHTML = wallHtml(c, uR);
     host.setAttribute("aria-label", "끝난 거래 " + c.length + "건을 한 칸씩 그린 그림. 이익 " + w + "건, 손실 " + (c.length - w) + "건.");
   }
   if (host.getAttribute("data-on")) return;
@@ -1838,7 +1877,7 @@ function renderWall(a){
     var t = WALL[+i]; if (!t) return;
     tip.innerHTML = '<b>' + esc(coin(t.sym)) + ' ' + esc(t.side || "") + '</b>' +
       '<span>' + tDay(t.closed_ms) + ' · ' + esc(nm(t.team)) + '</span>' +
-      '<em class="num ' + cls(t.pnl) + '">' + sgn(+t.pnl_R || 0, 2) + 'R · ' + ms(t.pnl) + ' USDT</em>';
+      '<em class="num ' + cls(t.pnl) + '">' + (useR() ? sgn(+t.pnl_R || 0, 2) + 'R · ' : '') + ms(t.pnl) + ' USDT</em>';
     var W = host.offsetWidth, x = el.offsetLeft + el.offsetWidth / 2;
     tip.style.left = Math.max(122, Math.min(W - 122, x)) + "px";
     tip.style.top = (el.offsetTop - 10) + "px";
@@ -1871,6 +1910,10 @@ function renderAccount(){
   var vs = $("#viewSeg");
   if (vs) vs.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ view = b.getAttribute("data-view"); renderAccount(); });
+  });
+  var us = $("#unitSeg");
+  if (us) us.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ unitR = !useR(); renderAccount(); });
   });
   var cm = $("#closedMore");
   if (cm) cm.addEventListener("click", function(){ closedAll = !closedAll; renderAccount(); });

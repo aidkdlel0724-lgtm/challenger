@@ -551,8 +551,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224f"></script>
-<link rel="stylesheet" href="lux.css?v=1224f">
+<script src="top.js?v=1224g"></script>
+<link rel="stylesheet" href="lux.css?v=1224g">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -1342,7 +1342,7 @@ renderAll();
         c.pnl, c.pnl_R, T((c.pnl || 0) > 0 ? "승" : ((c.pnl || 0) < 0 ? "패" : "본전"))
       ].map(cell).join(","));
     });
-    var name = (EN ? "RULELOG_" + acc + "_closed_trades_" : (acc === "prop" ? "프랍챌린지" : acc === "live" ? "실거래" : "모의계좌") +
+    var name = (EN ? "RULELOG_" + acc + "_closed_trades_" : (acc === "prop" ? "평가계좌" : acc === "live" ? "실거래" : "모의계좌") +
       "_끝난거래_") + (D.updated || "").slice(0, 10).replace(/-/g, "") + ".csv";
     var url = URL.createObjectURL(new Blob(["﻿" + out.join("\r\n")], {type: "text/csv;charset=utf-8"}));
     var el = document.createElement("a");
