@@ -1917,7 +1917,17 @@ d: {
 "지난 #일 동안 값이 오른 쪽으로만 크게 쏠려 달아오르면, 곧 식는다고 보고 내릴 쪽에 겁니다.": "When a coin overheats, with the last #1 days leaning heavily to the upside, it expects it to cool and bets on the downside.",
 "<1>본전 승률</1> — 손익비로 셈한, 본전이 되는 승률입니다. 승률이 이보다 높으면 지난 시세에서 남았다는 뜻입니다. <2>R</2>은 한 번 손절할 때 잃기로 정한 돈입니다.": "<1>Break-even win rate</1> — the win rate that breaks even, given the reward-to-risk. A win rate above it means the rule made money on past prices. <2>R</2> is the amount you agree to lose on one stop-loss.",
 "교육 · 참고용 코드입니다. 수익을 약속하지 않고, 지난 성적은 앞날을 보장하지 않습니다. 사는 코드는 주문을 넣지 않습니다.": "Code for learning and reference. We promise no returns, and past results do not guarantee the future. The code you buy places no orders.",
-"거래소 키와 계좌는 쓰시는 분 PC에만 둡니다. 룰로그는 손님 돈을 맡지 않고, 개별 투자 상담 · 종목 추천을 하지 않습니다. 지금은 코인만 받습니다.": "Exchange keys and accounts stay on your own PC. RULELOG never holds your money and gives no personal investment advice or picks. Crypto only, for now."
+"거래소 키와 계좌는 쓰시는 분 PC에만 둡니다. 룰로그는 손님 돈을 맡지 않고, 개별 투자 상담 · 종목 추천을 하지 않습니다. 지금은 코인만 받습니다.": "Exchange keys and accounts stay on your own PC. RULELOG never holds your money and gives no personal investment advice or picks. Crypto only, for now.",
+"주문서를 쓰시면 <1>견적(값 · 기간 · 만들 것)</1>을 보내 드리고, 마음에 드실 때만 냅니다. 지난 시세로 재 본 <2>거래법 코드</2>도 바로 살 수 있습니다.": "Fill in the order form and we send you <1>a quote (price · time · what we build)</1>. You pay only if you like it. You can also buy <2>strategy code</2> tested on past prices.",
+"내 규칙으로 만들기 · #만 원부터 <1/>": "Build from my rules · from {manw1} <1/>",
+"만든 거래법 코드 사기 · #원부터": "Buy ready-made code · from {krw1}",
+"종류 · 받는 것 · 값 · 차례를 한 화면에서 보기 →": "Types · what you get · prices · steps on one page →",
+"설명서 · 소스코드 · 백테스트 스크립트를 바로 내려받습니다. 같은 자료와 설정으로 아래 과거 셈 결과를 직접 다시 낼 수 있습니다.": "Download the guide, source code and backtest script right away. With the same data and settings, you can reproduce the backtest results below yourself.",
+"#개 묶음<1>#원</1><2>따로 살 때보다 #원 덜 냄</2>": "Bundle of #1<1>{krw2}</1><2>{krw3} less than buying separately</2>",
+"<1>데모 계좌 기록</1> 끝난 거래 #건 · 이긴 거래 #건(승률 #%) · 합 #R · 실제 돈을 쓰지 않는 모의 계좌": "<1>Demo account record</1> #1 closed trades · #2 wins (win rate #3%) · total #4R · simulated account, no real money",
+"<1>본전 승률</1> — 평균 이익과 평균 손실로 셈한, 본전이 되는 승률입니다. 지난 시세에서 승률이 이보다 높았으면 남았다는 뜻입니다. <2>R</2>은 한 번 손절할 때 잃기로 정한 돈입니다.": "<1>Break-even win rate</1> — the win rate that breaks even, worked out from the average win and the average loss. If the past win rate was above it, the rule made money on past prices. <2>R</2> is the amount you agree to lose on one stop-loss.",
+"교육 · 참고용 코드입니다. 수익을 약속하지 않고, 지난 성적은 앞날을 보장하지 않습니다. 사는 코드는 주문을 넣지 않습니다. 주문하신 규칙은 그 주문을 만드는 데만 쓰고, 다른 분께 팔지 않습니다.": "Code for learning and reference. We promise no returns, and past results do not guarantee the future. The code you buy places no orders. The rules you order with are used only to build your order and are never sold to anyone else.",
+"'잘 모르겠어요'를 고르시면 어려운 말과 설정 방법을 풀어 드립니다. 어떤 코인을 언제 사고팔지, 얼마를 넣을지는 주문하신 분이 정합니다. 룰로그는 손님 돈과 거래소 키를 맡지 않고, 종목 추천을 하지 않습니다. 지금은 코인만 받습니다.": "If you pick 'Not sure', we explain the hard words and the settings. Which coin to trade, when to buy or sell and how much to put in are decided by you. RULELOG never holds your money or exchange keys and gives no picks. Crypto only, for now."
 },
 r: [
 [/^([A-Z0-9#]+) 롱$/, "$1 Long"],
