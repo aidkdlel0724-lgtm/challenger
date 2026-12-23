@@ -746,3 +746,47 @@ body:has(#cumBox) button.fixmark{min-height:48px;box-sizing:border-box;display:i
 html[lang="en"] body:has(#shop) .nums{display:flex;flex-wrap:wrap;column-gap:22px}
 html[lang="en"] body:has(#shop) .nums>span{white-space:nowrap}
 /* 12-23 공개 3 끝 */
+
+/* 12-24 공개 4 */
+/* 1. 현황판 접기: 제목 한 줄짜리 줄(48px 넘게). 뒤쪽 넷은 줄끼리 붙여 목록처럼 */
+body:has(#subnav) details.f4>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:14px 22px;border:1px solid var(--line-2);border-radius:16px;background:rgba(255,255,255,.025);cursor:pointer;font-size:17px;font-weight:700;color:var(--ink);box-sizing:border-box}
+body:has(#subnav) details.f4>summary::-webkit-details-marker{display:none}
+body:has(#subnav) details.f4>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:translateY(-3px) rotate(45deg);transition:transform .18s}
+body:has(#subnav) details.f4[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+body:has(#subnav) details.f4>summary:hover{border-color:rgba(206,188,150,.34)}
+body:has(#subnav) details.f4[open]>summary{margin-bottom:16px}
+body:has(#subnav) details.f4-box{margin-top:16px}
+body:has(#subnav) #sec-closed details.f4-box{margin-top:0}
+body:has(#subnav) .sec-f4 details.f4-sec[open] .sec-h h2{display:none}
+body:has(#subnav) .wrap>section.sec-f4+section.sec-f4{margin-top:-92px}
+@media (max-width:860px){ body:has(#subnav) .wrap>section.sec-f4+section.sec-f4{margin-top:-60px} }
+@media (max-width:620px){ body:has(#subnav) .wrap>section.sec-f4+section.sec-f4{margin-top:-44px} }
+@media (min-width:1021px){
+  body:has(#subnav) .grid2.f4-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 일별 손익: 왼쪽 위 월별 손익, 그 아래 접기 한 줄, 오른쪽에 달력(빈 자리 없이) */
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:16px;align-items:start}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card) :is(.f4-cal,.mo-cell){display:contents}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card) .mo-card{grid-column:1;grid-row:1}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card) details.cal-d{grid-column:2;grid-row:1 / span 2;margin-top:0}
+  body:has(#subnav) #safetyBody:has(.f4-cal .mo-card)>details.f4-box{grid-column:1;grid-row:2;margin-top:0}
+}
+@media print{ body:has(#subnav) details.f4>summary{display:none} }
+/* 접기 안으로 옮긴 낙폭 카드의 꼬리 글: 옛 '.stack' 안에서 받던 크기(15.5px)를 그대로 */
+body:has(#subnav) div.f4-two div.card span.sfx{font-size:15.5px !important}
+/* 2. 언어 단추: 보이는 알약은 그대로 작게, 누르는 자리는 48px(아홉 쪽 공통) */
+.tnav .tlang{position:relative;isolation:isolate;padding:0 3px;border-color:transparent;background:none}
+.tnav .tlang::before{content:"";position:absolute;left:0;right:0;top:50%;height:35px;transform:translateY(-50%);border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.03);z-index:-1;box-sizing:border-box}
+.tnav .tlang a{position:relative;display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+.tnav .tlang a[aria-current]{background:none}
+.tnav .tlang a[aria-current]::before{content:"";position:absolute;left:0;right:0;top:50%;height:27px;transform:translateY(-50%);border-radius:999px;background:rgba(255,255,255,.12);z-index:-1}
+/* 2. 홍보관 예시 카드: 수익률 숫자를 다른 숫자와 같은 차분한 글로 */
+body:has(#report) p.pc-rec span.mono{font-weight:600 !important;color:var(--ink2) !important}
+/* 3. 휴대폰 폭 작은 글 15px(현황판 칩 · 단위, 날짜별 기록 날짜 · 단위, 전략 고르기 고르기 단추) */
+@media (max-width:900px){
+  body:has(#subnav) .chips span.chip span.sm{font-size:15px !important}
+  :is(body:has(#subnav),body:has(#cumBox)) div.v>span.unit{font-size:15px !important}
+  body:has(#cumBox) div.sx-d>b{font-size:15px !important}
+  body:has(#setup) div.seg>button{font-size:15px !important}
+  body.lx-home div.hero-btns>a.btn{font-size:15px}
+}
+/* 12-24 공개 4 끝 */

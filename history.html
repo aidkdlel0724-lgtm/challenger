@@ -551,8 +551,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224a"></script>
-<link rel="stylesheet" href="lux.css?v=1224a">
+<script src="top.js?v=1224b"></script>
+<link rel="stylesheet" href="lux.css?v=1224b">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -908,7 +908,7 @@ function renderStory(a){
   });
   host.innerHTML = '<div class="rw"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · ' + esc(ACCS[acc]) + " · 처음부터 지금까지</span></div>" +
     '<div class="rw-in"><div class="rw-top"><div class="rw-t"><h3>기록 <b class="num">' + rows.length + "</b>개</h3><span>" +
-      (first ? dayKo(first) + " ~ 오늘 · " + span + "일째" : "있었던 일을 시간순으로") + "</span></div>" +
+      (first ? (function(){  var s0 = bd.length && bd[bd.length - 1].day < first ? bd[bd.length - 1].day : first; return dayKo(s0) + " ~ 오늘 · " + spanDays(s0, today) + "일째"; })() : "있었던 일을 시간순으로") + "</span></div>" +
     '<div class="rw-sum">' + (nFix ? '<span><b class="num warn">' + nFix + "</b>숫자 정정</span>" : "") +
       (nStop ? '<span><b class="num down">' + nStop + "</b>중단 · 장애</span>" : "") + "</div></div>" +
     (ax ? '<div class="sx-ax">' + ax + '</div><div class="sx-axl"><span>' + dayKo(first) + '</span><span class="lg"><i></i>기록<i class="k1"></i>숫자 정정<i class="k3"></i>중단 · 장애<i class="now"></i>지금</span><span>오늘</span></div>' : "") +

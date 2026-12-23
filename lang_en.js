@@ -2749,3 +2749,19 @@ Object.assign(window.RL_EN.d, {
 "열린 거래 크기 합이 자금의 #배": "Open trades add up to #1× the funds",
 });
 /* 12-23 공개 3 끝 */
+
+/* 12-24 공개 4(apply_pub4.py) */
+Object.assign(window.RL_EN.d, {
+"@부터 @까지의 검증 거래 <1>#</1>건을 지금 규칙으로 다시 넣어 본 결과예요. 실제로 굴린 기록은 아니에요.": "We replayed <1>#1</1> test trades from @1 to @2 under today's rules. It is not a record of money actually run.",
+"달이 바뀌면 줄이 하나씩 늘어나요. 일별, 건별 기록은 달력과 <1><2>끝난 거래 목록</2></1>에 그대로 있어요.": "A row is added each month. Daily and per-trade records are in the calendar and <1><2>Closed trades</2></1>.",
+"일별 손익 달력 <1>한 칸이 하루 · 칸을 누르면 그날 기록</1>": "Daily P&L calendar <1>One cell is one day · click a cell for that day's record</1>",
+"끝난 거래 표 펼쳐 보기": "Show the closed-trades table",
+"요약과 낙폭 보기": "Summary and drawdown",
+"손익 구성 보기": "P&L breakdown",
+"한도 풀이 보기": "About the limits",
+"R로 적는 까닭 (자세히)": "Why we count in R (details)",
+"손절까지 남은 폭과 롱 숏 비중 (자세히)": "Room to the stop-loss and long/short split (details)",
+"거래가 끝날 때마다 손익을 R 단위로 쌓아 보여 줘요.": "P&L is added up in R each time a trade closes.",
+"끝난 거래의 손익을 하루 단위 달력으로 보여 줘요.": "Closed-trade P&L on a day-by-day calendar.",
+});
+/* 12-24 공개 4 끝 */
