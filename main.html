@@ -1386,8 +1386,8 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224h"></script>
-<link rel="stylesheet" href="lux.css?v=1224h">
+<script src="top.js?v=1224i"></script>
+<link rel="stylesheet" href="lux.css?v=1224i">
 </head>
 <body class="lx-home">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1832,7 +1832,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
           <li>계좌는 셋이고, 돈의 성격이 서로 달라요.
             <ul id="frAccs" style="margin:6px 0 0;padding-left:16px;display:grid;gap:4px;font-size:13.5px">
               <li><b>모의 계좌</b>는 실제 시세에서 가상 자금으로 굴리는 연습 계좌예요.</li>
-              <li><b>프랍 계좌</b>는 프랍 회사(HyroTrader)가 내준 계좌에서 치르는 평가예요.</li>
+              <li><b>평가 계좌</b>는 HyroTrader라는 회사가 내준 자금으로 치르는 평가예요.</li>
               <li><b>실거래 계좌</b>는 운영자 본인의 실제 돈이에요.</li>
             </ul>
           </li>
@@ -1861,7 +1861,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
           여기 적힌 '건당 리스크'는 계획한 값이라 실제 손실은 그보다 클 수 있어요. 실제 기록에도 정해 둔 손실보다 조금 더 잃고 닫힌 거래가 있어요.</p></details>
         <details class="faq"><summary>모의 계좌 성적을 그대로 믿어도 되나요?</summary>
           <p>그대로 믿으면 안 돼요. 모의 계좌는 실제 시세로 굴리지만 가상 자금이라, 체결이 실제보다 유리하게 잡힐 수 있고 자금이 모자라 못 들어가는 일도 겪지 않아요.
-          실제 돈의 기록은 실거래 계좌와 프랍 계좌 쪽이고, 아직 건수가 아주 적어요. 그래서 세 계좌를 섞지 않고 따로 적어요.</p></details>
+          실제 돈의 기록은 실거래 계좌와 평가 계좌 쪽이고, 아직 건수가 아주 적어요. 그래서 세 계좌를 섞지 않고 따로 적어요.</p></details>
         <details class="faq"><summary>엔진이 도는 계좌에서 직접 거래해도 되나요?</summary>
           <p>돼요. 엔진은 자기가 연 포지션만 관리해요. 다만 같은 코인을 함께 들면 수량이 합쳐지거나 서로 지워지니, <a class="lk" href="policy.html#manual"><b>지켜 주실 다섯 가지</b></a>를 먼저 읽어 주세요.</p></details>
         <details class="faq"><summary>홍보관 광고는 룰로그가 추천하는 건가요?</summary>
@@ -2043,7 +2043,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
     var late = !!(D.updated_ms && (Date.now() - D.updated_ms > 20*60*1000));
     var pillEl = document.getElementById("heroPill");
     pillEl.textContent = late ? ("자료 갱신 지연 · 마지막 " + ago(D.updated_ms))
-      : (open>0 ? ("엔진 가동 중 · 열린 거래 " + open + "건(모의 " + (d.open||[]).length + " · 프랍 " + (p.open||[]).length + ")") : "엔진 가동 중 · 열린 거래 없음");
+      : (open>0 ? ("엔진 가동 중 · 열린 거래 " + open + "건(모의 " + (d.open||[]).length + " · 평가 " + (p.open||[]).length + ")") : "엔진 가동 중 · 열린 거래 없음");
     if (pillEl.parentNode) pillEl.parentNode.classList.toggle("late", late);
     document.getElementById("heroStamp").textContent =
       "자료 " + (D.updated||"") + (D.updated_ms ? " · " + ago(D.updated_ms) : "") +
@@ -2069,7 +2069,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       var prNow = (p.equity!=null?p.equity:p.engine_money);
       var rows = [
         ["실거래", "실제 돈", lvNow, "#0ecb81", lv.closed_n, lv.net, "장부 금액"],
-        ["프랍", "평가 계좌(회사 자금으로 거래)", prNow, "#cebc96", p.closed_n, p.realized!=null?p.realized:p.net, "잔고"],
+        ["평가 계좌", "회사 자금으로 거래", prNow, "#cebc96", p.closed_n, p.realized!=null?p.realized:p.net, "잔고"],
         ["모의", "가상 자금", d.engine_money, "#fbbf24", d.closed_n, d.net, "장부 금액"]
       ];
       accs.innerHTML = rows.map(function(r){
@@ -2086,7 +2086,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
       var li = [];
       if (d.start_money) li.push('<li><b>모의 계좌</b>는 실제 시세에서 가상 자금으로 굴리는 연습 계좌예요. '+
         n(d.start_money,0)+' → <b>'+n(d.engine_money,2)+' USDT</b> ('+pct(d.engine_money, d.start_money)+') · 끝난 거래 '+(d.closed_n||0)+'건.</li>');
-      if (p.initial) li.push('<li><b>프랍 계좌</b>는 프랍 회사(HyroTrader)가 내준 계좌에서 치르는 평가예요. '+
+      if (p.initial) li.push('<li><b>평가 계좌</b>는 HyroTrader라는 회사가 내준 자금으로 치르는 평가예요. '+
         n(p.initial,0)+' → <b>'+n(p.equity,2)+' USDT</b> ('+pct(p.equity, p.initial)+') · 끝난 거래 '+(p.closed_n||0)+'건.</li>');
       if (lv2.engine_money!=null) li.push('<li><b>실거래 계좌</b>는 운영자 본인의 실제 돈으로 돌리는 계좌예요. 엔진 장부 <b>'+n(lv2.engine_money,2)+' USDT</b> · '+
         (lv2.since_ms?dayKo(lv2.since_ms)+' 이후 ':'')+'끝난 거래 '+(lv2.closed_n||0)+'건에 '+sgn(lv2.net,2)+' USDT'+
@@ -2283,8 +2283,7 @@ html.en #fits .who-fee{font-size:22px;letter-spacing:-.035em} html.en #fits .who
         if(!openN && a.last_closed_ms) nt.push("마지막으로 끝난 거래는 "+ago(a.last_closed_ms)+"이에요.");
         if((a.closed_n||0) && a.closed_n < 20) nt.push("끝난 거래가 "+a.closed_n+"건뿐이라 승률은 아직 뜻이 없어요.");
         if(Math.abs((a.start_money||0) + (a.net||0) - money) > 0.5)
-          nt.push("시작 자금 "+n(a.start_money,2)+"에 "+sgn(a.net,2)+"를 더해도 지금 장부 금액 "+n(money,2)+"이 되지 않아요. 시작 자금은 계좌를 연 날의 값이고 손익은 "+
-            (a.since_ms?dayKo(a.since_ms):"기록 재개일")+" 이후 것만 세고, 그 사이 이익 일부를 운용 자금에서 따로 떼어 두는 규칙이 적용돼 있어서예요. 장부 금액은 엔진이 적은 기록 값이라 거래소 계좌에 든 돈과 달라요.");
+          nt.push("시작 자금 "+n(a.start_money,2)+"에 "+sgn(a.net,2)+"를 더해도 지금 장부 금액 "+n(money,2)+"이 되지 않아요. 실제 돈 계좌라 그 사이 입금과 출금이 있었고, 장부 금액은 그것을 반영한 지금 잔고예요.");
       } else {
         var last = a.last_closed_ms || a.last_opened_ms;
         st = openN ? "거래 중" : "대기 중"; on = !!openN;

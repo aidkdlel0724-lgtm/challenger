@@ -551,8 +551,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224h"></script>
-<link rel="stylesheet" href="lux.css?v=1224h">
+<script src="top.js?v=1224i"></script>
+<link rel="stylesheet" href="lux.css?v=1224i">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -641,7 +641,7 @@ details.more-d .note-s{margin-top:8px}
         <span class="muted">가운데 선이 ±0이에요. 막대가 길수록 그날 손익이 커요.</span>
       </div>
       <div class="cumb" id="cumBox" hidden>
-        <div class="cumb-h"><span>누적 실현 손익 (USDT) · 하루가 끝났을 때 값</span><b class="num" id="cumNow"></b></div>
+        <div class="cumb-h"><span>끝난 거래 손익 누적 (USDT) · 하루가 끝났을 때 값</span><b class="num" id="cumNow"></b></div>
         <svg id="cumSvg" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
     </div>
@@ -764,7 +764,8 @@ function renderHead(a){
   var bd = a.by_day || [];
   var first = bd.length ? bd[bd.length - 1].day : null, last = bd.length ? bd[0].day : null;
   var openN = a.open_n != null ? a.open_n : (a.open ? a.open.length : 0);
-  var net = a.net, netR = a.net_R;
+  var net = (acc === "prop" && a.realized != null) ? a.realized : a.net, netR = a.net_R,
+      gapP = (acc === "prop" && a.realized != null) ? a.realized - (a.net || 0) : 0;
 
   var wr = a.closed_n
     ? Math.round(a.wins / a.closed_n * 100) + "%" + (a.closed_n < 30 ? " (표본 " + a.closed_n + "건)" : "")
@@ -773,7 +774,7 @@ function renderHead(a){
 
   document.title = "날짜별 기록(" + ACCS[acc] + ") — RULELOG";
   $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' +
-    (acc === "demo" ? "모의 계좌" : acc === "prop" ? "프랍 평가 계좌" : "실제 자금 계좌") +
+    (acc === "demo" ? "모의 계좌" : acc === "prop" ? "평가 계좌" : "실제 자금 계좌") +
     '</span><span class="muted" style="font-size:13px">' + esc(subSay(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금"))) + "</span>";
   $("#heroTtl").textContent = ACCS[acc] + " 운용 기록";
   var firstT = bd.filter(function(x){ return x.closed_n; }).map(function(x){ return x.day; }).sort()[0];
@@ -784,7 +785,7 @@ function renderHead(a){
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.cal) + '운용 기간</div><div class="v num">' + (first ? spanDays(first, last) : "–") + '<span class="unit">일</span></div><div class="s">' + (first ? dayShort(first) + " ~ " + dayShort(last) : "기록 없음") + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '끝난 거래</div><div class="v num">' + (a.closed_n || 0) + '<span class="unit">건</span></div><div class="s">' + (a.wins || 0) + "승 " + (a.losses || 0) + "패 · 승률 " + wr + "</div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 실현 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div><div class=\"s r-say\">R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '끝난 거래 손익</div><div class="v num ' + cls(net) + '">' + sgn(net) + '<span class="unit">USDT</span></div><div class="s">' + won(net) + " · <span class=\"" + cls(netR) + '">' + sgn(netR, 2) + "R</span></div><div class=\"s r-say\">" + (Math.abs(gapP) > 1 ? "아래 날짜별 합과 R은 건별 손익이 있는 " + (a.closed_n || 0) + "건 기준이에요. 목록에 없는 거래와 수수료 " + sgn(gapP) + " USDT는 합계에만 들어 있어요." : "R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.") + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '열린 거래</div><div class="v num">' + openN + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(a.upnl) + '">' + sgn(a.upnl) + "</span></div></div>" +
     kpiNote(a, bd, tradeDays);
 }
@@ -829,6 +830,7 @@ function storyNum(a, k){
     case "wins":     return String(a.wins || 0);
     case "losses":   return String(a.losses || 0);
     case "net":      return sgn(a.net);
+    case "realized": return a.realized != null ? sgn(a.realized) : null;
     case "net_R":    return sgn(a.net_R, 2);
     case "upnl":     return sgn(a.upnl);
     case "engine_money": return fmt(a.engine_money != null ? a.engine_money : a.equity);
@@ -960,7 +962,7 @@ function renderBand(a){
       if (!x) return;
       tip.innerHTML = '<span class="muted">' + dayKo(x.day) + " (" + wd(x.day) + ")</span>" +
         '<div class="row"><span class="muted">끝난 거래</span><b>' + x.closed_n + "건" + (x.closed_n ? " · " + x.wins + "승 " + x.losses + "패" : "") + "</b></div>" +
-        (x.closed_n ? '<div class="row"><span class="muted">당일 실현 손익</span><b class="' + cls(x.net) + '">' + sgn(x.net) + " · " + sgn(x.net_R, 2) + "R</b></div>" : "") +
+        (x.closed_n ? '<div class="row"><span class="muted">당일 끝난 거래 손익</span><b class="' + cls(x.net) + '">' + sgn(x.net) + " · " + sgn(x.net_R, 2) + "R</b></div>" : "") +
         '<div class="row"><span class="muted">당일 종료 누적</span><b class="' + cls(x.cum_net) + '">' + sgn(x.cum_net) + "</b></div>" +
         (x.opened_n ? '<div class="row"><span class="muted">신규 진입</span><b>' + x.opened_n + "건</b></div>" : "");
       var w = host.parentNode.getBoundingClientRect(), r = b.getBoundingClientRect();
@@ -1023,12 +1025,12 @@ function jumpTo(day){
 
 function closedTable(rows){
   if (!rows || !rows.length) return '<div class="empty">' + ico(I.empty) + "이 날 끝난 거래가 없어요.</div>";
-  var h = '<div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">실현 손익</th><th class="r">결과</th><th class="r">끝난 시각</th></tr></thead><tbody>';
+  var h = '<div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">순손익</th><th class="r">결과</th><th class="r">끝난 시각</th></tr></thead><tbody>';
   rows.forEach(function(c){
     h += "<tr><td class='hd'><span class='sym-c'>" + esc(coin(c.sym)) + "</span> " + sidePill(c.side) + "</td>" +
       '<td data-k="방향">' + sidePill(c.side) + "</td><td data-k='전략'>" + esc(strat(c.team)) + "</td>" +
       '<td data-k="진입가" class="r">' + px(c.entry) + '</td><td data-k="손절 / 익절" class="r muted">' + px(c.stop) + " / " + px(c.tp) + "</td>" +
-      '<td data-k="실현 손익" class="r"><span class="' + cls(c.pnl) + '">' + sgn(c.pnl) + "</span></td>" +
+      '<td data-k="순손익" class="r"><span class="' + cls(c.pnl) + '">' + sgn(c.pnl) + "</span></td>" +
       '<td data-k="결과" class="r"><span class="' + cls(c.pnl_R) + '">' + (c.pnl_R != null ? sgn(c.pnl_R) + "R" : "–") + "</span></td>" +
       '<td data-k="끝난 시각" class="r muted">' + tFull(c.closed_ms) + "</td></tr>";
   });
@@ -1108,12 +1110,12 @@ function renderFixes(){
     var dirChip = dir ? '<span class="dir ' + dir.k + '">' + dir.t + "</span>" : "";
     return '<details class="fix" id="fx-' + i + '"' + (i === 0 ? " open" : "") + ">" +
       '<summary><span class="fx-w">' + esc(String(f.when || "").slice(5)) + "<span>정정 시각</span></span>" +
-      '<span class="fx-m"><b>' + esc(f.what || "숫자를 고쳤어요") + "</b>" +
+      '<span class="fx-m"><b>' + esc(String(f.what || "숫자를 고쳤어요").replace(/프랍 챌린지/g, "평가 계좌")) + "</b>" +
         '<span class="ba">' + dirChip + '<span class="bax">' + head + "</span></span></span>" +
       '<span class="fx-by ' + (auto ? "a" : "h") + '">' + (auto ? "자동" : "사람") + "</span>" +
       '<span class="fx-k">›</span></summary>' +
       '<div class="fix-body"><div class="fx4">' +
-        '<div class="r"><span class="lb">무엇을</span><div class="vl"><b>' + esc(f.what || "–") + "</b>" +
+        '<div class="r"><span class="lb">무엇을</span><div class="vl"><b>' + esc(String(f.what || "–").replace(/프랍 챌린지/g, "평가 계좌")) + "</b>" +
           (f.now ? '<p class="fx-now">' + esc(f.now) + "</p>" : "") + (it.length ? '<div class="ba-list">' + baRows(it) + "</div>" : "") + "</div></div>" +
         '<div class="r"><span class="lb">언제</span><div class="vl">' + esc(f.when || "–") + " (KST)" +
           (f.log ? ' <span class="muted">· 근거 ' + esc(f.log) + "</span>" : "") + "</div></div>" +
