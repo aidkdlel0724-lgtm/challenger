@@ -612,3 +612,29 @@ body.lx-home .hrow .k,:is(body.lx-home,body.lx-deep) .pb-x span,body.lx-deep #fr
 :is(body:has(#subnav),body:has(#cumBox)) .chips span.chip span.lg{font-size:15.5px !important}
 /* 전략 고르기 연도별 막대(7칸): 좁은 화면에서 글씨를 줄이지 않고 칸 사이만 좁히고, 그래도 넘치면 그 줄 안에서 가로로 밀어 봄 */
 @media (max-width:600px){ body:has(#setup) .yrs{gap:4px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px} }
+
+/* 12-23 홈 고침 */
+/* 4 첫 화면 현황판 오른쪽: 계좌 카드 셋(#hcAccs)은 현황판 계좌 탭과 작동 방식 계좌 표에 같은 숫자가 있어 첫 화면에서는 가림. 숫자 셋을 세로로 크게. 기울기는 그대로 */
+body.lx-home #hcAccs{display:none !important}
+@media (min-width:1081px){
+  body.lx-home .shot-side{gap:14px}
+  body.lx-home .shot-side .hrow{grid-template-columns:minmax(0,1fr);gap:12px}
+  body.lx-home .shot-side .hrow>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:18px 20px;min-height:108px;box-sizing:border-box}
+  body.lx-home .shot-side .hrow .k{font-size:16px !important;margin:0 0 6px}
+  body.lx-home .shot-side .hrow .v{font-size:30px !important;letter-spacing:-.03em}
+}
+body.lx-home .shot-side .btn{min-height:52px;margin-top:auto}
+/* 6 첫 단추 바로 아래 안심 한 줄(요금제 머리글에서 옮김) */
+.hx .hx-safe{order:5;margin:0 0 64px;font-size:17px;line-height:1.6;color:var(--ink2)}
+.hx .hx-safe b{color:var(--ink);font-weight:700}
+body.lx-home .hx .hero-btns{margin-bottom:18px}
+/* 7 세 단계 띠(가입하기 → 요금제 고르기 → 알림 받기): 첫 화면에서 가려 두던 .buy-l 칸을 고쳐 보임 */
+body.lx-home .buy-l.steps3{display:grid !important}
+.buy-l.steps3 p{font-size:17px !important;line-height:1.65}
+.buy-l.steps3 b{font-size:19px !important;margin-bottom:4px}
+.buy-l.steps3 p:not(:last-child) b::after{content:"\00a0\00a0\2192";color:var(--brand);font-weight:600}
+/* 5 첫 화면에서는 R 숫자(위 'R 합' 칸 · 벽 왼쪽 이익 · 손실 줄의 R 합)를 뺌. R 풀이와 숫자는 작동 방식에 있음 */
+body.lx-home #rwSum>span:nth-child(4),body.lx-home #rwGrid .rwr-l b{display:none !important}
+/* 1 Deribit 은 그림 없이 글자로 */
+.tx .ex.ex-txt .lg b{font-size:17px;letter-spacing:.01em}
+/* 12-23 홈 고침 끝 */

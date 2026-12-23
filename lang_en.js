@@ -2610,3 +2610,29 @@ r: [
 [/^([A-Za-z]+)<1>연결 지원<\/1>$/, "$1<1>Supported</1>", 1]
 ]
 };
+
+/* 12-23 홈 고침(apply_home.py) */
+Object.assign(window.RL_EN.d, {
+"거래소 #곳 지원": "Works with #1 exchanges",
+"무기한 선물 · USDC 정산": "Perpetual futures · settled in USDC",
+"HyroTrader 평가 계좌 운용 중": "Running our HyroTrader evaluation account",
+"저희 계좌는 Binance(실거래, 모의)와 Bybit(평가 계좌)에서 돌아가요. 제휴나 후원 관계는 아니에요. <1><2>거래소마다 되는 것 보기 →</2></1>": "Our own accounts run on Binance (live and demo) and Bybit (evaluation account). We are not affiliated with or sponsored by any exchange. <1><2>See what works on each exchange →</2></1>",
+"<1>가입하기</1>메일 주소와 비밀번호로 가입해요.": "<1>Sign up</1>Use an email address and a password.",
+"<1>요금제 고르기</1>알림만 받는 시그널과 주문까지 넣는 설치형은 값이 같아요. 하나만 고르면 돼요.": "<1>Pick a plan</1>Signals (alerts only) and self-hosted (places orders too) cost the same. Pick one.",
+"<1>알림 받기</1>거래가 시작되면 알림이 와요. 설치형은 내 PC의 프로그램이 주문까지 넣어요.": "<1>Get alerts</1>An alert arrives when a trade opens. Self-hosted also places the order from your PC.",
+"알림 월 #원부터<1>시그널</1>": "Alerts from {krw1} / month<1>Signals</1>",
+"설치형 월 #원부터<1>거래소 카피는 수익의 #%</1>": "Self-hosted from {krw1} / month<1>Exchange copy: #2% of profits</1>",
+"거래를 시작하는 순간 알림을 받고, 주문은 직접 넣어요. 거래소 키는 필요 없어요. 켤 전략은 직접 고르고 언제든 바꿀 수 있어요.": "Get an alert the moment a trade opens and place the order yourself. No exchange key is needed. You choose which strategies to turn on and can change them any time.",
+"출금 권한을 끈 거래소 키를 맡기면 저희 서버가 주문해요": "You hand us an exchange key with withdrawals turned off, and our server places the orders",
+"돈이나 거래소 키를 맡겨야 하나요?": "Do I have to hand over my money or exchange keys?",
+"자금은 어떤 경우에도 맡지 않아요. 어느 방식이든 돈은 내 거래소 계좌에 그대로 있어요. 거래소 키는 상품마다 달라요. 알림 상품은 키가 필요 없고, 설치형은 키가 내 PC에만 있어요. 내 계좌 연결은 신청 상품이고, 출금 권한을 끈 키를 저희 서버에 맡겨요. 거래소 카피도 신청을 받아 안내하고, 복제와 정산은 거래소가 해요.": "We never hold your money. Whichever way you choose, it stays in your own exchange account. What happens to your exchange key depends on the product. Alerts need no key, and with the self-hosted program the key stays on your PC only. Account linking is by application, and you give our server a key with withdrawals turned off. Exchange copy trading is also by application, and the exchange does the copying and settlement.",
+"모의 계좌 열린 거래 #건과 끝난 거래 전부 보기 <1>→</1>": "See the demo account's #1 open trade{s1} and every closed trade <1>→</1>",
+"약 #만 원 · 끝난 거래 #건 손익": "≈ {usd1} · P&L of #2 closed trade{s2}",
+"약 #원 · 끝난 거래 #건 손익": "≈ {krw1} · P&L of #2 closed trade{s2}",
+"거래 한 번에 잃는 돈을 자금의 #%로 잡은 값": "#1% risked per trade",
+"<1>룰로그 RULELOG</1>는 전략 여러 개를 묶은 앙상블 엔진으로 코인 선물을 자동매매하고, 그 기록을 공개하는 사이트입니다. 숫자는 엔진의 장부와 기록에서 가져온 것이며, 투자 권유가 아닙니다. 과거 성과가 향후 수익을 보장하지 않습니다.": "<1>RULELOG</1> trades crypto futures automatically with the Ensemble Engine, which combines many strategies, and publishes the record. The numbers come from the engine's ledger and logs and are not investment advice. Past performance does not guarantee future profits.",
+"프로그램이 실제로 넣은 거래를 그대로 봐요.": "See the trades the program actually made, as they are.",
+"아니에요. 손절은 '그 가격에 닿으면 닫아 달라'는 주문이라, 값이 급하게 움직이면 걸어 둔 가격보다 불리하게 체결돼요. 값이 손절가를 건너뛰어 움직이거나 거래소가 멈추면 손실이 더 커질 수 있고, 레버리지가 높으면 손절보다 강제 청산이 먼저 올 수도 있어요. 여기 적힌 '건당 리스크'는 계획한 값이라 실제 손실은 그보다 클 수 있어요. 실제 기록에도 정해 둔 손실보다 조금 더 잃고 닫힌 거래가 있어요.": "No. A stop-loss is an order that says \"close it at this price\", so when the price moves fast it fills at a worse price than the one set. If the price jumps past it or the exchange goes down, the loss can be larger, and with high leverage forced liquidation can come first. \"Risk per trade\" here is a planned figure and the actual loss can be bigger. Our own record has trades that lost a little more than planned.",
+"현재 리스크 규칙을 그대로 적용해 #년 같은 해를 재현하면 연간 #%, 최대 낙폭 #%에 일일 손실 한도가 엔진을 정지시키는 결과가 나옵니다. #년과 #년 낙폭도 #% 안팎입니다. 위 '# · # · #개월' 칸의 낙폭 #%는 건당 위험을 #%로 작게 잡고 단리로 센 값이라 이 숫자와 기준이 다릅니다.": "Replaying a year like #1 with today's risk rules gives #2% for the year, a maximum drawdown of #3%, and a daily loss limit that stops the engine. Drawdowns in #4 and #5 are also around #6%. The #10% drawdown in the \"#7, #8 and #9 months\" section above is counted differently: a smaller risk of #11% per trade and simple returns."
+});
+/* 12-23 홈 고침 끝 */
