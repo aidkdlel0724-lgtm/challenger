@@ -550,7 +550,7 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="lux.css?v=1223d">
 </head>
 <body>
-<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그립니다. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 보이지 않습니다. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 보실 수 있습니다.</p></noscript>
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 집계 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
 
 <header class="tnav" id="nav">
   <div class="tnav-in">
@@ -589,7 +589,7 @@ details.more-d .note-s{margin-top:8px}
       <div>
         <div class="who" id="who"></div>
         <h1 id="heroTtl">날짜별 기록</h1>
-        <p class="tagline" id="heroSub">어떤 날에 어떤 거래가 있었고, 그래서 숫자가 어떻게 됐는지 하루씩 펼쳐 봅니다.</p>
+        <p class="tagline" id="heroSub">어떤 날 어떤 거래가 있었고 숫자가 어떻게 됐는지 하루씩 펼쳐 봐요.</p>
       </div>
       <div class="hero-r">
       <div class="chips" id="chips"></div>
@@ -608,7 +608,7 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg></span>
-        <div><h2>하루씩 펼쳐 보기</h2><p class="sub" id="daysSub">최근 날짜가 위입니다. 줄을 누르면 그날 끝난 거래가 한 건씩 펼쳐집니다.</p></div>
+        <div><h2>하루씩 펼쳐 보기</h2><p class="sub" id="daysSub">최근 날짜가 위예요. 줄을 누르면 그날 끝난 거래가 한 건씩 펼쳐져요.</p></div>
       </div>
       <button type="button" id="csvBtn" class="csv-btn">끝난 거래 내려받기 (CSV)
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></button>
@@ -620,7 +620,7 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V5M14 20v-7M19 20V8"/></svg></span>
-        <div><h2>일별 손익</h2><p class="sub" id="bandSub">한 칸이 하루입니다. 막대를 누르면 위 목록에서 해당일 기록이 열립니다.</p></div>
+        <div><h2>일별 손익</h2><p class="sub" id="bandSub">한 칸이 하루예요. 막대를 누르면 위 목록에서 그날 기록이 열려요.</p></div>
       </div>
     </div>
     <div class="card band-card">
@@ -633,7 +633,7 @@ details.more-d .note-s{margin-top:8px}
       <div class="band-leg">
         <span><i class="g"></i>수익일</span><span><i class="r"></i>손실일</span>
         <span><i class="z"></i>끝난 거래는 있으나 ±0</span><span><i class="e"></i>끝난 거래 없음</span>
-        <span class="muted">가운데 선이 ±0입니다. 막대가 길수록 해당일 손익이 큽니다.</span>
+        <span class="muted">가운데 선이 ±0이에요. 막대가 길수록 그날 손익이 커요.</span>
       </div>
       <div class="cumb" id="cumBox" hidden>
         <div class="cumb-h"><span>누적 실현 손익 (USDT) · 하루가 끝났을 때 값</span><b class="num" id="cumNow"></b></div>
@@ -652,8 +652,8 @@ details.more-d .note-s{margin-top:8px}
           <div class="rw-tip" id="rwTip"></div>
         </div>
         <div class="rw-foot">
-          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래 · 두 줄은 같은 눈금</em></span>
-          <span>칸을 누르면 그날 기록이 열립니다</span>
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래예요. 두 줄은 같은 눈금이에요</em></span>
+          <span>칸을 누르면 그날 기록이 열려요</span>
         </div>
       </div>
     </div>
@@ -661,7 +661,7 @@ details.more-d .note-s{margin-top:8px}
 
   <section class="sec" id="sec-story" hidden>
     <details class="st-d">
-      <summary><b>처음부터 지금까지</b><span>계좌를 개설한 날부터 오늘까지, 있었던 일을 시간순으로 적었습니다.</span></summary>
+      <summary><b>처음부터 지금까지</b><span>계좌를 연 날부터 오늘까지 있었던 일을 시간순으로 적었어요.</span></summary>
       <div id="story"></div>
     </details>
   </section>
@@ -670,13 +670,13 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M4 12h7M4 17h10"/><path d="M15.5 6.5 21 12l-5.5 5.5"/></svg></span>
-        <div><h2>정정 이력</h2><p class="sub">한번 공개한 숫자가 이후 달라졌다면, 정정 전 값과 정정 후 값을 시각·사유와 함께 남깁니다. 숫자를 조용히 바꾸지 않겠다는 뜻입니다.</p></div>
+        <div><h2>정정 이력</h2><p class="sub">한번 공개한 숫자가 나중에 달라지면 고치기 전 값과 고친 값을 시각, 사유와 함께 남겨요. 숫자를 몰래 바꾸지 않겠다는 뜻이에요.</p></div>
       </div>
     </div>
     <div id="fixes"></div>
   </section>
 
-  <div class="goband end"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있습니다</b><span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
+  <div class="goband end"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있어요</b><span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
   <footer id="foot"></footer>
 </div>
 </main>
@@ -768,7 +768,7 @@ function renderHead(a){
     '</span><span class="muted" style="font-size:13px">' + esc(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금")) + "</span>";
   $("#heroTtl").textContent = ACCS[acc] + " 운용 기록";
   $("#heroSub").textContent = (first ? dayKo(first) + " ~ " + dayKo(last) + " · 운용 " + spanDays(first, last) + "일 · " : "") +
-    "이 중 " + tradeDays + "일에 끝난 거래가 있습니다. 날짜를 누르면 해당일 체결 내역이 건별로 펼쳐집니다.";
+    "이 중 " + tradeDays + "일에 끝난 거래가 있어요. 날짜를 누르면 그날 체결 내역이 건별로 펼쳐져요.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.cal) + '운용 기간</div><div class="v num">' + (first ? spanDays(first, last) : "–") + '<span class="unit">일</span></div><div class="s">' + (first ? dayShort(first) + " ~ " + dayShort(last) : "기록 없음") + "</div></div>" +
@@ -787,12 +787,12 @@ function kpiNote(a, bd, tradeDays){
 
   if (n < MIN_N){
     var pp = Math.round(1 / n * 1000) / 10;
-    bits.push("끝난 거래 <b>" + n + "건</b>은 승률을 말하기에 적은 표본입니다. 한 건이 뒤집히면 승률이 " +
-      pp + "%p 움직입니다. 여기 적힌 승률은 아직 실력의 근거가 되지 못합니다.");
+    bits.push("끝난 거래 <b>" + n + "건</b>은 승률을 말하기에 적은 표본이에요. 한 건이 뒤집히면 승률이 " +
+      pp + "%p 움직여요. 여기 적힌 승률은 아직 실력의 근거가 못 돼요.");
   }
   if (tradeDays === 1 && n > 1){
-    bits.push("게다가 이 <b>" + n + "건이 전부 하루에</b> 체결됐습니다. 같은 장세 한 번을 " + n +
-      "번 센 것에 가깝습니다.");
+    bits.push("게다가 이 <b>" + n + "건이 전부 하루에</b> 체결됐어요. 같은 장세 한 번을 " + n +
+      "번 센 것에 가까워요.");
   }
 
   var lastDay = null;
@@ -801,7 +801,7 @@ function kpiNote(a, bd, tradeDays){
     var gap = Math.round((dnum(bd[0].day) - dnum(lastDay)) / 86400000);
     if (gap >= STALE_DAYS)
       bits.push("마지막으로 끝난 거래는 <b>" + dayKo(lastDay) + "</b>로, 그 뒤 " + gap +
-        "일째 새로 끝난 거래가 없습니다. 위 숫자는 그때 멈춘 값입니다.");
+        "일째 새로 끝난 거래가 없어요. 위 숫자는 그때 멈춘 값이에요.");
   }
 
   if (!bits.length) return "";
@@ -922,7 +922,7 @@ function renderStory(a){
 function renderBand(a){
   var bd = (a.by_day || []).slice().reverse();
   var host = $("#band");
-  if (!bd.length){ host.innerHTML = '<div class="empty" style="margin:auto">아직 기록이 없습니다.</div>'; return; }
+  if (!bd.length){ host.innerHTML = '<div class="empty" style="margin:auto">아직 기록이 없어요.</div>'; return; }
   var mx = 0;
   bd.forEach(function(x){ mx = Math.max(mx, Math.abs(x.net || 0)); });
   if (!mx) mx = 1;
@@ -1011,7 +1011,7 @@ function jumpTo(day){
 }
 
 function closedTable(rows){
-  if (!rows || !rows.length) return '<div class="empty">' + ico(I.empty) + "이 날 끝난 거래가 없습니다.</div>";
+  if (!rows || !rows.length) return '<div class="empty">' + ico(I.empty) + "이 날 끝난 거래가 없어요.</div>";
   var h = '<div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">실현 손익</th><th class="r">결과</th><th class="r">끝난 시각</th></tr></thead><tbody>';
   rows.forEach(function(c){
     h += "<tr><td class='hd'><span class='sym-c'>" + esc(coin(c.sym)) + "</span> " + sidePill(c.side) + "</td>" +
@@ -1083,8 +1083,8 @@ function renderFixes(){
   if (!rows.length){
     host.innerHTML = '<div class="card"><div class="nofix">' +
       ico('<circle cx="12" cy="12" r="8.75"/><path d="M8.6 12.2l2.3 2.3 4.5-4.9"/>', 2.1) +
-      "<span><b>정정 이력이 없습니다.</b> " + esc(ACCS[acc]) +
-      "에서 한번 공개한 숫자를 이후 수정한 사례가 없습니다. 수정이 발생하면 정정 전 값과 함께 이 자리에 남습니다.</span></div></div>";
+      "<span><b>정정 이력이 없어요.</b> " + esc(ACCS[acc]) +
+      "에서 한번 공개한 숫자를 나중에 고친 일이 없어요. 고치게 되면 고치기 전 값과 함께 이 자리에 남겨요.</span></div></div>";
     return;
   }
   host.innerHTML = '<div class="card">' + rows.map(function(f, i){
@@ -1097,7 +1097,7 @@ function renderFixes(){
     var dirChip = dir ? '<span class="dir ' + dir.k + '">' + dir.t + "</span>" : "";
     return '<details class="fix" id="fx-' + i + '"' + (i === 0 ? " open" : "") + ">" +
       '<summary><span class="fx-w">' + esc(String(f.when || "").slice(5)) + "<span>정정 시각</span></span>" +
-      '<span class="fx-m"><b>' + esc(f.what || "숫자를 정정했습니다") + "</b>" +
+      '<span class="fx-m"><b>' + esc(f.what || "숫자를 고쳤어요") + "</b>" +
         '<span class="ba">' + dirChip + '<span class="bax">' + head + "</span></span></span>" +
       '<span class="fx-by ' + (auto ? "a" : "h") + '">' + (auto ? "자동" : "사람") + "</span>" +
       '<span class="fx-k">›</span></summary>' +
@@ -1108,7 +1108,7 @@ function renderFixes(){
           (f.log ? ' <span class="muted">· 근거 ' + esc(f.log) + "</span>" : "") + "</div></div>" +
         '<div class="r"><span class="lb">왜</span><div class="vl">' + esc(f.why || "–") + "</div></div>" +
         '<div class="r"><span class="lb">어느 쪽으로</span><div class="vl">' + dirChip +
-          (dir ? (dir.k === "d" ? "공개 성과를 낮추는 방향의 정정입니다. " : "공개 성과를 올리는 방향의 정정입니다. ") : "") +
+          (dir ? (dir.k === "d" ? "공개 성과를 낮추는 쪽으로 고친 거예요. " : "공개 성과를 올리는 쪽으로 고친 거예요. ") : "") +
           esc(f.effect || "") + "</div></div>" +
       "</div></div></details>";
   }).join("") + "</div>";
@@ -1135,9 +1135,9 @@ function stillOpen(day){
 function openedTxt(x){
   var n = x.opened_n || 0, o = Math.min(n, stillOpen(x.day));
   if (!n) return "";
-  return o === n ? " 신규 진입 " + n + "건은 현재 보유 중입니다."
-    : o ? " 신규 진입 " + n + "건 가운데 " + (n - o) + "건은 이후 날짜에 끝났고, " + o + "건은 현재 보유 중입니다."
-    : " 신규 진입 " + n + "건은 이후 날짜에 끝났습니다.";
+  return o === n ? " 신규 진입 " + n + "건은 지금 보유 중이에요."
+    : o ? " 신규 진입 " + n + "건 가운데 " + (n - o) + "건은 이후 날짜에 끝났고, " + o + "건은 지금 보유 중이에요."
+    : " 신규 진입 " + n + "건은 나중 날짜에 끝났어요.";
 }
 function openedTag(x){
   var o = Math.min(x.opened_n || 0, stillOpen(x.day));
@@ -1158,7 +1158,7 @@ function dayLine(x){
 }
 function renderDays(a){
   var bd = a.by_day || [];
-  if (!bd.length){ $("#days").innerHTML = '<div class="card"><div class="empty">' + ico(I.empty) + "아직 기록이 없습니다.</div></div>"; return; }
+  if (!bd.length){ $("#days").innerHTML = '<div class="card"><div class="empty">' + ico(I.empty) + "아직 기록이 없어요.</div></div>"; return; }
   var openedOne = false;
   $("#days").innerHTML = bd.map(function(x){
     var evs = eventsOf(x.day);
@@ -1166,8 +1166,8 @@ function renderDays(a){
     var op = "";
     if (hasBody && !openedOne){ op = " open"; openedOne = true; }
     var body = evs + (x.closed_n ? closedTable(x.trades)
-      : '<p class="noday">이 날 끝난 거래가 없습니다.' + (x.opened_n ? openedTxt(x) : (acc === "live" ? " 신규 진입이 없었습니다." : " 진입 조건을 충족한 셋업이 없었습니다.")) + "</p>");
-    var mark = fixedOn(x.day) ? ' <button class="fixmark" data-fix="' + x.day + '" title="이 날 숫자가 정정된 적이 있습니다. 누르면 정정 이력으로 이동합니다">정정 있음</button>' : "";
+      : '<p class="noday">이 날 끝난 거래가 없어요.' + (x.opened_n ? openedTxt(x) : (acc === "live" ? " 신규 진입이 없었어요." : " 진입 조건에 맞는 자리가 없었어요.")) + "</p>");
+    var mark = fixedOn(x.day) ? ' <button class="fixmark" data-fix="' + x.day + '" title="이 날 숫자를 고친 적이 있어요. 누르면 정정 이력으로 가요">정정 있음</button>' : "";
     var head = "<summary>" +
       '<span class="dx-s">' + dayLine(x) + mark + "</span>" +
       '<span class="dx-k">›</span></summary>';
@@ -1272,7 +1272,7 @@ function renderFoot(){
 
     "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 백테스트 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 집계합니다. 집계 기준이나 숫자를 사람이 고친 경우에는 언제 · 왜 고쳤는지를 이 화면의 정정 이력에 남깁니다.</p>" +
     "<p>R은 건당 리스크의 몇 배를 벌거나 잃었는지를 뜻하며, 손절에 닿으면 −1R입니다. 당일 손익은 해당일에 <b>끝난</b> 거래만 합산한 값으로, 보유 중인 포지션의 평가 손익은 포함하지 않습니다. 원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 환산한 참고치입니다.</p>" +
-    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 열기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
+    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 보기</a> · <a class="lk" href="policy.html">집계 기준 · 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
 }
 
 function keepAcc(){
@@ -1280,9 +1280,9 @@ function keepAcc(){
 }
 function renderAll(){
   keepAcc();
-  if (!D){ $("#days").innerHTML = '<div class="card"><div class="empty">자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
+  if (!D){ $("#days").innerHTML = '<div class="card"><div class="empty">자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
   var a = D[acc];
-  if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했습니다.</div></div>"; renderTop(); renderFoot(); return; }
+  if (!a){ $("#days").innerHTML = '<div class="card"><div class="empty">' + esc(ACCS[acc]) + " 자료를 읽지 못했어요.</div></div>"; renderTop(); renderFoot(); return; }
   renderTop(); renderHead(a); renderStory(a); renderBand(a); renderDays(a); renderWall(a); renderFixes(); renderFoot();
 
   document.querySelectorAll(".fixmark").forEach(function(b){
