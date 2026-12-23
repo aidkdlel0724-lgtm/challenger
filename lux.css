@@ -107,3 +107,32 @@ body{color:var(--ink);letter-spacing:-.012em}
 h2{font-weight:650;letter-spacing:-.038em}
 .sec-head.c h2{font-size:clamp(30px,3.3vw,46px);font-weight:650}
 .sec-head p,.sec-head.c p{color:var(--ink2)}
+
+/* 상품 네 가지: 큰 사진이 왼쪽 · 오른쪽으로 번갈아 나오는 짜임(1 · 3번 사진 왼쪽, 2 · 4번 사진 오른쪽). 마크업은 그대로, 칸 자리만 grid-area로 옮긴다. */
+#fits .who-img{grid-area:img}
+#fits .who-txt{grid-area:txt}
+#fits .who-buy{grid-area:buy}
+#fits .who-for{font-size:17px}
+#fits .who-txt p:not(.who-for){font-size:18px;line-height:1.75}
+#fits .who-fee small{font-size:16px}
+#fits .who-go,html.en #fits .who-go{min-height:52px;box-sizing:border-box;font-size:17px;padding:14px 24px;border-radius:12px}
+@media (min-width:901px){
+  #fits{grid-template-columns:minmax(0,1fr);gap:clamp(96px,9vw,136px);margin-top:12px}
+  #fits .who-row,#fits .who-item:last-child .who-row{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"img ." "img txt" "img buy" "img .";column-gap:clamp(48px,5.6vw,80px);row-gap:0;align-items:start;padding:0;border:0}
+  #fits .who-item:nth-child(even) .who-row{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:". img" "txt img" "buy img" ". img"}
+  #fits .who-item .who-img,.fx #fits .who-item .who-img.fx-photo,.fx #fits .who-item:nth-child(even) .who-img.fx-photo{align-self:center;width:100%;aspect-ratio:3/2;border-radius:20px}
+  .fx #fits .fx-ph{clip-path:inset(0 100% 0 0 round 20px)}
+  .fx #fits .who-item:nth-child(even) .fx-ph{clip-path:inset(0 0 0 100% round 20px)}
+  .fx #fits .who-row.in .fx-ph,.fx #fits .who-item:nth-child(even) .who-row.in .fx-ph{clip-path:inset(0 0 0 0 round 20px)}
+  #fits .who-txt{align-self:start}
+  #fits .who-buy{align-self:start;margin-top:26px}
+  #fits .who-txt h3{font-size:clamp(30px,2.8vw,40px);margin:12px 0 14px}
+  #fits .who-fee,html.en #fits .who-fee{font-size:clamp(24px,2.2vw,30px);margin:0 0 20px}
+  html.en #fits .who-fee small{display:inline;margin:0}
+  #products .who-ai{margin-top:72px}
+}
+@media (max-width:900px){
+  #fits{grid-template-columns:minmax(0,1fr);gap:clamp(56px,8vw,80px)}
+  #fits .who-row,#fits .who-item:nth-child(even) .who-row{grid-template-columns:minmax(0,1fr);grid-template-areas:"img" "txt" "buy";padding:0;border:0}
+  #fits .who-item .who-img,.fx #fits .who-item .who-img.fx-photo{width:100%;aspect-ratio:3/2;border-radius:16px}
+}
