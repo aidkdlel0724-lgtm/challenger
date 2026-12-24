@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225d"></script>
-<link rel="stylesheet" href="lux.css?v=1225d">
+<script src="top.js?v=1225e"></script>
+<link rel="stylesheet" href="lux.css?v=1225e">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -718,7 +718,7 @@ main .lean{background:none;border:0;padding:0;font-size:17px}
 </main>
 <div class="fnav"><nav class="fnav-in" aria-label="바닥 메뉴">
   <div><b class="fn-wm">RULELOG</b><p>코인 선물 자동매매</p></div>
-  <div><b>이용하기</b><a href="board.html">현황판</a><a href="history.html">날짜별 기록과 정정 이력</a><a href="sim.html">전략 고르기</a><a href="index.html#plans">요금제</a></div>
+  <div><b>이용하기</b><a href="board.html">현황판</a><a href="history.html">날짜별 기록과 정정 이력</a><a href="sim.html">전략 고르기</a><a href="index.html#plans">요금제</a><a href="news.html">시장 뉴스</a></div>
   <div><b>이용 안내</b><a href="about.html">작동 방식</a><a href="about.html#honest">한계와 위험</a><a href="about.html#faq">자주 받는 질문</a><a href="policy.html">이용 안내와 개인정보</a><a href="data.json">자료 원본(JSON)</a></div>
   <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><b>도움받기</b><a href="/help" data-app="/help">도움말</a><a href="/contact" data-app="/contact">문의하기</a><a href="/status" data-app="/status">서비스 상태</a></div>
 </nav></div>
@@ -814,7 +814,9 @@ var IDEA = {
   "하루 동안 오름이 몰린 코인의 이어 오름을 노립니다.":"일간 상승이 집중된 코인의 추가 상승.",
   "몰려 있던 숏이 되사며 값이 밀려 오르는 자리를 노립니다.":"숏 포지션이 몰린 상태에서 커버링으로 가격이 상승하는 구간.",
   "조용한 장에서 움직임이 한쪽으로 기운 코인의 하락을 노립니다.":"조용한 장에서 이 코인만 오르는 쪽으로 쏠렸습니다. 혼자 달아오른 것은 식는다고 보고 내릴 쪽에 겁니다.",
+  "조용한 장에서 혼자 오르는 쪽으로 쏠린 코인의 하락을 노립니다.":"조용한 장에서 이 코인만 오르는 쪽으로 쏠렸습니다. 혼자 달아오른 것은 식는다고 보고 내릴 쪽에 겁니다.",
   "오름 · 내림 흔들림이 한쪽으로 쏠린 코인의 하락을 노립니다.":"상승·하락 변동성이 한쪽으로 쏠린 코인의 하락.",
+  "지난 5일 동안 오르는 쪽으로만 크게 쏠린 코인의 하락을 노립니다.":"지난 5일 동안 오르는 쪽으로만 크게 쏠린 코인입니다. 지나치게 달아올랐다고 보고 내릴 쪽에 겁니다.",
   "값과 다른 지표가 어긋난 자리의 하락을 노립니다.":"가격과 보조 지표가 어긋난(다이버전스) 구간의 하락.",
   "거래량과 값 움직임의 관계가 무너진 자리의 하락을 노립니다.":"거래량과 가격 변동의 관계가 무너진 구간의 하락.",
   "조용한 장에서 움직임이 위로 기운 코인의 오름을 노립니다.":"조용한 오름 장에서 이 코인만 내리는 쪽으로 쏠렸습니다. 혼자 눌린 것은 되돌아온다고 보고 삽니다.",
@@ -828,6 +830,7 @@ var IDEA = {
   "미국 경제 지표 발표 뒤 처음 움직인 쪽으로 따라갑니다.":"미국 경제지표 발표 직후 먼저 움직인 방향으로 추종.",
   "홍콩 항셍 지수 선물 만기 무렵의 하락을 노립니다.":"홍콩 항셍 지수 선물 만기 전후의 하락.",
   "목요일 새벽 특정 시간대에 자주 나오는 하락을 노립니다.":"목요일 오전 특정 시간대에 반복되는 하락.",
+  "목요일 오전 정해진 시간대에 자주 나오는 하락을 노립니다.":"목요일 오전, 거래가 한산한 특정 시간대에 유독 하락이 자주 났습니다. 그 시간대만 노려 하락에 겁니다.",
   "미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라갑니다.":"미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라갑니다.",
   "수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노립니다.":"수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노립니다.",
   "4시간 차트에서 힘이 아주 세진 코인의 이어 오름을 노립니다.":"4시간 차트에서 힘이 아주 세진 코인의 이어 오름을 노립니다."

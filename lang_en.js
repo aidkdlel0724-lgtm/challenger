@@ -4600,3 +4600,10 @@ Object.assign(RL_EN.d, {
 "조용한 오름 장에서 혼자 내리는 쪽으로 쏠린 코인의 되돌림을 노립니다.": "In a quiet rising market, targets the rebound in a coin that has tilted to the downside on its own."
 });
 /* 12-25 공개 34 끝 */
+/* 12-25 공개 35(apply_pub35.py) */
+Object.assign(RL_EN.d, {
+"조용한 장에서 혼자 오르는 쪽으로 쏠린 코인의 하락을 노립니다.": "In a quiet market, targets a fall in a coin that has tilted to the upside on its own.",
+"지난 #일 동안 오르는 쪽으로만 크게 쏠린 코인의 하락을 노립니다.": "Targets a fall in coins whose moves over the past #1 days have piled up on the upside.",
+"목요일 오전 정해진 시간대에 자주 나오는 하락을 노립니다.": "Targets the falls that often come in a fixed window on Thursday mornings (KST)."
+});
+/* 12-25 공개 35 끝 */
