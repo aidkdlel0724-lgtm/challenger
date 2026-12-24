@@ -4251,3 +4251,8 @@ Object.assign(window.RL_EN.d, {
 "<1/>엔진 신호 지연 · #분 전": "<1/>Engine signal delayed · #1 min ago"
 });
 /* 12-24 공개 23 끝 */
+/* 12-24 공개 23b(apply_pub23b.py) */
+Object.assign(window.RL_EN.d, {
+"보유 중인 포지션이 없습니다. 실거래 엔진은 지금 꺼져 있습니다. 자금을 채운 뒤 같은 규칙으로 다시 켭니다.": "No open positions. The live engine is switched off right now. It will be switched back on with the same rules once funds are added."
+});
+/* 12-24 공개 23b 끝 */

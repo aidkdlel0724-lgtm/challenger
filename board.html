@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224w"></script>
-<link rel="stylesheet" href="lux.css?v=1224w">
+<script src="top.js?v=1224x"></script>
+<link rel="stylesheet" href="lux.css?v=1224x">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -1197,6 +1197,9 @@ function livePanel(rows, acc){
   if (!rows.length) return '<div class="empty">' +
     (acc && acc.health && acc.health.ok === false
       ? "보유 중인 포지션이 없습니다. 엔진이 거래소에 닿지 못하는 동안에는 진입 조건이 맞아도 주문이 나가지 않습니다."
+
+      : acc && acc === D.live && acc.health && acc.health.last_ms && D.updated_ms - acc.health.last_ms > 60 * 60000
+      ? "보유 중인 포지션이 없습니다. 실거래 엔진은 지금 꺼져 있습니다. 자금을 채운 뒤 같은 규칙으로 다시 켭니다."
       : acc && acc === D.live && liveIdle(acc)
       ? "보유 중인 포지션이 없습니다. 운용 자금을 다시 채우기 전이라 새 거래는 열지 않습니다."
       : "보유 중인 포지션이 없습니다. 진입 조건이 맞으면 엔진이 자동으로 들어갑니다.") + "</div>";
