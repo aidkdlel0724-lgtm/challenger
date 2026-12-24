@@ -4307,3 +4307,36 @@ Object.assign(window.RL_EN.d, {
 "미국 지표 발표일": "US data release day"
 });
 /* 12-24 공개 29 끝 */
+/* 12-24 공개 26(apply_pub26.py) */
+Object.assign(window.RL_EN.d, {
+"@부터 @까지 #일 동안의 기록입니다.": "The record from @1 to @2, #1 day{s1}.",
+"날짜 고르기": "Pick a date",
+"이전 달": "Previous month",
+"다음 달": "Next month",
+"‹ 이전 날": "‹ Previous day",
+"다음 날 ›": "Next day ›",
+"이날까지 누적": "Cumulative to this day",
+"#건(보유 중 #건)": "#1 (#2 still open)",
+"이 날 끝난 거래 #건": "#1 trade{s1} closed on this day",
+"정정 이력 #건": "Corrections: #1",
+"전체 기간 합계": "Totals for the whole period",
+"끝난 거래 #건, <1># USDT</1>": "#1 closed, <1>#2 USDT</1>",
+"첫 거래는 @에 끝났고, 끝난 거래가 있는 날은 #일입니다.": "The first trade closed on @1. Trades closed on #1 day{s1}.",
+"끝난 거래가 있는 날은 #일입니다.": "Trades closed on #1 day{s1}.",
+"아직 끝난 거래가 없습니다.": "No closed trades yet.",
+"일별 손익 그래프": "Daily P&L chart",
+"한 칸이 하루, 막대를 누르면 그날 기록이 열림": "One bar is one day. Click a bar to open that day.",
+"날짜 목록": "List of dates",
+"#일, 최근 날짜가 위": "#1 day{s1}, newest first",
+"모두 펴기": "Open all",
+"모두 접기": "Close all",
+"서비스 이용": "Using the service",
+"위험과 숫자 기준": "Risks and how we count",
+"개인정보와 운영": "Privacy and operator",
+"맞춤 제작": "Custom build",
+"거래법 코드": "Strategy code",
+"맞춤 제작 종류와 값": "Custom builds and prices",
+"주문서를 받으면 <1>견적(값, 기간, 만들 것)</1>을 보내고, 결제는 견적이 마음에 들 때만 합니다.": "Fill in the order form and we send you <1>a quote (price, time, what we build)</1>. You pay only if you like it.",
+"과거 시세로 검증한 <1>거래법 코드</1>는 구매하면 바로 내려받습니다.": "<1>Strategy code</1> tested on past prices downloads right after purchase."
+});
+/* 12-24 공개 26 끝 */

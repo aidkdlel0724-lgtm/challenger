@@ -68,8 +68,56 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 </style>
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224za"></script>
-<link rel="stylesheet" href="lux.css?v=1224za">
+<script src="top.js?v=1224zb"></script>
+<link rel="stylesheet" href="lux.css?v=1224zb">
+<style>
+
+body:has(#risk) main.wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:64px;align-items:start}
+body:has(#risk) header.top{position:sticky;top:96px;padding:56px 0 26px}
+
+body:has(#risk) main.wrap>header.top{grid-column:1}
+body:has(#risk) main.wrap>.pol-list{grid-column:2}
+body:has(#risk) main.wrap>.tr-note{grid-column:1 / -1;margin-bottom:0}
+.ptool{margin:22px 0 0}
+.pbtn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.pbtn:hover{border-color:var(--brand)}
+.pol-list{padding:56px 0 40px;min-width:0}
+.pgrp+.pgrp{margin-top:36px}
+.pg-h{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--brand2)}
+body:has(#risk) main section{padding:0;border-top:1px solid var(--line)}
+body:has(#risk) main .pgrp>section:last-child{border-bottom:1px solid var(--line)}
+details.pol>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 4px;box-sizing:border-box}
+details.pol>summary::-webkit-details-marker{display:none}
+details.pol>summary h2{margin:0;flex:1;min-width:0}
+details.pol>summary h2>span{min-width:22px}
+details.pol>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg);margin:0 10px 5px 0}
+details.pol[open]>summary::after{transform:rotate(-135deg);margin-bottom:-5px}
+details.pol>summary:hover h2{color:var(--brand2)}
+.pol-b{padding:2px 4px 26px}
+.pol-b>:last-child{margin-bottom:0}
+
+body:has(#risk) main section#risk{border-top:0}
+#risk>.box.warn{margin:10px 0 12px}
+#risk>details.pol{border-top:1px solid var(--line)}
+@media (max-width:980px){
+  body:has(#risk) main.wrap{display:block;max-width:860px}
+  body:has(#risk) header.top{position:static;padding:44px 0 22px}
+  .pol-list{padding-top:6px}
+}
+@media (max-width:640px){
+
+  .tw{overflow:visible}
+  .ex-t,.ex-t tbody,.ex-t tr,.ex-t td,#count table,#count tbody,#count tr,#count td,.q-t,.q-t tbody,.q-t tr,.q-t td{display:block}
+  .ex-t tr:first-child,#count table tr:first-child{display:none}
+  .ex-t tr,#count table tr{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fff}
+  .ex-t td,.ex-t td:nth-child(4),#count table td{border:0;padding:4px 0;white-space:normal;min-width:0}
+  .ex-t td:first-child,#count table td:first-child{font-size:19px;padding-bottom:6px}
+  .ex-t td[data-k]::before,#count td[data-k]::before{content:attr(data-k);display:block;font-size:15px;font-weight:600;color:var(--ink3)}
+  html.en .ex-t td[data-k]::before,html.en #count td[data-k]::before{content:attr(data-ke)}
+  .q-t td:first-child{width:auto;padding-bottom:0;border-bottom:0}
+  .q-t td+td{padding-top:4px}
+}
+</style>
 </head>
 <body>
 <header class="tnav" id="nav">
@@ -106,22 +154,15 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
     <h1>이용 안내, 위험 고지, 세는 기준</h1>
     <p class="lead">룰로그가 하는 일과 하지 않는 일, 화면의 숫자를 세는 방법을 적었습니다.</p>
     <p class="stamp">마지막 고침 2026년 12월 24일</p>
-    <div class="toc">
-      <a href="#what">1 무엇을 하는 곳인가</a>
-      <a href="#exchanges">2 거래소마다 되는 것</a>
-      <a href="#prep">3 설치형 준비 사항</a>
-      <a href="#manual">4 손 거래 병행</a>
-      <a href="#risk">5 위험 고지</a>
-      <a href="#count">6 숫자를 세는 기준</a>
-      <a href="#fix">7 정정 원칙</a>
-      <a href="#privacy">8 개인정보</a>
-      <a href="#marks">9 상표</a>
-      <a href="#who">10 운영자와 문의</a>
-    </div>
+    <p class="ptool"><button type="button" class="pbtn" id="polAll" aria-expanded="false">모두 펴기</button></p>
   </header>
 
+  <div class="pol-list">
+  <div class="pgrp" role="group" aria-label="서비스 이용">
+  <p class="pg-h" aria-hidden="true">서비스 이용</p>
   <section id="what">
-    <h2><span>1</span>무엇을 하는 곳인가</h2>
+    <details class="pol"><summary><h2><span>1</span>무엇을 하는 곳인가</h2></summary>
+    <div class="pol-b">
     <p>룰로그는 <b>운영자가 자기 계좌에서 돌리는 코인 선물 자동매매 프로그램의 운용 기록을 공개하는 사이트</b>입니다. 정해 둔 규칙대로 프로그램이 주문을 내고, 그 결과를 한 건씩 올립니다.</p>
     <ul>
       <li><b>기록 열람은 무료이고, 가입 없이 볼 수 있습니다.</b></li>
@@ -129,26 +170,28 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
         <b>카피트레이딩(거래소 카피, 내 계좌 연결), 기관, 평가 계좌</b>는 <a class="lk" href="/apply" data-app="/apply">신청</a>을 받아 순서와 요금을 메일로 안내합니다.</li>
       <li>룰로그는 <b>남의 돈을 맡지 않습니다.</b> 투자 자문, 일임, 매매 권유를 하지 않으며, 이 사이트의 어떤 숫자도 특정 거래를 하라는 뜻이 아닙니다.</li>
     </ul>
+    </div></details>
   </section>
-
   <section id="exchanges">
-    <h2><span>2</span>거래소마다 되는 것</h2>
+    <details class="pol"><summary><h2><span>2</span>거래소마다 되는 것</h2></summary>
+    <div class="pol-b">
     <p>설치형 프로그램은 아래 일곱 곳 모두에서 씁니다. <b>시험용 계좌</b>는 실제 돈 없이 주문을 먼저 확인하는 곳입니다.</p>
     <div class="tw"><table class="ex-t">
       <tr><th>거래소</th><th>선물 종류</th><th>시험용 계좌</th><th>키를 만들 때 확인할 것</th><th>거래소 카피</th></tr>
-      <tr><td>Binance</td><td>USDT 무기한</td><td>테스트넷, 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>리드 계좌부터 신청</td></tr>
-      <tr><td>Bybit</td><td>USDT 무기한</td><td>테스트넷, 데모</td><td>선물 거래만 켜고 출금은 끔</td><td>신청 때 안내</td></tr>
-      <tr><td>OKX</td><td>USDT 무기한</td><td>데모</td><td>출금은 끄고, 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
-      <tr><td>Bitget</td><td>USDT 무기한</td><td>데모</td><td>출금은 끄고, 암호문(passphrase)도 필요</td><td>신청 때 안내</td></tr>
-      <tr><td>Gate</td><td>USDT 무기한</td><td>테스트넷</td><td>선물 읽기와 쓰기만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
-      <tr><td>MEXC</td><td>USDT 무기한</td><td>없음</td><td>출금은 끄고, IP 묶음을 직접 확인해야 켜짐</td><td>신청 때 안내</td></tr>
-      <tr><td>Deribit</td><td>무기한 선물(USDC 정산)</td><td>테스트넷</td><td>거래 권한만 켜고 지갑 쓰기는 끔</td><td>신청 때 안내</td></tr>
+      <tr><td>Binance</td><td data-k="선물 종류">USDT 무기한</td><td data-k="시험용 계좌">테스트넷, 데모</td><td data-k="키를 만들 때 확인할 것">선물 거래만 켜고 출금은 끔</td><td data-k="거래소 카피">리드 계좌부터 신청</td></tr>
+      <tr><td>Bybit</td><td data-k="선물 종류">USDT 무기한</td><td data-k="시험용 계좌">테스트넷, 데모</td><td data-k="키를 만들 때 확인할 것">선물 거래만 켜고 출금은 끔</td><td data-k="거래소 카피">신청 때 안내</td></tr>
+      <tr><td>OKX</td><td data-k="선물 종류">USDT 무기한</td><td data-k="시험용 계좌">데모</td><td data-k="키를 만들 때 확인할 것">출금은 끄고, 암호문(passphrase)도 필요</td><td data-k="거래소 카피">신청 때 안내</td></tr>
+      <tr><td>Bitget</td><td data-k="선물 종류">USDT 무기한</td><td data-k="시험용 계좌">데모</td><td data-k="키를 만들 때 확인할 것">출금은 끄고, 암호문(passphrase)도 필요</td><td data-k="거래소 카피">신청 때 안내</td></tr>
+      <tr><td>Gate</td><td data-k="선물 종류">USDT 무기한</td><td data-k="시험용 계좌">테스트넷</td><td data-k="키를 만들 때 확인할 것">선물 읽기와 쓰기만 켜고 지갑 쓰기는 끔</td><td data-k="거래소 카피">신청 때 안내</td></tr>
+      <tr><td>MEXC</td><td data-k="선물 종류">USDT 무기한</td><td data-k="시험용 계좌">없음</td><td data-k="키를 만들 때 확인할 것">출금은 끄고, IP 묶음을 직접 확인해야 켜짐</td><td data-k="거래소 카피">신청 때 안내</td></tr>
+      <tr><td>Deribit</td><td data-k="선물 종류">무기한 선물(USDC 정산)</td><td data-k="시험용 계좌">테스트넷</td><td data-k="키를 만들 때 확인할 것">거래 권한만 켜고 지갑 쓰기는 끔</td><td data-k="거래소 카피">신청 때 안내</td></tr>
     </table></div>
     <p>내 계좌 연결은 신청을 받아 메일로 안내합니다. MEXC는 설치형으로만 연결합니다.</p>
+    </div></details>
   </section>
-
   <section id="prep">
-    <h2><span>3</span>설치형 준비 사항</h2>
+    <details class="pol"><summary><h2><span>3</span>설치형 준비 사항</h2></summary>
+    <div class="pol-b">
     <h3>시작하기 전에</h3>
     <ul>
       <li><b>PC</b>: 윈도우는 실행 파일로 바로 씁니다. 리눅스와 맥은 파이썬 3.12로 돌립니다.</li>
@@ -166,10 +209,11 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <tr><td>거래소를 바꾸려면</td><td>프로그램 하나에 거래소 하나, 키 하나를 연결합니다. 설정 파일에서 거래소와 키를 바꿉니다.</td></tr>
       <tr><td>새 판이 나오면</td><td>'설치형 받기' 화면에서 새 파일을 다시 받습니다. 설정과 키는 내 PC에 그대로 남습니다.</td></tr>
     </table>
+    </div></details>
   </section>
-
   <section id="manual">
-    <h2><span>4</span>손 거래 병행</h2>
+    <details class="pol"><summary><h2><span>4</span>손 거래 병행</h2></summary>
+    <div class="pol-b">
     <p><b>엔진이 도는 계좌에서 내 거래도 같이 할 수 있습니다.</b> 계좌의 통제권은 언제나 본인에게 있습니다. 엔진은 자기가 연 포지션만 관리하므로, 같은 계좌에서 직접 사고파는 것을 막지 않습니다. 다만 아래 다섯 가지는 지켜 주십시오.</p>
     <ol class="hand">
       <li><b>같은 코인을 같은 방향으로 사고팔면 포지션이 하나로 합쳐집니다.</b> 엔진의 손절과 익절은 엔진이 넣은 수량까지만 줄입니다. 직접 더한 수량의 손절은 따로 걸어야 합니다.</li>
@@ -179,13 +223,17 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <li><b>포지션 모드(단방향)와 레버리지는 바꾸지 마십시오.</b> 엔진이 멈추거나 수량이 틀어질 수 있습니다.</li>
     </ol>
     <p>직접 거래를 자주 하신다면 <b>엔진용 서브 계좌</b>를 따로 두는 쪽이 가장 깔끔합니다. 직접 넣은 거래의 손익은 엔진 성과에 넣지 않습니다.</p>
+    </div></details>
   </section>
-
+  </div>
+  <div class="pgrp" role="group" aria-label="위험과 숫자 기준">
+  <p class="pg-h" aria-hidden="true">위험과 숫자 기준</p>
   <section id="risk">
-    <h2><span>5</span>위험 고지</h2>
     <div class="box warn">
       <p style="margin:0"><b>레버리지를 쓰는 선물 거래는 넣은 돈 전부를 잃을 수 있습니다.</b> 과거 성과는 앞으로의 수익을 보장하지 않으며, 이 사이트의 기록을 보고 내린 결정의 결과는 본인에게 있습니다.</p>
     </div>
+    <details class="pol"><summary><h2><span>5</span>위험 고지</h2></summary>
+    <div class="pol-b">
     <ul>
       <li><b>모의 계좌는 가상 자금입니다.</b> 실제 시세로 굴리지만 체결이 실제보다 유리하게 잡힐 수 있고, 자금이 모자라 못 들어가는 일도 겪지 않습니다. 모의 성적은 실제 돈 성적이 아닙니다.</li>
       <li><b>실제 돈 기록은 아직 매우 적습니다.</b> 실거래 계좌와 평가 계좌의 끝난 거래는 수십 건에 못 미칩니다. 이 정도 표본으로는 실력과 운을 가를 수 없습니다.</li>
@@ -193,16 +241,17 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <li><b>과거 검증과 실제는 다릅니다.</b> 전략을 고를 때 쓰지 않은 기간에서는 성적이 절반 아래로 내려갔고, 나쁜 해를 재현하면 자금이 절반 넘게 줄어드는 구간이 나옵니다. 자세한 숫자는 작동 방식 쪽의 <a class="lk" href="about.html#honest">한계와 위험</a>에 있습니다.</li>
       <li><b>프로그램과 장비는 멈출 수 있습니다.</b> 실제로 장비가 멈춰 자료가 몇 시간씩 늦게 올라온 날이 있었습니다. 그동안에도 거래소에 걸어 둔 손절과 익절 주문은 남아 있지만, 새 진입과 화면 갱신은 멈춥니다.</li>
     </ul>
+    </div></details>
   </section>
-
   <section id="count">
-    <h2><span>6</span>숫자를 세는 기준</h2>
+    <details class="pol"><summary><h2><span>6</span>숫자를 세는 기준</h2></summary>
+    <div class="pol-b">
     <p>화면마다 같은 이름은 같은 뜻으로 씁니다. 계좌는 셋이고, 서로 섞어 합치지 않습니다.</p>
     <table>
       <tr><th>계좌</th><th>무슨 돈인가</th><th>화면의 큰 숫자</th></tr>
-      <tr><td>모의 계좌</td><td>바이낸스 선물 모의 거래의 가상 자금. 실거래와 같은 프로그램, 같은 규칙으로 돌리되 자금 크기는 다릅니다.</td><td><b>장부 기준</b>입니다. 시작 10,000 USDT + 끝난 거래 손익의 합(2026년 12월 18일부터 이 기준). 거래소 지갑 잔고와는 다릅니다.</td></tr>
-      <tr><td>평가 계좌</td><td>HyroTrader가 내준 평가 계좌. Bybit에서 거래합니다.</td><td>HyroTrader 화면의 계좌 잔고(Equity)입니다.</td></tr>
-      <tr><td>실거래 계좌</td><td>운영자 본인의 실제 돈. 바이낸스 선물.</td><td>엔진이 굴리는 실제 자금입니다. <b>기록은 2026년 12월 10일에 새로 시작했습니다.</b> 그 전에 한 실거래는 이 사이트의 숫자와 목록에 들어 있지 않습니다.</td></tr>
+      <tr><td>모의 계좌</td><td data-k="무슨 돈인가">바이낸스 선물 모의 거래의 가상 자금. 실거래와 같은 프로그램, 같은 규칙으로 돌리되 자금 크기는 다릅니다.</td><td data-k="화면의 큰 숫자"><b>장부 기준</b>입니다. 시작 10,000 USDT + 끝난 거래 손익의 합(2026년 12월 18일부터 이 기준). 거래소 지갑 잔고와는 다릅니다.</td></tr>
+      <tr><td>평가 계좌</td><td data-k="무슨 돈인가">HyroTrader가 내준 평가 계좌. Bybit에서 거래합니다.</td><td data-k="화면의 큰 숫자">HyroTrader 화면의 계좌 잔고(Equity)입니다.</td></tr>
+      <tr><td>실거래 계좌</td><td data-k="무슨 돈인가">운영자 본인의 실제 돈. 바이낸스 선물.</td><td data-k="화면의 큰 숫자">엔진이 굴리는 실제 자금입니다. <b>기록은 2026년 12월 10일에 새로 시작했습니다.</b> 그 전에 한 실거래는 이 사이트의 숫자와 목록에 들어 있지 않습니다.</td></tr>
     </table>
     <ul>
       <li><b>끝난 거래</b>: 진입했다가 익절이나 손절 등으로 닫힌 거래입니다. 거래소가 강제로 닫는 '강제 청산'과는 다릅니다.</li>
@@ -216,36 +265,46 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
       <li><b>원화 환산</b>: 1 USDT를 약 1,350원으로 어림한 값이며 실제 환율과 다릅니다.</li>
     </ul>
     <p>자료 원본은 <a class="lk" href="data.json">data.json</a>에서 그대로 내려받을 수 있습니다.</p>
+    </div></details>
   </section>
-
   <section id="fix">
-    <h2><span>7</span>정정 원칙</h2>
+    <details class="pol"><summary><h2><span>7</span>정정 원칙</h2></summary>
+    <div class="pol-b">
     <ul>
       <li>숫자를 고치면 <b>언제, 왜, 어느 방향으로</b> 고쳤는지를 <a class="lk" href="history.html">날짜별 기록</a>의 정정 이력에 남깁니다.</li>
       <li>공개 성과를 <b>낮추는 정정도 그대로</b> 적습니다. 불리한 거래를 지우거나 기간을 유리하게 자르지 않습니다. 예외는 하나로, 실거래 계좌는 2026년 12월 10일에 기록을 새로 시작했고, 그 전 거래는 이 사이트에 싣지 않습니다(위 6번).</li>
       <li>이 글(세는 기준)을 바꾸면 맨 위 '마지막 고침' 날짜를 고칩니다.</li>
     </ul>
+    </div></details>
   </section>
-
+  </div>
+  <div class="pgrp" role="group" aria-label="개인정보와 운영">
+  <p class="pg-h" aria-hidden="true">개인정보와 운영</p>
   <section id="privacy">
-    <h2><span>8</span>개인정보</h2>
+    <details class="pol"><summary><h2><span>8</span>개인정보</h2></summary>
+    <div class="pol-b">
     <ul>
       <li>기록 열람 화면(첫 화면, 현황판, 날짜별 기록, 전략 고르기)은 <b>개인정보를 받지 않습니다.</b></li>
       <li>가입하면 메일 주소, 비밀번호(해시로만 보관), 동의 기록, 결제 기록, 고른 전략, 알림 설정을 받습니다. 무엇을 왜 얼마나 보관하는지는 <a class="lk" href="/docs/privacy" data-app="/docs/privacy">개인정보 처리방침</a>에 있고, 내 정보 내려받기, 동의 철회, 탈퇴는 가입 뒤 '내 계정'에서 직접 합니다.</li>
       <li><b>방문 분석 도구를 쓰지 않습니다.</b> 쿠키는 가입과 로그인 화면에서 로그인을 이어 주는 것과, 고른 언어(한국어, English)를 기억하는 것만 씁니다.</li>
       <li>글꼴은 jsDelivr와 Google Fonts에서 불러옵니다(사이트 사본은 GitHub Pages에도 있음). 그곳들이 접속 기록(IP 주소 등)을 자체 정책에 따라 남길 수 있습니다.</li>
     </ul>
+    </div></details>
   </section>
-
   <section id="marks">
-    <h2><span>9</span>상표</h2>
+    <details class="pol"><summary><h2><span>9</span>상표</h2></summary>
+    <div class="pol-b">
     <p>Binance, Bybit, Bitget, OKX, Gate, MEXC, Deribit, HyroTrader, TradingView의 이름과 로고는 각 회사의 상표입니다. 룰로그는 이 회사들과 <b>제휴나 후원 관계가 아니며</b>, 그 거래소에 만든 계좌를 연결해 쓰고 있거나 손님 계좌를 연결할 수 있다는 사실을 알리려고 표시합니다.</p>
+    </div></details>
   </section>
-
   <section id="who">
-    <h2><span>10</span>운영자와 문의</h2>
+    <details class="pol"><summary><h2><span>10</span>운영자와 문의</h2></summary>
+    <div class="pol-b">
     <p><b>운영자 정보(상호, 대표자, 사업장 주소, 사업자 등록 번호, 통신판매업 신고 번호, 문의 메일)</b>는 가입과 결제 화면 맨 아래에 적습니다. 상품 문의는 <a class="lk" href="/apply" data-app="/apply">신청 화면</a>에서, 결제와 계정 문의는 그 문의 메일로 받습니다.</p>
+    </div></details>
   </section>
+  </div>
+  </div>
 </main>
 
 <div class="fnav"><nav class="fnav-in" aria-label="바닥 메뉴">
@@ -257,6 +316,35 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 <footer><div class="wrap">
     <p style="margin:12px 0 0;color:var(--ink3)">룰로그 RULELOG는 투자를 권유하지 않습니다. 과거 성과가 향후 수익을 보장하지 않습니다.</p>
 </div></footer>
+<script>
+
+(function(){
+  var all = [].slice.call(document.querySelectorAll("details.pol")), btn = document.getElementById("polAll");
+  if (!all.length || !btn) return;
+  function sync(){
+    var n = all.filter(function(d){ return d.open; }).length, full = n === all.length, t = full ? "모두 접기" : "모두 펴기";
+    if (btn.getAttribute("data-t") !== t){ btn.setAttribute("data-t", t); btn.textContent = t; }
+    btn.setAttribute("aria-expanded", full ? "true" : "false");
+  }
+  function go(){
+    var id = ""; try { id = decodeURIComponent((location.hash || "").slice(1)); } catch (e){}
+    var sec = id ? document.getElementById(id) : null, d = sec && sec.tagName === "SECTION" ? sec.querySelector("details.pol") : null;
+    if (!d) return;
+    d.open = true; sync();
+    setTimeout(function(){ sec.scrollIntoView({block:"start"}); }, 30);
+  }
+  btn.addEventListener("click", function(){ var open = all.some(function(d){ return !d.open; }); all.forEach(function(d){ d.open = open; }); sync(); });
+  all.forEach(function(d){
+    d.addEventListener("toggle", sync);
+    d.querySelector("summary").addEventListener("click", function(){
+      if (!d.open && d.parentNode.id) try { history.replaceState(null, "", location.pathname + location.search + "#" + d.parentNode.id); } catch (e){}
+    });
+  });
+  window.addEventListener("hashchange", go);
+  window.addEventListener("beforeprint", function(){ all.forEach(function(d){ d.open = true; }); sync(); });
+  sync(); go();
+})();
+</script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>
