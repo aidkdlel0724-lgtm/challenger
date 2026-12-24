@@ -1426,8 +1426,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224v"></script>
-<link rel="stylesheet" href="lux.css?v=1224v">
+<script src="top.js?v=1224w"></script>
+<link rel="stylesheet" href="lux.css?v=1224w">
 </head>
 <body class="lx-home">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -2652,7 +2652,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
     function fw(x){ return (x > 0 ? "＋" : x < 0 ? "−" : "") + String(Math.round(Math.abs(x) * 100) / 100); }
     var arr=[
       "과거 검증과 실제 운용은 다릅니다. 전략 27개의 거래당 평균 수익은 전략을 고를 때 쓴 기간(2024년 1월 ~ 2026년 9월)에 +0.31R이었지만, 고를 때 쓰지 않은 기간(2023년, 2026년 10월 ~ 12월 7일)에서는 +0.156R로 약 49%까지 내려갔습니다. 2020년 ~ 2023년 네 해를 합치면 +0.09R, 약 29%입니다.",
-      "현재 리스크 규칙을 그대로 적용해 2020년 같은 해를 재현하면 연간 −36%, 최대 낙폭 62%에 일일 손실 한도가 엔진을 정지시키는 결과가 나옵니다. 2022년과 2023년 낙폭도 50% 안팎입니다. 위 '3, 6, 12개월' 칸의 낙폭 −" + ((window.SIM_SUMMARY && SIM_SUMMARY.all.dd) || 26.9).toFixed(1) + "%는 건당 위험을 " + ((window.SIM_SUMMARY && SIM_SUMMARY.risk) || 0.25) + "%로 작게 잡고 단리로 센 값이라 이 숫자와 기준이 다릅니다.",
+      "현재 리스크 규칙을 그대로 적용해 2020년 같은 해를 재현하면 연간 −36%, 최대 낙폭 62%에 일일 손실 한도가 엔진을 정지시키는 결과가 나옵니다. 2022년과 2023년 낙폭도 50% 안팎입니다.",
       "취약 국면은 분명합니다. 급락 직후 강하게 되돌리는 장에서 가장 크게 손실이 납니다. 숏 전략의 비중이 높은 구성이기 때문입니다.",
       "지금의 7단계 기준은 27개 전략을 뽑을 때보다 높습니다. 이 기준에 27개를 다시 대면 전부 넘는 전략은 전략을 고를 때 쓴 기간에서 8개, 쓰지 않은 기간에서 0개입니다. 기준을 넘은 전략이 그 뒤에 더 나은 성과를 내지도 않았습니다.",
       honest5(),
@@ -2684,6 +2684,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       return '<div class="hcard"><span class="hno">0'+(i+1)+'</span>'+
         '<div class="hfig mono'+fig[i][2]+'">'+fig[i][0]+'</div><div class="hsub">'+fig[i][1]+'</div>'+
         '<p class="heasy">'+esc(easy[i]||"")+'</p>'+
+
+        (i === 1 ? '<p class="hsub" style="margin:0 0 12px">'+esc("−" + ((window.SIM_SUMMARY && SIM_SUMMARY.all.dd) || 26.9).toFixed(1) + "%는 한 건 위험을 " + ((window.SIM_SUMMARY && SIM_SUMMARY.risk) || 0.25) + "%로 작게 잡고 처음 자금 기준(단리)으로 센 값이고, −62%는 실제 엔진 규칙(한 건 1.75%, 불어난 자금 기준)으로 2020년 한 해를 다시 돌린 값이라 서로 다른 셈입니다.")+'</p>' : '')+
         '<details><summary>근거 숫자 보기</summary><p>'+esc(t)+'</p></details></div>';
     }).join("");
   }
