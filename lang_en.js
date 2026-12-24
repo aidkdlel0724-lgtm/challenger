@@ -4172,3 +4172,24 @@ Object.assign(window.RL_EN.d, {
 "전체 구성 #개를 켰습니다. 결과는 아래에 있습니다.": "Full set: #1 strategies on. The result is below."
 });
 /* 12-24 공개 22 끝 */
+/* 12-24 공개 24(apply_pub24.py) */
+Object.assign(window.RL_EN.d, {
+"자리 위치와 월 광고비": "Ad spots and monthly prices",
+"홍보관 맨 위, 종류마다 #자리": "Top of the promo board, #1 spots per type",
+"기본 자리": "Standard",
+"종류별 광고 카드 예시": "Sample ad cards by type",
+"맨 위 고정 아래 줄, 종류마다 #자리": "Rows below the pinned top, #1 spots per type",
+"메일 스폰서": "Email sponsor",
+"주간 리포트 메일 아래 한 줄, #자리": "One line at the end of the weekly report email, #1 spot",
+"유튜브, 강의": "YouTube, courses",
+"리드 트레이더": "Lead trader",
+"종류 구분 없음": "Any type",
+"유튜브 자리 모습": "How YouTube spots look",
+"광고가 아닌 자리 예시": "Placement examples, not paid ads",
+"유튜브에서 보기 →": "Watch on YouTube →",
+"내 채널 자리": "Your channel here",
+"기본 자리 월 #원": "Standard spot {krw1} a month",
+"노란 '광고' 딱지와 누르면 가는 곳은 모든 광고 카드에 적습니다. '거래소 공개 기록' 줄은 리드 광고에만 붙는 기록 확인 표시로, 거래소 공개 페이지 숫자를 광고비와 상관없이 그대로 옮기고 읽은 날을 적습니다.": "Every ad card carries a yellow 'Ad' label and shows where it leads. The 'Public exchange record' line is a record check shown only on lead ads: we copy the numbers from the exchange's public page as they are, whatever the ad fee, and note the date we read them.",
+"신청을 받아 거는 카드는 모두 광고주가 돈을 내고 건 광고입니다. 광고와 자리 예시 모두 룰로그의 추천이 아니며, 광고주의 실력이나 수익을 보증하지 않습니다.": "Every card placed through an application is a paid ad. Neither ads nor placement examples are RULELOG recommendations, and we do not vouch for an advertiser's skill or returns."
+});
+/* 12-24 공개 24 끝 */

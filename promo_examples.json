@@ -1,0 +1,94 @@
+{
+ "videos": [
+  {
+   "id": "JP_1jVLp-LU",
+   "slot": "top",
+   "lang": "ko",
+   "channel": "차슐랭",
+   "title": "비트코인, 돈을 버는 사람이 소수인 이유",
+   "url": "https://www.youtube.com/watch?v=JP_1jVLp-LU",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "bBC-nXj3Ng4",
+   "slot": "top",
+   "lang": "en",
+   "channel": "3Blue1Brown",
+   "title": "But how does bitcoin actually work?",
+   "url": "https://www.youtube.com/watch?v=bBC-nXj3Ng4",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "pkS_BvoeW8Y",
+   "slot": "top",
+   "lang": "ko",
+   "channel": "오선의 미국 증시 라이브",
+   "title": "【미국 증시 오늘의 요약】 미·중 무역 휴전 6개월 연장! 엔비디아 4.4% 반등…산타 랠리 올까? - 2026/12/23",
+   "url": "https://www.youtube.com/watch?v=pkS_BvoeW8Y",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "nm5zQxZSkbk",
+   "slot": "basic",
+   "lang": "ko",
+   "channel": "슈카월드",
+   "title": "스트래티지는 어떻게 비트코인을 계속 살 수 있을까?",
+   "url": "https://www.youtube.com/watch?v=nm5zQxZSkbk",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "E7pl0tqzIUQ",
+   "slot": "basic",
+   "lang": "en",
+   "channel": "Ben Felix",
+   "title": "The Truth About Leveraged ETFs",
+   "url": "https://www.youtube.com/watch?v=E7pl0tqzIUQ",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "yj-DlAxOuvI",
+   "slot": "basic",
+   "lang": "ko",
+   "channel": "삼프로TV 3PROTV",
+   "title": "코인 자체보다 산업 확장 주목…토큰화·스테이블코인 시대의 투자 기준은? | 서동주, 김동환, 정준영 벤처캐피탈리스트 팀장 [크립토 PLUS]",
+   "url": "https://www.youtube.com/watch?v=yj-DlAxOuvI",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "0ZCVKL_PDsg",
+   "slot": "basic",
+   "lang": "en",
+   "channel": "The Plain Bagel",
+   "title": "How BAD Are Stock Valuations Really?",
+   "url": "https://www.youtube.com/watch?v=0ZCVKL_PDsg",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "6VEfKF7BzZU",
+   "slot": "basic",
+   "lang": "ko",
+   "channel": "박곰희TV",
+   "title": "🙋🏻‍♀️ 투자 시작하려면, 뭐부터 해야 하나요? | 초보 투자자를 위한 투자 가이드 | 투자전략 끝판왕 | 실전편",
+   "url": "https://www.youtube.com/watch?v=6VEfKF7BzZU",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "F9IuBZGseFQ",
+   "slot": "basic",
+   "lang": "en",
+   "channel": "Finematics",
+   "title": "Decoding MEV: Past, Present, Future",
+   "url": "https://www.youtube.com/watch?v=F9IuBZGseFQ",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "2PoKzD_fWJQ",
+   "slot": "basic",
+   "lang": "en",
+   "channel": "Benjamin Cowen",
+   "title": "Bitcoin: The Capitulation Process",
+   "url": "https://www.youtube.com/watch?v=2PoKzD_fWJQ",
+   "checked": "2026-12-24"
+  }
+ ]
+}
