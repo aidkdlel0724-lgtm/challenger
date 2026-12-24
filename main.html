@@ -1412,8 +1412,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224m"></script>
-<link rel="stylesheet" href="lux.css?v=1224m">
+<script src="top.js?v=1224n"></script>
+<link rel="stylesheet" href="lux.css?v=1224n">
 </head>
 <body class="lx-home">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1738,7 +1738,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           <div class="step-body">
           <div class="no"></div>
           <h3>모의 계좌 다음에 실제 자금</h3>
-          <p>먼저 <b>거래소 모의 계좌</b>에서 실거래와 같은 설정으로 돌립니다. 실제 자금을 넣을지는 사람이 정합니다.</p>
+          <p>먼저 <b>거래소 모의 계좌</b>에서 실거래와 같은 규칙으로 돌립니다. 실제 자금을 넣을지는 사람이 정합니다.</p>
           </div>
         </div>
       </div>
@@ -2005,7 +2005,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 "조용한 내림 체결 숏팀":["큰 음봉도 비명도 없이 값이 계단처럼 조금씩 내려갑니다. 조용한 내림이 오히려 오래 간다고 보고 따라갑니다.","흔들림이 작은 채로 가격이 천천히 내려갈 때"],
 "미국 발표 이어감팀":["미국 고용, 물가 같은 숫자가 발표되면 값이 먼저 한쪽으로 튑니다. 방향을 맞히려 하지 않고, 튄 쪽을 그대로 따라갑니다.","주요 미국 경제 지표가 나온 직후, 처음 움직인 방향으로"],
 "항셍 만기 숏팀":["홍콩 항셍 지수 선물 만기 무렵이면 아시아 시간대의 돈이 자리를 정리합니다. 그 무렵 자주 나오던 하락을 노립니다.","항셍 지수 선물 만기 날 언저리"],
-"목요일 숏팀":["목요일 새벽, 거래가 한산한 특정 시간대에 유독 하락이 자주 났습니다. 그 시간대만 노려 하락에 겁니다.","목요일 새벽의 정해진 시간대"]
+"목요일 숏팀":["목요일 오전, 거래가 한산한 특정 시간대에 유독 하락이 자주 났습니다. 그 시간대만 노려 하락에 겁니다.","목요일 오전의 정해진 시간대"]
   };
   function tcFind(name){
     if(TC[name]) return TC[name];
@@ -2431,7 +2431,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
     list.innerHTML = shown.map(function(t){
       var ok = t.status==="실거래 통과";
       var sideCls = t.side==="롱"?"long":(t.side==="숏"?"short":"");
-      var sideTxt = t.side==="롱"?"롱 ↑":(t.side==="숏"?"숏 ↓":"둘 다");
+      var sideTxt = t.side==="롱"?"롱 ↑":(t.side==="숏"?"숏 ↓":"양방향");
       var c = tcFind(t.name);
       var idea = c ? c[0] : (t.idea||"");
       var when = c ? c[1] : "";

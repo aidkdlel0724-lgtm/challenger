@@ -3980,3 +3980,29 @@ Object.assign(window.RL_EN.d, {
 "쉬운 말로 적고, 모르는 칸은 '잘 모르겠습니다'를 고릅니다.": "Write in plain words, and pick 'Not sure' for anything you don't know.",
 });
 /* 12-24 공개 15b 끝 */
+
+/* 12-24 공개 16(apply_pub16.py) */
+Object.assign(window.RL_EN.d, {
+"먼저 <1>거래소 모의 계좌</1>에서 실거래와 같은 규칙으로 돌립니다. 실제 자금을 넣을지는 사람이 정합니다.": "It first runs on <1>the exchange's demo account</1> under the same rules as live. A person decides whether to put in real money.",
+"목요일 오전의 정해진 시간대": "A fixed window on Thursday mornings (KST)",
+"목요일 오전, 거래가 한산한 특정 시간대에 유독 하락이 자주 났습니다. 그 시간대만 노려 하락에 겁니다.": "In one thinly traded window on Thursday mornings (KST), declines have come unusually often. This goes short only in that window.",
+"목요일 오전 특정 시간대에 반복되는 하락.": "Falls that repeat in a certain window on Thursday mornings.",
+"지금 모두 손절가에 닿으면 평가 손익이 <1>#</1>에서 <2>#</2>으로 바뀝니다. 지금보다 <3>#</3> USDT 줄어드는 셈이며, 실제 체결 가격에 따라 달라집니다.": "If every position hit its stop-loss now, unrealized P&L would go from <1>#1</1> to <2>#2</2>. That is <3>#3</3> USDT less than now, and actual fill prices can change it.",
+"같은 전략 · 같은 거래 규칙": "Same strategies · same trading rules",
+"<1># + 확장 #</1>모의 계좌에서 거래가 끝난 전략": "<1>#1 + #2 extension</1>With closed trades in the demo account",
+"<1># + 확장 #</1>평가 계좌에서 거래가 끝난 전략": "<1>#1 + #2 extension</1>With closed trades in the evaluation account",
+"<1># + 확장 #</1>실거래 계좌에서 거래가 끝난 전략": "<1>#1 + #2 extension</1>With closed trades in the live account",
+"#시간마다 계좌 잔고를 확인합니다. 신호 하나로 여러 종목에 들어간 거래는 한 번으로 세고 한 신호에 몰리는 위험의 합에 상한을 두었으며, '과거 검증 기대 대비' 셈이 겹치던 것을 정리하고 기록이 끊기면 알림이 오게 했습니다. 모의 계좌는 @에 바꿨고, 실거래에도 반영했습니다.": "The account balance is checked every #1 hours. Trades opened in several coins from one signal count as one, and the total risk piled on one signal has a cap. Double counting in the \"vs. backtest expectation\" figure was cleaned up, and a break in the log raises an alert. The demo account got this on @1, and it has been applied to live as well.",
+"바이낸스 선물 모의 계좌입니다. 시세와 체결은 실제 시장과 같고 자금만 가상이며, 실거래에 올리기 전에 같은 코드와 같은 거래 규칙으로 먼저 돌려 보는 단계입니다.": "This is a Binance Futures demo account. Prices and fills match the real market and only the funds are virtual. It is the step where the same code and the same trading rules run before going live.",
+"#건 모두 그날 끝나 #승, 누적 # USDT(#R)가 됐습니다. 다만 하루에 몰려 있어 서로 다른 장세를 #번 겪은 것이 아닙니다.": "All #1 closed that day, #2 won, for a cumulative #3 USDT (#4R). They came on a single day, though, so they do not amount to #5 different markets.",
+"엔진이 진입 조건을 찾아도 주문이 나가지 않았고, 다음 체결은 @이었습니다.": "Orders did not go out even when the engine found an entry. The next fill came on @1.",
+"@과 #일에 들어간 #건이 끝났습니다.": "The #2 trades opened on @1 and #1 have closed.",
+"#건 모두 손실로, 누적은 #건 #승 #패, # USDT(#R)가 됐습니다. @ 거래는 건당 위험이 훨씬 작아, 금액 합과 R 합의 부호가 서로 다릅니다.": "All #1 were losses. The cumulative record is #2 trades, #3 won and #4 lost, #5 USDT (#6R). Risk per trade was much smaller for the @1 trades, so the money total and the R total have opposite signs.",
+"@ 뒤로는 운용 자금을 다시 채우기 전이라 새 거래를 열지 않고, 자금이 들어오면 같은 규칙으로 이어 갑니다.": "Since @1, no new trades are being opened until working funds are topped up. Once funds come in, it continues under the same rules.",
+"<1>지금:</1> 평가 계좌는 건당 # ~ #%로, 자기 계좌보다 작게 돌립니다.": "<1>Now:</1> the evaluation account risks #1 ~ #2% per trade, smaller than our own accounts.",
+"<1>알림 받고 직접 따라 하기, 설치형 자동매매</1>는 <2>가입</2>하고 요금제를 고른 뒤 결제가 확인되면 바로 씁니다. 결제 전에 결제 화면에서 최종 금액을 다시 보여 드리며, 자동 갱신은 없습니다. <3>카피트레이딩(거래소 카피, 내 계좌 연결), 기관, 프랍</3>은 <4>신청</4>을 받아 순서와 요금을 메일로 안내합니다.": "<1>\"Get signals and trade manually\" and \"Self-hosted auto-trading\"</1> both work as soon as you <2>sign up</2>, choose a plan and the payment is confirmed. The payment screen shows the final amount again before you pay, and there is no auto-renewal. For <3>copy trading (exchange copy trading, connect my account), institutions and prop</3>, you <4>apply</4> and we email you the next steps and the fees.",
+"<1>누적 수익률</1> — 첫 화면의 이 값은 모의 계좌의 끝난 거래 손익 합을 시작 자금으로 나눈 %입니다. 계좌마다 적은 손익은 끝난 거래만 더한 값이며, 열려 있는 거래의 평가 손익은 따로 적습니다.": "<1>Cumulative return</1> — this value on the home page is the demo account's closed-trade P&L divided by its starting funds, as a %. The P&L listed for each account adds up closed trades only, and unrealized P&L on open trades is shown separately.",
+"자세히 보고 구매 <1>→</1>": "Details and buy <1>→</1>",
+"같은 분야 #, #등이 크게 오르면 아직 덜 오른 #, #등을 삽니다.": "When coins ranked #1 and #2 in a sector jump, this buys #3 and #4, which have risen less.",
+});
+/* 12-24 공개 16 끝 */
