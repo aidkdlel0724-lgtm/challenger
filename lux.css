@@ -1291,3 +1291,44 @@ body:is(:has(#risk),:has(#shop),:has(#report)) footer>.wrap{max-width:1248px;pad
 
 /* 본진 12-24: 첫 화면 기록 · 질문 칸은 앞 결정대로 접어 둠(작동 방식 쪽과 현황판에 있음) */
 .lx-home #record,.lx-home #faq{display:none !important}
+/* 12-24 공개 20(apply_pub20.py) */
+main :is(p,li,td){text-wrap:pretty}
+body.lx-deep div.pb-t span.cap{opacity:1 !important}
+body:has(#subnav) #foot p.ft-l a.lk{margin-right:18px}
+/* 요금제: 빠진 기능은 '제외'라고 글로 적음 */
+#planBox .plan li.no b{font-weight:400}
+#planBox .plan li.no>span::after{content:" 제외"}
+html.en #planBox .plan li.no>span::after{content:" (not included)"}
+/* 홍보관, 코드 제작소 */
+body:is(:has(#report),:has(#shop)) #price td{vertical-align:middle}
+section.rep{max-width:none}
+section.rep>:is(p,h2){max-width:820px}
+.flow.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.flow.f3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  body:is(:has(#report),:has(#shop)) #price .tw{overflow:visible}
+  body:is(:has(#report),:has(#shop)) #price :is(table,tbody){display:block}
+  body:is(:has(#report),:has(#shop)) #price tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;gap:8px;padding:20px 0;border-bottom:1px solid var(--line)}
+  body:has(#report) #price tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:is(:has(#report),:has(#shop)) #price tr:has(th),body:is(:has(#report),:has(#shop)) #price td:empty{display:none}
+  body:is(:has(#report),:has(#shop)) #price td{display:block;padding:0;border:0;white-space:normal}
+  body:is(:has(#report),:has(#shop)) #price td:is(:first-child,:nth-child(4):not(.v),:last-child){grid-column:1/-1}
+  body:is(:has(#report),:has(#shop)) #price td:is(:nth-child(2),:nth-child(3),.v)::before{display:block;font-size:15px;font-weight:500;color:var(--ink3)}
+  body:has(#shop) #price td.v{white-space:nowrap}
+  body:has(#shop) #price td:nth-child(2)::before{content:"기본"}
+  body:has(#shop) #price td:nth-child(3)::before{content:"중간"}
+  body:has(#shop) #price td:nth-child(4)::before{content:"최고"}
+  body:has(#report) #price td:nth-child(2)::before{content:"맨 위 고정"}
+  body:has(#report) #price td:nth-child(3)::before{content:"기본 자리"}
+  html.en body:has(#shop) #price td:nth-child(2)::before{content:"Basic"}
+  html.en body:has(#shop) #price td:nth-child(3)::before{content:"Standard"}
+  html.en body:has(#shop) #price td:nth-child(4)::before{content:"Premium"}
+  html.en body:has(#report) #price td:nth-child(2)::before{content:"Pinned top"}
+  html.en body:has(#report) #price td:nth-child(3)::before{content:"Standard"}
+}
+/* 휴대폰: '2026 진행 중'이 막대 위에 겹치던 것 */
+@media (max-width:620px){
+  :is(body:has(#subnav),body:has(#cumBox)) .mo{grid-template-columns:104px minmax(0,1fr)}
+  html.en :is(body:has(#subnav),body:has(#cumBox)) .mo{grid-template-columns:140px minmax(0,1fr)}
+}
+/* 12-24 공개 20 끝 */

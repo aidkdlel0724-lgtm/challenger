@@ -330,11 +330,11 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 }
 </style>
 <script>document.documentElement.classList.add("fx")</script>
-<link rel="stylesheet" href="fx.css?v=1224p">
-<link rel="stylesheet" href="top.css?v=1224p">
+<link rel="stylesheet" href="fx.css?v=1224q">
+<link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224q"></script>
-<link rel="stylesheet" href="lux.css?v=1224q">
+<script src="top.js?v=1224r"></script>
+<link rel="stylesheet" href="lux.css?v=1224r">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(17,38,80,.182);border-radius:14px;color:#464e5c;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그립니다. 지금은 자바스크립트가 꺼져 있어 결과가 보이지 않습니다.</p></noscript>
@@ -444,7 +444,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-q="none">전부 끄기</button>
       </div>
       <div class="tabs" id="tabs" role="tablist"></div>
-      <p class="lg"><b>큰 숫자</b>는 과거 승률, <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률(막대의 흰 선)입니다. <b>딱지</b>는 100번 거래했을 때 본전 승률보다 더 이긴 횟수, <b>비중</b>은 그 전략 한 건에 거는 크기(×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반)입니다.</p>
+      <p class="lg"><b>큰 숫자</b>는 과거 승률, <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률(막대의 세로선)입니다. <b>딱지</b>는 100번 거래했을 때 본전 승률보다 더 이긴 횟수, <b>비중</b>은 그 전략 한 건에 거는 크기(×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반)입니다.</p>
       <div class="list" id="list"></div>
     </section>
 
@@ -1008,7 +1008,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   readHash(); if (st.risk !== 0.25 || st.slip || st.per !== "all") $("ctlMore").open = true; drawStudy(); refresh();
 })();
 </script>
-<script src="fx.js?v=1224p"></script>
+<script src="fx.js?v=1224q"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>

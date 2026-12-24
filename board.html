@@ -646,11 +646,11 @@ details.more-d .note-s{margin-top:8px}
 @media (max-width:860px){ .hero-r{align-items:flex-start;width:100%} }
 </style>
 <script>document.documentElement.classList.add("fx")</script>
-<link rel="stylesheet" href="fx.css?v=1224p">
-<link rel="stylesheet" href="top.css?v=1224p">
+<link rel="stylesheet" href="fx.css?v=1224q">
+<link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224q"></script>
-<link rel="stylesheet" href="lux.css?v=1224q">
+<script src="top.js?v=1224r"></script>
+<link rel="stylesheet" href="lux.css?v=1224r">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -1112,7 +1112,7 @@ function drawLine(host, pts, opt){
     s += '<text x="' + (m2.l - 9) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(opt.yfmt(v)) + "</text>";
   }
 
-  var nx = W < 520 ? 3 : 5;
+  var nx = W < 420 ? 2 : W < 520 ? 3 : 5;
   var short = (x1 - x0) < 2 * 864e5;
   var prevLab = null;
   for (var j = 0; j <= nx; j++){
@@ -2148,7 +2148,7 @@ function renderFoot(){
 
     "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증과 모의 계좌의 결과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 수치는 엔진 장부와 거래소 기록을 그대로 가져오며, 수기로 수정하지 않습니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.</p>" +
     "<p>원화는 1 USDT = " + fmt(D.krw_per_usdt || 1350, 0) + "원 기준 환산값입니다. 평가 계좌의 포지션별 평가 손익은 타 거래소 시세 기준 추정치이며, 계좌 평가금과 실현 손익은 거래소가 제공한 값 그대로입니다. '열린 거래가 모두 익절되면' 수치는 현재 등록된 익절가에 모두 도달한다고 가정한 수수료 전 추정치입니다.</p>" +
-    '<p><a class="lk" href="index.html">← 메인 페이지로 돌아가기</a> · <a class="lk" href="history.html">날짜별 기록과 정정 이력</a> · <a class="lk" href="policy.html">세는 기준과 위험 고지</a> · 데이터 기준 시각 ' + esc(D.updated || tFull(D.updated_ms)) + " (한국 시각)</p>";
+    '<p class="ft-l"><a class="lk" href="index.html">← 메인 페이지로 돌아가기</a> <a class="lk" href="history.html">날짜별 기록과 정정 이력</a> <a class="lk" href="policy.html">세는 기준과 위험 고지</a> 데이터 기준 시각 ' + esc(D.updated || tFull(D.updated_ms)) + " (한국 시각)</p>";
 }
 function renderAll(){
   if (!D){ $("#liveBody").innerHTML = '<div class="card empty">자료를 불러오지 못했습니다. 잠시 뒤 다시 여십시오.</div>'; return; }
@@ -2225,7 +2225,7 @@ pull();
 setInterval(pull, 300000);
 })();
 </script>
-<script src="fx.js?v=1224p"></script>
+<script src="fx.js?v=1224q"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>
