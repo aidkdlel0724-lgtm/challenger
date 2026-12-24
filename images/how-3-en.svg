@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <linearGradient id="h3-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#12203c"/>
-      <stop offset="1" stop-color="#0b1324"/>
+      <stop offset="0" stop-color="#eaf3ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
   </defs>
   <rect width="760" height="300" fill="url(#h3-bg)"/>
-  <path d="M214 104H318M442 104H546" stroke="#a3b4d4" stroke-opacity=".55" stroke-width="2.5"/>
-  <path d="M308 96l10 8-10 8M536 96l10 8-10 8" stroke="#a3b4d4" stroke-opacity=".8" stroke-width="2.5"/>
-  <rect x="251" y="89" width="30" height="30" rx="7" transform="rotate(45 266 104)" fill="#0b1324" stroke="#eaf0ff" stroke-opacity=".85" stroke-width="2"/>
-  <path d="M260 104l4.5 4.5 8-9" stroke="#eaf0ff" stroke-width="2.6"/>
-  <circle cx="166" cy="104" r="46" fill="#0d1524" stroke="#a3b4d4" stroke-width="2.5" stroke-dasharray="7 7"/>
-  <path d="M146 116l12-14 10 8 16-20" stroke="#a3b4d4" stroke-width="3"/>
-  <circle cx="380" cy="104" r="50" fill="#16264a" stroke="#5b8cff" stroke-width="3"/>
-  <path d="M358 118l13-16 11 9 18-23" stroke="#5b8cff" stroke-width="3.5"/>
-  <circle cx="594" cy="104" r="46" fill="#1b1a3d" stroke="#a78bfa" stroke-width="2.5"/>
-  <path d="M574 116l12-14 10 8 16-20" stroke="#a78bfa" stroke-width="3"/>
+  <path d="M214 104H318M442 104H546" stroke="#5b6678" stroke-opacity=".55" stroke-width="2.5"/>
+  <path d="M308 96l10 8-10 8M536 96l10 8-10 8" stroke="#5b6678" stroke-opacity=".8" stroke-width="2.5"/>
+  <rect x="251" y="89" width="30" height="30" rx="7" transform="rotate(45 266 104)" fill="#ffffff" stroke="#14171d" stroke-opacity=".85" stroke-width="2"/>
+  <path d="M260 104l4.5 4.5 8-9" stroke="#14171d" stroke-width="2.6"/>
+  <circle cx="166" cy="104" r="46" fill="#ffffff" stroke="#5b6678" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <path d="M146 116l12-14 10 8 16-20" stroke="#5b6678" stroke-width="3"/>
+  <circle cx="380" cy="104" r="50" fill="#d9e8ff" stroke="#3a86ff" stroke-width="3"/>
+  <path d="M358 118l13-16 11 9 18-23" stroke="#3a86ff" stroke-width="3.5"/>
+  <circle cx="594" cy="104" r="46" fill="#ece8ff" stroke="#7c5ce0" stroke-width="2.5"/>
+  <path d="M574 116l12-14 10 8 16-20" stroke="#7c5ce0" stroke-width="3"/>
   <g font-family="Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif" font-size="26" font-weight="700" text-anchor="middle">
-    <text x="150" y="190" fill="#a3b4d4">Demo account</text>
-    <text x="266" y="40" fill="#eaf0ff" font-size="22">A person decides</text>
-    <text x="380" y="192" fill="#eaf0ff">Live</text>
-    <text x="594" y="190" fill="#c4b5fd">Prop account</text>
+    <text x="150" y="190" fill="#5b6678">Demo account</text>
+    <text x="266" y="40" fill="#14171d" font-size="22">A person decides</text>
+    <text x="380" y="192" fill="#14171d">Live</text>
+    <text x="594" y="190" fill="#6d4bb8">Prop account</text>
   </g>
 </svg>

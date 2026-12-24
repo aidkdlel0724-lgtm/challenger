@@ -1,27 +1,27 @@
 /* 룰로그 공용 머리띠 — 다섯 화면이 같은 메뉴를 쓴다. 언어 전환(top.js)과 영어 화면에서만 바뀌는 글자 꼴도 여기 한 곳. */
-.tnav{position:sticky;top:0;z-index:50;height:68px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(10,10,11,.86);border-bottom:1px solid rgba(255,255,255,.08);
+.tnav{position:sticky;top:0;z-index:50;height:68px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(255,255,255,.86);border-bottom:1px solid rgba(17,38,80,.104);
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em}
 .tnav-in{max-width:1328px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:24px}
-.tlogo{display:flex;align-items:center;gap:11px;flex:none;color:#f2f1ee;text-decoration:none}
+.tlogo{display:flex;align-items:center;gap:11px;flex:none;color:#14171d;text-decoration:none}
 .tlogo svg{width:40px;height:40px;flex:none;display:block}
 .tlogo b{font-size:23px;font-weight:900;letter-spacing:-.045em;display:block;line-height:1.1;white-space:nowrap}
-.tlogo i{font-size:11.5px;font-style:normal;font-weight:700;color:#807f7b;letter-spacing:.3em;display:block;line-height:1.5}
+.tlogo i{font-size:11.5px;font-style:normal;font-weight:700;color:#606979;letter-spacing:.3em;display:block;line-height:1.5}
 .tmenu{display:flex;gap:2px;margin-left:auto;align-items:center}
-.tmenu>a{padding:9px 13px;border-radius:10px;font-size:15px;line-height:1.5;color:#a8a7a3;font-weight:600;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s}
-.tmenu>a:hover{color:#f2f1ee;background:rgba(255,255,255,.06)}
-.tmenu>a.cur,.tmenu>a[aria-current]{color:#f2f1ee;background:rgba(206,188,150,.14);box-shadow:inset 0 0 0 1px rgba(206,188,150,.28)}
-.tmenu>a.tgo,.tmenu>a.tgo:hover{margin-left:8px;padding:9px 17px;color:#fff;font-weight:800;background:linear-gradient(180deg,#d9cdb0,#b9a67e);box-shadow:inset 0 1px 0 rgba(255,255,255,.32)}
-.tmenu>a.tgo:hover{background:linear-gradient(180deg,#d9cdb0,#b9a67e)}
-.tlang{display:inline-flex;align-items:center;gap:2px;margin-left:10px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);flex:none}
-.tlang a{padding:4px 11px;border-radius:999px;font-size:13px;line-height:1.5;font-weight:700;color:#807f7b;text-decoration:none;white-space:nowrap}
-.tlang a:hover{color:#f2f1ee}
-.tlang a[aria-current]{background:rgba(255,255,255,.12);color:#f2f1ee}
-.tmenu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px;cursor:pointer;color:#f2f1ee}
+.tmenu>a{padding:9px 13px;border-radius:10px;font-size:15px;line-height:1.5;color:#464e5c;font-weight:600;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s}
+.tmenu>a:hover{color:#14171d;background:rgba(20,60,130,.045)}
+.tmenu>a.cur,.tmenu>a[aria-current]{color:#14171d;background:rgba(0,101,255,.084);box-shadow:inset 0 0 0 1px rgba(0,101,255,.168)}
+.tmenu>a.tgo,.tmenu>a.tgo:hover{margin-left:8px;padding:9px 17px;color:#ffffff;font-weight:800;background:linear-gradient(180deg,#1f78ff,#0065ff);box-shadow:inset 0 1px 0 rgba(17,38,80,.256)}
+.tmenu>a.tgo:hover{background:linear-gradient(180deg,#1f78ff,#0065ff)}
+.tlang{display:inline-flex;align-items:center;gap:2px;margin-left:10px;padding:3px;border-radius:999px;border:1px solid rgba(17,38,80,.182);background:rgba(20,60,130,.03);flex:none}
+.tlang a{padding:4px 11px;border-radius:999px;font-size:13px;line-height:1.5;font-weight:700;color:#606979;text-decoration:none;white-space:nowrap}
+.tlang a:hover{color:#14171d}
+.tlang a[aria-current]{background:rgba(20,60,130,.09);color:#14171d}
+.tmenu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(17,38,80,.182);border-radius:10px;padding:8px;cursor:pointer;color:#14171d}
 .tnav .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
-.tnav .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#cebc96,#e2d8c0);border-radius:0 2px 2px 0;transition:width .12s linear}
+.tnav .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0065ff,#4d94ff);border-radius:0 2px 2px 0;transition:width .12s linear}
 @media (max-width:1080px){
   .tmenu{display:none}
-  .tmenu.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(10,10,11,.98);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 16px 16px;gap:2px;margin:0;z-index:51}
+  .tmenu.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(255,255,255,.98);border-bottom:1px solid rgba(17,38,80,.104);padding:10px 16px 16px;gap:2px;margin:0;z-index:51}
   .tmenu>a{padding:12px 13px}
   .tmenu>a.tgo,.tmenu>a.tgo:hover{margin:8px 0 0;text-align:center}
   .tlang{margin:10px 0 0;align-self:flex-start}
@@ -31,15 +31,15 @@
 @media print{ .tnav{position:static} .tmenu,.tmenu-btn{display:none} }
 
 /* 기록 화면에서 상품으로 가는 띠 */
-.goband{display:flex;align-items:center;gap:22px;margin:14px 0 0;padding:15px 16px 15px 24px;border-radius:16px;border:1px solid rgba(206,188,150,.3);background:rgba(206,188,150,.09)}
+.goband{display:flex;align-items:center;gap:22px;margin:14px 0 0;padding:15px 16px 15px 24px;border-radius:16px;border:1px solid rgba(0,101,255,.255);background:rgba(0,101,255,.054)}
 .goband.end{margin:64px 0 0}
-.goband p{margin:0 auto 0 0;font-size:16.5px;line-height:1.5;color:#a8a7a3}
-.goband p b{color:#f2f1ee;font-weight:700;margin-right:12px}
+.goband p{margin:0 auto 0 0;font-size:16.5px;line-height:1.5;color:#464e5c}
+.goband p b{color:#14171d;font-weight:700;margin-right:12px}
 .goband a{flex:none;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
-.goband .gb-l{color:#e2d8c0}
-.goband .gb-l:hover{color:#f2f1ee}
-.goband .gb-b{color:#fff;background:#b9a67e;border-radius:11px;padding:11px 20px}
-.goband .gb-b:hover{background:#b9a67e}
+.goband .gb-l{color:#0057e0}
+.goband .gb-l:hover{color:#14171d}
+.goband .gb-b{color:#ffffff;background:#0065ff;border-radius:11px;padding:11px 20px}
+.goband .gb-b:hover{background:#0065ff}
 @media (max-width:760px){ .goband{flex-wrap:wrap;gap:12px 18px;padding:16px} .goband p{flex:1 1 100%} .goband p b{display:block;margin:0} }
 
 /* 영어 화면 */

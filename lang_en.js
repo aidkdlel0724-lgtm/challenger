@@ -4032,3 +4032,25 @@ Object.assign(window.RL_EN.d, {
 "교육 · 참고용 코드입니다. 수익을 약속하지 않고, 지난 성적은 앞날을 보장하지 않습니다. 구매한 코드는 주문을 넣지 않습니다. 주문하신 규칙은 그 주문을 만드는 데만 쓰고, 다른 분께 팔지 않습니다.": "Code for learning and reference. We promise no returns, and past results do not guarantee the future. The code you buy places no orders. The rules you order with are used only to build your order and are never sold to anyone else.",
 });
 /* 12-24 공개 18 끝 */
+/* 12-24 공개 19(apply_pub19.py) */
+Object.assign(window.RL_EN.d, {
+"이용하기": "Product",
+"이용 안내": "Information",
+"메일 주소": "Email address",
+"비밀번호": "Password",
+"가입하기": "Sign up",
+"거래 알림": "Trade alerts",
+"작동 방식 자세히 보기": "See how it works in detail",
+"알림 받기": "Get alerts",
+"요금제 고르기": "Pick a plan",
+"가입부터 알림까지 세 단계": "Three steps from sign-up to alerts",
+"거래 시작 알림": "Trade opened",
+"손절 이동 알림": "Stop moved",
+"거래 종료 알림": "Trade closed",
+"바닥 메뉴": "Footer menu",
+"ZECUSDT 숏 진입": "ZECUSDT short entry",
+"메일 주소와 비밀번호로 가입합니다.": "Create an account with an email address and a password.",
+"알림 받고 직접 따라 하기와 자동으로 따라 하기(설치형)는 값이 같습니다. 하나만 고르면 됩니다.": "Alerts to follow yourself and automatic following (installed) cost the same. Pick just one.",
+"거래가 시작되면 알림이 옵니다. 자동으로 따라 하기는 내 PC의 프로그램이 주문까지 넣습니다.": "An alert arrives when a trade opens. With automatic following, the program on your PC also places the order."
+});
+/* 12-24 공개 19 끝 */
