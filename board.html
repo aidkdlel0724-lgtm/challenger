@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225a"></script>
-<link rel="stylesheet" href="lux.css?v=1225a">
+<script src="top.js?v=1225b"></script>
+<link rel="stylesheet" href="lux.css?v=1225b">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -1035,8 +1035,8 @@ function drawLine(host, pts, opt){
     var a2 = segs[widestI - 1][segs[widestI - 1].length - 1], b3 = segs[widestI][0];
 
     var gapN = segs.length - 1;
-    s += '<text x="' + ((X(a2[0]) + X(b3[0])) / 2) + '" y="' + ((Y(a2[1]) + Y(b3[1])) / 2 - 8) + '" text-anchor="middle">데이터 공백 ' +
-      Math.round(widest / 36e5) + "시간" + (gapN > 1 ? " · 외 " + (gapN - 1) + "곳" : "") + "</text>";
+
+    var gn = $("#chartN"); if (gn && host.id === "chartA"){ gn.hidden = false; gn.textContent = "회색 점선은 데이터 공백 구간이며, 가장 긴 공백은 " + Math.round(widest / 36e5) + "시간, 모두 " + gapN + "곳입니다."; }
   }
   s += '<path d="' + dAll + '" fill="none" stroke="#0065ff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
   var last = pts[pts.length - 1], lx = X(last[0]), ly = Y(last[1]);
@@ -2017,7 +2017,7 @@ pull();
 setInterval(pull, 300000);
 })();
 </script>
-<script src="fx.js?v=1224q"></script>
+<script src="fx.js?v=1225b"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>

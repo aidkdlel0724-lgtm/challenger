@@ -1395,3 +1395,44 @@ details:is(.in,.at-d,.team-d,.sx-more,.terms-d,#statsBox details)>summary::after
 details[open]:is(.in,.at-d,.team-d,.sx-more,.terms-d,#statsBox details)>summary::after,#how .stat[aria-expanded="true"] .st-more i::after,.read-note.fr[open]>summary>i::after{transform:rotate(-135deg);vertical-align:-2px}
 details.st-d>summary::after{width:9px !important;height:9px !important;border:0 solid currentColor !important;border-width:0 2px 2px 0 !important;transform:rotate(45deg) !important}details.st-d[open]>summary::after{transform:rotate(-135deg) !important}
 /* 12-25 공개 31 끝 */
+/* 12-25 공개 32(apply_pub32.py) */
+/* 외국말 첫 화면 카드: 이름표가 길어도 칸 안에, 가격은 한 줄 */
+.hp-a .shot-side .hrow>div{min-width:0}
+html.tr-on .hp-a .shot-side .hrow>div{padding:14px 6px 14px 10px}
+html.tr-on .hp-a .hrow .k{font-size:15px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.hp-dl dd{white-space:nowrap}
+.hp-dl div{min-width:0;padding:8px 7px}
+html.en .hp-dl dt{overflow-wrap:anywhere;line-height:1.35}
+.lx-home .hx .hx-safe,.hx .hx-safe{font-size:17px;color:var(--ink2)}
+.lx-home .hx .lede,.hx .lede{text-wrap:balance !important}
+/* 상품 그림 넷은 모두 우리 화면. 그림 아래 한 줄 */
+#fits .who-item .who-img,.fx #fits .who-item .who-img.fx-photo{overflow:visible;margin-bottom:34px;border:1px solid var(--line2) !important}
+#fits .who-item .who-img::after{display:none}
+#fits .who-item .who-img img{border-radius:15px;object-fit:cover;object-position:0 0;filter:none !important}
+#fits .who-cap{position:absolute;left:2px;right:0;top:calc(100% + 8px);margin:0;font-size:15px;line-height:1.5;color:var(--ink3);opacity:1;transform:none}
+/* 요금 묻고 답하기: 접혀 있을 때 한 줄 */
+.pq{margin:28px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff}
+.pq>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 24px;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;list-style:none}
+.pq>summary::-webkit-details-marker{display:none}
+.pq>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:translateY(-3px) rotate(45deg)}
+.pq[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.pq dl{margin:0;padding:0 24px 12px}
+.pq dl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.pq dt{font-size:17px;font-weight:700;color:var(--ink)}
+.pq dd{margin:0;font-size:17px;line-height:1.65;color:var(--ink2)}
+@media (max-width:640px){.pq>summary{padding:12px 18px}.pq dl{padding:0 18px 8px}.pq dl>div{grid-template-columns:minmax(0,1fr)}}
+/* 코드 제작소 외국말 값 */
+#price td.usd b,#price td.usd small{display:block}
+#price td.usd b{font-size:19px}
+#price td.usd small,.pc-from small{font-size:15px;font-weight:400;color:var(--ink3)}
+.pc26 .cta{flex-wrap:wrap}
+body:has(#shop) header.top .pc26 .pc-from{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0}
+.pc-from b{font-size:24px;color:var(--ink);letter-spacing:-.02em}
+/* 작동 방식 1440: 제목과 첫 장면 사이 빈 자리 */
+@media (min-width:901px){.lx-deep .fx-life-pin{height:auto;top:72px;align-items:flex-start;padding:52px 0 56px}.lx-deep .fx-life-card[data-ph="0"] .fx-lc-bar{opacity:.55}.lx-deep .fx-life-card:not([data-ph="3"]) .fx-lc-res{opacity:.3}}
+/* 홍보관 휴대폰 외국말 제목 */
+@media (max-width:560px){html.tr-on body:has(#look) h1{font-size:27px !important}}
+/* 외국말 1440 가입 단추 좌우 여백(스페인어에서 6px 이던 것) */
+@media (min-width:1400px){html.nav-t.tr-on .tmenu a.tgo{padding-left:14px !important;padding-right:14px !important}}
+@media (max-width:560px){html.en body .seg button{white-space:normal !important;overflow-wrap:anywhere;line-height:1.3}}
+/* 12-25 공개 32 끝 */

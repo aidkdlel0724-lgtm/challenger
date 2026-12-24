@@ -128,8 +128,8 @@ main #resT{font-size:30px !important;font-weight:700 !important;letter-spacing:-
 .xt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px;margin:24px 0 6px;align-items:start}
 .xt h3,.xs h3,.xd h3{font-size:18px !important;font-weight:700 !important;letter-spacing:-.02em !important;margin-bottom:10px}
 .xt h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.xt h3 a{white-space:nowrap;font-size:16px;font-weight:600;color:var(--accent-2);min-height:0 !important;position:relative}
-.xt h3 a::after{content:"";position:absolute;inset:-14px -8px}
+.xt h3 a{white-space:nowrap;font-size:16px;font-weight:600;color:var(--accent-2);display:inline-flex;align-items:center;min-height:48px !important;margin:-13px 0}
+.seg-n{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--ink-2)}
 .quick{display:flex;flex-wrap:wrap;gap:8px}
 .quick button,.gh button,.stb{min-height:48px;padding:6px 16px;border:1px solid var(--line-2);border-radius:8px;background:#fff;font-size:16px;font-weight:600;color:var(--ink-2);cursor:pointer}
 .quick button:hover,.gh button:hover,.stb:hover{border-color:var(--accent);color:var(--accent-2)}
@@ -322,8 +322,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225a"></script>
-<link rel="stylesheet" href="lux.css?v=1225a">
+<script src="top.js?v=1225b"></script>
+<link rel="stylesheet" href="lux.css?v=1225b">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(17,38,80,.182);border-radius:14px;color:#464e5c;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그립니다. 지금은 자바스크립트가 꺼져 있어 결과가 보이지 않습니다.</p></noscript>
@@ -491,10 +491,11 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       <div>
         <h3>셈에 넣을 기록 기간</h3>
         <div class="seg" id="segPer" role="group" aria-label="기간">
-          <button type="button" data-v="all">전체<small>6년 9개월</small></button>
-          <button type="button" data-v="old">2020 ~ 23<small>전략을 고를 때 쓰지 않은 기간</small></button>
-          <button type="button" data-v="new">2024 ~ 26<small>전략을 고를 때 쓴 기간</small></button>
+          <button type="button" data-v="all">전체</button>
+          <button type="button" data-v="old">2020 ~ 23</button>
+          <button type="button" data-v="new">2024 ~ 26</button>
         </div>
+        <p class="seg-n">전체는 6년 9개월입니다. 2020 ~ 23은 전략을 고를 때 쓰지 않은 기간이고, 2024 ~ 26은 고를 때 쓴 기간입니다.</p>
       </div>
     </div>
   </details>
@@ -894,8 +895,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     var aw = w ? sw / w : 0, al = l ? sl / l : 0, win = w / n * 100, be = (aw + al) > 0 ? al / (aw + al) * 100 : 0;
     var sc = 70, X = function(v){ return Math.min(100, v / sc * 100).toFixed(1) + "%"; };
     $("beG").innerHTML = '<i style="width:' + X(win) + '"></i><u style="left:' + X(be) + '"></u>' +
-      '<span class="t" style="left:' + X(win) + '">실제 ' + win.toFixed(1) + '%</span><span class="b" style="left:' + X(be) + '">본전 ' + be.toFixed(1) + '%</span>';
-    $("beP").innerHTML = '이길 때 평균 <b>' + aw.toFixed(2) + 'R</b>을 벌고 질 때 평균 <b>' + al.toFixed(2) + 'R</b>을 잃었습니다. 그래서 10번 중 ' + (be / 10).toFixed(1) + '번만 이겨도 본전이고, 실제로는 ' + (win / 10).toFixed(1) + '번을 이겼습니다. (1R = 한 건에서 미리 정한 손실 크기)';
+      '<span class="t" style="left:' + X(win) + '">검증 승률 ' + win.toFixed(1) + '%</span><span class="b" style="left:' + X(be) + '">본전 ' + be.toFixed(1) + '%</span>';
+    $("beP").innerHTML = '이길 때 평균 <b>' + aw.toFixed(2) + 'R</b>을 벌고 질 때 평균 <b>' + al.toFixed(2) + 'R</b>을 잃었습니다. 그래서 10번 중 ' + (be / 10).toFixed(1) + '번만 이겨도 본전이고, 과거 검증에서는 ' + (win / 10).toFixed(1) + '번을 이겼습니다. (1R = 한 건에서 미리 정한 손실 크기)';
     return { n: n, win: win, be: be };
   }
   var last = null;
@@ -1051,7 +1052,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   if (!anchor()) readHash(); drawStudy(); refresh();
 })();
 </script>
-<script src="fx.js?v=1224q"></script>
+<script src="fx.js?v=1225b"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>

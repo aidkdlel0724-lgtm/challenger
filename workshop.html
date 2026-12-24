@@ -95,8 +95,8 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 </style>
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225a"></script>
-<link rel="stylesheet" href="lux.css?v=1225a">
+<script src="top.js?v=1225b"></script>
+<link rel="stylesheet" href="lux.css?v=1225b">
 <style>
 
 body:has(#shop) header.top{padding:72px 0 48px}
@@ -265,6 +265,19 @@ body:has(#shop) header.top>.wf-order:has(.wf-go:hover){border-color:rgba(0,101,2
 
 <script src="data.js"></script>
 <script>
+
+(function(){
+  if (window.RL_LANG !== "en") return;
+  var rate = (window.SITE_DATA || {}).krw_per_usdt || 1350;
+  function p(w, from){ return "<b>" + (from ? "From " : "") + "≈ US$" + Math.round(w / rate).toLocaleString("en-US") + "</b><small>₩" + w.toLocaleString("en-US") + "</small>"; }
+  function num(s){ var m = /([\d,]+)원/.exec(s); return m ? +m[1].replace(/,/g, "") : 0; }
+  [].forEach.call(document.querySelectorAll("#price td.v"), function(td){ var w = num(td.textContent); if (w){ td.innerHTML = p(w); td.classList.add("usd"); } });
+  [].forEach.call(document.querySelectorAll(".pc26 .cta .btn"), function(a){
+    var t = a.firstChild, w = t && num(t.nodeValue); if (!w) return;
+    t.nodeValue = t.nodeValue.replace(/^[\d,]+원부터 /, "");
+    var q = document.createElement("p"); q.className = "pc-from"; q.innerHTML = p(w, true); a.parentNode.insertBefore(q, a);
+  });
+})();
 
 (function(){
   var D = window.SITE_DATA || {}, T = ((D.demo || {}).by_team) || [];

@@ -9,7 +9,7 @@
   var NAME = { ko: "한국어", en: "English", ja: "日本語", "zh-CN": "简体中文", "zh-TW": "繁體中文", es: "Español", "pt-BR": "Português", vi: "Tiếng Việt", id: "Bahasa Indonesia", th: "ไทย", tr: "Türkçe", ru: "Русский", de: "Deutsch", fr: "Français",
     it: "Italiano", pl: "Polski", nl: "Nederlands", uk: "Українська", hi: "हिन्दी", ar: "العربية", xx: "Ŵörld têst" };
   var APP_ON = ["ko", "en"];   /* 가입 · 요금제(서비스) 화면이 아는 언어. 나머지 말에서는 영어로 보낸다 */
-  var doc = document, root = doc.documentElement, V = "1225a";
+  var doc = document, root = doc.documentElement, V = "1225b";
 
   /* 'pt-PT' · 'zh-Hant-HK' 같은 꼴을 우리 코드로. 준비된 언어가 아니면 빈 글 */
   function pick(s) {
@@ -94,6 +94,10 @@
     if (b && n) {
       b.addEventListener("click", function () { b.setAttribute("aria-expanded", n.classList.toggle("open") ? "true" : "false"); });
       n.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+      /* 12-25 공개 32: 바깥을 누르거나 Esc 를 누르면 닫는다 */
+      var shut = function () { if (!n.classList.contains("open")) return false; n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); return true; };
+      doc.addEventListener("click", function (e) { if (!n.contains(e.target) && !b.contains(e.target)) shut(); });
+      doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && shut()) b.focus(); });
     }
     /* 가입 · 요금제 화면은 주소가 다른 곳일 수 있어(저장된 선택을 못 읽음) 언어를 주소에 실어 보낸다. 그 화면이 모르는 말이면 영어로 */
     if (LANG === "en") [].forEach.call(doc.querySelectorAll("a[data-app]"), carry);

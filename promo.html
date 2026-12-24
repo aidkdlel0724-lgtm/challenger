@@ -135,14 +135,12 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 .yts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .yts>li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;min-width:0}
 .yts.top>li{border:2px solid var(--brand)}
-.yt-f{position:relative;aspect-ratio:16/9;background:#e8eef8}
-.yt-f::before{content:"";position:absolute;left:50%;top:50%;border:solid transparent;border-width:16px 0 16px 26px;border-left-color:#9fb1cd;transform:translate(-40%,-50%)}
-.yt-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.yt-b{display:flex;flex-direction:column;flex:1;padding:18px 22px 12px}
-.yt-h{display:flex;align-items:center;gap:10px;min-width:0}
+
+.yt-b{display:flex;flex-direction:column;flex:1;padding:22px 22px 12px}
+.yt-h{display:flex;align-items:center;gap:14px;min-width:0;margin-top:8px}
+.yt-m{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#e8f1ff;color:#0057e0;font-style:normal;font-size:24px;font-weight:800;line-height:1}
 .yt-h h4{margin:0;font-size:19px;line-height:1.4;letter-spacing:-.02em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.yt-h span{flex:none;padding:1px 10px;border-radius:8px;background:#eef1f6;color:var(--ink2);font-size:15px;font-weight:600}
-.yt-b>p{margin:6px 0 8px;font-size:17px;line-height:1.55;height:3.1em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.yt-b>p{margin:16px 0 10px;font-size:18px;line-height:1.55;min-height:3.1em;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .yt-b>a{display:inline-flex;align-items:center;min-height:48px;margin-top:auto;align-self:flex-start;color:var(--brand2);font-weight:700;font-size:17px}
 .yt-b>a:hover{text-decoration:underline}
 .yts>li.mine{grid-column:span 2;justify-content:center;align-items:center;text-align:center;padding:32px 24px;border:2px dashed #a9c6f5;background:#f5f9ff}
@@ -159,8 +157,8 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 </style>
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225a"></script>
-<link rel="stylesheet" href="lux.css?v=1225a">
+<script src="top.js?v=1225b"></script>
+<link rel="stylesheet" href="lux.css?v=1225b">
 </head>
 <body>
 <header class="tnav" id="nav">
@@ -231,19 +229,19 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
     <h2>유튜브 자리 모습</h2>
     <div class="yg"><h3>맨 위 고정</h3><p><b class="mono">월 190,000원</b></p></div>
     <ul class="yts top" data-slot="top">
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
     </ul>
     <div class="yg"><h3>기본 자리</h3><p><b class="mono">월 49,000원</b></p></div>
     <ul class="yts" data-slot="basic">
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
-        <li class="yt"><div class="yt-f"></div><div class="yt-b"><div class="yt-h"><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
+        <li class="yt"><div class="yt-b"><div class="yt-h"><i class="yt-m"></i><h4>&nbsp;</h4></div><p></p><a>&nbsp;</a></div></li>
         <li class="mine"><h4>내 채널 자리</h4><p>기본 자리 월 49,000원</p><a class="btn btn-p" href="/promo/apply?kind=youtube" data-app="/promo/apply?kind=youtube">유튜브 홍보 신청 <span aria-hidden="true">→</span></a></li>
     </ul>
     <details class="cex"><summary>종류별 광고 카드 예시</summary><div class="cex-in">
@@ -350,37 +348,14 @@ footer a{color:var(--ink2);font-weight:700;margin-right:16px}
 
 (function () {
   "use strict";
-  var ID = /^[\w-]{11}$/, wait = new Map(), io = null;
+  var ID = /^[\w-]{11}$/;
   function el(t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; }
-  function play(f) {
-    if (f.firstChild) return;
-    var i = el("iframe");
-    i.title = f.getAttribute("data-t"); i.lang = f.getAttribute("data-l");
-    i.referrerPolicy = "strict-origin-when-cross-origin";
-    i.allow = "encrypted-media; picture-in-picture; fullscreen"; i.allowFullscreen = true;
-    i.src = "https://www.youtube-nocookie.com/embed/" + f.getAttribute("data-v") + "?rel=0";
-    f.appendChild(i);
-  }
-
-  document.addEventListener("securitypolicyviolation", function (e) {
-    if (!/^(frame|child|default)-src/.test(e.effectiveDirective || "")) return;
-    if (io) io.disconnect();
-    [].forEach.call(document.querySelectorAll(".yt-f iframe"), function (x) { x.remove(); });
-  });
-  if ("IntersectionObserver" in window) io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      var f = e.target;
-      if (!e.isIntersecting) { clearTimeout(wait.get(f)); wait.delete(f); return; }
-      if (!wait.has(f)) wait.set(f, setTimeout(function () { io.unobserve(f); play(f); }, 350));
-    });
-  }, { threshold: 0.4 });
   function card(v, n) {
-    var li = el("li", "yt"), f = el("div", "yt-f"), b = el("div", "yt-b"), h = el("div", "yt-h"), c = el("h4", "", v.channel), t = el("p", "", v.title), a = el("a", "", "유튜브에서 보기 →");
-    c.lang = t.lang = v.lang; c.translate = t.translate = false; t.id = "yt" + n; t.title = v.title;
-    f.setAttribute("data-v", v.id); f.setAttribute("data-t", v.channel + ": " + v.title); f.setAttribute("data-l", v.lang);
+    var li = el("li", "yt"), b = el("div", "yt-b"), h = el("div", "yt-h"), m = el("i", "yt-m", Array.from(v.channel)[0]), c = el("h4", "", v.channel), t = el("p", "", v.title), a = el("a", "", "유튜브에서 보기 →");
+    m.setAttribute("aria-hidden", "true"); m.lang = v.lang; m.translate = false;
+    c.lang = t.lang = v.lang; c.translate = t.translate = false; t.id = "yt" + n; t.title = v.title; c.title = v.channel;
     a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-describedby", t.id);
-    h.appendChild(c); b.appendChild(el("p", "yt-no", "자리 예시입니다. 광고주가 아닙니다.")); b.appendChild(h); b.appendChild(t); b.appendChild(a); li.appendChild(f); li.appendChild(b);
-    if (io) io.observe(f);
+    h.appendChild(m); h.appendChild(c); b.appendChild(el("p", "yt-no", "자리 예시입니다. 광고주가 아닙니다.")); b.appendChild(h); b.appendChild(t); b.appendChild(a); li.appendChild(b);
     return li;
   }
   function fill(list) {

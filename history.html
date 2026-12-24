@@ -552,8 +552,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225a"></script>
-<link rel="stylesheet" href="lux.css?v=1225a">
+<script src="top.js?v=1225b"></script>
+<link rel="stylesheet" href="lux.css?v=1225b">
 <style>.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}</style>
 <style>
 
@@ -1204,6 +1204,7 @@ function baRows(items){
       '<span class="ar">→</span><span class="af">' + esc(it.after == null ? "–" : it.after) + "</span></div>";
   }).join("");
 }
+function noDash(s){ return window.RL_LANG === "en" ? s : String(s).replace(/ — /g, ", "); }
 function renderFixes(){
   var rows = myFixes(), host = $("#fixes");
   if (!host) return;
@@ -1218,25 +1219,25 @@ function renderFixes(){
     var it = f.items || [], first = it[0] || {};
     var head = it.length ? esc(first.name || "") + " " + esc(first.before == null ? "–" : first.before) +
       " → " + esc(first.after == null ? "–" : first.after) + (it.length > 1 ? " 외 " + (it.length - 1) + "곳" : "") : "";
-    if (f.now) head = esc(f.now);
+    if (f.now) head = esc(noDash(f.now));
     var auto = f.by === "자동";
     var dir = fixDir(f);
     var dirChip = dir ? '<span class="dir ' + dir.k + '">' + dir.t + "</span>" : "";
     return '<details class="fix" id="fx-' + i + '">' +
       '<summary><span class="fx-w">' + esc(String(f.when || "").slice(5)) + "<span>정정 시각</span></span>" +
-      '<span class="fx-m"><b>' + esc(String(f.what || "숫자 정정").replace(/프랍 챌린지/g, "평가 계좌")) + "</b>" +
+      '<span class="fx-m"><b>' + esc(noDash(String(f.what || "숫자 정정").replace(/프랍 챌린지/g, "평가 계좌"))) + "</b>" +
         '<span class="ba">' + dirChip + '<span class="bax">' + head + "</span></span></span>" +
       '<span class="fx-by ' + (auto ? "a" : "h") + '">' + (auto ? "자동" : "사람") + "</span>" +
       '<span class="fx-k">›</span></summary>' +
       '<div class="fix-body"><div class="fx4">' +
-        '<div class="r"><span class="lb">무엇을</span><div class="vl"><b>' + esc(String(f.what || "–").replace(/프랍 챌린지/g, "평가 계좌")) + "</b>" +
-          (f.now ? '<p class="fx-now">' + esc(f.now) + "</p>" : "") + (it.length ? '<div class="ba-list">' + baRows(it) + "</div>" : "") + "</div></div>" +
+        '<div class="r"><span class="lb">무엇을</span><div class="vl"><b>' + esc(noDash(String(f.what || "–").replace(/프랍 챌린지/g, "평가 계좌"))) + "</b>" +
+          (f.now ? '<p class="fx-now">' + esc(noDash(f.now)) + "</p>" : "") + (it.length ? '<div class="ba-list">' + baRows(it) + "</div>" : "") + "</div></div>" +
         '<div class="r"><span class="lb">언제</span><div class="vl">' + esc(f.when || "–") + " (KST)" +
           (f.log ? ' <span class="muted">· 근거 ' + esc(f.log) + "</span>" : "") + "</div></div>" +
-        '<div class="r"><span class="lb">왜</span><div class="vl">' + esc(f.why || "–") + "</div></div>" +
+        '<div class="r"><span class="lb">왜</span><div class="vl">' + esc(noDash(f.why || "–")) + "</div></div>" +
         '<div class="r"><span class="lb">어느 쪽으로</span><div class="vl">' + dirChip +
           (dir ? (dir.k === "d" ? "공개 성과를 낮추는 쪽의 정정입니다. " : "공개 성과를 올리는 쪽의 정정입니다. ") : "") +
-          (dir || f.effect ? esc(f.effect || "") : "–") + "</div></div>" +
+          (dir || f.effect ? esc(noDash(f.effect || "")) : "–") + "</div></div>" +
       "</div></div></details>";
   }).join("") + "</div>";
 }
@@ -1598,7 +1599,7 @@ pull();
 setInterval(pull, 300000);
 })();
 </script>
-<script src="fx.js?v=1224q"></script>
+<script src="fx.js?v=1225b"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>
