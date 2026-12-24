@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="h1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf3ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="h1-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a86ff"/>
+      <stop offset="1" stop-color="#0065ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="300" fill="url(#h1-bg)"/>
+  <g stroke="#14285a" stroke-opacity=".05" stroke-width="1">
+    <path d="M0 60H760M0 110H760M0 160H760M0 210H760"/>
+    <path d="M130 0V300M260 0V300M390 0V300M520 0V300M650 0V300"/>
+  </g>
+  <path d="M150 72H560" stroke="#5b6678" stroke-opacity=".75" stroke-width="2" stroke-dasharray="7 7"/>
+  <path d="M40 196 L95 168 L140 178 L200 112 L246 76 L292 116 L338 138 L384 108 L428 78 L470 114 L522 134 L584 166 L650 184 L720 192"
+        stroke="url(#h1-line)" stroke-width="3.5"/>
+  <circle cx="246" cy="76" r="11" stroke="#0065ff" stroke-width="2.5" fill="#ffffff"/>
+  <circle cx="428" cy="78" r="11" stroke="#0065ff" stroke-width="2.5" fill="#ffffff"/>
+  <circle cx="246" cy="76" r="3.5" fill="#0065ff"/>
+  <circle cx="428" cy="78" r="3.5" fill="#0065ff"/>
+  <path d="M470 52H720" stroke="#d3233f" stroke-opacity=".8" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M470 114H720" stroke="#14171d" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M470 192H720" stroke="#0a9e64" stroke-opacity=".8" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="470" cy="114" r="6" fill="#14171d"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="25" font-weight="700">
+    <text x="712" y="44" text-anchor="end" fill="#d3233f">止损</text>
+    <text x="712" y="106" text-anchor="end" fill="#14171d">开仓</text>
+    <text x="712" y="218" text-anchor="end" fill="#0a9e64">止盈</text>
+  </g>
+</svg>
