@@ -4006,3 +4006,16 @@ Object.assign(window.RL_EN.d, {
 "같은 분야 #, #등이 크게 오르면 아직 덜 오른 #, #등을 삽니다.": "When coins ranked #1 and #2 in a sector jump, this buys #3 and #4, which have risen less.",
 });
 /* 12-24 공개 16 끝 */
+
+/* 12-24 공개 17(apply_pub17.py) */
+Object.assign(window.RL_EN.d, {
+"#시간마다 계좌 잔고를 확인합니다. 신호 하나로 여러 종목에 들어간 거래는 한 번으로 세고 한 신호에 몰리는 위험의 합에 상한을 두었으며, '과거 검증 기대 대비' 셈이 겹치던 것을 정리하고 기록이 끊기면 알림이 오게 했습니다. 모의 계좌는 @, 실거래는 @에 바꿨습니다.": "The account balance is checked every #1 hours. Trades opened in several coins from one signal count as one, and the total risk piled on one signal has a cap. Double counting in the \"vs. backtest expectation\" figure was cleaned up, and a break in the log raises an alert. The demo account got this on @1, and live on @2.",
+"손절 도달 시 평가금 대비, 전략 크기에 따라 다름. @까지 최고 #%": "Share of equity if the stop-loss is hit. Varies with strategy size. Highest through @1: #1%",
+"운용 자금 자동 맞춤": "Working funds synced automatically",
+"절전 복귀 뒤 지난 신호 차단": "Stale signals blocked after sleep",
+"성과가 흔들리는 폭 표시": "Range of variation shown",
+"#분마다 장부의 운용 자금을 실제 계좌 잔고에 맞춥니다. #% 넘게 다르면 두 번 읽어 같을 때만 맞춥니다. 실거래에는 @, @ 업데이트와 함께 @에 넣었고, 다음에 켤 때부터 적용합니다.": "Every #1 minutes the ledger's working funds are matched to the actual account balance. If they differ by more than #2%, the balance is read twice and matched only when both readings agree. This was added to live on @3 together with the @1 and @2 updates and applies from the next start.",
+"컴퓨터가 절전에서 깨어난 뒤에는 이미 지난 신호로 들어가지 않습니다. $과 월봉 $은 신호를 얼마나 늦게 봤는지도 표시합니다. 모의 계좌는 @에 켰습니다.": "After the computer wakes from sleep, the engine does not enter on signals that have already passed. $1 and the monthly-chart $2 also show how late the signal was seen. The demo account got this on @1.",
+"과거 검증에서 기대한 성과와 견줄 때, 성과가 흔들릴 수 있는 폭을 함께 표시합니다. 거래를 한 건씩 센 값과 같은 신호끼리 묶어 센 값 두 가지입니다. 표시만 바꿨고, 모의 계좌는 @에 켰습니다.": "The comparison with backtest expectations now also shows how much results can vary, in two forms: counted per trade and counted with trades from the same signal grouped. Only the display changed. The demo account got this on @1.",
+});
+/* 12-24 공개 17 끝 */
