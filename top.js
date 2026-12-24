@@ -4,7 +4,7 @@
    어느 언어인지: 주소의 ?lang=en · ko → 저장된 선택(rl_lang) → 브라우저 언어(한국어면 한국어, 아니면 영어). */
 (function () {
   "use strict";
-  var doc = document, root = doc.documentElement, V = "1224u";
+  var doc = document, root = doc.documentElement, V = "1224v";
 
   function saved() {
     var m = /(?:^|;\s*)rl_lang=(ko|en)\b/.exec(doc.cookie || ""); if (m) return m[1];

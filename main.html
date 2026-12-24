@@ -31,6 +31,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap"></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230065ff'/%3E%3Crect x='7' y='7' width='8.5' height='8.5' fill='%23f2f1ee'/%3E%3Crect x='16.5' y='7' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='7' y='16.5' width='8.5' height='8.5' fill='%23f2f1ee' fill-opacity='.32'/%3E%3Crect x='16.5' y='16.5' width='8.5' height='8.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+<link rel="manifest" href="images/icons/site.webmanifest">
 <noscript><style>.rv,.who-img,.who-txt>*{opacity:1 !important;transform:none !important}.pd-open{grid-template-rows:1fr !important;opacity:1 !important}</style></noscript>
 <style>
 :root{
@@ -1408,12 +1411,23 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 .wk-note p{margin:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);font-size:16.5px;color:var(--ink2);line-height:1.6}
 @media (max-width:1080px){.wk-kinds,.wk-cards{grid-template-columns:repeat(2,minmax(0,1fr))} .wk-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.wk-kinds,.wk-cards,.wk-flow,.wk-note{grid-template-columns:minmax(0,1fr)} .wk-c .btn{justify-content:center}}
+
+.ptabs button{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center}
+.ptabs button .ti{grid-row:1 / span 2;width:44px;height:44px;border-radius:12px;background:#eef4ff;display:grid;place-items:center}
+.ptabs button.sel .ti{background:#dbe8ff}
+.ptabs button b{align-self:end}
+.ptabs button small{align-self:start}
+.ptabs .ti img,.plan .pi img,.p-free .pf-ic img{display:block}
+.p-free .pf-ic{flex:0 0 auto;width:56px;height:56px;margin-right:-12px;border-radius:16px;background:#eef4ff;display:grid;place-items:center}
+.plan .pi{width:48px;height:48px;margin:0 0 14px;border-radius:14px;background:#eef4ff;display:grid;place-items:center}
+@media (max-width:620px){.p-free .pf-ic{display:none} .ptabs button{grid-template-columns:40px minmax(0,1fr);column-gap:12px} .ptabs button .ti{width:40px;height:40px}}
+
 </style>
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224u"></script>
-<link rel="stylesheet" href="lux.css?v=1224u">
+<script src="top.js?v=1224v"></script>
+<link rel="stylesheet" href="lux.css?v=1224v">
 </head>
 <body class="lx-home">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1638,12 +1652,12 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       <div class="sec-head c rv">
         <h2>요금제와 이용 방식</h2>
       </div>
-      <div class="p-free rv"><p><b>처음 가입하면 스탠다드 첫 달 무료</b>전략 15개의 알림을 한 달 동안 받아 보고, 요금제는 그다음에 고릅니다.</p><a class="btn btn-p btn-lg" href="/signup?next=%2Ftrial" data-app="/signup?next=%2Ftrial">첫 달 무료로 시작하기</a></div>
+      <div class="p-free rv"><span class="pf-ic" aria-hidden="true"><img src="images/icons/gift.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><p><b>처음 가입하면 스탠다드 첫 달 무료</b>전략 15개의 알림을 한 달 동안 받아 보고, 요금제는 그다음에 고릅니다.</p><a class="btn btn-p btn-lg" href="/signup?next=%2Ftrial" data-app="/signup?next=%2Ftrial">첫 달 무료로 시작하기</a></div>
       <h3 class="pk-q"><b>1</b>주문하는 쪽</h3>
       <div class="ptabs" id="planTabs" role="tablist" aria-label="상품 고르기">
-        <button type="button" role="tab" data-plan="sig" aria-controls="planBox"><b>알림 받고 직접 따라 하기</b><small>내가 직접</small></button>
-        <button type="button" role="tab" data-plan="copy" aria-controls="planBox"><b>자동으로 따라 하기</b><small>내 PC나 거래소, 룰로그 서버에서</small></button>
-        <button type="button" role="tab" data-plan="rec" aria-controls="planBox"><b>거래 구경하기</b><small>주문 없이 보기만</small></button>
+        <button type="button" role="tab" data-plan="sig" aria-controls="planBox"><span class="ti" aria-hidden="true"><img src="images/icons/bell.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><b>알림 받고 직접 따라 하기</b><small>내가 직접</small></button>
+        <button type="button" role="tab" data-plan="copy" aria-controls="planBox"><span class="ti" aria-hidden="true"><img src="images/icons/auto.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><b>자동으로 따라 하기</b><small>내 PC나 거래소, 룰로그 서버에서</small></button>
+        <button type="button" role="tab" data-plan="rec" aria-controls="planBox"><span class="ti" aria-hidden="true"><img src="images/icons/eye.svg" alt="" width="24" height="24" loading="lazy" decoding="async"></span><b>거래 구경하기</b><small>주문 없이 보기만</small></button>
       </div>
       <div class="plan-box" id="planBox" role="tabpanel"></div>
     </div>
@@ -2760,6 +2774,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 
       var NO = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>';
 
+      var IC = function(t){ return t.ic ? '<div class="pi" aria-hidden="true"><img src="images/icons/'+t.ic+'.svg" alt="" width="26" height="26" decoding="async"></div>' : ''; };
+
       var NPASS = (D && D.static && D.static.team_count && D.static.team_count.passed) || 27;
       var PLANS = {
         rec: { on:true, st:"운영 중", lead:"프로그램이 실제로 넣은 거래를 그대로 공개합니다.", tiers:[
@@ -2777,14 +2793,14 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
             all:["들어갈 때, 손절 옮길 때, 나올 때 알림","웹, 메일, 텔레그램으로 받기","주문은 직접 넣음"] } ]},
         copy: { on:true, st:"신청 가능", lead:"<b>설치형</b>은 결제하면 바로 받아 쓰고, 나머지는 신청을 받아 메일로 안내합니다. 어느 방식이든 돈은 내 거래소 계좌에 있고 룰로그가 꺼낼 수 없습니다.", tiers:[
 
-          { n:"설치형 자동매매", wide:true, pick:true, tag:"지금 가입", who:"내 PC에서 프로그램을 돌려 자동으로 따라가려는 분", app:"/plans?product=installer", cta:"설치형 요금제 고르기",
+          { n:"설치형 자동매매", wide:true, pick:true, tag:"지금 가입", who:"내 PC에서 프로그램을 돌려 자동으로 따라가려는 분", ic:"pc", app:"/plans?product=installer", cta:"설치형 요금제 고르기",
             opt:[["lite",10],["standard",15],["pro",NPASS]],
             li:["프로그램이 신호를 받아 <b>내 거래소 계좌에 주문</b>하고 손절과 익절까지 겁니다","PC를 끄면 새 주문은 나가지 않고, 이미 연 거래는 거래소에 걸어 둔 손절과 익절이 지킵니다","거래소 키는 <b>내 PC에만</b> 저장하고, 룰로그 서버는 키를 받지 않습니다","키를 만들 때 출금 권한을 끄고 씁니다","거래소 7곳에서 쓸 수 있습니다. <a class='lk' href='policy.html#exchanges'><b>거래소마다 되는 것</b></a> · <a class='lk' href='policy.html#prep'><b>준비할 것</b></a>"] },
-          { n:"거래소 카피", who:"거래소 기능으로 간단히 따라가려는 분", fee:"수익의 20%", note:"고정비 없음 · 수익이 난 달에만 발생", app:"/apply?kind=copy_exchange", cta:"거래소 카피 신청하기",
+          { n:"거래소 카피", who:"거래소 기능으로 간단히 따라가려는 분", fee:"수익의 20%", note:"고정비 없음 · 수익이 난 달에만 발생", ic:"copy", app:"/apply?kind=copy_exchange", cta:"거래소 카피 신청하기",
             li:["바이낸스 리드 계좌부터 연동","자금은 본인 거래소 계좌에 보관","복제와 정산은 거래소가 수행","이전 최고 수익을 넘어선 만큼에만 부과","해지는 본인이 언제든"] },
-          { n:"내 계좌 연결", tag:"신청 가능", who:"내 PC 없이 룰로그 서버에서 주문하려는 분", fee:"신청 후 안내", note:"신청하면 연결 방식과 요금을 메일로 안내", app:"/apply?kind=account_link", cta:"내 계좌 연결 신청하기",
+          { n:"내 계좌 연결", tag:"신청 가능", who:"내 PC 없이 룰로그 서버에서 주문하려는 분", fee:"신청 후 안내", note:"신청하면 연결 방식과 요금을 메일로 안내", ic:"link", app:"/apply?kind=account_link", cta:"내 계좌 연결 신청하기",
             li:["출금 권한을 끈 거래소 키를 맡기면 룰로그 서버가 주문","출금 권한 없는 키만 받음","전략 구성 · 건당 리스크 맞춤 설정","같은 계좌에서 직접 거래도 가능(주의 사항 있음)"] },
-          { n:"기관 · 프랍", tag:"견적 신청", who:"자체 계좌에 전용 조건으로 운용하려는 곳", fee:"계좌 수 기준 견적", note:"계좌 수 · 전용 한도로 견적 · 신청하면 메일로 안내", app:"/apply?kind=institution", cta:"견적 신청하기",
+          { n:"기관 · 프랍", tag:"견적 신청", who:"자체 계좌에 전용 조건으로 운용하려는 곳", fee:"계좌 수 기준 견적", note:"계좌 수 · 전용 한도로 견적 · 신청하면 메일로 안내", ic:"building", app:"/apply?kind=institution", cta:"견적 신청하기",
             li:["전용 리스크 한도 · 레버리지 설정","전략 구성 선택","출금 권한 없는 API 키만 사용","과거 검증과 전략을 고를 때 쓰지 않은 기간의 리포트","월간 운용 보고"] } ]}
       };
       var bill = "m", tab = (/[?&]plan=(sig|copy|rec)\b/.exec(location.search) || [0, "sig"])[1];
@@ -2811,7 +2827,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         if (t.wide){
           var S3 = PLANS.sig.tiers, to = function(q){ return 'data-app="'+(t.app+q).replace(/&/g,"&amp;")+'" href="'+(APP+t.app+q).replace(/&/g,"&amp;")+'"'; };
           return '<div class="plan hot pick wide"><span class="plan-tag live">'+st+' · 추천</span>'+
-            '<div class="w-l"><h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+(window.RL_LANG === "en" ? price(S3[0].m).replace("<b>", "<b>From ") : '<b>월 '+won(S3[0].m)+'원부터</b>')+'</div>'+
+            '<div class="w-l">'+IC(t)+'<h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+(window.RL_LANG === "en" ? price(S3[0].m).replace("<b>", "<b>From ") : '<b>월 '+won(S3[0].m)+'원부터</b>')+'</div>'+
               '<p class="p-note">부가세 별도 · 연간 결제 시 <b>2개월 무료</b></p><a class="p-btn go" '+to("")+'>'+t.cta+' →</a></div>'+
             '<div class="w-r"><div class="w-opt">'+t.opt.map(function(o, i){
                 return '<a '+to("&plan="+o[0])+'><span>'+S3[i].n+'</span><b>전략 '+o[1]+'개'+(o[1]<NPASS?'까지':' 전부')+'</b><em>월 '+won(S3[i].m)+'원</em></a>'; }).join("")+'</div>'+
@@ -2821,7 +2837,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         var path = t.app ? t.app + (t.m ? '&months='+(bill==="y"?12:1) : '') : '';
         return '<div class="plan'+(soon?' soon':' hot')+(t.pick?' pick':'')+'">'+
           '<span class="plan-tag '+(soon?'wait':'live')+'">'+st+(t.pick?' · 추천':'')+'</span>'+
-          '<h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+fee+'</div><p class="p-note'+(save?' tight':'')+'">'+note+'</p>'+save+
+          IC(t)+'<h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+fee+'</div><p class="p-note'+(save?' tight':'')+'">'+note+'</p>'+save+
           '<ul>'+t.li.map(function(x){ return '<li>'+CK+'<span>'+x+'</span></li>'; }).join("")+(t.no||[]).map(function(x){ return '<li class="no">'+NO+'<span>'+x+'</span></li>'; }).join("")+'</ul>'+
           (t.go ? '<a class="p-btn go" href="'+t.go[0]+'">'+t.go[1]+'</a>'
                 : path ? '<a class="p-btn go" data-app="'+path.replace(/&/g,"&amp;")+'" href="'+(APP+path).replace(/&/g,"&amp;")+'">'+(t.cta||st)+' →</a>'

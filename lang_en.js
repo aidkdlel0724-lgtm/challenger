@@ -3419,7 +3419,7 @@ Object.assign(window.RL_EN.d, {
 "거래소 #곳에서 쓸 수 있습니다. <1><2>거래소마다 되는 것</2></1> · <3><4>준비할 것</4></3>": "Works with #1 exchanges. <1><2>What works on each</2></1> · <3><4>What you need</4></3>",
 "프로그램이 실제로 넣은 거래를 그대로 공개합니다.": "See the trades the program actually made, as they are.",
 "거래 한 건의 시작과 끝, 과거 검증, 지금 열린 거래, 한계를 한곳에 모았습니다.": "How one trade starts and ends, past testing, open trades and the limits, all in one place.",
-"엔진 신호 지연 · #분 전": "Engine running",
+"엔진 신호 지연 · #분 전": "Engine signal delayed · #1 min ago",
 "미국 고용, 물가 같은 숫자가 발표되면 값이 먼저 한쪽으로 튑니다. 방향을 맞히려 하지 않고, 튄 쪽을 그대로 따라갑니다.": "When US jobs or inflation numbers come out, the price jumps one way first. This does not try to guess the direction. It follows the jump.",
 "한 번 무너진 코인은 하루 만에 멈추지 않을 때가 많습니다. 짧게 익절하고 나오는 대신, 추세가 꺾일 때까지 들고 있습니다.": "A coin that has broken down often does not stop in a day. Instead of a quick take-profit, this holds until the trend turns.",
 "조용한 오름 장에서 이 코인만 내리는 쪽으로 쏠렸습니다. 혼자 눌린 것은 되돌아온다고 보고 삽니다.": "In a quiet rising market, this coin alone has leaned to the downside. A coin pushed down on its own tends to come back, so this buys.",
