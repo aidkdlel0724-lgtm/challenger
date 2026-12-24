@@ -4103,3 +4103,14 @@ Object.assign(window.RL_EN.d, {
 "교육과 참고용 코드입니다. 수익을 약속하지 않고, 지난 성적은 앞날을 보장하지 않습니다. 구매한 코드는 주문을 넣지 않습니다. 주문하신 규칙은 그 주문을 만드는 데만 쓰고, 다른 분께 팔지 않습니다.": "Code for learning and reference. We promise no returns, and past results do not guarantee the future. The code you buy places no orders. The rules you order with are used only to build your order and are never sold to anyone else.",
 });
 /* 12-24 공개 20 끝 */
+/* 12-24 공개 21: 새 사진 설명과 출처 */
+Object.assign(window.RL_EN.d, {
+"사진 출처(Unsplash): Campaign Creators · NordWood Themes · Mikey Harris · JIRAN FAMILY · Nathan da Silva · Austin Distel": "Photo credits (Unsplash): Campaign Creators · NordWood Themes · Mikey Harris · JIRAN FAMILY · Nathan da Silva · Austin Distel",
+"흰 책상에서 노트북 화면의 그래프를 보는 모습": "Looking at charts on a laptop at a white desk",
+"흰 셔츠를 입은 사람이 휴대폰 화면을 누르는 손": "Hands tapping a phone, white shirt behind",
+"햇빛 드는 창가 책상에 켜 둔 노트북과 화분": "A laptop left on by a sunny window, with a potted plant",
+"탁자가 여러 개 놓인 밝은 사무실": "A bright office with several separate tables",
+"화분이 놓인 나무 책상 위 노트북의 코드 화면": "Code on a laptop on a wooden desk with plants",
+"밝은 방송실 탁자 위의 마이크와 헤드폰": "Microphones and headphones on a table in a bright studio",
+});
+/* 12-24 공개 21 끝 */
