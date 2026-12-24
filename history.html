@@ -311,7 +311,8 @@ footer .lk{color:var(--ink-2)} footer .lk:hover{color:var(--ink);text-decoration
   td.hd{padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:7px;font-size:15px}
   td[data-k="방향"]{display:none}
   .dayx-body{padding:2px 12px 12px}
-  .ba-row{grid-template-columns:auto auto minmax(0,1fr);gap:3px 7px}
+  .ba-row{grid-template-columns:auto minmax(0,1fr);gap:3px 7px}
+  .ba-row .bf{grid-column:1/-1}
   .ba-row .nm{grid-column:1/-1;white-space:normal}
 
   .fx4 .r{grid-template-columns:minmax(0,1fr);gap:5px;padding:11px 2px}
@@ -551,8 +552,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224o"></script>
-<link rel="stylesheet" href="lux.css?v=1224o">
+<script src="top.js?v=1224p"></script>
+<link rel="stylesheet" href="lux.css?v=1224p">
 <style>.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}</style>
 </head>
 <body>
@@ -970,6 +971,7 @@ function renderBand(a){
       tip.style.left = (r.left - w.left + r.width / 2) + "px";
       tip.style.top = (r.top - w.top + r.height) + "px";
       tip.style.display = "block";
+      requestAnimationFrame(function(){ var hw = tip.offsetWidth / 2; tip.style.left = Math.max(hw + 8 - w.left, Math.min(document.documentElement.clientWidth - 8 - hw - w.left, r.left - w.left + r.width / 2)) + "px"; });
     });
     b.addEventListener("mouseleave", function(){ tip.style.display = "none"; });
     b.addEventListener("click", function(){ jumpTo(b.getAttribute("data-day")); });
