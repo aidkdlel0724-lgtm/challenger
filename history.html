@@ -551,8 +551,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224j"></script>
-<link rel="stylesheet" href="lux.css?v=1224j">
+<script src="top.js?v=1224k"></script>
+<link rel="stylesheet" href="lux.css?v=1224k">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -709,7 +709,7 @@ var acc = (function(){
 var $ = function(s){ return document.querySelector(s); };
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmt(n, d){ if (n == null || isNaN(n)) return "–"; d = d == null ? 2 : d; return Number(n).toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d}); }
-function sgn(n, d){ if (n == null || isNaN(n)) return "–"; return (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n), d); }
+function sgn(n, d){ if (n == null || isNaN(n)) return "–"; return (+Math.abs(n).toFixed(d == null ? 2 : d) === 0 ? "" : n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n), d); }
 function cls(n){ return n > 0 ? "up" : n < 0 ? "down" : ""; }
 function px(n){ return n == null ? "–" : String(n); }
 function coin(s){ return String(s || "").replace(/USDT$/, ""); }
@@ -738,7 +738,7 @@ function strat(s){
   s = String(s);
   return NM[s] || s.replace(/팀$/, " 전략");
 }
-function won(u){ if (u == null || isNaN(u)) return "–"; return "약 " + String(window.RL_LANG === "en" ? (u * ((D && D.krw_per_usdt) || 1350) / 10000).toFixed(6) : fmt(u * ((D && D.krw_per_usdt) || 1350) / 10000, 0)).replace("-", "−") + "만 원"; }
+function won(u){ if (u == null || isNaN(u)) return "–"; return "약 " + String(window.RL_LANG === "en" ? (u * ((D && D.krw_per_usdt) || 1350) / 10000).toFixed(6) : fmt(+(u * ((D && D.krw_per_usdt) || 1350) / 10000).toFixed(0) || 0, 0)).replace("-", "−") + "만 원"; }
 function sidePill(s){ var k = s === "숏" ? "s" : s === "롱" ? "l" : "b"; return '<span class="side-pill ' + k + '">' + esc(s) + (k === "s" ? " ↓" : k === "l" ? " ↑" : "") + "</span>"; }
 function ico(d, w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
 var I = {
@@ -1049,23 +1049,36 @@ var KIND_KO = {
   "거래법추가":"전략 추가", "전략추가":"전략 추가",
   "멈춤":"운용 중단", "중단":"운용 중단", "사고":"장애", "장애":"장애"
 };
+
+function storyOn(day, body){
+  function bg(s){ s = String(s || "").replace(/[\s.,·()'‘’]/g, ""); var o = {}; for (var i = 0; i < s.length - 1; i++) o[s.substr(i, 2)] = 1; return o; }
+  var A = bg(body), n = Object.keys(A).length; if (!n) return false;
+  return ((STORY && STORY[acc]) || []).some(function(s){
+    if (!s || (s.when !== day && s.from !== day)) return false;
+    var B = bg(s.body), h = 0; for (var k in A) if (B[k]) h++; return h / n >= 0.6; });
+}
 function eventsOf(day){
   if (!EVENTS || !EVENTS.length) return "";
 
   return EVENTS.filter(function(e){
-    return e && e.day === day && (!e.acc || e.acc === acc || e.acc === "live");
+    return e && e.day === day && (!e.acc || e.acc === acc);
   }).map(function(e){
     var raw = String(e.kind || "").replace(/\s/g, "");
     var k = KINDS[raw] || "k0";
     var ko = KIND_KO[raw] || e.kind || "운용 이력";
     var other = e.acc === "live" && acc !== "live" ? '<span class="eacc">실거래 계좌</span>' : "";
     return '<div class="evt ' + k + '"><span class="ek">' + esc(ko) + '</span><div class="eb"><b>' + esc(e.title || "") + other + "</b>" +
-      (e.body ? "<p>" + esc(e.body) + "</p>" : "") + "</div></div>";
+      (e.body && !storyOn(day, e.body) ? "<p>" + esc(e.body) + "</p>" : "") + "</div></div>";
   }).join("");
 }
 
+function nameOnly(f){
+  var it = f.items || [];
+  function k(s){ return String(s == null ? "" : s).replace(/\s/g, "").replace(/팀$/, ""); }
+  return it.length > 0 && it.every(function(x){ return /전략$/.test(String(x.name || "")) && k(x.before) === k(x.after); });
+}
 function myFixes(){
-  return (FIXES || []).filter(function(f){ return f && (!f.acc || f.acc === acc); })
+  return (FIXES || []).filter(function(f){ return f && (!f.acc || f.acc === acc) && !nameOnly(f); })
     .slice().sort(function(a, b){ return (b.when_ms || 0) - (a.when_ms || 0); });
 }
 

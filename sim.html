@@ -332,8 +332,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224j"></script>
-<link rel="stylesheet" href="lux.css?v=1224j">
+<script src="top.js?v=1224k"></script>
+<link rel="stylesheet" href="lux.css?v=1224k">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
@@ -474,7 +474,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
           <div class="yrs" id="yrs"></div>
         </div>
         <div class="be">
-          <div class="be-t"><span>이 조합의 승률</span><span><b id="beW">—</b>, 본전 승률 <b id="beB">—</b></span></div>
+          <div class="be-t"><span>이 조합의 승률</span></div>
           <div class="bg2" id="beG"></div>
           <p id="beP"></p>
         </div>
@@ -659,7 +659,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   }
   function range(){ return st.per === "old" ? [0, SD.oldEnd] : st.per === "new" ? [SD.oldEnd, ND] : [0, ND]; }
 
-  function sg(v, d){ var a = Math.abs(v).toFixed(d == null ? 1 : d); return (v > 0 ? "+" : v < 0 ? "−" : "") + a; }
+  function sg(v, d){ var a = Math.abs(v).toFixed(d == null ? 1 : d); return (+a === 0 ? "" : v > 0 ? "+" : v < 0 ? "−" : "") + a; }
   function cls(v){ return v > 0 ? "up" : v < 0 ? "down" : ""; }
 
   function won(v){
@@ -858,7 +858,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     var n = w + l; if (!n) return { n: 0 };
     var aw = w ? sw / w : 0, al = l ? sl / l : 0, win = w / n * 100, be = (aw + al) > 0 ? al / (aw + al) * 100 : 0;
     var sc = 70, X = function(v){ return Math.min(100, v / sc * 100).toFixed(1) + "%"; };
-    $("beW").textContent = win.toFixed(1) + "%"; $("beB").textContent = be.toFixed(1) + "%";
+    if ($("beW")) $("beW").textContent = win.toFixed(1) + "%"; if ($("beB")) $("beB").textContent = be.toFixed(1) + "%";
     $("beG").innerHTML = '<i style="width:' + X(win) + '"></i><u style="left:' + X(be) + '"></u>' +
       '<span class="t" style="left:' + X(win) + '">실제 ' + win.toFixed(1) + '%</span><span class="b" style="left:' + X(be) + '">본전 ' + be.toFixed(1) + '%</span>';
     $("beP").innerHTML = '이길 때 평균 <b style="color:var(--ink-2)">' + aw.toFixed(2) + 'R</b>을 벌고 질 때 평균 <b style="color:var(--ink-2)">' + al.toFixed(2) + 'R</b>을 잃었어요. 그래서 10번 중 ' + (be / 10).toFixed(1) + '번만 이겨도 본전이고, 실제로는 ' + (win / 10).toFixed(1) + '번을 이겼어요. (1R = 한 건에서 미리 정한 손실 크기)';
