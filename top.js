@@ -9,7 +9,7 @@
   var NAME = { ko: "한국어", en: "English", ja: "日本語", "zh-CN": "简体中文", "zh-TW": "繁體中文", es: "Español", "pt-BR": "Português", vi: "Tiếng Việt", id: "Bahasa Indonesia", th: "ไทย", tr: "Türkçe", ru: "Русский", de: "Deutsch", fr: "Français",
     it: "Italiano", pl: "Polski", nl: "Nederlands", uk: "Українська", hi: "हिन्दी", ar: "العربية", xx: "Ŵörld têst" };
   var APP_ON = ["ko", "en"];   /* 가입 · 요금제(서비스) 화면이 아는 언어. 나머지 말에서는 영어로 보낸다 */
-  var doc = document, root = doc.documentElement, V = "1224zd";
+  var doc = document, root = doc.documentElement, V = "1225a";
 
   /* 'pt-PT' · 'zh-Hant-HK' 같은 꼴을 우리 코드로. 준비된 언어가 아니면 빈 글 */
   function pick(s) {
@@ -79,7 +79,7 @@
   function fitNav() {
     var w = doc.querySelector(".tnav-in"); if (!w) return;
     root.classList.remove("nav-t", "nav-b"); if (!w.clientWidth || window.innerWidth <= 1080) return;
-    function over() { return w.scrollWidth > w.clientWidth + 1; }
+    function over() { var e = doc.getElementById("navLinks"); return w.scrollWidth > w.clientWidth + 1 || !!e && e.offsetWidth > 0 && e.getBoundingClientRect().right > w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight) + 1; }
     if (over()) { root.classList.add("nav-t"); if (over()) root.classList.add("nav-b"); }
   }
   function ui() {
@@ -87,6 +87,10 @@
     fitNav(); window.addEventListener("resize", fitNav); window.addEventListener("load", fitNav);
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitNav);
     var b = doc.getElementById("menuBtn"), n = doc.getElementById("navLinks");
+    if (b && !doc.querySelector(".tjoin")) {   /* 12-25 공개 31: 접힌 메뉴에서도 늘 보이는 가입 단추 */
+      var j = doc.createElement("a"), jp = "/signup?next=%2Ftrial"; j.className = "tjoin"; j.textContent = window.RL_T("가입");
+      j.setAttribute("data-app", jp); j.setAttribute("href", String(window.APP_BASE || "").replace(/\/+$/, "") + jp); b.parentNode.insertBefore(j, b);
+    }
     if (b && n) {
       b.addEventListener("click", function () { b.setAttribute("aria-expanded", n.classList.toggle("open") ? "true" : "false"); });
       n.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
@@ -170,10 +174,9 @@
   function fill(en, T) {
     return en.replace(/\{(krw|manw|man|usd|won|ord|s|es|abs|eok|ten)(\d+)\}/g, function (m, f, i) {
       var raw = T.x[i - 1], v = val(raw), sg = /^\s*[-\u2212]/.test(raw) ? "\u2212" : /^\+/.test(raw) ? "+" : "";
-      if (f === "krw") return sg + "\u20a9" + comma(Math.abs(v)) + " (\u2248 " + usd(v) + ")";
-      if (f === "manw") return sg + "\u20a9" + comma(Math.abs(v) * 1e4);
+      if (f === "krw") return sg + "\u2248 " + usd(v) + " (\u20a9" + comma(Math.abs(v)) + ")";   /* 12-25 공개 31: 달러를 앞에, 원을 뒤에 */
       if (f === "won") return sg + "\u20a9" + comma(Math.abs(v));
-      if (f === "man") return sg + "\u20a9" + comma(Math.abs(v) * 1e4) + " (\u2248 " + usd(v * 1e4) + ")";
+      if (f === "man" || f === "manw") return sg + "\u2248 " + usd(v * 1e4) + " (\u20a9" + comma(Math.abs(v) * 1e4) + ")";
       if (f === "eok") return sg + "\u20a9" + comma(Math.abs(v) * 1e8) + " (\u2248 " + usd(v * 1e8) + ")";
       if (f === "usd") return sg + usd(v * 1e4);
       if (f === "ten") return sg + comma(Math.abs(v) * 1e4);
@@ -184,7 +187,7 @@
       var n = Math.abs(v) % 100, k = n % 10; return raw + (n > 10 && n < 14 ? "th" : k === 1 ? "st" : k === 2 ? "nd" : k === 3 ? "rd" : "th");
     }).replace(/#(\d+)/g, function (m, i) { return T.x[i - 1] === undefined ? m : T.x[i - 1]; })
       .replace(/@(\d+)(\.?)/g, function (m, i, p) { var v = T.d[i - 1]; return v === undefined ? m : X && p && /\.$/.test(v) ? v : v + p; })
-      .replace(/\$(\d+)/g, function (m, i) { return T.n[i - 1] === undefined ? m : T.n[i - 1]; }).replace(/\ue000/g, "$").replace(/ ~ /g, " \u2013 ").replace(/ {2,}/g, " ");
+      .replace(/\$(\d+)/g, function (m, i) { return T.n[i - 1] === undefined ? m : T.n[i - 1]; }).replace(/\ue000/g, "$").replace(/\u2248 ?([\u2212]?)\u2248 /g, "\u2248 $1").replace(/ ~ /g, " \u2013 ").replace(/ {2,}/g, " ");
   }
   function look(key) {
     ENG = !X;
@@ -277,7 +280,7 @@
     var k = el.getAttribute("data-k"); if (k) { var ke = HAN.test(k) ? one(k) || k : k; if (el.getAttribute("data-ke") !== ke) el.setAttribute("data-ke", ke); }
     if (el.tagName === "A" && el.hasAttribute("data-app")) carry(el);
   }
-  var LIT = /^\s*(?:\/ (?:month|year) \u00b7 \u2248 US\$[\d,]+|From \u20a9[\d,]+)\s*$/;
+  var LIT = /^\s*(?:\/ (?:month|year) \u00b7 \u20a9[\d,]+|From \u2248 US\$[\d,]+)\s*$/;
   /* CSS 로 그리는 한국어(::before · ::after 의 content)도 그 말로: 표에 'css:글'이 있으면 덮는 규칙을 하나 더 적는다. 그림 속 글은 how-*-<코드>.svg */
   function cssText() {
     if (!X) return;

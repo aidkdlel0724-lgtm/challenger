@@ -149,3 +149,18 @@ html.tr-on .mo span.mo-k em{white-space:normal !important}
 /* 첫 화면 소개글: 휴대폰에서 줄바꿈이 숨겨지며 두 문장이 붙던 것 */
 @media (max-width:640px){ html.tr-on body .hx .lede br{display:inline} }
 /* 12-24 공개 30 끝 */
+/* 12-25 공개 31(apply_pub31.py) */
+/* 폰에서 표를 줄로 풀 때 앞에 붙는 이름표도 고른 말로 */
+html.en .at td[data-k]::before{content:attr(data-ke)}
+/* 계좌 · 기간 단추: 넓은 화면에서는 안쪽 여백을 제대로 */
+@media (min-width:1081px){html.tr-on main .seg.xt button{padding-left:18px;padding-right:18px}}
+/* 스페인어: 메뉴가 한 줄에 14px 모자라 접히던 것 */
+html.l-es.nav-t .tmenu>a{padding-left:6px;padding-right:6px}
+/* 열린 거래 막대: 외국말 '손절 · 익절' 글이 지금 값 점에 가리지 않게 막대 위로 */
+html.tr-on .pb-t{margin-top:24px;overflow:visible}html.tr-on .pb-t .pb-l{border-radius:5px 0 0 5px}html.tr-on .pb-t .pb-w{border-radius:0 5px 5px 0}html.tr-on .pb-t .cap{top:-14px}html.tr-on .pb-t .cap.l{left:0}html.tr-on .pb-t .cap.r{right:0}
+/* 휴대폰: 글이 긴 말에서 큰 단추가 두 줄로 접히지 않게 */
+@media (max-width:640px){html.tr-on main .btn.btn-lg,html.tr-on main a.who-go{font-size:17px !important;letter-spacing:-.02em;padding-left:8px !important;padding-right:8px !important;gap:6px}
+html.tr-on main a.who-go{white-space:nowrap;padding-left:16px !important;padding-right:16px !important}
+html.l-th .hx h1,html.l-th .hx .h1{word-break:keep-all}
+html.tr-on .at td.at-m b{white-space:nowrap;font-size:19px;letter-spacing:-.02em}html.tr-on .at td.at-m b em{font-size:15px;margin-left:3px}}
+/* 12-25 공개 31 끝 */

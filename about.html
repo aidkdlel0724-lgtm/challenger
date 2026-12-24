@@ -1412,8 +1412,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224zd"></script>
-<link rel="stylesheet" href="lux.css?v=1224zd">
+<script src="top.js?v=1225a"></script>
+<link rel="stylesheet" href="lux.css?v=1225a">
 </head>
 <body class="lx-deep">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1441,7 +1441,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       <a href="sim.html">전략 고르기</a>
       <a href="about.html" aria-current="page">작동 방식</a>
             <a href="index.html#more">다른 서비스</a>
-      <a href="about.html#faq">FAQ</a>
+      <a href="/help" data-app="/help">도움말</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
     </nav>
@@ -1465,7 +1465,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
      <div class="hx-top">
       <span class="pill"><span class="dot"></span><span id="heroPill">엔진 가동 중</span></span>
       <h1 class="brand-h1"><span class="hk">코인 선물 자동매매</span><span class="bn">RULELOG</span></h1>
-      <p class="hero-tag">규칙으로 거래하고, <span class="g">기록으로 증명</span>합니다</p>
+      <p class="hero-tag">끝난 거래를 한 건씩 공개합니다</p>
       <p class="lede">정해 둔 규칙대로 프로그램이 알아서 사고팝니다.<br>알림만 받아 직접 주문하거나, 내 거래소 계좌에 연결해 자동으로 거래할 수 있습니다.</p>
       <div class="hero-btns">
         <a class="btn btn-p btn-lg" href="/signup?next=%2Ftrial" data-app="/signup?next=%2Ftrial">첫 달 무료로 시작하기</a>
@@ -1476,7 +1476,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         <a href="board.html"><span>거래 구경하기</span><b>무료</b><em>가입 없이 열람</em></a>
         <a href="index.html#plans" data-plan="sig"><span>알림 받고 직접 따라 하기</span><b>월 19,000원부터</b><em>전략 10, 15, 27개</em></a>
         <a href="index.html#plans" data-plan="copy"><span>자동으로 따라 하기</span><b>월 19,000원부터<small>(설치형)</small></b><em>거래소 카피는 수익의 20%</em></a>
-        <a href="/apply?kind=institution" data-app="/apply?kind=institution"><span>기관 · 프랍</span><b>계좌 수 기준 견적</b><em>신청하면 메일로 안내</em></a>
+        <a href="/apply?kind=institution" data-app="/apply?kind=institution"><span>기관, 평가 계좌</span><b>계좌 수 기준 견적</b><em>신청하면 메일로 안내</em></a>
       </div>
     </div>
      <div class="hxp">
@@ -1512,7 +1512,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           <p class="wu-bar"><span>ZECUSDT 숏 진입</span><em>예시</em></p>
           <dl class="hp-dl"><div><dt>진입</dt><dd>769</dd></div><div><dt>손절</dt><dd>835.39</dd></div><div><dt>익절</dt><dd>603.03</dd></div></dl>
           <p class="wu-t">2026-12-23 09:09</p></div></div>
-        <div class="hp hp-c1" aria-hidden="true"><p class="hp-t">전략 고르기</p><div class="hp-c">
+        <div class="hp hp-c1" aria-hidden="true"><p class="hp-t"><span>전략 고르기</span><em>예시</em></p><div class="hp-c">
           <ul class="hp-sw"><li><span>대형 캔들 롱 전략</span><i class="on"></i></li><li><span>거래량 롱 전략</span><i class="on"></i></li><li><span>더블탑 숏 전략</span><i class="on"></i></li><li><span>목요일 숏 전략</span><i></i></li></ul></div></div>
      </div>
     </div>
@@ -1554,7 +1554,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       <div class="who" id="fits">
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img src="images/who-watch-2.jpg" alt="흰 책상에서 노트북 화면의 그래프를 보는 모습" loading="lazy" width="1280" height="720"></div>
+            <div class="who-img"><img id="whoShot" src="images/board-shot-ko.jpg" alt="룰로그 현황판을 찍은 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.getElementById("whoShot").src="images/board-shot-en.jpg"</script></div>
             <div class="who-txt">
               <p class="who-for">믿기 전에 숫자부터 확인하려는 분께</p>
               <h3>거래 구경하기</h3>
@@ -1606,14 +1606,14 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
               <p>계좌마다 전략 구성과 리스크 한도를 따로 정합니다. 요금은 <b>연결하는 계좌 수</b>와 <b>전용 한도 설정 여부</b>로 정해집니다.</p>
             </div>
             <div class="who-buy">
-              <span class="who-tag">기관 · 프랍 · 견적 신청</span>
+              <span class="who-tag">견적 신청</span>
               <div class="who-fee">계좌 수 기준 견적<small>신청하면 견적을 메일로</small></div>
               <div class="who-act"><a class="who-go" href="/apply?kind=institution" data-app="/apply?kind=institution">견적 신청하기 <span>→</span></a><a class="who-go alt" href="index.html#plans" data-plan="copy">운용 방식 보기 <span>→</span></a></div>
             </div>
           </article>
         </div>
       </div>
-      <p class="who-ai rv">사진은 예시 장면이며, 사진 속 인물은 실제 이용자가 아닙니다.</p>
+      <p class="who-ai rv">첫 그림은 2026년 12월 25일 현황판을 찍은 화면입니다. 나머지 사진은 예시 장면이며, 사진 속 인물은 실제 이용자가 아닙니다.</p>
     </div>
   </section>
 
@@ -1623,11 +1623,11 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         <div class="sec-head c"><h2>가입부터 알림까지 세 단계</h2></div>
         <div class="st3">
           <article><div class="st3-t"><h3><i>1</i><span>가입하기</span></h3><p>메일 주소와 비밀번호로 가입합니다.</p></div>
-            <div class="st3-ui" aria-hidden="true"><div><span class="f">메일 주소</span><span class="f">비밀번호</span><span class="g">가입하기</span></div></div></article>
+            <div class="st3-ui" aria-hidden="true"><em class="ui-ex">예시</em><div><span class="f">메일 주소</span><span class="f">비밀번호</span><span class="g">가입하기</span></div></div></article>
           <article><div class="st3-t"><h3><i>2</i><span>요금제 고르기</span></h3><p>알림 받고 직접 따라 하기와 자동으로 따라 하기(설치형)는 값이 같습니다. 하나만 고르면 됩니다.</p></div>
-            <div class="st3-ui" aria-hidden="true"><div><span class="r"><span>라이트</span><span>전략 10개</span></span><span class="r on"><span>스탠다드</span><span>전략 15개</span></span><span class="r"><span>프로</span><span>전략 27개</span></span></div></div></article>
+            <div class="st3-ui" aria-hidden="true"><em class="ui-ex">예시</em><div><span class="r"><span>라이트</span><span>전략 10개</span></span><span class="r on"><span>스탠다드</span><span>전략 15개</span></span><span class="r"><span>프로</span><span>전략 27개</span></span></div></div></article>
           <article><div class="st3-t"><h3><i>3</i><span>알림 받기</span></h3><p>거래가 시작되면 알림이 옵니다. 자동으로 따라 하기는 내 PC의 프로그램이 주문까지 넣습니다.</p></div>
-            <div class="st3-ui" aria-hidden="true"><div><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20h4"/></svg><span>거래 시작 알림</span></span><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/></svg><span>손절 이동 알림</span></span><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg><span>거래 종료 알림</span></span></div></div></article>
+            <div class="st3-ui" aria-hidden="true"><em class="ui-ex">예시</em><div><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20h4"/></svg><span>거래 시작 알림</span></span><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/></svg><span>손절 이동 알림</span></span><span class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg><span>거래 종료 알림</span></span></div></div></article>
         </div>
         <p class="st3-go"><a class="btn btn-g btn-lg" href="about.html">작동 방식 자세히 보기</a></p>
       </div>
@@ -1672,7 +1672,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           <div class="rw-tip" id="rwTip"></div>
         </div>
         <div class="rw-foot">
-          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>두 줄은 같은 눈금이고, 칸에 마우스를 올리면 거래가 보입니다</em></span>
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>두 줄은 같은 눈금이고, 칸을 누르면 거래가 보입니다</em></span>
           <span class="rw-go"><a class="lk" href="board.html">전 건 표로 보기 →</a><a class="lk" href="history.html?acc=demo">월별 · 날짜별 손익과 CSV →</a></span>
         </div>
       </div>
@@ -1957,14 +1957,14 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
   <div><b class="fn-wm">RULELOG</b><p>코인 선물 자동매매</p></div>
   <div><b>이용하기</b><a href="board.html">현황판</a><a href="history.html">날짜별 기록과 정정 이력</a><a href="sim.html">전략 고르기</a><a href="index.html#plans">요금제</a></div>
   <div><b>이용 안내</b><a href="about.html">작동 방식</a><a href="about.html#honest">한계와 위험</a><a href="about.html#faq">자주 받는 질문</a><a href="policy.html">이용 안내와 개인정보</a><a href="data.json">자료 원본(JSON)</a></div>
-  <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a></div>
+  <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><b>도움받기</b><a href="/help" data-app="/help">도움말</a><a href="/contact" data-app="/contact">문의하기</a><a href="/status" data-app="/status">서비스 상태</a></div>
 </nav></div>
 <footer>
   <div class="wrap foot">
     <div>
       <p><b style="color:var(--ink2)">룰로그 RULELOG</b>는 여러 전략을 함께 돌리는 프로그램으로 코인 선물을 자동매매하고, 그 기록을 공개하는 사이트입니다. 숫자는 엔진의 장부와 기록에서 가져온 것이며, 투자 권유가 아닙니다. 과거 성과가 향후 수익을 보장하지 않습니다. 자금을 맡지 않고, 수익을 약속하지 않습니다. 레버리지 거래는 원금 전액을 잃을 수 있습니다.</p>
       <p style="margin-top:8px;font-size:13px;color:var(--ink3)">거래소 이름과 로고는 각 회사의 상표이며, 룰로그는 해당 거래소와 제휴나 후원 관계가 아닙니다.</p>
-      <p style="margin-top:8px;font-size:13px;color:var(--ink3)">사진 출처(Unsplash): Campaign Creators · NordWood Themes · Mikey Harris · JIRAN FAMILY · Nathan da Silva · Austin Distel</p>
+      <p style="margin-top:8px;font-size:13px;color:var(--ink3)">사진 출처(Unsplash): NordWood Themes · Mikey Harris · JIRAN FAMILY · Nathan da Silva · Austin Distel</p>
     </div>
     <div class="stamp" id="footStamp"></div>
   </div>
@@ -2787,7 +2787,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
             li:["바이낸스 리드 계좌부터 연동","자금은 본인 거래소 계좌에 보관","복제와 정산은 거래소가 수행","이전 최고 수익을 넘어선 만큼에만 부과","해지는 본인이 언제든"] },
           { n:"내 계좌 연결", tag:"신청 가능", who:"내 PC 없이 룰로그 서버에서 주문하려는 분", fee:"신청 후 안내", note:"신청하면 연결 방식과 요금을 메일로 안내", app:"/apply?kind=account_link", cta:"내 계좌 연결 신청하기",
             li:["출금 권한을 끈 거래소 키를 맡기면 룰로그 서버가 주문","출금 권한 없는 키만 받음","전략 구성 · 건당 리스크 맞춤 설정","같은 계좌에서 직접 거래도 가능(주의 사항 있음)"] },
-          { n:"기관 · 프랍", tag:"견적 신청", who:"자체 계좌에 전용 조건으로 운용하려는 곳", fee:"계좌 수 기준 견적", note:"계좌 수 · 전용 한도로 견적 · 신청하면 메일로 안내", app:"/apply?kind=institution", cta:"견적 신청하기",
+          { n:"기관, 평가 계좌", tag:"견적 신청", who:"자체 계좌에 전용 조건으로 운용하려는 곳", fee:"계좌 수 기준 견적", note:"계좌 수 · 전용 한도로 견적 · 신청하면 메일로 안내", app:"/apply?kind=institution", cta:"견적 신청하기",
             li:["전용 리스크 한도 · 레버리지 설정","전략 구성 선택","출금 권한 없는 API 키만 사용","과거 검증과 전략을 고를 때 쓰지 않은 기간의 리포트","월간 운용 보고"] } ]}
       };
       var bill = "m", tab = (/[?&]plan=(sig|copy|rec)\b/.exec(location.search) || [0, "sig"])[1];
@@ -2795,18 +2795,18 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 
       function price(v, y){
         if (window.RL_LANG !== "en") return '<b>'+won(v)+'</b><span>원 / '+(y?"년":"월")+'</span>';
-        return '<b>₩'+won(v)+'</b><span>/ '+(y?"year":"month")+' · ≈ US$'+Math.round(v/((D&&D.krw_per_usdt)||1350))+'</span>';
+        return '<b>≈ US$'+won(Math.round(v/((D&&D.krw_per_usdt)||1350)))+'</b><span>/ '+(y?"year":"month")+' · ₩'+won(v)+'</span>';
       }
       function card(t, p){
         var soon = !p.on, fee, note = t.note || "", save = "";
         if (t.m){
           var EN = window.RL_LANG === "en";
           if (bill==="y"){
-            fee = '<s class="p-was">'+(EN ? '₩'+won(t.m*12) : won(t.m*12)+'원')+'</s>'+price(t.m*10, 1);
-            note = '월 약 '+won(Math.round(t.m*10/12/100)*100)+'원꼴 · 부가세 별도';
+            fee = '<s class="p-was">'+(EN ? 'US$'+won(Math.round(t.m*12/((D&&D.krw_per_usdt)||1350))) : won(t.m*12)+'원')+'</s>'+price(t.m*10, 1);
+            note = '월 약 '+won(Math.round(t.m*10/12/100)*100)+'원꼴, 부가세 포함';
             save = '<p class="p-save"><b>2개월 무료</b> · '+won(t.m*2)+'원 절약</p>';
           } else {
-            fee = price(t.m); note = '부가세 별도';
+            fee = price(t.m); note = '부가세 포함';
             save = '<button type="button" class="p-save" data-bill="y">연간 결제 시 <b>2개월 무료</b> →</button>';
           }
         } else fee = '<b>'+t.fee+'</b>';
@@ -2815,7 +2815,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           var S3 = PLANS.sig.tiers, to = function(q){ return 'data-app="'+(t.app+q).replace(/&/g,"&amp;")+'" href="'+(APP+t.app+q).replace(/&/g,"&amp;")+'"'; };
           return '<div class="plan hot pick wide"><span class="plan-tag live">'+st+' · 추천</span>'+
             '<div class="w-l"><h3>'+t.n+'</h3><p class="p-for">'+t.who+'</p><div class="p-fee">'+(window.RL_LANG === "en" ? price(S3[0].m).replace("<b>", "<b>From ") : '<b>월 '+won(S3[0].m)+'원부터</b>')+'</div>'+
-              '<p class="p-note">부가세 별도 · 연간 결제 시 <b>2개월 무료</b></p><a class="p-btn go" '+to("")+'>'+t.cta+' →</a></div>'+
+              '<p class="p-note">부가세 포함, 연간 결제 시 <b>2개월 무료</b></p><a class="p-btn go" '+to("")+'>'+t.cta+' →</a></div>'+
             '<div class="w-r"><div class="w-opt">'+t.opt.map(function(o, i){
                 return '<a '+to("&plan="+o[0])+'><span>'+S3[i].n+'</span><b>전략 '+o[1]+'개'+(o[1]<NPASS?'까지':' 전부')+'</b><em>월 '+won(S3[i].m)+'원</em></a>'; }).join("")+'</div>'+
               '<ul>'+t.li.map(function(x){ return '<li>'+CK+'<span>'+x+'</span></li>'; }).join("")+'</ul></div></div>';

@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224zd"></script>
-<link rel="stylesheet" href="lux.css?v=1224zd">
+<script src="top.js?v=1225a"></script>
+<link rel="stylesheet" href="lux.css?v=1225a">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -614,7 +614,7 @@ main .lean{background:none;border:0;padding:0;font-size:17px}
       <a href="sim.html">전략 고르기</a>
       <a href="about.html">작동 방식</a>
       <a href="index.html#more">다른 서비스</a>
-      <a href="about.html#faq">FAQ</a>
+      <a href="/help" data-app="/help">도움말</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
     </nav>
@@ -625,7 +625,7 @@ main .lean{background:none;border:0;padding:0;font-size:17px}
 <div class="wrap">
 
   <section class="xh" id="top">
-    <h1 id="heroTtl">계좌를 고르면 성과가 바로 보입니다</h1>
+    <h1 id="heroTtl">거래 현황</h1>
     <div class="seg xt" role="tablist" aria-label="계좌 선택">
       <button role="tab" aria-selected="true" data-tab="demo">모의 계좌</button>
       <button role="tab" aria-selected="false" data-tab="prop">평가 계좌</button>
@@ -720,7 +720,7 @@ main .lean{background:none;border:0;padding:0;font-size:17px}
   <div><b class="fn-wm">RULELOG</b><p>코인 선물 자동매매</p></div>
   <div><b>이용하기</b><a href="board.html">현황판</a><a href="history.html">날짜별 기록과 정정 이력</a><a href="sim.html">전략 고르기</a><a href="index.html#plans">요금제</a></div>
   <div><b>이용 안내</b><a href="about.html">작동 방식</a><a href="about.html#honest">한계와 위험</a><a href="about.html#faq">자주 받는 질문</a><a href="policy.html">이용 안내와 개인정보</a><a href="data.json">자료 원본(JSON)</a></div>
-  <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a></div>
+  <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><b>도움받기</b><a href="/help" data-app="/help">도움말</a><a href="/contact" data-app="/contact">문의하기</a><a href="/status" data-app="/status">서비스 상태</a></div>
 </nav></div>
 <div class="foot-w"><footer id="foot"></footer></div>
 
@@ -987,7 +987,7 @@ function drawLine(host, pts, opt){
     var y = Y(q.v);
     s += '<line x1="' + m2.l + '" x2="' + (W - m2.r) + '" y1="' + y + '" y2="' + y + '" stroke="' + q.color + '" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
     if (q.tag){
-      var tw2 = Math.max(80, q.tag.length * 14) + 8, pick = null, best = null;
+      var tw2 = Math.max(window.RL_LANG === "en" ? 160 : 80, q.tag.length * 14) + 8, pick = null, best = null;
       [["R", -7], ["L", -7], ["M", -7], ["R", 20], ["L", 20], ["M", 20]].forEach(function(c){
         if (pick) return;
         var ty = y + c[1], x1 = c[0] === "R" ? W - m2.r - 2 : c[0] === "L" ? m2.l + 8 + tw2 : Math.round((m2.l + W - m2.r + tw2) / 2), x0 = x1 - tw2, top = ty - 15, bot = ty + 4;
@@ -1350,16 +1350,16 @@ function beOf(c, uR){
   var w = 0, l = 0, sw = 0, sl = 0;
   (c || []).forEach(function(t){ var v = Math.abs(uR ? (+t.pnl_R || 0) : (t.pnl || 0)); if ((t.pnl || 0) > 0){ w++; sw += v; } else { l++; sl += v; } });
   if (!w || !l || !(sw + sl)) return null;
-  return Math.round(sl / l / (sw / w + sl / l) * 100);
+  return (sl / l / (sw / w + sl / l) * 100).toFixed(1);
 }
 
 function sumHtml(k, v, c, unit, under, a){
-  var be = beOf(a.closed, useR()), n = a.open ? a.open.length : "–";
+  var be = beOf(a.closed, true), win = a.closed_n ? (a.wins / a.closed_n * 100).toFixed(1) : null, n = a.open ? a.open.length : "–";
   return "<em>" + k + '</em><div class="v"><b class="num ' + c + '">' + v + "</b><span>" + unit + '</span></div><div class="u">' + under + "</div>" +
-    '<div class="x2"><div><em>승률</em><div class="v"><b class="num">' + (a.closed_n ? Math.round(a.wins / a.closed_n * 100) + "%" : "–") + "</b></div>" +
+    '<div class="x2"><div><em>승률</em><div class="v"><b class="num">' + (win != null ? win + "%" : "–") + "</b></div>" +
       "<p>" + a.wins + "승 " + a.losses + "패</p>" + (be != null ? "<p>본전 승률 " + be + "%</p>" : "") + "</div>" +
       '<div><em>열린 거래</em><div class="v"><b class="num">' + n + '</b><span>건</span></div><p>평가 손익</p><p><span class="' + cls(a.upnl) + '">' + ms(a.upnl) + "</span> USDT</p></div></div>" +
-    (be != null ? '<p class="k">본전 승률은 이만큼 이기면 손해가 나지 않는 승률입니다.</p>' : "") +
+    (be != null ? '<p class="k">본전 승률은 건마다 같은 위험을 걸었을 때 손해가 나지 않는 승률입니다.</p>' : "") +
     (a.closed_n && a.closed_n < 30 ? '<p class="k">끝난 거래가 ' + a.closed_n + "건이라 실력을 가늠하기에는 표본이 적습니다.</p>" : "");
 }
 function few(a){
@@ -1578,7 +1578,7 @@ function renderDemo(){
       (firstClose(d) ? "첫 거래 종료 " + kD3(firstClose(d)) + "." : "끝난 거래 없음."));
   $("#liveSub").textContent = isLive
     ? kD3(since) + "부터 " + days(since) + "일째입니다. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둡니다."
-    : "오늘로 " + days(since) + "일째입니다. 실거래와 같은 때에 같은 종목, 같은 방향으로 들어갑니다.";
+    : "오늘로 " + days(since) + "일째입니다. 실거래와 같은 전략 규칙을 쓰며, 들어가는 때와 종목은 다를 수 있습니다.";
 
   $("#sumBody").innerHTML = view === "dd"
     ? sumHtml(perTxt() + " 최대 낙폭", sv(ddL), cls(ddL), U, '<span>지금 낙폭 <b class="' + cls(ddN) + '">' + sv(ddN) + (uR ? "R" : " USDT") + "</b></span>" + allNet, d)
@@ -1901,7 +1901,7 @@ function renderTeams(){
             esc(coin(x.sym)) + " " + esc(x.side || "") + " · " + tDay(x.closed_ms) + " · " + (useR() ? sgn(+x.pnl_R || 0, 2) + 'R' : ms(x.pnl, 2) + ' USDT') + '"></i>';
         }).join("") + "</div>";
     }
-    h += '<div class="tm-f">' + (t.extra ? '<span class="tag">전략 목록 밖 · 확장</span>' : '<span class="tag ' + (trialT ? "trial" : "pass") + '">' + esc(stT) + "</span>") +
+    h += '<div class="tm-f">' + (t.extra ? '<span class="tag">전략 목록 밖, 알림 없음</span>' : '<span class="tag ' + (trialT ? "trial" : "pass") + '">' + esc(stT) + "</span>") +
       (t.since ? '<span class="tag">' + esc(t.since) + " 도입</span>" : "") +
       (o && o.n < 30 ? '<span class="tag few">표본 적음</span>' : "") + "</div>" +
       (idea ? '<details class="more-d"><summary>자세히</summary><p class="note-s">' + esc(idea) + "</p></details>" : "") + "</div>";
@@ -1966,7 +1966,7 @@ function renderStatic(){
 function renderFoot(){
   $("#foot").innerHTML =
 
-    "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증과 모의 계좌의 결과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 수치는 엔진 장부와 거래소 기록을 그대로 가져오며, 수기로 수정하지 않습니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.</p>" +
+    "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증과 모의 계좌의 결과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 수치는 엔진 장부와 거래소 기록에서 자동으로 가져오고, 고친 숫자는 정정 이력에 남깁니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.</p>" +
     "<p>원화는 1 USDT = " + fmt(D.krw_per_usdt || 1350, 0) + "원 기준 환산값입니다. 평가 계좌의 포지션별 평가 손익은 타 거래소 시세 기준 추정치이며, 계좌 평가금과 실현 손익은 거래소가 제공한 값 그대로입니다. '열린 거래가 모두 익절되면' 수치는 현재 등록된 익절가에 모두 도달한다고 가정한 수수료 전 추정치입니다.</p>" +
     '<p class="ft-l"><a class="lk" href="index.html">← 메인 페이지로 돌아가기</a> <a class="lk" href="history.html">날짜별 기록과 정정 이력</a> <a class="lk" href="policy.html">세는 기준과 위험 고지</a> 데이터 기준 시각 ' + esc(D.updated || tFull(D.updated_ms)) + " (한국 시각)</p>";
 }

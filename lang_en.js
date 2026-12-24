@@ -4371,3 +4371,42 @@ Object.assign(window.RL_EN.d, {
 "엔진이 거래소에 닿지 못하는 상태(HTTP #)": "the engine cannot reach the exchange (HTTP #1)"
 });
 /* 12-24 공개 30 끝 */
+/* 12-25 공개 31(apply_pub31.py) */
+Object.assign(window.RL_EN.d, {
+"도움말": "Help",
+"도움받기": "Get help",
+"문의하기": "Contact us",
+"서비스 상태": "Service status",
+"거래 현황": "Trading record",
+"끝난 거래를 한 건씩 공개합니다": "Every closed trade is published",
+"기관, 평가 계좌": "Institutions, evaluation accounts",
+"룰로그 현황판을 찍은 화면": "Screenshot of the RULELOG trading dashboard",
+"첫 그림은 @ 현황판을 찍은 화면입니다. 나머지 사진은 예시 장면이며, 사진 속 인물은 실제 이용자가 아닙니다.": "The first picture is a screenshot of the trading dashboard taken on @1. The other photos are example scenes, and the people in them are not real users.",
+"<1/>이익<2/>손실<3>두 줄은 같은 눈금이고, 칸을 누르면 거래가 보입니다</3>": "<1/>Profit<2/>Loss<3>Both rows use the same scale. Tap a block to see the trade.</3>",
+"사진 출처(Unsplash): NordWood Themes · Mikey Harris · JIRAN FAMILY · Nathan da Silva · Austin Distel": "Photo credits (Unsplash): NordWood Themes · Mikey Harris · JIRAN FAMILY · Nathan da Silva · Austin Distel",
+"월 약 #원꼴, 부가세 포함": "{krw1} a month, VAT included",
+"부가세 포함": "VAT included",
+"부가세 포함, 연간 결제 시 <1>#개월 무료</1>": "VAT included, <1>#1 months free</1> with yearly payment",
+"기간은 #, #, #개월이며 #개월은 #달 값입니다. 결제는 계좌이체, 코인, 페이팔이고 자동 갱신은 없으며 값은 부가세 포함입니다.": "Periods are #1, #2 or #3 months, and #4 months cost #5. Nothing renews automatically. Pay by bank transfer, crypto or PayPal. Prices include VAT.",
+"오늘로 #일째입니다. 실거래와 같은 전략 규칙을 쓰며, 들어가는 때와 종목은 다를 수 있습니다.": "Day #1 today. It uses the same strategy rules as live, but entry times and symbols can differ.",
+"<1>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</1> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증과 모의 계좌의 결과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 수치는 엔진 장부와 거래소 기록에서 자동으로 가져오고, 고친 숫자는 정정 이력에 남깁니다. R은 건당 리스크의 몇 배를 벌거나 잃었는지를 나타냅니다.": "<1>We never hold client funds and we do not solicit trades.</1> The numbers here are records of the operator's own accounts. Backtest and demo results do not guarantee future profits, and leveraged trading can cost you your entire principal. Figures come automatically from the engine ledger and exchange records, and any corrected number is kept in the correction history. R shows how many times the risk per trade was made or lost.",
+"본전 승률은 건마다 같은 위험을 걸었을 때 손해가 나지 않는 승률입니다.": "The break-even win rate is the win rate that loses nothing when every trade carries the same risk.",
+"잃은 거래에 더 큰 금액이 걸려 있어 손익은 마이너스입니다.": "The losing trades were larger in size, so the P&L is negative.",
+"전략 목록 밖, 알림 없음": "Outside the strategy list, no alerts",
+"한 건에서 지면 잃는 금액": "Loss if one trade fails",
+"#개월 손익": "#1-month P&L",
+"낙폭": "Drawdown",
+"수익이 낮은 쪽 #%": "Among the lowest #1% by profit",
+"수익이 높은 쪽 #%": "Among the highest #1% by profit",
+"가장 깊었던 낙폭은 #%로, 무작위 조합의 가운데 값 #%보다 작습니다.": "Its deepest drawdown was #1%, smaller than the #2% median of the random mixes.",
+"<1>연결 토큰</1>: '내 계정'에서 만듭니다. 쓰는 동안에는 이어지고, #일 동안 쓰지 않거나 만든 지 #년이 지나면 새로 만듭니다.": "<1>Connection token</1>: create it in \"My account\". It stays valid while you use it. Create a new one if it goes unused for #1 days or is more than #2 year{s2} old.",
+"<1>실제 돈으로 바꾸기</1>: 처음에는 거래소 연습 계좌로 켜집니다. 프로그램의 '설정'에서 실제 돈 계좌를 고르고, 화면에 보이는 확인 문장을 직접 적어야 실제 돈으로 주문합니다.": "<1>Switching to real money</1>: it starts on an exchange practice account. It trades real money only after you choose the real account in the program's \"Settings\" and type the confirmation sentence shown on the screen.",
+"<1>쓸 금액과 한도</1>: 프로그램이 쓸 금액을 화면에서 고릅니다. 한 번 거래에서 잃는 돈은 그 금액의 #%까지, 하루 손실은 #%까지, 동시에 여는 자리는 #개까지로 정해집니다. 값이 급하게 움직이면 이보다 더 잃을 수 있습니다.": "<1>Amount and limits</1>: you choose on screen how much the program may use. The loss on one trade is limited to #1% of that amount, the daily loss to #2%, and open positions to #3 at once. If prices move suddenly, you can lose more than this.",
+"'모두 닫고 멈추기'를 누르면 새 진입을 멈추고, 프로그램이 연 포지션을 시장가로 모두 닫습니다.": "Pressing \"Close all and stop\" halts new entries and closes every position the program opened at market price.",
+"프로그램 하나에 거래소 하나, 키 하나를 연결합니다. 프로그램의 '설정'에 있는 '거래소 바꾸기'에서 다시 고릅니다.": "One program connects to one exchange with one key. Choose again under \"Change exchange\" in the program's \"Settings\".",
+"<1>방문 분석 도구를 쓰지 않습니다.</1> 쿠키는 가입과 로그인 화면에서 로그인을 이어 주는 것과, 고른 언어(#개 가운데 하나)를 기억하는 것만 씁니다.": "<1>We use no visitor analytics.</1> Cookies are used only to keep you logged in on the sign-up and login screens and to remember the language you chose (one of #1).",
+"<1>운영자 정보(상호, 대표자, 사업장 주소, 사업자 등록 번호, 통신판매업 신고 번호, 문의 메일)</1>는 가입과 결제 화면 맨 아래에 적습니다. 문의는 <2>문의하기</2> 화면이나 그 문의 메일로 받습니다.": "<1>Operator details (business name, representative, business address, business registration number, mail-order sales report number, contact email)</1> are shown at the bottom of the sign-up and payment screens. For questions, use the <2>Contact us</2> page or that contact email.",
+"<1>알림으로 보내지 않는 거래</1>: 모의 계좌에는 전략 #개 밖에서 시험하는 거래가 섞여 있습니다. 기록과 손익에는 들어가지만 알림으로는 보내지 않습니다.": "<1>Trades not sent as alerts</1>: the demo account includes some test trades outside the #1 strategies. They count in the records and P&L but are not sent as alerts.",
+"자리 예시입니다. 광고주가 아닙니다.": "Placement example. Not an advertiser."
+});
+/* 12-25 공개 31 끝 */

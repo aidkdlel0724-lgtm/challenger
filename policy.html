@@ -68,8 +68,8 @@ ol.hand li::marker{color:var(--ink3);font-weight:800}
 </style>
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224zd"></script>
-<link rel="stylesheet" href="lux.css?v=1224zd">
+<script src="top.js?v=1225a"></script>
+<link rel="stylesheet" href="lux.css?v=1225a">
 <style>
 
 body:has(#risk) main.wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:64px;align-items:start}
@@ -142,7 +142,7 @@ body:has(#risk) main section#risk{border-top:0}
       <a href="sim.html">전략 고르기</a>
       <a href="about.html">작동 방식</a>
       <a href="index.html#more">다른 서비스</a>
-      <a href="about.html#faq">FAQ</a>
+      <a href="/help" data-app="/help">도움말</a>
       <span class="tlang" role="group" aria-label="언어"><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=en" data-lang="en" lang="en">English</a></span>
       <a class="tgo" href="/start" data-app="/start">로그인 · 가입</a>
     </nav>
@@ -153,7 +153,7 @@ body:has(#risk) main section#risk{border-top:0}
   <header class="top">
     <h1>이용 안내, 위험 고지, 세는 기준</h1>
     <p class="lead">룰로그가 하는 일과 하지 않는 일, 화면의 숫자를 세는 방법을 적었습니다.</p>
-    <p class="stamp">마지막 고침 2026년 12월 24일</p>
+    <p class="stamp">마지막 고침 2026년 12월 25일</p>
     <p class="ptool"><button type="button" class="pbtn" id="polAll" aria-expanded="false">모두 펴기</button></p>
   </header>
 
@@ -197,16 +197,16 @@ body:has(#risk) main section#risk{border-top:0}
       <li><b>PC</b>: 윈도우는 실행 파일로 바로 씁니다. 리눅스와 맥은 파이썬 3.12로 돌립니다.</li>
       <li><b>거래소 API 키</b>: 선물 거래만 켜고 <b>출금은 끕니다.</b> 출금 권한이 읽히는 키는 프로그램이 받지 않습니다. 가능하면 내 PC의 IP로 묶어 주십시오. 키는 내 PC에만 저장합니다.</li>
       <li><b>포지션 모드</b>: 단방향이어야 합니다. 양방향(헤지) 모드이거나 그 코인에 이미 포지션이 있으면 들어가지 않습니다.</li>
-      <li><b>연결 토큰</b>: '내 계정'에서 만들고, 30일마다 새로 만듭니다.</li>
-      <li><b>실제 돈으로 바꾸기</b>: 처음에는 시험용 계좌로 켜집니다. 설정 파일에 확인 문장을 직접 적어야 실제 돈으로 주문합니다.</li>
-      <li><b>처음 한도</b>는 걸 돈 300 USDT, 건당 위험 0.25%, 동시에 3자리로 맞춰져 있고, 설정 파일에서 직접 바꿉니다.</li>
+      <li><b>연결 토큰</b>: '내 계정'에서 만듭니다. 쓰는 동안에는 이어지고, 30일 동안 쓰지 않거나 만든 지 1년이 지나면 새로 만듭니다.</li>
+      <li><b>실제 돈으로 바꾸기</b>: 처음에는 거래소 연습 계좌로 켜집니다. 프로그램의 '설정'에서 실제 돈 계좌를 고르고, 화면에 보이는 확인 문장을 직접 적어야 실제 돈으로 주문합니다.</li>
+      <li><b>쓸 금액과 한도</b>: 프로그램이 쓸 금액을 화면에서 고릅니다. 한 번 거래에서 잃는 돈은 그 금액의 1%까지, 하루 손실은 3%까지, 동시에 여는 자리는 3개까지로 정해집니다. 값이 급하게 움직이면 이보다 더 잃을 수 있습니다.</li>
     </ul>
     <h3>쓰는 동안</h3>
     <table class="q-t">
       <tr><td>PC를 끄면</td><td>새 주문은 나가지 않습니다. 이미 연 거래는 거래소에 걸어 둔 손절과 익절이 지킵니다. 꺼진 동안 지나간 진입은 뒤늦게 넣지 않고, 종료와 손절 이동 신호는 다시 켜면 이어 받습니다.</td></tr>
       <tr><td>인터넷이 끊기면</td><td>이어질 때까지 5초마다 다시 확인합니다.</td></tr>
-      <tr><td>거래를 모두 닫고 끄려면</td><td>비상 멈춤(halt)을 쓰면 새 진입을 멈추고, 프로그램이 연 포지션을 시장가로 모두 닫습니다.</td></tr>
-      <tr><td>거래소를 바꾸려면</td><td>프로그램 하나에 거래소 하나, 키 하나를 연결합니다. 설정 파일에서 거래소와 키를 바꿉니다.</td></tr>
+      <tr><td>거래를 모두 닫고 끄려면</td><td>'모두 닫고 멈추기'를 누르면 새 진입을 멈추고, 프로그램이 연 포지션을 시장가로 모두 닫습니다.</td></tr>
+      <tr><td>거래소를 바꾸려면</td><td>프로그램 하나에 거래소 하나, 키 하나를 연결합니다. 프로그램의 '설정'에 있는 '거래소 바꾸기'에서 다시 고릅니다.</td></tr>
       <tr><td>새 판이 나오면</td><td>'설치형 받기' 화면에서 새 파일을 다시 받습니다. 설정과 키는 내 PC에 그대로 남습니다.</td></tr>
     </table>
     </div></details>
@@ -258,6 +258,7 @@ body:has(#risk) main section#risk{border-top:0}
       <li><b>R</b>: 거래 한 건에서 잃어도 된다고 미리 정한 금액(건당 리스크)의 몇 배를 벌거나 잃었는지입니다. 계획대로 손절되면 −1R 근처이지만, 미끄러지면 −1R을 넘습니다.</li>
       <li><b>누적 수익률</b>: 첫 화면의 이 값은 모의 계좌의 끝난 거래 손익 합을 시작 자금으로 나눈 %입니다. 계좌마다 적은 손익은 끝난 거래만 더한 값이며, 열려 있는 거래의 평가 손익은 따로 적습니다.</li>
       <li><b>수수료와 펀딩비</b>: 모의 계좌와 실거래 계좌에서 거래 한 건의 손익은 <b>거래소 체결 손익에서 실제 수수료를 빼고 펀딩비를 반영한 순손익</b>입니다. 평가 계좌의 건별 손익은 수수료는 빠진 값이지만 펀딩비까지 들어 있는지는 확인하지 못했습니다. 그래서 평가 계좌는 건별 합과 거래소가 알려 준 실현 손익이 조금 다릅니다. 또 모의 거래소의 체결은 실제 거래소보다 유리하게 잡힐 수 있어, 수수료가 들어 있어도 모의 성적을 실제 기대로 그대로 옮기면 안 됩니다.</li>
+      <li><b>알림으로 보내지 않는 거래</b>: 모의 계좌에는 전략 27개 밖에서 시험하는 거래가 섞여 있습니다. 기록과 손익에는 들어가지만 알림으로는 보내지 않습니다.</li>
       <li><b>기대값 대비 %</b>: 끝난 거래 가운데 과거 검증 기대값이 있는 전략의 거래만 따로 재므로, 전체 건수보다 적습니다. 이 줄은 사람이 다시 셀 때만 바뀝니다.</li>
       <li><b>갱신 주기</b>: 5분 간격을 목표로 올립니다. 장비가 멈춘 동안에는 올라오지 않으며, 모든 화면에 마지막으로 올린 시각을 적습니다. 20분 넘게 늦으면 첫 화면에 '자료 갱신 지연'이라고 뜹니다.</li>
       <li><b>거래 시각</b>: 프로그램이 멈춰 있던 동안 거래소에서 닫힌 거래는, 프로그램이 다시 기록을 읽은 시각으로 찍힐 수 있습니다. 그런 경우 날짜가 하루 밀려 보일 수 있습니다.</li>
@@ -286,7 +287,7 @@ body:has(#risk) main section#risk{border-top:0}
     <ul>
       <li>기록 열람 화면(첫 화면, 현황판, 날짜별 기록, 전략 고르기)은 <b>개인정보를 받지 않습니다.</b></li>
       <li>가입하면 메일 주소, 비밀번호(해시로만 보관), 동의 기록, 결제 기록, 고른 전략, 알림 설정을 받습니다. 무엇을 왜 얼마나 보관하는지는 <a class="lk" href="/docs/privacy" data-app="/docs/privacy">개인정보 처리방침</a>에 있고, 내 정보 내려받기, 동의 철회, 탈퇴는 가입 뒤 '내 계정'에서 직접 합니다.</li>
-      <li><b>방문 분석 도구를 쓰지 않습니다.</b> 쿠키는 가입과 로그인 화면에서 로그인을 이어 주는 것과, 고른 언어(한국어, English)를 기억하는 것만 씁니다.</li>
+      <li><b>방문 분석 도구를 쓰지 않습니다.</b> 쿠키는 가입과 로그인 화면에서 로그인을 이어 주는 것과, 고른 언어(14개 가운데 하나)를 기억하는 것만 씁니다.</li>
       <li>글꼴은 jsDelivr와 Google Fonts에서 불러옵니다(사이트 사본은 GitHub Pages에도 있음). 그곳들이 접속 기록(IP 주소 등)을 자체 정책에 따라 남길 수 있습니다.</li>
     </ul>
     </div></details>
@@ -300,7 +301,7 @@ body:has(#risk) main section#risk{border-top:0}
   <section id="who">
     <details class="pol"><summary><h2><span>10</span>운영자와 문의</h2></summary>
     <div class="pol-b">
-    <p><b>운영자 정보(상호, 대표자, 사업장 주소, 사업자 등록 번호, 통신판매업 신고 번호, 문의 메일)</b>는 가입과 결제 화면 맨 아래에 적습니다. 상품 문의는 <a class="lk" href="/apply" data-app="/apply">신청 화면</a>에서, 결제와 계정 문의는 그 문의 메일로 받습니다.</p>
+    <p><b>운영자 정보(상호, 대표자, 사업장 주소, 사업자 등록 번호, 통신판매업 신고 번호, 문의 메일)</b>는 가입과 결제 화면 맨 아래에 적습니다. 문의는 <a class="lk" href="/contact" data-app="/contact">문의하기</a> 화면이나 그 문의 메일로 받습니다.</p>
     </div></details>
   </section>
   </div>
@@ -311,7 +312,7 @@ body:has(#risk) main section#risk{border-top:0}
   <div><b class="fn-wm">RULELOG</b><p>코인 선물 자동매매</p></div>
   <div><b>이용하기</b><a href="board.html">현황판</a><a href="history.html">날짜별 기록과 정정 이력</a><a href="sim.html">전략 고르기</a><a href="index.html#plans">요금제</a></div>
   <div><b>이용 안내</b><a href="about.html">작동 방식</a><a href="about.html#honest">한계와 위험</a><a href="about.html#faq">자주 받는 질문</a><a href="policy.html">이용 안내와 개인정보</a><a href="data.json">자료 원본(JSON)</a></div>
-  <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a></div>
+  <div><b>다른 서비스</b><a href="workshop.html">코드 제작소</a><a href="promo.html">홍보관</a><b>도움받기</b><a href="/help" data-app="/help">도움말</a><a href="/contact" data-app="/contact">문의하기</a><a href="/status" data-app="/status">서비스 상태</a></div>
 </nav></div>
 <footer><div class="wrap">
     <p style="margin:12px 0 0;color:var(--ink3)">룰로그 RULELOG는 투자를 권유하지 않습니다. 과거 성과가 향후 수익을 보장하지 않습니다.</p>
