@@ -4607,3 +4607,34 @@ Object.assign(RL_EN.d, {
 "목요일 오전 정해진 시간대에 자주 나오는 하락을 노립니다.": "Targets the falls that often come in a fixed window on Thursday mornings (KST)."
 });
 /* 12-25 공개 35 끝 */
+/* 12-25 공개 36(apply_pub36.py) */
+Object.assign(RL_EN.d, {
+"비트코인의 하루 흐름은 오름인데 #시간 흐름은 꺾였습니다. 이때 #시간 차트에 큰 음봉이 나오면 하락에 겁니다.": "Bitcoin's daily trend is still up, but its #1-hour trend has turned down. When a big red candle then prints on the #2-hour chart, this goes short.",
+"새로 상장한 코인은 사람이 몰려 값이 들뜹니다. 첫 한 시간이 지나면 바로 내릴 쪽에 겁니다.": "A newly listed coin draws a crowd and the price runs hot. Once the first hour has passed, this goes short right away.",
+"거래소가 ‘이 코인 곧 내립니다’라고 공지를 냅니다. 하루가 지나면 팔 사람만 남는다고 보고 하락에 겁니다.": "The exchange announces that a coin will be taken off. A day later, this expects only sellers to remain and goes short.",
+"비트코인의 하루 흐름은 오름인데 #시간 흐름이 막 꺾였습니다. 그 첫 순간에 하락에 겁니다.": "Bitcoin's daily trend is still up, but its #1-hour trend has just turned down. This goes short at that first moment.",
+"하루에 한 번, 그날 많이 오른 코인을 고릅니다. 비트코인도 오름 장이면 더 오른다고 보고 따라 삽니다.": "Once a day, this picks coins that rose a lot that day. If Bitcoin is in a rising market too, it expects more upside and buys.",
+"거래가 많은 큰 코인이 최근 몇 주의 가장 높은 값을 넘어섭니다. 오르는 힘이 이어진다고 보고 삽니다.": "A large, heavily traded coin passes its highest price of recent weeks. This expects the upward push to continue and buys.",
+"비트코인이 내림 장일 때, 크게 출렁이지는 않지만 되돌림 없이 한쪽으로 꾸준히 밀리는 코인이 있습니다. 그 흐름이 이어진다고 보고 하락에 겁니다.": "While Bitcoin is in a falling market, some coins make no big swings but keep sliding one way without bouncing back. This expects that slide to continue and goes short.",
+"어떤 코인이 최근 며칠 사이 갑자기 비트코인과 훨씬 더 같이 움직이기 시작합니다. 내림 장에서는 더 따라 내려간다고 보고 하락에 겁니다.": "Within the past few days, a coin suddenly starts moving much more closely with Bitcoin. In a falling market, this expects it to follow further down and goes short.",
+"홍콩 항셍 지수 선물 만기날에는 아시아 시간대의 돈이 자리를 정리합니다. 아시아 거래가 많은 코인의 하락에 겁니다.": "On the expiry day of Hang Seng index futures, money in Asian hours squares its positions. This goes short on coins that trade heavily in Asia.",
+"여러 요일과 시각을 살펴보니 목요일 오전 한때에 하락이 잦았습니다. 그 시간대에만 하락에 겁니다.": "Across the days and times we checked, declines came often in one window on Thursday mornings (KST). This goes short only in that window.",
+"오르던 비트코인이 꺾이고, #시간 차트에 큰 하락 봉이 찍혔을 때": "When a rising Bitcoin turns down and a big red candle prints on the #1-hour chart",
+"업비트, 빗썸, 코인베이스 상장 뒤 한 시간이 지났을 때": "One hour after a coin lists on Upbit, Bithumb or Coinbase",
+"상장폐지 공지가 난 지 하루 뒤, 그 코인에서": "One day after a delisting notice, on that coin",
+"오르던 비트코인의 #시간 흐름이 처음 꺾인 직후": "Right after the #1-hour trend of a rising Bitcoin first turns down",
+"비트코인이 오름 장일 때, 그날 많이 오른 코인에서": "On coins that rose a lot that day, while Bitcoin is in a rising market",
+"큰 코인이 최근 몇 주의 가장 높은 값을 넘어선 직후": "Right after a large coin passes its highest price of recent weeks",
+"비트코인이 내림 장일 때, 되돌림 없이 꾸준히 밀리는 코인에서": "On coins that keep sliding without bouncing back, while Bitcoin is in a falling market",
+"내림 장에서, 비트코인과 같이 움직이는 정도가 갑자기 커졌을 때": "In a falling market, when a coin suddenly moves much more closely with Bitcoin",
+"항셍 지수 선물 만기날 오후": "On the afternoon (KST) of the Hang Seng index futures expiry day",
+"오르던 비트코인이 꺾였을 때 #시간 차트의 큰 하락 봉 뒤 이어 내림을 노립니다.": "Targets further falls after a big red candle on the #1-hour chart, when a rising Bitcoin has turned down.",
+"업비트, 빗썸, 코인베이스에 새로 상장한 코인의 첫 한 시간 뒤 하락을 노립니다.": "Targets a fall after the first hour in coins newly listed on Upbit, Bithumb or Coinbase.",
+"오르던 비트코인의 #시간 흐름이 처음 꺾일 때 하락을 노립니다.": "Targets a fall when the #1-hour trend of a rising Bitcoin first turns down.",
+"비트코인이 오름 장일 때 그날 많이 오른 코인의 이어 오름을 노립니다.": "Targets further rises in coins that rose a lot that day, while Bitcoin is in a rising market.",
+"비트코인이 내림 장일 때 되돌림 없이 꾸준히 밀리는 코인의 하락을 노립니다.": "Targets a fall in coins that keep sliding without bouncing back, while Bitcoin is in a falling market.",
+"내림 장에서 비트코인과 같이 움직이는 정도가 갑자기 커진 코인의 하락을 노립니다.": "In a falling market, targets a fall in coins that suddenly move much more closely with Bitcoin.",
+"홍콩 항셍 지수 선물 만기날 오후, 아시아 거래가 많은 코인의 하락을 노립니다.": "Targets a fall in coins that trade heavily in Asia, on the afternoon (KST) of the Hang Seng index futures expiry day.",
+"상장폐지 공지 뒤": "After delisting notice"
+});
+/* 12-25 공개 36 끝 */
