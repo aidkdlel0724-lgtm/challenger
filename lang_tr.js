@@ -1647,6 +1647,7 @@ d:{
 "미국 고용, 물가 같은 숫자가 발표되면 값이 먼저 한쪽으로 튑니다. 방향을 맞히려 하지 않고, 튄 쪽을 그대로 따라갑니다.":"ABD istihdam, enflasyon gibi veriler açıklanınca fiyat önce bir yöne sıçrar. Strateji yönü tahmin etmeye çalışmaz; sıçranan yönü aynen izler.",
 "한 번 무너진 코인은 하루 만에 멈추지 않을 때가 많습니다. 짧게 익절하고 나오는 대신, 추세가 꺾일 때까지 들고 있습니다.":"Bir kez çöken coin çoğu zaman bir günde durmaz. Strateji kısa sürede kâr alıp çıkmak yerine trend dönene kadar pozisyonu tutar.",
 "조용한 오름 장에서 이 코인만 내리는 쪽으로 쏠렸습니다. 혼자 눌린 것은 되돌아온다고 보고 삽니다.":"Sakin yükselen piyasada yalnızca bu coin aşağı yöne yığılmıştır. Strateji tek başına baskılananın geri döneceğini varsayar ve alır.",
+"조용한 오름 장에서 혼자 내리는 쪽으로 쏠린 코인의 되돌림을 노립니다.":"Sakin yükselen piyasada, tek başına aşağı yöne yığılmış coinin toparlanmasını hedefler.",
 "<1>모의 계좌 기록</1> 끝난 거래 #건 · 이긴 거래 #건(승률 #%) · 합 #R · 실제 돈은 쓰지 않음":"<1>Demo hesap kaydı</1> #1 kapanan işlem · #2 kârlı işlem (kazanma oranı %#3) · toplam #4R · gerçek para kullanılmaz",
 "기준 변경 전 기록(위 숫자에 포함하지 않음): @ ~ @ · 시작 자금 # 기준 · #건 · #승 #패 · # USDT · #R. @에 장부를 거래소의 실제 잔고에 맞춰 #으로 다시 세웠기 때문에, 이 기간의 성과는 현재 잔고와 이어지지 않습니다.":"Ölçüt değişmeden önceki kayıt (yukarıdaki rakamlara dahil değildir): @1 – @2 · #1 başlangıç sermayesine göre · #2 işlem · #3 kazanç, #4 kayıp · #5 USDT · #6R. @3 tarihinde defter borsadaki gerçek bakiyeye göre #7 olarak yeniden kurulduğu için bu dönemin sonucu bugünkü bakiyeyle bağlantılı değildir.",
 "<1>실거래 계좌</1>는 운영자 본인의 실제 돈입니다.":"<1>Gerçek hesap</1> — işletmecinin kendi gerçek parasıdır.",

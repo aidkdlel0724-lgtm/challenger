@@ -1647,6 +1647,7 @@ d:{
 "미국 고용, 물가 같은 숫자가 발표되면 값이 먼저 한쪽으로 튑니다. 방향을 맞히려 하지 않고, 튄 쪽을 그대로 따라갑니다.":"Khi các số liệu như việc làm, lạm phát của Mỹ được công bố, giá thường bật về một phía trước. Chiến lược không cố đoán hướng mà đi theo đúng phía giá đã bật.",
 "한 번 무너진 코인은 하루 만에 멈추지 않을 때가 많습니다. 짧게 익절하고 나오는 대신, 추세가 꺾일 때까지 들고 있습니다.":"Coin đã gãy một lần thì thường không dừng lại trong một ngày. Thay vì chốt lời sớm rồi thoát ra, chiến lược giữ lệnh đến khi xu hướng đổi chiều.",
 "조용한 오름 장에서 이 코인만 내리는 쪽으로 쏠렸습니다. 혼자 눌린 것은 되돌아온다고 보고 삽니다.":"Trong thị trường tăng yên ắng, riêng coin này nghiêng về chiều giảm. Chiến lược cho rằng thứ bị ép xuống một mình rồi sẽ quay lại và mua vào.",
+"조용한 오름 장에서 혼자 내리는 쪽으로 쏠린 코인의 되돌림을 노립니다.":"Trong thị trường tăng yên ắng, nhắm vào nhịp hồi lại của coin nghiêng về chiều giảm một mình.",
 "<1>모의 계좌 기록</1> 끝난 거래 #건 · 이긴 거래 #건(승률 #%) · 합 #R · 실제 돈은 쓰지 않음":"<1>Bản ghi tài khoản demo</1> #1 giao dịch đã đóng · #2 giao dịch thắng (tỷ lệ thắng #3%) · tổng #4R · không dùng tiền thật",
 "기준 변경 전 기록(위 숫자에 포함하지 않음): @ ~ @ · 시작 자금 # 기준 · #건 · #승 #패 · # USDT · #R. @에 장부를 거래소의 실제 잔고에 맞춰 #으로 다시 세웠기 때문에, 이 기간의 성과는 현재 잔고와 이어지지 않습니다.":"Bản ghi trước khi đổi cách tính (không gồm trong các con số trên): @1 – @2 · tính trên vốn khởi điểm #1 · #2 giao dịch · thắng #3, thua #4 · #5 USDT · #6R. Vào @3, sổ sách được lập lại ở mức #7 cho khớp với số dư thực tế trên sàn, nên kết quả của giai đoạn này không nối tiếp với số dư hiện tại.",
 "<1>실거래 계좌</1>는 운영자 본인의 실제 돈입니다.":"<1>Tài khoản thật</1> — tiền thật của chính người vận hành.",

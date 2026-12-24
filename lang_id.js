@@ -1647,6 +1647,7 @@ d:{
 "미국 고용, 물가 같은 숫자가 발표되면 값이 먼저 한쪽으로 튑니다. 방향을 맞히려 하지 않고, 튄 쪽을 그대로 따라갑니다.":"Saat angka seperti ketenagakerjaan atau inflasi AS diumumkan, harga lebih dulu melompat ke satu arah. Strategi ini tidak mencoba menebak arah, tetapi mengikuti arah lompatan itu.",
 "한 번 무너진 코인은 하루 만에 멈추지 않을 때가 많습니다. 짧게 익절하고 나오는 대신, 추세가 꺾일 때까지 들고 있습니다.":"Koin yang sudah jatuh sering tidak berhenti dalam sehari. Alih-alih cepat mengambil take profit lalu keluar, strategi ini memegang posisi sampai tren berbalik.",
 "조용한 오름 장에서 이 코인만 내리는 쪽으로 쏠렸습니다. 혼자 눌린 것은 되돌아온다고 보고 삽니다.":"Di pasar naik yang tenang, hanya koin ini yang condong ke arah turun. Yang tertekan sendirian dianggap akan kembali, lalu strategi membeli.",
+"조용한 오름 장에서 혼자 내리는 쪽으로 쏠린 코인의 되돌림을 노립니다.":"Di pasar naik yang tenang, mengincar pemulihan koin yang condong sendirian ke arah turun.",
 "<1>모의 계좌 기록</1> 끝난 거래 #건 · 이긴 거래 #건(승률 #%) · 합 #R · 실제 돈은 쓰지 않음":"<1>Catatan akun demo</1> #1 transaksi selesai · #2 transaksi menang (tingkat menang #3%) · total #4R · tidak memakai uang nyata",
 "기준 변경 전 기록(위 숫자에 포함하지 않음): @ ~ @ · 시작 자금 # 기준 · #건 · #승 #패 · # USDT · #R. @에 장부를 거래소의 실제 잔고에 맞춰 #으로 다시 세웠기 때문에, 이 기간의 성과는 현재 잔고와 이어지지 않습니다.":"Catatan sebelum dasar diubah (tidak termasuk dalam angka di atas): @1–@2 · berdasarkan dana awal #1 · #2 transaksi · #3 menang #4 kalah · #5 USDT · #6R. Pada @3 pembukuan diatur ulang menjadi #7 sesuai saldo nyata bursa, sehingga hasil periode ini tidak bersambung dengan saldo saat ini.",
 "<1>실거래 계좌</1>는 운영자 본인의 실제 돈입니다.":"<1>Akun riil</1> — uang nyata milik operator sendiri.",

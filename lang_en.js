@@ -4595,3 +4595,8 @@ Object.assign(window.RL_EN.d, {
 "글꼴은 jsDelivr와 Google Fonts에서 불러옵니다(사이트 사본은 GitHub Pages에도 있음). 이 서비스들이 접속 기록(IP 주소 등)을 자체 정책에 따라 남길 수 있습니다.": "Fonts are loaded from jsDelivr and Google Fonts (a copy of the site is also on GitHub Pages). These services may keep access logs such as IP addresses under their own policies."
 });
 /* 12-25 공개 33 끝 */
+/* 12-25 공개 34(apply_pub34.py) */
+Object.assign(RL_EN.d, {
+"조용한 오름 장에서 혼자 내리는 쪽으로 쏠린 코인의 되돌림을 노립니다.": "In a quiet rising market, targets the rebound in a coin that has tilted to the downside on its own."
+});
+/* 12-25 공개 34 끝 */
