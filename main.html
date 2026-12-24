@@ -1426,8 +1426,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225b"></script>
-<link rel="stylesheet" href="lux.css?v=1225b">
+<script src="top.js?v=1225c"></script>
+<link rel="stylesheet" href="lux.css?v=1225c">
 </head>
 <body class="lx-home">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1467,8 +1467,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
   <noscript>
     <div class="wrap" style="padding:96px 24px 0">
       <div class="read-note" style="border-color:rgba(245,170,20,.4)">
-        <b>이 화면의 숫자는 자바스크립트로 불러옵니다.</b> 지금 브라우저에서는 꺼져 있어 숫자 칸이 비어 보입니다.
-        자료 원본은 <a class="lk" href="data.json">data.json</a>에서 그대로 볼 수 있고, 세는 기준은 <a class="lk" href="policy.html">이용 안내</a>에 있습니다.
+        <b>지금 브라우저에서는 숫자가 보이지 않습니다.</b> 브라우저 설정에서 자바스크립트를 허용하고 이 쪽을 다시 열면 보입니다.
+        숫자를 세는 기준은 <a class="lk" href="policy.html">이용 안내</a>에 있습니다.
       </div>
     </div>
   </noscript>
@@ -1719,12 +1719,12 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       <div class="sec-head c rv">
         <span class="eyebrow">과거 검증 · 2020 ~ 2026</span>
         <h2>전략 <span data-tc="passed">27</span>개를 모두 켰을 때<br>3, 6, 12개월 결과</h2>
-        <p>2020년 1월부터 2026년 9월까지의 검증 거래 <span id="smN">18,557</span>건을 지금 규칙으로 다시 넣어 본 결과입니다. 실제로 굴린 기록이 아닙니다.</p>
+        <p>전략 27개의 2020년 1월부터 2026년 9월까지 거래를 모두 합친 <span id="smN">18,557</span>건으로 계산한 결과입니다. 실제로 굴린 기록이 아닙니다.</p>
       </div>
       <div class="sm4 rv" id="smCards"></div>
       <div class="sm-foot rv">
-        <p><b>세는 법</b> 한 코인에 한 포지션, 동시에 24개까지, 수수료와 펀딩비 포함, 번 돈을 다시 얹지 않는 단리이며 건당 위험은 <b id="smRisk">0.25</b>%입니다. 전략을 고를 때 쓴 2024 ~ 2026년은 실제보다 좋게 보여서 고를 때 쓰지 않은 <b>2020 ~ 2023년 숫자를 같이</b> 적었고, 엔진의 하루 손실 한도와 체결 오차는 넣지 않았습니다. <a class="lk" href="about.html#honest"><b>한계와 위험 →</b></a></p>
-        <a class="btn btn-p btn-lg" href="sim.html">전략 직접 골라 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div><p>같은 코인은 한 건만, 모두 합쳐 24건까지 거래한 것으로 계산했습니다. 한 건 위험은 <b id="smRisk">0.25</b>%이고, 수수료와 펀딩비는 뺐습니다.</p><p>2024 ~ 2026년 9월은 전략을 고를 때 쓴 기간이라 좋게 나와 <b>2020 ~ 2023년 숫자를 같이</b> 적었습니다. <a class="lk" href="about.html#honest"><b>한계와 위험 →</b></a></p></div>
+        <a class="btn btn-p btn-lg" href="sim.html">내 자금으로 계산하기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
@@ -2595,7 +2595,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
     }
     var h = '<div class="be-l"><div class="be-h"><h3>진 거래가 더 많아도 남는 이유</h3>' +
       '<p>승률은 50%가 아니라 <b>본전 승률</b>과 견줍니다. 질 때는 작게 잃고 이길 때는 크게 벌도록 손절과 익절을 걸어서, 절반을 못 이겨도 본전을 넘습니다.</p></div>';
-    if (S) h += '<p class="be-rule"><b>본전 승률을 넘은 전략만 씁니다.</b> AI 에이전트가 2020년부터 모든 해를 다시 돌려 검증했고, 전략을 고를 때 쓴 기간(2024 ~ 2026년)에 본전 승률을 넘은 ' + S.aboveJudge + '개만 남겼습니다. 고를 때 쓰지 않은 해까지 합친 전체 기간으로는 ' + S.aboveFull + '개가 본전 승률 위, ' + S.nearFull + '개는 본전 수준입니다.</p>';
+    if (S) h += '<p class="be-rule"><b>본전 승률을 넘은 전략만 씁니다.</b> AI 에이전트가 2020년부터 모든 해를 다시 돌려 검증했고, 전략을 고를 때 쓴 기간(2024 ~ 2026년 9월)에 본전 승률을 넘은 ' + S.aboveJudge + '개만 남겼습니다. 고를 때 쓰지 않은 해까지 합친 전체 기간으로는 ' + S.aboveFull + '개가 본전 승률 위, ' + S.nearFull + '개는 본전 수준입니다.</p>';
     h += '</div><div class="be-r">';
     if (S && S.be) h += gauge("과거 검증", "2020 ~ 2026년 · " + S.be.n.toLocaleString("ko-KR") + "건", S.be.win, S.be.be, S.be.aw, S.be.al, "과거 검증에서는");
     if (tot) h += gauge("모의 계좌 기록", "끝난 거래 " + tot + "건" + (tot < 300 ? " · 아직 건수가 적어 흔들림이 큼" : ""), win, be, aw, al, "모의 계좌에서는");
@@ -2881,7 +2881,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         var p = PLANS[k];
         var q = function(no, t){ return '<h3 class="pk-q"><b>'+no+'</b>'+t+'</h3>'; };
         return '<p class="pd-lead">'+p.lead+'</p>'+
-          (p.bill ? '<div class="pk-r"><div>'+q(2, '켤 전략 수')+'<a class="lk" href="sim.html"><b>10, 15, '+NPASS+'개가 어떻게 다른지 보기 →</b></a></div>'+
+          (p.bill ? '<div class="pk-r"><div>'+q(2, '켤 전략 수')+'<a class="lk" href="sim.html#count"><b>10, 15, '+NPASS+'개가 어떻게 다른지 보기 →</b></a></div>'+
             '<div>'+q(3, '기간')+'<div class="bill" role="group" aria-label="결제 주기">'+
             '<button type="button" data-bill="m" class="'+(bill==="m"?"sel":"")+'" aria-pressed="'+(bill==="m")+'">월간</button>'+
             '<button type="button" data-bill="y" class="'+(bill==="y"?"sel":"")+'" aria-pressed="'+(bill==="y")+'">연간<small>2개월 무료</small></button></div></div></div>'

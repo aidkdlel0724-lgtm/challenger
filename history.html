@@ -545,15 +545,15 @@ details.more-d .note-s{margin-top:8px}
 .csv-btn{border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;letter-spacing:0;color:var(--ink);background:rgba(20,60,130,.05);border:1px solid var(--line-2);transition:.18s}
 .csv-btn:hover{background:rgba(20,60,130,.075);border-color:var(--line-2)}
 .hero-r{display:flex;flex-direction:column;align-items:flex-end;gap:14px;min-width:0}
-.hero-r .seg a{font-size:15px;padding:9px 18px}
+.hero-r .seg a{font-size:15px;padding:9px 18px} .hero-r .seg a{flex-direction:column;line-height:1.35} .seg a small{display:block;font-size:15px;font-weight:400;line-height:1.35} .day-krw{margin:2px 0 14px;font-size:18px;color:var(--ink-2)}
 @media (max-width:860px){ .hero-r{align-items:flex-start;width:100%} }
 </style>
 <script>document.documentElement.classList.add("fx")</script>
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225b"></script>
-<link rel="stylesheet" href="lux.css?v=1225b">
+<script src="top.js?v=1225c"></script>
+<link rel="stylesheet" href="lux.css?v=1225c">
 <style>.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}</style>
 <style>
 
@@ -645,7 +645,7 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
 </style>
 </head>
 <body class="fx-still">
-<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(17,38,80,.182);border-radius:14px;color:#464e5c;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그립니다. 지금은 자바스크립트가 꺼져 있어 날짜별 기록이 보이지 않습니다. 자료 원본은 <a href="data.json" style="color:#0057e0">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#0057e0">이용 안내</a>에서 볼 수 있습니다.</p></noscript>
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(17,38,80,.182);border-radius:14px;color:#464e5c;font-size:17px;line-height:1.7">지금 브라우저에서는 날짜별 기록이 보이지 않습니다. 브라우저 설정에서 자바스크립트를 허용하고 이 쪽을 다시 열면 보입니다. 숫자를 세는 기준은 <a href="policy.html" style="color:#0057e0">이용 안내</a>에 있습니다.</p></noscript>
 
 <header class="tnav" id="nav">
   <div class="tnav-in">
@@ -689,9 +689,9 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
       <div class="hero-r">
       <div class="chips" id="chips"></div>
       <div class="seg" role="group" aria-label="계좌 고르기">
-        <a href="history.html?acc=demo" data-acc="demo">모의 계좌</a>
-        <a href="history.html?acc=prop" data-acc="prop">평가 계좌</a>
-        <a href="history.html?acc=live" data-acc="live">실거래</a>
+        <a href="history.html?acc=demo" data-acc="demo">모의 계좌<small>가상 자금</small></a>
+        <a href="history.html?acc=prop" data-acc="prop">평가 계좌<small>회사 자금</small></a>
+        <a href="history.html?acc=live" data-acc="live">실거래<small>실제 돈</small></a>
       </div>
       </div>
     </div>
@@ -717,7 +717,7 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
   <section class="sec" id="sec-fix">
     <div class="sec-h">
       <div class="ttl">
-        <div><h2>정정 이력</h2><p class="sub">한번 공개한 숫자가 나중에 달라지면 고치기 전 값과 고친 값을 시각, 사유와 함께 남깁니다.</p></div>
+        <div><h2>정정 이력</h2><p class="sub">공개한 숫자를 고치면 언제, 왜 고쳤는지 적고 고치기 전 숫자도 남겨 둡니다.</p></div>
       </div>
     </div>
     <div id="fixes"></div>
@@ -733,7 +733,7 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
       </div>
     </details>
     <details class="st-d" id="f-band">
-      <summary><b>일별 손익 그래프</b><span>한 칸이 하루, 막대를 누르면 그날 기록이 열림</span></summary>
+      <summary><b>일별 손익 그래프</b><span>막대를 누르면 그날 기록이 열립니다</span></summary>
       <div class="fold-b">
         <div class="card band-card">
           <div class="band-h"><h3>하루 = 한 칸</h3><div class="band-read num" id="bandRead"></div></div>
@@ -744,11 +744,11 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
           <div class="band-ax"><span id="axL"></span><span id="axR"></span></div>
           <div class="band-leg">
             <span><i class="g"></i>수익일</span><span><i class="r"></i>손실일</span>
-            <span><i class="z"></i>끝난 거래는 있으나 ±0</span><span><i class="e"></i>끝난 거래 없음</span>
-            <span class="muted">가운데 선이 ±0, 막대가 길수록 그날 손익이 큼</span>
+            <span><i class="z"></i>본전인 날</span><span><i class="e"></i>끝난 거래 없음</span>
+            <span class="muted">가운데 선이 본전이고, 막대가 길수록 그날 손익이 큽니다</span>
           </div>
           <div class="cumb" id="cumBox" hidden>
-            <div class="cumb-h"><span>끝난 거래 손익 누적 (USDT) · 하루가 끝났을 때 값</span><b class="num" id="cumNow"></b></div>
+            <div class="cumb-h"><span>끝난 거래로 쌓인 손익</span><b class="num" id="cumNow"></b></div>
             <svg id="cumSvg" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
         </div>
@@ -756,7 +756,7 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
           <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
           <div class="rw-in">
             <div class="rw-top">
-              <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>윗줄은 이익, 아랫줄은 손실 · 줄 안에서는 시간순</span></div>
+              <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>윗줄은 이익, 아랫줄은 손실이고 왼쪽이 먼저 끝난 거래입니다</span></div>
               <div class="rw-sum" id="rwSum"></div>
             </div>
             <div class="rw-wrap">
@@ -764,8 +764,8 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
               <div class="rw-tip" id="rwTip"></div>
             </div>
             <div class="rw-foot">
-              <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래, 두 줄은 같은 눈금</em></span>
-              <span>칸을 누르면 그날 기록이 열림</span>
+              <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래입니다</em></span>
+              <span>칸을 누르면 그날 기록이 열립니다</span>
             </div>
           </div>
         </div>
@@ -776,12 +776,12 @@ body:has(#cumBox) #chips span.chip.t-data{border-color:transparent !important;ba
       <div class="fold-b"><div id="days"></div></div>
     </details>
     <details class="st-d" id="sec-story" hidden>
-      <summary><b>처음부터 지금까지</b><span>계좌를 연 날부터 오늘까지 있었던 일, 시간순</span></summary>
+      <summary><b>처음부터 지금까지</b><span>계좌를 연 날부터 오늘까지 있었던 일</span></summary>
       <div id="story"></div>
     </details>
   </section>
 
-  <div class="goband end"><p><b>거래가 시작되는 순간 받는 알림</b><span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
+  <div class="goband end"><p><b>거래가 시작되면 바로 알림</b><span>알림 라이트 월 19,000원</span></p><a class="gb-b" href="index.html?plan=sig#plans">알림 요금 보기 →</a></div>
   </div>
 </main>
 <div class="fnav"><nav class="fnav-in" aria-label="바닥 메뉴">
@@ -1113,7 +1113,7 @@ function renderBand(a){
         '<path d="M' + Xc(0) + "," + Yc(0) + " L" + pts.join(" L") + " L" + Xc(vals.length - 1) + "," + Yc(0) + ' Z" fill="rgba(0,101,255,.119)"/>' +
         '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#0065ff" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
       var cn = vals[vals.length - 1];
-      $("#cumNow").innerHTML = '<span class="' + cls(cn) + '">' + sgn(cn) + "</span>";
+      $("#cumNow").innerHTML = '<span class="' + cls(cn) + '">' + sgn(cn) + ' USDT</span> <span class="muted">' + won(cn) + "</span>";
       cb.hidden = false;
     } else cb.hidden = true;
   }
@@ -1435,7 +1435,7 @@ function renderDay(a){
     '<div class="day-h"><h2 class="t26">' + dayKo(x.day) + ' <span class="wd ' + wc + '">(' + w + ")</span></h2>" +
       '<div class="day-nav"><button type="button" class="nb26" data-go="' + (older ? older.day : "") + '"' + (older ? "" : " disabled") + ">‹ 이전 날</button>" +
       '<button type="button" class="nb26" data-go="' + (newer ? newer.day : "") + '"' + (newer ? "" : " disabled") + ">다음 날 ›</button></div></div>" +
-    (x.closed_n ? '<p class="day-big num ' + cls(x.net) + '">' + sgn(x.net) + '<span class="unit">USDT</span></p>'
+    (x.closed_n ? '<p class="day-big num ' + cls(x.net) + '">' + sgn(x.net) + '<span class="unit">USDT</span></p><p class="day-krw num">' + won(x.net) + '</p>'
                 : '<p class="day-none">' + noDayTxt(x) + "</p>") +
     '<dl class="day-st">' +
       (x.closed_n ? "<div><dt>끝난 거래</dt><dd>" + x.closed_n + "건 · " + x.wins + "승 " + x.losses + "패</dd></div>" : "") +
