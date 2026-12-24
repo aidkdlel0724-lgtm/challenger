@@ -4256,3 +4256,8 @@ Object.assign(window.RL_EN.d, {
 "보유 중인 포지션이 없습니다. 실거래 엔진은 지금 꺼져 있습니다. 자금을 채운 뒤 같은 규칙으로 다시 켭니다.": "No open positions. The live engine is switched off right now. It will be switched back on with the same rules once funds are added."
 });
 /* 12-24 공개 23b 끝 */
+/* 12-24 공개 23c(apply_pub23c.py) */
+Object.assign(window.RL_EN.d, {
+"실제 자금으로 운용하는 계좌입니다. 실거래 엔진은 지금 꺼져 있습니다. 자금을 채운 뒤 같은 규칙으로 다시 켭니다. 같은 신호를 모두 받는 쪽은 모의 계좌입니다.": "This account runs real money. The live engine is switched off right now. It will be switched back on with the same rules once funds are added. The demo account is the one that takes every signal."
+});
+/* 12-24 공개 23c 끝 */

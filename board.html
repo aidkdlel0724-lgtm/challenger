@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224x"></script>
-<link rel="stylesheet" href="lux.css?v=1224x">
+<script src="top.js?v=1224y"></script>
+<link rel="stylesheet" href="lux.css?v=1224y">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -1473,7 +1473,8 @@ function why2(a){
   var openN = (a.open || []).length;
   var idle = liveIdle(a), okH = !(a.health && a.health.ok === false);
   var s = "<p class='note-s' style='margin-top:12px'>실제 자금으로 운용하는 계좌입니다. " +
-    (idle && okH ? "엔진은 정상으로 돌지만, 운용 자금을 다시 채우기 전이라 새 거래는 열지 않고 자금이 들어오면 같은 규칙으로 이어 갑니다. " : "") +
+    (idle && okH ? (a.health && a.health.last_ms && D.updated_ms - a.health.last_ms > 60 * 60000 ? "실거래 엔진은 지금 꺼져 있습니다. 자금을 채운 뒤 같은 규칙으로 다시 켭니다. "
+      : "엔진은 정상으로 돌지만, 운용 자금을 다시 채우기 전이라 새 거래는 열지 않고 자금이 들어오면 같은 규칙으로 이어 갑니다. ") : "") +
     "같은 신호를 모두 받는 쪽은 모의 계좌입니다.</p>";
   if (!openN)
     s += "<p class='note-s'>지금 열린 거래가 없습니다. " +
