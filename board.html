@@ -647,8 +647,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224i"></script>
-<link rel="stylesheet" href="lux.css?v=1224i">
+<script src="top.js?v=1224j"></script>
+<link rel="stylesheet" href="lux.css?v=1224j">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 숫자가 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
@@ -1032,7 +1032,7 @@ function tDay(t){ if (!t) return "–"; var p = parts(t); return p.month + "-" +
 function kstDay(t){ return Math.floor((t + 324e5) / 864e5); }
 function days(t){ return t ? (kstDay(Date.now()) - kstDay(t) + 1) : "–"; }
 function ago(t){ var k = Math.round((Date.now() - t) / 60000); if (k < 1) return "방금"; if (k < 60) return k + "분 전"; var h = Math.round(k / 60); if (h < 48) return h + "시간 전"; return Math.round(h / 24) + "일 전"; }
-function won(u){ return masked ? "•••" : "약 " + String(fmt(u * (D.krw_per_usdt || 1350) / 10000, 0)).replace("-", "\u2212") + "만 원"; }
+function won(u){ return masked ? "•••" : "약 " + String(window.RL_LANG === "en" ? (u * (D.krw_per_usdt || 1350) / 10000).toFixed(6) : fmt(u * (D.krw_per_usdt || 1350) / 10000, 0)).replace("-", "\u2212") + "만 원"; }
 function sidePill(s){ var k = s === "숏" ? "s" : s === "롱" ? "l" : "b"; return '<span class="side-pill ' + k + '">' + esc(s) + (k === "s" ? " ↓" : k === "l" ? " ↑" : "") + "</span>"; }
 function ico(d, w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
 var I = {
@@ -1540,7 +1540,7 @@ function renderProp(){
       : "") +
 
     "<p class='note-s'>게이지는 항목마다 얼마나 찼는지 보여 줘요. 한도 게이지가 가득 차면 그 한도를 다 쓴 거예요. " +
-    "HyroTrader의 공식 한도는 <b>일일 손실 3%</b>(초기 자본 " + m(p.initial, 0) + " 기준 " + m(p.initial * 0.03, 0) + " USDT) · <b>총 손실 5%</b>(" + m(p.initial * 0.05, 0) +
+    "HyroTrader의 공식 한도는 <b>일일 손실 3%</b>(초기 자본 " + m(p.initial, 0) + " 기준 " + m(p.initial * 0.03, 0) + " USDT)와 <b>총 손실 5%</b>(" + m(p.initial * 0.05, 0) +
     " USDT)이고, 위 게이지의 한도는 거기에 닿기 전에 엔진이 먼저 멈추도록 잡은 자체 기준이에요. 위 그래프의 같은 색 점선과 짝이에요. " +
     "일일 한도는 매일 한국 시각 <b>09:00</b>에 초기화돼요.</p>", "s") + "</div>";
 
@@ -1551,12 +1551,12 @@ function renderProp(){
     var dd = cut(ddOf(p.curve, true)), low = Math.min.apply(null, dd.map(function(q){ return q[1]; }));
     drawLine($("#chartA"), dd, {id:"p", base:0, endTag: fmt(dd[dd.length - 1][1], 1) + "%",
       refs:[{v:0, color:"#75746f", tag:"고점"}, {v:low, color:"#f6465d", tag:"최대 낙폭 " + fmt(low, 1) + "%"}],
-      label:"프랍 계좌 고점 대비 낙폭", yfmt:function(v){ return fmt(v, 1) + "%"; },
+      label:"평가 계좌 고점 대비 낙폭", yfmt:function(v){ return fmt(v, 1) + "%"; },
       tip:function(q){ return '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">고점 대비</span><b class="' + (q[1] < 0 ? "down" : "") + '">' + fmt(q[1], 2) + "%</b></div>"; }});
   } else {
     drawLine($("#chartA"), pts, {id:"p", endTag: masked ? "" : fmt(p.equity, 0),
       refs:[{v:p.day_floor, color:"#cebc96", tag:"일일 한도"}, {v:p.total_floor, color:"#f6465d", tag:"총 한도"}],
-      label:"프랍 계좌 평가금 흐름", yfmt:function(v){ return m(v, 0); },
+      label:"평가 계좌 평가금 흐름", yfmt:function(v){ return m(v, 0); },
       tip:function(q, prev, f0){
         var h = '<span class="muted">' + tFull(q[0]) + '</span><div class="row"><span class="muted">평가금</span><b>' + m(q[1]) + "</b></div>";
         if (prev) h += '<div class="row"><span class="muted">직전 대비</span><b class="' + cls(q[1] - prev[1]) + '">' + ms(q[1] - prev[1]) + "</b></div>";

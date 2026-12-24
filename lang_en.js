@@ -3210,3 +3210,21 @@ Object.assign(window.RL_EN.d, {
 "평가 계좌의 기존 청산 기록 #건": "#1 existing closed records in the evaluation account",
 });
 /* 12-24 공개 11 끝 */
+
+/* 12-24 공개 12(apply_pub12.py) */
+Object.assign(window.RL_EN.d, {
+"평가 계좌 평가금 흐름": "Evaluation account equity",
+"평가 계좌 고점 대비 낙폭": "Evaluation account drawdown from peak",
+"사람이 손으로 적지 않아요. 엔진이 거래소에 주문을 내고 받은 체결 기록과 장부를 프로그램이 읽어서 #분 간격을 목표로 이 페이지에 올려요(장비가 멈춘 동안에는 늦어지고, 그때는 맨 아래 갱신 시각이 멈춰 있어요). 그래서 손실이 난 거래도 빠지지 않고 올라와요.": "Nobody types them. A program reads the engine's exchange fills and ledger and uploads them here, aiming for every #1 minutes (it can be late while the machine is down, and then the update time at the bottom stays still). That is why losing trades show up too.",
+"운영자가 자기 계좌로 돌리는 자동매매 기록을 공개하는 곳이에요. 기록 열람은 가입 없이 보고, 알림, 설치형, 신청 상품은 가입(메일, 비밀번호, 동의)한 뒤 써요. 방문 분석 도구는 쓰지 않아요. 운영자 정보(상호, 대표자, 사업자 번호, 통신판매업 신고 번호, 문의처)는 가입과 결제 화면 맨 아래에 적고, 자세한 것은 <1><2>이용 안내와 위험 고지</2></1>에 있어요.": "This site publishes the record of automated trading that the operator runs in their own accounts. You can browse the records without signing up. Alerts, the self-hosted program and the products you apply for come after you sign up (email, password, consent). We use no visitor analytics. Operator details (company, representative, business registration number, mail-order registration number, contact) are at the bottom of the sign-up and payment screens, and more is in the <1><2>Site guide · Risk disclosure</2></1>.",
+"고칠 것은 다음 업데이트에 넣어요. 엔진을 고칠 때마다 버전을 붙여 기록해요.": "Anything to fix goes into the next release. Every change to the engine gets a version number and a record.",
+"<1>모의 계좌</1>는 실제 시세에서 가상 자금으로 굴리는 연습 계좌예요. # → <2># USDT</2> (#%), 끝난 거래 #건.": "<1>Demo account</1> — a practice account that runs simulated funds at real market prices. #1 → <2>#2 USDT</2> (#3%), #4 closed trade{s4}.",
+"<1>평가 계좌</1>는 HyroTrader라는 회사가 내준 자금으로 치르는 평가예요. # → <2># USDT</2> (#%), 끝난 거래 #건.": "<1>Evaluation account</1> — an evaluation run with funds issued by a firm called HyroTrader. #1 → <2>#2 USDT</2> (#3%), #4 closed trade{s4}.",
+"<1>실거래 계좌</1>는 운영자 본인의 실제 돈으로 돌리는 계좌예요. 엔진 장부 <2># USDT</2>, @ 이후 끝난 거래 #건에 # USDT.": "<1>Live account</1> — runs the operator's own real money. Engine ledger <2>#1 USDT</2>, since @1, #2 closed trade{s2} for #3 USDT.",
+"<1>실거래 계좌</1>는 운영자 본인의 실제 돈으로 돌리는 계좌예요. 엔진 장부 <2># USDT</2>, @ 이후 끝난 거래 #건에 # USDT. 지금은 새 진입이 멈춰 있어요.": "<1>Live account</1> — runs the operator's own real money. Engine ledger <2>#1 USDT</2>, since @1, #2 closed trade{s2} for #3 USDT. New entries are paused for now.",
+"게이지는 항목마다 얼마나 찼는지 보여 줘요. 한도 게이지가 가득 차면 그 한도를 다 쓴 거예요. HyroTrader의 공식 한도는 <1>일일 손실 #%</1>(초기 자본 # 기준 # USDT)와 <2>총 손실 #%</2>(# USDT)이고, 위 게이지의 한도는 거기에 닿기 전에 엔진이 먼저 멈추도록 잡은 자체 기준이에요. 위 그래프의 같은 색 점선과 짝이에요. 일일 한도는 매일 한국 시각 <3>#</3>에 초기화돼요.": "Each gauge shows how much of that item has been reached or used. A full limit gauge means the limit is used up. HyroTrader's official limits are a <1>daily loss of #1%</1> (#3 USDT on initial capital of #2) and a <2>total loss of #4%</2> (#5 USDT). The limits on the gauges are our own, set so that the engine stops before reaching those. They match the dotted lines of the same color in the chart above. The daily limit resets every day at <3>#6</3> KST.",
+"요금제마다 켤 수 있는 전략 수 <1>요금제 보기 →</1>": "How many strategies each plan turns on <1>See plans →</1>",
+"이 숫자는 이렇게 세요": "How these numbers are counted",
+"위는 예시 그림이에요. 실제 설정은 가입 뒤 <1><2>전략 켜기</2></1>(켤 전략과 건당 위험)와 <3><4>내 계정</4></3>(알림 받는 방식과 설치형 토큰)에서 해요.": "This is an example screen. After you sign up, the real settings are in <1><2>Strategies</2></1> (which ones to turn on, risk per trade) and <3><4>My account</4></3> (how you get alerts, the self-hosted token).",
+});
+/* 12-24 공개 12 끝 */
