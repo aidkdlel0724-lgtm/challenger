@@ -4261,3 +4261,29 @@ Object.assign(window.RL_EN.d, {
 "실제 자금으로 운용하는 계좌입니다. 실거래 엔진은 지금 꺼져 있습니다. 자금을 채운 뒤 같은 규칙으로 다시 켭니다. 같은 신호를 모두 받는 쪽은 모의 계좌입니다.": "This account runs real money. The live engine is switched off right now. It will be switched back on with the same rules once funds are added. The demo account is the one that takes every signal."
 });
 /* 12-24 공개 23c 끝 */
+/* 12-24 공개 28(apply_pub28.py) */
+Object.assign(window.RL_EN.d, {
+"시장 뉴스 — RULELOG": "Market news — RULELOG",
+"코인, 증시, 정책에 관한 정부와 중앙은행, 감독 기관의 공식 발표를 제목과 링크로 모았습니다.": "Official announcements on crypto, stocks and policy from governments, central banks and regulators, listed by headline and link.",
+"시장 뉴스": "Market news",
+"코인, 증시, 정책 주요 소식": "Key updates on crypto, stocks and policy",
+"정부와 중앙은행, 감독 기관의 공식 발표를 제목으로 모았습니다. 제목을 누르면 발표한 곳의 글이 새 창으로 열립니다.": "Official announcements from governments, central banks and regulators, listed by headline. Select a headline to open the original in a new tab.",
+"마지막 갱신": "Last updated",
+"갱신이 늦어지고 있습니다.": "Updates are running late.",
+"자바스크립트를 켜면 뉴스가 보입니다.": "Turn on JavaScript to see the news.",
+"뉴스를 불러오지 못했습니다. 잠시 뒤 다시 불러옵니다.": "The news could not be loaded. It will reload shortly.",
+"다시 불러오기": "Reload",
+"주요 뉴스": "Top announcements",
+"불러오는 중입니다.": "Loading.",
+"주요 뉴스가 아직 없습니다.": "No top announcements yet.",
+"갈래별 뉴스": "By topic",
+"뉴스 갈래": "Topics",
+"코인": "Crypto",
+"증시": "Stocks",
+"정책": "Policy",
+"이 갈래에는 최근 발표가 없습니다.": "No recent announcements in this topic.",
+"출처": "Sources",
+"영문": "English",
+"제목과 링크만 싣습니다. 글 전체는 발표한 곳에 있습니다.": "Only headlines and links are shown. The full text is on the publisher's site.",
+});
+/* 12-24 공개 28 끝 */
