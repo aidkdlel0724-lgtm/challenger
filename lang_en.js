@@ -4638,3 +4638,6 @@ Object.assign(RL_EN.d, {
 "상장폐지 공지 뒤": "After delisting notice"
 });
 /* 12-25 공개 36 끝 */
+/* 12-25 공개 37(apply_pub37.py) */
+Object.assign(RL_EN.names, {"추세 꺾임 초기 숏 전략": "Early Trend-Turn Short", "추세 꺾임 초기 숏": "Early Trend-Turn Short"});
+/* 12-25 공개 37 끝 */
