@@ -33,6 +33,8 @@ var RM = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matc
 var FINE = window.matchMedia ? matchMedia("(hover:hover) and (pointer:fine)").matches : true;
 var WIDE = window.innerWidth >= 1000;
 root.classList.add("fx");
+/* 12-24 공개 15: 현황판(body.fx-still)은 움직이지 않는다 — 섹션 등장 · 따라다니는 빛 · 곡선 닦아내기 · 새 줄 번쩍임 · 숫자 이어 바뀜을 켜지 않음 */
+var STILL = !!(doc.body && doc.body.classList.contains("fx-still"));
 function $(s, p){ return (p || doc).querySelector(s); }
 function $$(s, p){ return [].slice.call((p || doc).querySelectorAll(s)); }
 function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
@@ -72,7 +74,7 @@ window.addEventListener("resize", req);
     return;
   }
   var els = $$("section.sec");
-  if (!els.length || RM) return;
+  if (!els.length || RM || STILL) return;
   var vh = window.innerHeight;
   els.forEach(function(n){ if (n.getBoundingClientRect().top > vh * 0.9) n.classList.add("fx-rv"); });
   var hid = $$(".fx-rv");
@@ -90,7 +92,7 @@ window.addEventListener("resize", req);
 
 /* ───────── 카드 테두리 스포트라이트(전 카드) + 기울기(단계 카드만 — 값과 단추가 있는 요금 카드는 움직이지 않는다) ───────── */
 (function(){
-  if (!FINE || RM) return;
+  if (!FINE || RM || STILL) return;
   var SEL = ".prod,.plan,.step,.mo,.sm-c,.d3,.dd-b,.be-g,.who-img,.kpi,.card,.tm,.upc,.mini,.sx-c,.tc,.pz,.bg,.rk,.rd,.rec-more>summary,details.cal-d>summary,.hitem,.custom,.st-acc,.dayx";
   var TILT = ".step";
   var spot = el("div"); spot.id = "fxSpot"; spot.setAttribute("aria-hidden", "true"); doc.body.appendChild(spot);
@@ -470,7 +472,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
 
 /* ───────── 곡선 — 처음 보일 때 왼쪽에서 오른쪽으로 닦아내며 나타난다(선과 면이 같이) ───────── */
 (function(){
-  if (RM || !("IntersectionObserver" in window)) return;
+  if (RM || STILL || !("IntersectionObserver" in window)) return;
   ["#bigCurve", "#curveBody", "#plot"].forEach(function(s){
     $$(s).forEach(function(host){
       var io = new IntersectionObserver(function(es){
@@ -484,7 +486,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
 
 /* ───────── 새로 들어온 줄 — 잠깐 밝아진다(최근 체결 목록) ───────── */
 (function(){
-  var feed = $("#feed"); if (!feed || RM || !("MutationObserver" in window)) return;
+  var feed = $("#feed"); if (!feed || RM || STILL || !("MutationObserver" in window)) return;
   var seen = null;
   function keyOf(n){ return (n.textContent || "").replace(/\s+/g, " ").slice(0, 90); }
   function scan(){
@@ -498,7 +500,7 @@ var shotFx = null;   /* 신호가 꽂힐 때 부르는 것 */
 
 /* ───────── 숫자가 바뀔 때 0.38초 동안 이어서 바뀐다(자릿수 굴리기 아님 · 전략 구성 화면) ───────── */
 (function(){
-  if (RM || !("MutationObserver" in window)) return;
+  if (RM || STILL || !("MutationObserver" in window)) return;
   var hosts = $$("[data-fx-num]"); if (!hosts.length) return;
   var RE = /^([^\d\-+−]*)([+\-−]?)(\d[\d,]*)(\.\d+)?(.*)$/;
   function parse(s){ var m = RE.exec(s); if (!m) return null; var v = parseFloat((m[3] + (m[4] || "")).replace(/,/g, "")); if (m[2] === "-" || m[2] === "−") v = -v; return {pre: m[1], sign: m[2], dec: m[4] ? m[4].length - 1 : 0, comma: m[3].indexOf(",") >= 0, post: m[5], v: v}; }

@@ -648,11 +648,22 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224l"></script>
-<link rel="stylesheet" href="lux.css?v=1224l">
+<script src="top.js?v=1224m"></script>
+<link rel="stylesheet" href="lux.css?v=1224m">
+<style>
+body.fx-still .rw-grid i{animation:none !important}
+body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
+body.fx-still .chip.ok .dot{animation:none !important}
+body.fx-still .lx-tiles i{animation:none !important;opacity:.5}
+body.fx-still .fx-rv,body.fx-still .fx-rv:not(.in){translate:none !important;transition:none !important;opacity:1 !important}
+body.fx-still .fx-wipe svg,body.fx-still .f5-draw svg,body.fx-still .mo-bar i{animation:none !important}
+.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}
+
+@media (min-width:1100px){.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:end}.hero-top>div:first-child{display:contents}.hero-top>div:first-child>*{grid-column:1}.hero-top>.hero-r{grid-column:2;grid-row:1 / span 2;align-self:end}.hero .tagline#heroSub{grid-column:1 / -1;max-width:none}}
+</style>
 </head>
-<body>
-<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그려요. 지금은 자바스크립트가 꺼져 있어 숫자가 안 보여요. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있어요.</p></noscript>
+<body class="fx-still">
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 거래 자료를 불러와 그립니다. 지금은 자바스크립트가 꺼져 있어 숫자가 보이지 않습니다. 자료 원본은 <a href="data.json" style="color:#cebc96">data.json</a>에서, 세는 기준은 <a href="policy.html" style="color:#cebc96">이용 안내</a>에서 볼 수 있습니다.</p></noscript>
 
 <header class="tnav" id="nav">
   <div class="tnav-in">
@@ -691,7 +702,7 @@ details.more-d .note-s{margin-top:8px}
       <div>
         <div class="who" id="who"></div>
         <h1 id="heroTtl">현황판</h1>
-        <p class="tagline" id="heroSub">진입가, 현재가, 손절, 익절, 평가 손익을 거래소 포지션 창과 같은 모양으로 보여 줘요.</p>
+        <p class="tagline" id="heroSub">진입가, 현재가, 손절, 익절, 평가 손익을 거래소 포지션 창과 같은 모양으로 공개합니다.</p>
       </div>
       <div class="hero-r">
         <div class="chips" id="chips"></div>
@@ -707,7 +718,7 @@ details.more-d .note-s{margin-top:8px}
       <div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">RULELOG · 끝난 거래 · 한 칸이 한 건</span></div>
       <div class="rw-in">
         <div class="rw-top">
-          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>윗줄은 이익, 아랫줄은 손실이에요. 줄 안에서는 시간 순서예요.</span></div>
+          <div class="rw-t"><h3>끝난 거래 <b class="num" id="rwN">–</b>건</h3><span>윗줄은 이익, 아랫줄은 손실, 줄 안은 시간 순서</span></div>
           <div class="rw-sum" id="rwSum"></div>
         </div>
         <div class="rw-wrap">
@@ -716,7 +727,7 @@ details.more-d .note-s{margin-top:8px}
         </div>
         <p class="rw-gap" id="rwGap" hidden></p>
         <div class="rw-foot">
-          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래예요. 두 줄은 같은 눈금이에요</em></span>
+          <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>칸이 넓을수록 크게 벌거나 잃은 거래, 두 줄은 같은 눈금</em></span>
           <a href="#sec-closed">끝난 거래 표로 보기 ↓</a>
         </div>
       </div>
@@ -734,7 +745,7 @@ details.more-d .note-s{margin-top:8px}
   <button data-go="sec-teams">전략 구성</button>
   <button data-go="sec-upgrades">엔진 업데이트</button>
   </span></span>
-  <div class="seg sm" id="unitSeg" role="group" aria-label="보는 단위"><button type="button" data-unit="u" aria-pressed="true">금액</button><button type="button" data-unit="r" aria-pressed="false" title="R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.">R</button></div>
+  <div class="seg sm" id="unitSeg" role="group" aria-label="보는 단위"><button type="button" data-unit="u" aria-pressed="true">금액</button><button type="button" data-unit="r" aria-pressed="false" title="R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지 나타냅니다.">R</button></div>
   <a class="hist" id="histLink" href="history.html?acc=demo">날짜별 기록 보기
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></nav>
@@ -782,12 +793,12 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-        <div><h2>최근 체결</h2><p class="sub">각 계좌의 새 진입과 종료를 최신순으로 보여 줘요.</p></div>
+        <div><h2>최근 체결</h2><p class="sub">각 계좌의 새 진입과 종료, 최신순</p></div>
       </div>
     </div>
 
     <div class="card"><div class="feed" id="feed"></div>
-      <p class="note-s">여기 시각은 엔진이 체결을 기록한 때예요. PC가 꺼져 있거나 엔진이 멈춰 있던 동안 거래소에서 체결된 건은 엔진이 다시 기록을 읽은 시각으로 찍혀요. 여러 건이 같은 분에 몰려 있다면 그런 경우이고, 실제 체결은 그보다 먼저 일어났어요.</p>
+      <p class="note-s">여기 시각은 엔진이 체결을 기록한 때입니다. PC가 꺼져 있거나 엔진이 멈춰 있던 동안 거래소에서 체결된 건은 엔진이 다시 기록을 읽은 시각으로 찍혀, 여러 건이 같은 분에 몰려 있다면 실제 체결은 그보다 먼저입니다.</p>
     </div>
   </details></section>
 
@@ -795,7 +806,7 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7.5h7M8 11h5"/></svg></span>
-        <div><h2>운용 방식</h2><p class="sub">진입과 종료는 미리 정한 규칙대로 프로그램이 자동으로 해요.</p></div>
+        <div><h2>운용 방식</h2><p class="sub">진입과 종료는 미리 정한 규칙대로 프로그램이 자동으로 합니다.</p></div>
       </div>
     </div>
     <div class="how" id="how"></div>
@@ -819,9 +830,9 @@ details.more-d .note-s{margin-top:8px}
         <div class="tmg" id="teamGrid"></div>
         <div class="rw-foot">
           <span class="rw-lg"><i class="up"></i>이익<i class="down"></i>손실<em>진할수록 크게 벌거나 잃은 거래</em></span>
-          <span>놓인 순서는 손익순이 아니라 도입 순서예요</span>
+          <span>놓인 순서는 손익순이 아닌 도입 순서</span>
         </div>
-        <details class="more-d"><summary>'건수'와 '신호 N회'는 무엇이 다른가</summary><p class="note-s">어떤 전략은 진입 신호 하나에 여러 종목을 한꺼번에 들어가서, '건수'와 따로 '신호 N회'를 같이 적어요. 독립된 사례 수는 신호 횟수 쪽에 가까워요.</p></details>
+        <details class="more-d"><summary>'건수'와 '신호 N회'는 무엇이 다른가</summary><p class="note-s">어떤 전략은 진입 신호 하나에 여러 종목을 한꺼번에 들어가서, '건수'와 따로 '신호 N회'를 같이 적습니다. 독립된 사례 수는 신호 횟수 쪽에 가깝습니다.</p></details>
       </div>
     </div>
   </details></section>
@@ -830,7 +841,7 @@ details.more-d .note-s{margin-top:8px}
     <div class="sec-h">
       <div class="ttl">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M6 11l6-6 6 6"/></svg></span>
-        <div><h2>엔진 업데이트 내역</h2><p class="sub">엔진에 넣은 변경 사항을 최신순으로 보여 줘요.</p></div>
+        <div><h2>엔진 업데이트 내역</h2><p class="sub">엔진에 넣은 변경 사항, 최신순</p></div>
       </div>
     </div>
     <div class="rw" id="upBox">
@@ -849,7 +860,7 @@ details.more-d .note-s{margin-top:8px}
     </div>
   </details></section>
 
-  <div class="goband end"><p><b>이 거래를 시작하는 순간 알림으로 받을 수 있어요.</b> <span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
+  <div class="goband end"><p><b>거래가 시작되는 순간 받는 알림</b> <span>월 19,000원부터</span></p><a class="gb-l" href="index.html?plan=copy#plans">자동으로 따라 하기</a><a class="gb-b" href="index.html#plans">요금 보기 →</a></div>
   <footer id="foot"></footer>
 </div>
 </main>
@@ -877,7 +888,7 @@ function sgn(n, d){ if (n == null || isNaN(n)) return "–"; return (+Math.abs(n
 
 function m(n, d){ return masked ? "•••" : fmt(n, d); }
 function ms(n, d){ return masked ? "•••" : sgn(n, d); }
-function cls(n){ return n > 0 ? "up" : n < 0 ? "down" : ""; }
+function cls(n){ if (n == null || isNaN(n)) return ""; return +Math.abs(n).toFixed(2) === 0 ? "flat" : n > 0 ? "up" : "down"; }
 function px(n){ return n == null ? "–" : String(n); }
 function coin(s){ return String(s || "").replace(/USDT$/, ""); }
 
@@ -956,10 +967,10 @@ var IDEA = {
   "미국 경제 지표 발표 뒤 처음 움직인 쪽으로 따라갑니다.":"미국 경제지표 발표 직후 먼저 움직인 방향으로 추종.",
   "홍콩 항셍 지수 선물 만기 무렵의 하락을 노립니다.":"홍콩 항셍 지수 선물 만기 전후의 하락.",
   "목요일 새벽 특정 시간대에 자주 나오는 하락을 노립니다.":"목요일 새벽 특정 시간대에 반복되는 하락.",
-  "미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라갑니다.":"미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라가요.",
-  "수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노립니다.":"수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노려요.",
+  "미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라갑니다.":"미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라갑니다.",
+  "수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노립니다.":"수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노립니다.",
   "같은 분야 1 · 2등이 크게 오르면 아직 덜 오른 3 · 4등을 삽니다.":"같은 분야 1, 2등이 크게 오르면 아직 덜 오른 3, 4등을 사요.",
-  "4시간 차트에서 힘이 아주 세진 코인의 이어 오름을 노립니다.":"4시간 차트에서 힘이 아주 세진 코인의 이어 오름을 노려요.",
+  "4시간 차트에서 힘이 아주 세진 코인의 이어 오름을 노립니다.":"4시간 차트에서 힘이 아주 세진 코인의 이어 오름을 노립니다.",
 
   "미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라가요.":"미국 원유재고 발표 뒤 움직인 쪽으로 몇 시간 따라가요.",
   "수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노려요.":"수요일 조용한 시간대에 살짝 밀린 뒤의 되오름을 노려요.",
@@ -982,46 +993,46 @@ var UPT = {
 };
 var UPW = {
   "4시간마다 계좌 잔고 확인 줄 · 한 신호에 여러 건 든 팀을 '사건'으로 세기 · 한 사건에 몰리는 팀의 위험 합에 상한 · '기대 대비' 셈 겹침 정리 · 로그 끊김 알림. 데모는 12-11에 켰고 실거래는 켜기 전입니다.":
-    "4시간마다 계좌 잔고를 확인해요. 신호 하나로 여러 종목에 들어간 거래는 한 번으로 세고, 한 신호에 몰리는 위험의 합에 상한을 뒀어요. '과거 검증 기대 대비' 셈이 겹치던 것을 정리했고, 기록이 끊기면 알림이 와요. 모의 계좌는 12월 11일에 바꿨고, 실거래는 아직 바꾸기 전이에요.",
-  "내부 보관 이름이 겹쳐 세 팀의 신호 셈이 끊기던 버그를 고침.":"안쪽 이름이 겹쳐서 세 전략의 신호를 세다 끊기던 오류를 고쳤어요.",
+    "4시간마다 계좌 잔고를 확인합니다. 신호 하나로 여러 종목에 들어간 거래는 한 번으로 세고 한 신호에 몰리는 위험의 합에 상한을 두었으며, '과거 검증 기대 대비' 셈이 겹치던 것을 정리하고 기록이 끊기면 알림이 오게 했습니다. 모의 계좌는 12월 11일에 바꿨고, 실거래는 아직 바꾸기 전입니다.",
+  "내부 보관 이름이 겹쳐 세 팀의 신호 셈이 끊기던 버그를 고침.":"안쪽 이름이 겹쳐서 세 전략의 신호를 세다 끊기던 오류를 고쳤습니다.",
   "데모를 실거래와 똑같이 맞추는 '거울' · 실거래 성적 새 기점 · '과거 셈 기대의 몇 %' 줄을 로그에 넣음.":
-    "모의 계좌가 실거래와 똑같이 움직이게 맞췄어요. 실거래 성과를 새로 세는 기준일을 정했고, '과거 검증 기대 대비 몇 %'를 기록에 남겨요.",
+    "모의 계좌가 실거래와 똑같이 움직이게 맞췄습니다. 실거래 성과를 새로 세는 기준일을 정했고, '과거 검증 기대 대비 몇 %'를 기록에 남깁니다.",
   "지갑 잔고가 모자라면 미리 경고 · 상폐 숏팀의 한 건 크기를 그 코인 거래대금에 맞춰 묶음.":
-    "증거금이 모자라면 미리 알려 줘요. 상장폐지 숏 전략은 한 건 크기를 그 코인 거래대금에 맞춰 묶었어요.",
+    "증거금이 모자라면 미리 알립니다. 상장폐지 숏 전략은 한 건 크기를 그 코인 거래대금에 맞춰 묶었습니다.",
   "시드 크기에 따라 한 건 위험을 정하는 '위험 곡선'과 돈 바닥 · 충전한 날 하루 손실 막이 조정.":
-    "자금 크기에 따라 건당 위험을 정하고, 가장 적은 운용 자금선을 뒀어요. 입금한 날의 일일 손실 한도도 고쳤어요.",
-  "아주 작은 시드로도 돌 수 있는 꼴 · 출금 가능 몫 되돌림.":"적은 자금으로도 돌아가게 했고, 출금할 수 있던 몫을 운용 자금으로 되돌렸어요.",
-  "미국 발표 이어감팀에 FOMC(미국 금리 발표) 때만 쓰는 '넓힘 다리'를 따로 붙임.":"미국 지표 발표 추종 전략에 FOMC(미국 금리 발표) 때만 쓰는 확장 레그를 따로 더했어요.",
-  "월봉 '짝짝이(쌍봉) 표식' 숏을 붙이고, 점검에서 나온 것들을 고침.":"월봉 더블탑 신호로 들어가는 숏을 더하고, 점검에서 나온 것을 고쳤어요.",
-  "거래소가 이상한 값을 줘도 장부 손익이 크게 틀어지지 않게 '끝 셈 상한'을 둠.":"거래소가 이상한 값을 보내도 장부 손익이 크게 틀어지지 않게, 정산 금액에 상한을 뒀어요.",
-  "장부 돈을 실제 지갑에 맞추는 파일 · 출금 순서 정리.":"장부의 운용 자금을 실제 계좌 잔고에 맞추는 도구를 만들고, 출금 순서를 정리했어요.",
-  "목요일 숏팀을 더함(통과 27번째).":"검증을 통과한 27번째 전략으로 더했어요.",
-  "미국 발표 이어감팀 · 항셍 만기 숏팀을 더함.":"미국 지표 발표 추종 전략과 항셍 만기 숏 전략을 더했어요.",
-  "'가상 몫' — 1만 USDT 기준으로 크기를 잡는 장치.":"실제 자금과 상관없이 1만 USDT가 있다고 보고 거래 크기를 정하는 장치를 넣었어요.",
-  "하루 손실 막이의 작은 고침.":"일일 손실 한도를 조금 고쳤어요.",
-  "하루 손실 막이 마디 + AR 내림 · 동조 바뀜 내림 · 조용한 내림 체결 숏팀을 더함.":"일일 손실 한도를 단계로 나눴어요. AR 하락장, 상관관계 전환 하락, 저변동 하락 숏 전략도 더했어요.",
-  "공지 숏 · 큰 코인 신고가 롱 · 큰 코인 업스러스트 숏팀을 더함 + 공지 감시 프로그램 새 판.":"공지 이벤트 숏, 대형 코인 신고가 롱, 대형 코인 업스러스트 숏 전략을 더하고, 공지를 지켜보는 프로그램을 새로 바꿨어요.",
-  "어긋남 숏 · 카르포프 숏 · 잔잔 비대칭 롱팀을 더함 · 팀마다 쓰는 코인 범위.":"다이버전스 숏, 카르포프 숏, 저변동 비대칭 롱 전략을 더하고, 전략마다 거래할 코인 범위를 정했어요.",
-  "잔잔 비대칭 숏 · RSJ 숏팀을 더함.":"저변동 비대칭 숏, RSJ 숏 전략을 더했어요.",
-  "하루 상승 몰림 롱 · 숏 덮기 롱팀을 더함.":"일간 급등 추종 롱, 숏 커버링 롱 전략을 더했어요.",
-  "갈림 첫발 숏 · 값 씻김 롱팀을 더함.":"디커플링 초기 숏, 급락 반등 롱 전략을 더했어요.",
+    "자금 크기에 따라 건당 위험을 정하고, 가장 적은 운용 자금선을 두었습니다. 입금한 날의 일일 손실 한도도 고쳤습니다.",
+  "아주 작은 시드로도 돌 수 있는 꼴 · 출금 가능 몫 되돌림.":"적은 자금으로도 돌아가게 했고, 출금할 수 있던 몫을 운용 자금으로 되돌렸습니다.",
+  "미국 발표 이어감팀에 FOMC(미국 금리 발표) 때만 쓰는 '넓힘 다리'를 따로 붙임.":"미국 지표 발표 추종 전략에 FOMC(미국 금리 발표) 때만 쓰는 확장 레그를 따로 더했습니다.",
+  "월봉 '짝짝이(쌍봉) 표식' 숏을 붙이고, 점검에서 나온 것들을 고침.":"월봉 더블탑 신호로 들어가는 숏을 더하고, 점검에서 나온 것을 고쳤습니다.",
+  "거래소가 이상한 값을 줘도 장부 손익이 크게 틀어지지 않게 '끝 셈 상한'을 둠.":"거래소가 이상한 값을 보내도 장부 손익이 크게 틀어지지 않게, 정산 금액에 상한을 두었습니다.",
+  "장부 돈을 실제 지갑에 맞추는 파일 · 출금 순서 정리.":"장부의 운용 자금을 실제 계좌 잔고에 맞추는 도구를 만들고, 출금 순서를 정리했습니다.",
+  "목요일 숏팀을 더함(통과 27번째).":"검증을 통과한 27번째 전략으로 더했습니다.",
+  "미국 발표 이어감팀 · 항셍 만기 숏팀을 더함.":"미국 지표 발표 추종 전략과 항셍 만기 숏 전략을 더했습니다.",
+  "'가상 몫' — 1만 USDT 기준으로 크기를 잡는 장치.":"실제 자금과 상관없이 1만 USDT가 있다고 보고 거래 크기를 정하는 장치를 넣었습니다.",
+  "하루 손실 막이의 작은 고침.":"일일 손실 한도를 조금 고쳤습니다.",
+  "하루 손실 막이 마디 + AR 내림 · 동조 바뀜 내림 · 조용한 내림 체결 숏팀을 더함.":"일일 손실 한도를 단계로 나눴습니다. AR 하락장, 상관관계 전환 하락, 저변동 하락 숏 전략도 더했습니다.",
+  "공지 숏 · 큰 코인 신고가 롱 · 큰 코인 업스러스트 숏팀을 더함 + 공지 감시 프로그램 새 판.":"공지 이벤트 숏, 대형 코인 신고가 롱, 대형 코인 업스러스트 숏 전략을 더하고, 공지를 지켜보는 프로그램을 새로 바꿨습니다.",
+  "어긋남 숏 · 카르포프 숏 · 잔잔 비대칭 롱팀을 더함 · 팀마다 쓰는 코인 범위.":"다이버전스 숏, 카르포프 숏, 저변동 비대칭 롱 전략을 더하고, 전략마다 거래할 코인 범위를 정했습니다.",
+  "잔잔 비대칭 숏 · RSJ 숏팀을 더함.":"저변동 비대칭 숏, RSJ 숏 전략을 더했습니다.",
+  "하루 상승 몰림 롱 · 숏 덮기 롱팀을 더함.":"일간 급등 추종 롱, 숏 커버링 롱 전략을 더했습니다.",
+  "갈림 첫발 숏 · 값 씻김 롱팀을 더함.":"디커플링 초기 숏, 급락 반등 롱 전략을 더했습니다.",
   "새 팀이 기존 팀 자리를 뺏지 않게 '더하는 팀 · 따로 자리'를 만들고 상폐 숏팀을 더함. 실거래 11-25 23:39 켜짐.":
-    "새 전략이 있던 전략의 자리를 차지하지 않게 새 전략 전용 자리를 만들고, 상장폐지 숏 전략을 더했어요. 실거래에는 11-25 23:39에 넣었어요.",
-  "숏 팀이 볼 코인 범위를 넓히고 점검에서 나온 것을 고침.":"숏 전략이 거래할 코인 범위를 넓히고, 점검에서 나온 것을 고쳤어요.",
+    "새 전략이 있던 전략의 자리를 차지하지 않게 새 전략 전용 자리를 만들고, 상장폐지 숏 전략을 더했습니다. 실거래에는 11-25 23:39에 넣었습니다.",
+  "숏 팀이 볼 코인 범위를 넓히고 점검에서 나온 것을 고침.":"숏 전략이 거래할 코인 범위를 넓히고, 점검에서 나온 것을 고쳤습니다.",
   "새 판 — 옛 레벨 · 사망 제도를 버리고 '통장 하나 · 자리 24 · 팀 = 거래법' 여덟 팀으로 새로 시작.":
     "기존 레벨 · 사망 제도를 폐기하고 단일 운용 자금 · 동시 보유 포지션 24개 · 전략 8개 구성으로 재출범."
 };
 var HOW = {
   "팀 하나가 거래법 하나입니다. 팀마다 자기가 노리는 장면이 나올 때만 들어가고, 모든 팀이 한 통장과 자리 24칸을 나눠 씁니다. 새 팀은 기존 팀을 밀어내지 않고 더하는 꼴로 붙습니다.":
-    "전략 하나가 규칙 묶음 하나예요. 전략마다 노리는 장세가 나올 때만 들어가고, 모든 전략이 운용 자금 하나와 동시 보유 포지션 24개를 같이 써요. 새 전략은 있던 전략을 바꾸지 않고 더해져요.",
+    "전략 하나가 규칙 묶음 하나이며, 전략마다 노리는 장세가 나올 때만 들어가고 모든 전략이 운용 자금 하나와 동시 보유 포지션 24개를 같이 씁니다. 새 전략은 있던 전략을 바꾸지 않고 더해집니다.",
   "새 거래법은 과거 자료로 먼저 잽니다. 건수, 건당 이익, 우연이 아닌지, 큰 거래 몇 건을 빼도 이익인지, 앞뒤 절반 모두 이익인지, 기존 팀과 겹치지 않는지, 사건 날 수까지 일곱 잣대를 넘어야 후보가 됩니다. 12-12부터는 고를 때 안 본 기간에서 한 번 더 확인합니다.":
-    "새 전략은 먼저 과거 검증을 거쳐요. 표본 수, 건당 기대 수익, 우연이 아닌지, 큰 거래 몇 건을 빼도 이익인지, 앞뒤 절반이 모두 이익인지, 기존 전략과 겹치는지, 사건이 난 날 수까지 7단계 검증을 모두 넘어야 후보가 돼요. 12-12부터는 전략을 고를 때 쓰지 않은 기간(아웃오브샘플)에서 한 번 더 검증해요.",
+    "새 전략은 먼저 과거 검증을 거칩니다. 표본 수, 건당 기대 수익, 우연이 아닌지, 큰 거래 몇 건을 빼도 이익인지, 앞뒤 절반이 모두 이익인지, 기존 전략과 겹치는지, 사건이 난 날 수까지 7단계 검증을 모두 넘어야 후보가 됩니다. 12-12부터는 전략을 고를 때 쓰지 않은 기간(아웃오브샘플)에서 한 번 더 검증합니다.",
   "켜는 차례는 데모(가짜 돈, 실거래와 같은 설정), 실거래, 프랍 계좌입니다. 실거래를 켜는 일은 운영자가 직접 합니다.":
-    "켜는 순서는 모의 계좌(실거래와 같은 규칙), 실거래, 평가 계좌(회사 자금으로 거래)예요. 실거래는 운영자가 직접 켜요.",
+    "켜는 순서는 모의 계좌(실거래와 같은 규칙), 실거래, 평가 계좌(회사 자금으로 거래)이며, 실거래는 운영자가 직접 켭니다.",
   "한 건에 거는 위험은 통장의 정해진 비율로 고정합니다. 들어갈 때 손절과 익절을 거래소에 같이 걸어 두어, 프로그램이 멈춰도 손절은 거래소가 지킵니다.":
-    "건당 리스크는 운용 자금의 정해진 비율로 고정해요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 두니, 프로그램이 멈춰도 손절은 거래소에서 실행돼요.",
+    "건당 리스크는 운용 자금의 정해진 비율로 고정합니다. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 두어, 프로그램이 멈춰도 손절은 거래소에서 실행됩니다.",
   "하루 손실 막이, 지갑 경고, 기록 끊김 알림 같은 안전 장치를 두고, 성적은 과거 셈 기대의 몇 %인지와 늘 같이 봅니다.":
-    "하루 손실 한도, 증거금 부족 경고, 기록 끊김 알림 같은 안전장치를 두고, 성과는 과거 검증 기대치의 몇 %인지 늘 같이 확인해요."
+    "하루 손실 한도, 증거금 부족 경고, 기록 끊김 알림 같은 안전장치를 두고, 성과는 과거 검증 기대치의 몇 %인지 늘 같이 확인합니다."
 };
 var NOTE = {
   "과거 셈과 실제는 다릅니다. 27팀의 건당 이익은 고를 때 본 기간(2024-01 ~ 2026-09)에 +0.31R이었고, 고를 때 안 본 기간(2023년과 2026-10 ~ 12-07)에는 +0.156R로 약 49%였습니다. 2020 ~ 2023 네 해를 합치면 +0.09R로 약 29%입니다.":
@@ -1077,7 +1088,7 @@ var I = {
 
 function drawLine(host, pts, opt){
   host.innerHTML = "";
-  if (!pts || pts.length < 2){ host.innerHTML = '<div class="empty">고른 기간에 보여 줄 자료가 없어요.</div>'; return; }
+  if (!pts || pts.length < 2){ host.innerHTML = '<div class="empty">고른 기간에 보여 줄 자료가 없습니다.</div>'; return; }
   var W = Math.max(300, host.clientWidth), H = 262, m2 = {l:66, r:opt.endTag ? 76 : 16, t:16, b:28};
   var refs = (opt.refs || []).filter(function(q){ return q.v != null; });
   var ys = pts.map(function(p){ return p[1]; }).concat(refs.map(function(q){ return q.v; }));
@@ -1253,7 +1264,7 @@ function pnlAt(o, p){
 }
 function rrBar(o){
   var r = rrOf(o);
-  if (!r) return '<p class="rr-read muted">손절가나 익절가를 확인할 수 없어 막대를 그리지 못했어요.</p>';
+  if (!r) return '<p class="rr-read muted">손절가나 익절가를 확인할 수 없어 막대를 그리지 못했습니다.</p>';
   var pinL = Math.max(12, Math.min(88, r.N == null ? r.E : r.N));
   var elbL = Math.max(12, Math.min(88, r.E));
   var a = Math.min(r.E, r.N == null ? r.E : r.N), b = Math.max(r.E, r.N == null ? r.E : r.N);
@@ -1305,7 +1316,7 @@ function posCard(o){
       (r.N != null ? '<div class="n" style="left:' + Math.max(1.5, Math.min(98.5, r.N)) + '%"></div>' : "") +
       "</div>";
   } else {
-    bar = '<div class="muted" style="font-size:13px">막대를 그릴 값이 없어요</div>';
+    bar = '<div class="muted" style="font-size:13px">막대를 그릴 값 없음</div>';
   }
   return '<details class="posx"><summary>' +
     '<div class="px-s"><b>' + esc(coin(o.sym)) + "</b>" + sidePill(o.side) + (o.lev ? '<span class="lev">' + esc(o.lev) + "x</span>" : "") + "</div>" +
@@ -1322,14 +1333,14 @@ function posCard(o){
 }
 function livePanel(rows, acc){
 
-  if (!Array.isArray(rows)) return '<div class="card"><div class="empty warn">' + ico(I.warn) + "열린 거래 자료를 불러오지 못했어요. 열린 거래가 없다는 뜻은 아니에요.</div></div>";
+  if (!Array.isArray(rows)) return '<div class="card"><div class="empty warn">' + ico(I.warn) + "열린 거래 자료를 불러오지 못했습니다. 열린 거래가 없다는 뜻은 아닙니다.</div></div>";
 
   if (!rows.length) return '<div class="card"><div class="empty">' + ico(I.empty) +
     (acc && acc.health && acc.health.ok === false
-      ? "보유 중인 포지션이 없어요. 엔진이 거래소에 닿지 못하는 동안에는 진입 조건이 맞아도 주문이 나가지 않아요."
+      ? "보유 중인 포지션이 없습니다. 엔진이 거래소에 닿지 못하는 동안에는 진입 조건이 맞아도 주문이 나가지 않습니다."
       : acc && acc === D.live && liveIdle(acc)
-      ? "보유 중인 포지션이 없어요. 운용 자금을 다시 채우기 전이라 새 거래는 열지 않아요."
-      : "보유 중인 포지션이 없어요. 진입 조건이 맞으면 엔진이 자동으로 들어가요.") + "</div></div>";
+      ? "보유 중인 포지션이 없습니다. 운용 자금을 다시 채우기 전이라 새 거래는 열지 않습니다."
+      : "보유 중인 포지션이 없습니다. 진입 조건이 맞으면 엔진이 자동으로 들어갑니다.") + "</div></div>";
 
   var n = rows.length, sh = 0, fromNow = 0, loss = 0, win = 0, up = 0, noStop = 0, notl = 0, nots = 0;
   rows.forEach(function(o){
@@ -1358,17 +1369,18 @@ function livePanel(rows, acc){
     '<div class="box"><div class="k">열린 거래가 모두 익절되면</div><div class="v num up">' + ms(win) + '</div><div class="s">' + (eq ? "계좌 대비 " + fmt(Math.abs(win) / eq * 100, 2) + "%" : "USDT") + "(추정)</div></div></div>" +
 
     f4("lean", "손절까지 남은 폭과 롱 숏 비중", (noStop ? "" : '<p class="rr-read" style="margin:12px 0 0">지금 모두 손절가에 닿으면 평가 손익이 <b class="' + cls(up) + '">' + ms(up) +
-      '</b>에서 <b class="down">' + ms(loss) + '</b>로 바뀌어요. 지금보다 <b>' + m(fromNow) + "</b> USDT 줄어드는 셈이고, 실제 체결 가격에 따라 달라질 수 있어요.</p>") +
+      '</b>에서 <b class="down">' + ms(loss) + '</b>로 바뀝니다. 지금보다 <b>' + m(fromNow) + "</b> USDT 줄어드는 셈이며, 실제 체결 가격에 따라 달라집니다.</p>") +
     (tot > 0 ? '<div class="lean"><span class="lb2">롱과 숏 거래 크기</span><div class="bar2">' +
       '<span class="l" style="width:' + (notl / tot * 100) + '%"></span><span class="s" style="width:' + (nots / tot * 100) + '%"></span></div>' +
       '<span class="lv">롱 ' + Math.round(notl / tot * 100) + "%, 숏 " + Math.round(nots / tot * 100) + "%</span>" +
       (eq ? '<span class="lv muted">열린 거래 크기 합이 자금의 ' + fmt(tot / eq, 2) + "배</span>" : "") + "</div>" : ""), "s") +
-    (noStop ? '<div class="warnline">' + ico(I.warn) + "손절가를 확인하지 못한 포지션 " + noStop + "건은 위 숫자에서 뺐어요.</div>" : "") +
+    (noStop ? '<div class="warnline">' + ico(I.warn) + "손절가를 확인하지 못한 포지션 " + noStop + "건은 위 숫자에서 뺐습니다.</div>" : "") +
     "</div>" +
-    '<p class="tbl-cap" style="margin:13px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2)">표의 한 줄이 열린 거래 1건이고, 거래소 포지션 창과 같은 모양이에요.</p><div style="margin-top:13px">' + openTable(rows) + "</div>";
+    '<p class="tbl-cap" style="margin:13px 0 0;font-size:16px;line-height:1.6;color:var(--ink-2)">표의 한 줄이 열린 거래 1건이며, 거래소 포지션 창과 같은 모양입니다.</p><div style="margin-top:13px">' + openTable(rows) + "</div>";
   return h;
 }
 
+function eunNeun(s){ var d = String(s).replace(/[^\d]/g, ""); return /[013678]$/.test(d) ? "은" : "는"; }
 function pctTxt(used, limit){
   if (!limit) return "–";
   var v = used / limit * 100, k = Math.round(v);
@@ -1442,9 +1454,9 @@ function calBig(a){
     '<div class="rw-sum">' + sum + "</div></div>" +
     '<div class="calx-g" id="calG">' + cells + "</div>" +
     '<div class="calx-read" id="calRead">' + (lastX ? calRead(lastX, lastX.day) : "") + "</div>" +
-    '<div class="calx-lg"><span><i class="n3"></i>큰 손실</span><span><i class="n1"></i>작은 손실</span><span><i></i>끝난 거래 없음</span><span><i class="p1"></i>작은 이익</span><span><i class="p3"></i>큰 이익</span><span class="go">칸을 누르면 그날 기록이 열려요</span></div>' +
+    '<div class="calx-lg"><span><i class="n3"></i>큰 손실</span><span><i class="n1"></i>작은 손실</span><span><i></i>끝난 거래 없음</span><span><i class="p1"></i>작은 이익</span><span><i class="p3"></i>큰 이익</span><span class="go">칸을 누르면 그날 기록이 열림</span></div>' +
     '<details class="more-d"><summary>이 그림 읽는 법</summary>' +
-    "<p class='note-s'>1칸이 1일이에요. 초록은 이익, 빨강은 손실이고 진할수록 금액이 커요. 빈 칸은 그날 끝난 거래가 없었다는 뜻이에요. 점선 칸은 이 계좌를 운용하기 전 날짜예요.</p></details>" +
+    "<p class='note-s'>1칸이 1일이며, 초록은 이익, 빨강은 손실이고 진할수록 금액이 큽니다. 빈 칸은 그날 끝난 거래가 없던 날, 점선 칸은 이 계좌를 운용하기 전 날짜입니다.</p></details>" +
     "</div></div></details></div>";
 }
 function calBind(){
@@ -1464,7 +1476,7 @@ function calBind(){
 function mini(k, v, s, c){ return '<div class="mini"><div class="k">' + esc(k) + '</div><div class="v num ' + (c || "") + '">' + v + '</div><div class="s">' + (s || "") + "</div></div>"; }
 
 function closedTable(rows){
-  if (!rows || !rows.length) return '<div class="card"><div class="empty">' + ico(I.empty) + "끝난 거래가 아직 없어요.</div></div>";
+  if (!rows || !rows.length) return '<div class="card"><div class="empty">' + ico(I.empty) + "끝난 거래가 아직 없습니다.</div></div>";
   var lim = closedAll ? rows.length : 15, show = rows.slice(0, lim);
   var h = '<div class="card"><div class="tbl-wrap"><table><thead><tr><th>종목</th><th>방향</th><th>전략</th><th class="r">진입가</th><th class="r">손절 / 익절</th><th class="r">순손익</th>' + (useR() ? '<th class="r">결과</th>' : '') + '<th class="r">끝난 시각</th></tr></thead><tbody>';
   show.forEach(function(c){
@@ -1482,7 +1494,7 @@ function closedTable(rows){
 
 function renderProp(){
   var p = D.prop;
-  if (!p){ $("#liveBody").innerHTML = '<div class="card empty">평가 계좌 자료를 불러오지 못했어요.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
+  if (!p){ $("#liveBody").innerHTML = '<div class="card empty">평가 계좌 자료를 불러오지 못했습니다.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
   var wr = p.closed_n ? Math.round(p.wins / p.closed_n * 100) + "%" : "–";
   var pts = cut(p.curve), first = pts.length ? pts[0][1] : p.initial, perRange = p.equity - first;
   var ddP = cut(ddOf(p.curve || [], true)) || [], ddPLow = ddP.length ? Math.min.apply(null, ddP.map(function(q){ return q[1]; })) : 0;
@@ -1498,27 +1510,27 @@ function renderProp(){
 
   $("#who").innerHTML = '<span class="badge live">평가 계좌</span>';
   var pSay = subSay(String(p.sub || ""));
-  $("#heroSub").textContent = /평가 계좌/.test(pSay) ? pSay : join2(pSay, "회사 자금으로 거래하는 평가 계좌예요.");
-  $("#liveSub").textContent = kD3(p.started_ms) + "부터 " + days(p.started_ms) + "일째예요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요.";
-  $("#curveSub").textContent = "계좌 평가금 흐름과 고점 대비 낙폭을 보여 줘요.";
+  $("#heroSub").textContent = /평가 계좌/.test(pSay) ? pSay : join2(pSay, "회사 자금으로 거래하는 평가 계좌입니다.");
+  $("#liveSub").textContent = kD3(p.started_ms) + "부터 " + days(p.started_ms) + "일째입니다. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둡니다.";
+  $("#curveSub").textContent = "계좌 평가금 흐름과 고점 대비 낙폭";
 
   $("#safetyTtl").textContent = "챌린지 규칙과 남은 한도"; $("#safetyNav").textContent = "남은 한도";
-  $("#safetySub").textContent = "손실 한도에 닿으면 챌린지가 끝나요. 엔진은 규칙보다 더 엄격한 자체 한도를 따로 둬요.";
+  $("#safetySub").textContent = "손실 한도에 닿으면 챌린지가 끝나며, 엔진은 규칙보다 더 엄격한 자체 한도를 따로 둡니다.";
 
-  $("#closedSub").textContent = "익절이나 손절 등으로 닫힌 거래예요. 거래소가 강제로 닫는 '강제 청산'과는 달라요.";
-  $("#closedHow").textContent = "건별 순손익은 엔진 장부 기준이에요. " +
-    "건별 손익이 적히지 않은 거래와 계좌 단위 수수료는 이 목록에 없어서, 건별 합은 계좌의 실현 손익과 달라요.";
+  $("#closedSub").textContent = "익절이나 손절 등으로 닫힌 거래이며, 거래소가 강제로 닫는 '강제 청산'과는 다릅니다.";
+  $("#closedHow").textContent = "건별 순손익은 엔진 장부 기준이며, " +
+    "건별 손익이 적히지 않은 거래와 계좌 단위 수수료가 이 목록에 없어 건별 합은 계좌의 실현 손익과 다릅니다.";
 
   $("#kpis").innerHTML =
     '<div class="kpi"><div class="k">' + ico(I.wallet) + '평가금</div><div class="v num">' + m(p.equity) + '<span class="unit">USDT</span></div><div class="s">' + won(p.equity) + "</div></div>" +
-    '<div class="kpi"><div class="k">' + ico(I.up) + '초기 자본 ' + m(p.initial, 0) + ' 대비</div><div class="v num ' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '<span class="unit">%</span></div><div class="s">' + ms(p.equity - p.initial) + " USDT, 열린 거래까지 넣은 값이에요.</div></div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '초기 자본 ' + m(p.initial, 0) + ' 대비</div><div class="v num ' + cls(p.ret_pct) + '">' + sgn(p.ret_pct) + '<span class="unit">%</span></div><div class="s">' + ms(p.equity - p.initial) + " USDT, 열린 거래까지 넣은 값</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '열린 거래</div><div class="v num">' + (p.open ? p.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(p.upnl) + '">' + ms(p.upnl) + "</span></div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + p.wins + "승 " + p.losses + "패(모두 " + p.closed_n + "건), " + kD3(p.started_ms) + "부터</div></div>" +
 
     (p.closed_n && p.closed_n < 30
       ? '<div class="kpi-warn">' + ico(I.warn || I.pie) + "<div>끝난 거래 <b>" + p.closed_n +
-        "건</b>으로 계산한 승률이에요. 한 건이 뒤집히면 승률이 " +
-        (Math.round(1 / p.closed_n * 1000) / 10) + "%p 움직여요. 아직 실력의 근거로 삼기에는 표본이 적어요.</div></div>"
+        "건</b>으로 계산한 승률이라 한 건이 뒤집히면 승률이 " +
+        (Math.round(1 / p.closed_n * 1000) / 10) + "%p 움직입니다. 아직 실력의 근거로 삼기에는 표본이 적습니다.</div></div>"
       : "");
 
   $("#liveBody").innerHTML = livePanel(p.open, p);
@@ -1531,19 +1543,19 @@ function renderProp(){
         "<dt>실현 손익 (수수료 반영)</dt><dd class='" + cls(p.realized) + "'>" + ms(p.realized) + "</dd>" +
         "<dt>열린 포지션 평가 손익</dt><dd class='" + cls(p.upnl) + "'>" + ms(p.upnl) + "</dd>" +
         "<dt class='tot'>현재 평가금</dt><dd class='tot'>" + m(p.equity) + "</dd></dl></details>" +
-      (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(%)</span><span class="muted">직전 최고 평가금에서 떨어진 비율이에요. 0%는 지금이 고점이라는 뜻이에요.</span></div>'
+      (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(%)</span><span class="muted">직전 최고 평가금에서 떨어진 비율, 0%는 지금이 고점</span></div>'
         : '<div class="legend"><span><i></i>평가금</span><span><i class="d1"></i>일일 손실 한도</span><span><i class="d2"></i>총 손실 한도</span><span class="muted">회색 점선 = 데이터 공백 구간</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
     f4("pcurve", "손익 구성 보기", '<div class="grid2 f4-two"><div class="card"><h3>손익 구성</h3><div class="pair">' +
         mini("실현 손익", ms(p.realized), "거래소 계좌 기록 기준", cls(p.realized)) +
         mini("평가 손익", ms(p.upnl), "열린 거래 " + (p.open ? p.open.length : 0) + "건", cls(p.upnl)) + "</div>" +
-        "<p class='note-s'><b>평가 손익</b>은 지금 값으로 본 확정 전 숫자이고, 거래가 끝나면 실현 손익으로 확정돼요.</p>" +
+        "<p class='note-s'><b>평가 손익</b>은 지금 값으로 본 확정 전 숫자이고, 거래가 끝나면 실현 손익으로 확정됩니다.</p>" +
 
         (p.net != null && p.realized != null && Math.abs(p.net - p.realized) >= 0.01
           ? "<p class='note-s'>아래 끝난 거래 목록의 건별 순손익을 모두 더하면 <b>" + ms(p.net) +
-            "</b>이지만, 거래소가 확정한 실현 손익은 <b>" + ms(p.realized) + "</b>이에요. 차이 <b>" +
-            fmt(Math.abs(p.net - p.realized), 2) + "</b>는 이 목록에 없는 거래와 수수료예요. " +
-            "계좌 평가금은 거래소가 확정한 쪽으로 계산해요.</p>"
+            "</b>이지만, 거래소가 확정한 실현 손익은 <b>" + ms(p.realized) + "</b>입니다. 차이 <b>" +
+            fmt(Math.abs(p.net - p.realized), 2) + "</b>" + eunNeun(fmt(Math.abs(p.net - p.realized), 2)) + " 이 목록에 없는 거래와 수수료이며, " +
+            "계좌 평가금은 거래소가 확정한 쪽으로 계산합니다.</p>"
           : "") + "</div>" +
       '<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">' +
         mini("건당 리스크", "0.15 ~ 0.3%", "평가금 대비 · 손절 도달 시") +
@@ -1551,29 +1563,29 @@ function renderProp(){
 
   $("#safetyBody").innerHTML =
     '<div class="card"><div class="gauges">' +
-      gauge("거래일", p.trade_days, p.trade_days_need, p.trade_days >= p.trade_days_need ? "기준 " + p.trade_days_need + "일을 채웠어요" : "기준 " + p.trade_days_need + "일까지 " + (p.trade_days_need - p.trade_days) + "일 남았어요", (p.trade_days || 0) + "일", "count") +
-      gauge("일일 손실 한도", p.day_used, p.day_limit, "사용 " + m(p.day_used, 0) + " / " + m(p.day_limit, 0) + " USDT", pctTxt(p.day_used, p.day_limit), "", "var(--accent-3)") +
-      gauge("총 손실 한도", p.total_used, p.total_limit, "사용 " + m(p.total_used, 0) + " / " + m(p.total_limit, 0) + " USDT", pctTxt(p.total_used, p.total_limit), "", "var(--bad)") +
+      gauge("거래일", p.trade_days, p.trade_days_need, p.trade_days >= p.trade_days_need ? "기준 " + p.trade_days_need + "일 채움" : "기준 " + p.trade_days_need + "일까지 " + (p.trade_days_need - p.trade_days) + "일 남음", (p.trade_days || 0) + "일", "count") +
+      gauge("일일 손실 한도", p.day_used, p.day_limit, m(p.day_used, 0) + " / 자체 한도 " + m(p.day_limit, 0) + " USDT", pctTxt(p.day_used, p.day_limit) + " 사용", "", "var(--accent-3)") +
+      gauge("총 손실 한도", p.total_used, p.total_limit, m(p.total_used, 0) + " / 자체 한도 " + m(p.total_limit, 0) + " USDT", pctTxt(p.total_used, p.total_limit) + " 사용", "", "var(--bad)") +
     "</div>" + f4("plim", "한도 풀이 보기", "" +
 
     (p.closed_n && !p.trade_days
-      ? "<p class='note-s'>끝난 거래 " + p.closed_n + "건이 여러 날에 걸쳐 있는데도 <b>인정 거래일이 0일</b>인 건 오류가 아니에요. " +
-        "HyroTrader는 <b>건당 명목 500 USDT 이상</b>이고 손익이 명목의 1%를 넘는 거래가 있는 날만 인정 거래일로 쳐요. " +
-        "지금은 건당 명목이 그 기준에 못 미쳐 어느 날도 인정되지 않았어요. 인정 거래일 " + p.trade_days_need +
-        "일을 채우기 전에는 수익이 나도 지급을 신청할 수 없어요.</p>"
+      ? "<p class='note-s'>끝난 거래 " + p.closed_n + "건이 여러 날에 걸쳐 있는데도 <b>인정 거래일이 0일</b>인 것은 오류가 아닙니다. " +
+        "HyroTrader는 <b>건당 명목 500 USDT 이상</b>이고 손익이 명목의 1%를 넘는 거래가 있는 날만 인정 거래일로 칩니다. " +
+        "지금은 건당 명목이 그 기준에 못 미쳐 어느 날도 인정되지 않았고, 인정 거래일 " + p.trade_days_need +
+        "일을 채우기 전에는 수익이 나도 지급을 신청할 수 없습니다.</p>"
       : "") +
     (p.day_low
       ? "<p class='lowline'>오늘 최저 평가금 <b>" + m(p.day_low[1]) + "</b> USDT · 당시 한도까지 여유 <b>" +
         m(p.day_low[1] - p.day_floor, 0) + "</b> USDT · " + tFull(p.day_low[0]) +
 
         (p.equity != null && Math.abs(p.day_low[1] - p.equity) < 0.01
-          ? ". <b>지금이 오늘 가장 낮은 값</b>이에요." : "") + "</p>"
+          ? ". <b>지금이 오늘 가장 낮은 값</b>입니다." : "") + "</p>"
       : "") +
 
-    "<p class='note-s'>게이지는 항목마다 얼마나 찼는지 보여 줘요. 한도 게이지가 가득 차면 그 한도를 다 쓴 거예요. " +
+    "<p class='note-s'>게이지는 항목마다 얼마나 찼는지 나타내며, 한도 게이지가 가득 차면 그 한도를 다 쓴 것입니다. " +
     "HyroTrader의 공식 한도는 <b>일일 손실 3%</b>(초기 자본 " + m(p.initial, 0) + " 기준 " + m(p.initial * 0.03, 0) + " USDT)와 <b>총 손실 5%</b>(" + m(p.initial * 0.05, 0) +
-    " USDT)이고, 위 게이지의 한도는 거기에 닿기 전에 엔진이 먼저 멈추도록 잡은 자체 기준이에요. 위 그래프의 같은 색 점선과 짝이에요. " +
-    "일일 한도는 매일 한국 시각 <b>09:00</b>에 초기화돼요.</p>", "s") + "</div>";
+    " USDT)이고, 위 게이지의 한도는 거기에 닿기 전에 엔진이 먼저 멈추도록 잡은 자체 기준으로, 위 그래프의 같은 색 점선과 짝입니다. " +
+    "일일 한도는 매일 한국 시각 <b>09:00</b>에 초기화됩니다.</p>", "s") + "</div>";
 
   $("#closedBody").innerHTML = closedTable(p.closed);
 
@@ -1601,19 +1613,19 @@ function liveIdle(a){ return !(a.open || []).length && Date.now() - Math.max(a.l
 function why2(a){
   var openN = (a.open || []).length;
   var idle = liveIdle(a), okH = !(a.health && a.health.ok === false);
-  var s = "<p class='note-s' style='margin-top:12px'>실제 자금으로 운용하는 계좌예요. " +
-    (idle && okH ? "엔진은 정상으로 돌고 있어요. 운용 자금을 다시 채우기 전이라 새 거래는 열지 않고, 자금이 들어오면 같은 규칙으로 이어 가요. " : "") +
-    "같은 신호를 모두 받는 쪽은 모의 계좌예요.</p>";
+  var s = "<p class='note-s' style='margin-top:12px'>실제 자금으로 운용하는 계좌입니다. " +
+    (idle && okH ? "엔진은 정상으로 돌지만, 운용 자금을 다시 채우기 전이라 새 거래는 열지 않고 자금이 들어오면 같은 규칙으로 이어 갑니다. " : "") +
+    "같은 신호를 모두 받는 쪽은 모의 계좌입니다.</p>";
   if (!openN)
-    s += "<p class='note-s'>지금 열린 거래가 없어요. " +
-      (a.last_closed_ms ? "마지막으로 끝난 거래는 " + ago(a.last_closed_ms) + "이에요." : "") +
+    s += "<p class='note-s'>지금 열린 거래가 없습니다. " +
+      (a.last_closed_ms ? "마지막으로 끝난 거래는 " + ago(a.last_closed_ms) + "입니다." : "") +
 
       (a.health && a.health.ok === false
-        ? " 지금은 <b>엔진이 거래소에 닿지 못하는 상태(" + esc(a.health.kind) + ")</b>라, 조건이 맞아도 주문 자체가 나가지 않아요."
+        ? " 지금은 <b>엔진이 거래소에 닿지 못하는 상태(" + esc(a.health.kind) + ")</b>라 조건이 맞아도 주문 자체가 나가지 않습니다."
         : "") + "</p>";
   if ((a.closed_n || 0) < 30)
-    s += "<p class='note-s'>끝난 거래 " + (a.closed_n || 0) + "건은 성과를 판단하기에 적은 표본이에요. " +
-      "이 계좌 숫자만으로 전략의 실력을 가늠하기는 어려워요.</p>";
+    s += "<p class='note-s'>끝난 거래 " + (a.closed_n || 0) + "건은 성과를 판단하기에 적은 표본이라 " +
+      "이 계좌 숫자만으로 전략의 실력을 가늠하기 어렵습니다.</p>";
   return s;
 }
 
@@ -1623,14 +1635,14 @@ function rmWhy(d){
   for (i = 0; i < c.length; i++){ r = +c[i].risk; if (!(r > 0)) return ""; ((c[i].pnl || 0) > 0 ? w : l).push(r); }
   if (!w.length || !l.length) return "";
   function av(a){ var s = 0; a.forEach(function(x){ s += x; }); return s / a.length; }
-  return "<p class='note-s'><b>R과 금액의 방향이 다른 까닭</b> 거래마다 1R(손절에 닿으면 잃도록 정한 금액)의 크기가 달랐어요. 이긴 " + w.length +
-    "건은 1R이 평균 " + m(av(w)) + " USDT였고, 진 " + l.length + "건은 평균 " + m(av(l)) + " USDT였어요. 그래서 R 합은 " + sgn(d.net_R, 2) +
-    "R인데 금액 합은 " + ms(d.net) + " USDT예요.</p>";
+  return "<p class='note-s'><b>R과 금액의 방향이 다른 까닭</b> 거래마다 1R(손절에 닿으면 잃도록 정한 금액)의 크기가 달랐습니다. 이긴 " + w.length +
+    "건은 1R이 평균 " + m(av(w)) + " USDT였고, 진 " + l.length + "건은 평균 " + m(av(l)) + " USDT여서 R 합은 " + sgn(d.net_R, 2) +
+    "R인데 금액 합은 " + ms(d.net) + " USDT입니다.</p>";
 }
 
-function subSay(s){ return ({"바이낸스 선물 모의 · 가상 자금 · 실거래와 같은 엔진과 규칙": "바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌려요.",
-  "바이낸스 선물 · 실제 자금 · 12-10부터 재집계": "바이낸스 선물에서 실제 자금으로 거래하고, 기록은 12월 10일부터 다시 세요.",
-  "HyroTrader · Bybit · 1만 USDT 계좌": "HyroTrader라는 회사가 내준 자금으로 Bybit에서 거래하는 평가 계좌이고, 크기는 1만 USDT예요."})[s] || s; }
+function subSay(s){ return ({"바이낸스 선물 모의 · 가상 자금 · 실거래와 같은 엔진과 규칙": "바이낸스 선물 모의 거래에서 가상 자금으로 실거래와 같은 엔진과 규칙을 돌립니다.",
+  "바이낸스 선물 · 실제 자금 · 12-10부터 재집계": "바이낸스 선물에서 실제 자금으로 거래하고, 기록은 12월 10일부터 다시 셉니다.",
+  "HyroTrader · Bybit · 1만 USDT 계좌": "HyroTrader라는 회사가 내준 자금으로 Bybit에서 거래하는 평가 계좌이고, 크기는 1만 USDT입니다."})[s] || s; }
 
 function join2(a, b){ return a ? (b ? a + " " + b : a) : b; }
 function kD3(t){ if (!t) return "–"; var p = parts(t); return Number(p.month) + "월 " + Number(p.day) + "일"; }
@@ -1661,7 +1673,7 @@ function renderDemo(){
   var isLive = (tab === "live");
   var d = isLive ? D.live : D.demo, st = D.static || {};
   var accNm = isLive ? "실거래 계좌" : "모의 계좌";
-  if (!d){ $("#liveBody").innerHTML = '<div class="card empty">' + accNm + ' 자료를 불러오지 못했어요.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
+  if (!d){ $("#liveBody").innerHTML = '<div class="card empty">' + accNm + ' 자료를 불러오지 못했습니다.</div>'; $("#curveBody").innerHTML = ""; $("#safetyBody").innerHTML = ""; $("#closedBody").innerHTML = ""; return; }
   var since = isLive ? (d.since_ms || d.started_ms) : d.started_ms;
   var wr = d.closed_n ? Math.round(d.wins / d.closed_n * 100) + "%" : "–";
 
@@ -1704,46 +1716,46 @@ function renderDemo(){
   $("#who").innerHTML = '<span class="badge ' + (isLive ? "live" : "sim") + '">' + accNm + '</span>';
   var dSay = subSay(String(d.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금"));
   $("#heroSub").textContent = isLive
-    ? (/실제 자금/.test(dSay) ? dSay : join2(dSay, "실제 자금으로 운용하는 계좌예요."))
-    : join2(dSay, kD3(since) + "에 켰고, " +
-      (firstClose(d) ? "첫 거래는 " + kD3(firstClose(d)) + "에 끝났어요." : "아직 끝난 거래가 없어요."));
+    ? (/실제 자금/.test(dSay) ? dSay : join2(dSay, "실제 자금으로 운용하는 계좌입니다."))
+    : join2(dSay, kD3(since) + " 가동, " +
+      (firstClose(d) ? "첫 거래 종료 " + kD3(firstClose(d)) + "." : "끝난 거래 없음."));
   $("#liveSub").textContent = isLive
-    ? (kD3(since) + "부터 " + days(since) + "일째예요. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둬요."
-       + (!(d.open || []).length ? " 지금 열린 거래가 없어요." : ""))
-    : ("오늘로 " + days(since) + "일째예요. 실거래와 같은 때에 같은 종목, 같은 방향으로 들어가요.");
-  $("#curveSub").textContent = useR() ? "거래가 끝날 때마다 손익을 R 단위로 쌓아 보여 줘요." : "거래가 끝날 때마다 손익을 USDT로 쌓아 보여 줘요.";
+    ? (kD3(since) + "부터 " + days(since) + "일째입니다. 진입과 동시에 손절과 익절 주문을 거래소에 걸어 둡니다."
+       + (!(d.open || []).length ? " 지금 열린 거래가 없습니다." : ""))
+    : ("오늘로 " + days(since) + "일째입니다. 실거래와 같은 때에 같은 종목, 같은 방향으로 들어갑니다.");
+  $("#curveSub").textContent = useR() ? "거래가 끝날 때마다 쌓은 손익, R 단위" : "거래가 끝날 때마다 쌓은 손익, USDT";
 
   $("#safetyTtl").textContent = "일별 손익"; $("#safetyNav").textContent = "일별 손익";
 
-  $("#safetySub").textContent = "끝난 거래의 손익을 하루 단위 달력으로 보여 줘요.";
+  $("#safetySub").textContent = "끝난 거래의 손익, 하루 단위 달력";
 
-  $("#closedSub").textContent = "익절이나 손절 등으로 닫힌 거래예요. 거래소가 강제로 닫는 '강제 청산'과는 달라요.";
+  $("#closedSub").textContent = "익절이나 손절 등으로 닫힌 거래이며, 거래소가 강제로 닫는 '강제 청산'과는 다릅니다.";
   $("#closedHow").textContent = isLive
-    ? "건별 순손익은 거래소 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값이에요."
-    : "건별 순손익은 모의 거래소의 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값이에요. 모의 체결은 실제 거래소보다 유리하게 잡힐 수 있어요.";
+    ? "건별 순손익은 거래소 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값입니다."
+    : "건별 순손익은 모의 거래소의 체결 손익에서 수수료를 빼고 펀딩비를 반영한 값이며, 모의 체결은 실제 거래소보다 유리하게 잡힐 수 있습니다.";
 
   $("#kpis").innerHTML =
-    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (끝난 거래)</div><div class="v num ' + cls(d.net) + '">' + ms(d.net) + '<span class="unit">USDT</span></div><div class="s">' + won(d.net) + ", 끝난 거래 " + d.closed_n + "건" + (isLive ? ", " + kD3(since).replace(" ", "\u00a0") + "부터" : "") + '</div>' + (useR() ? '<div class="s r-say">R로 보면 ' + sgn(d.net_R, 2) + "R이에요. R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지예요.</div>" : "") + "</div>" +
+    '<div class="kpi"><div class="k">' + ico(I.up) + '누적 성과 (끝난 거래)</div><div class="v num ' + cls(d.net) + '">' + ms(d.net) + '<span class="unit">USDT</span></div><div class="s">' + won(d.net) + ", 끝난 거래 " + d.closed_n + "건" + (isLive ? ", " + kD3(since).replace(" ", "\u00a0") + "부터" : "") + '</div>' + (useR() ? '<div class="s r-say">R로 보면 ' + sgn(d.net_R, 2) + "R입니다. R은 손절에 닿으면 잃도록 정한 금액의 몇 배인지 나타냅니다.</div>" : "") + "</div>" +
 
     '<div class="kpi"><div class="k">' + ico(I.wallet) + (isLive ? '운용 자금 (엔진 장부)' : '자금 (시작 자금 + 끝난 거래 손익)') + '</div><div class="v num">' + m(d.engine_money) + '<span class="unit">USDT</span></div><div class="s">' +
-      (isLive ? won(d.engine_money) + '</div><div class="s">엔진 장부에 적힌 값이에요. 그 뒤의 입금과 출금은 장부를 다시 맞출 때 반영돼요.'
+      (isLive ? won(d.engine_money) + '</div><div class="s">엔진 장부에 적힌 값이며, 그 뒤의 입금과 출금은 장부를 다시 맞출 때 반영됩니다.'
         : d.win_sum == null ? '초기 자본 ' + m(d.start_money, 0)
         : m(d.start_money, 0) + ' <span class="up">＋' + m(d.win_sum) + '</span> <span class="down">−' + m(Math.abs(d.loss_sum)) + '</span>') + "</div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.spark) + '열린 거래</div><div class="v num">' + (d.open ? d.open.length : "–") + '<span class="unit">건</span></div><div class="s">평가 손익 <span class="' + cls(d.upnl) + '">' + ms(d.upnl) + "</span></div></div>" +
     '<div class="kpi"><div class="k">' + ico(I.pie) + '승률</div><div class="v num">' + wr + '</div><div class="s">' + d.wins + "승 " + d.losses + "패(모두 " + d.closed_n + "건)" + (isLive ? ", " + kD3(since).replace(" ", "\u00a0") + "부터" : "") + "</div></div>" +
     (d.closed_n && d.closed_n < 30
       ? '<div class="kpi-warn">' + ico(I.warn) + "<div>끝난 거래 <b>" + d.closed_n +
-        "건</b>으로 계산한 승률이에요. 한 건이 뒤집히면 승률이 " +
-        (Math.round(1 / d.closed_n * 1000) / 10) + "%p 움직여요. 아직 실력의 근거로 삼기에는 표본이 적어요.</div></div>"
+        "건</b>으로 계산한 승률이라 한 건이 뒤집히면 승률이 " +
+        (Math.round(1 / d.closed_n * 1000) / 10) + "%p 움직입니다. 아직 실력의 근거로 삼기에는 표본이 적습니다.</div></div>"
       : "");
 
   var hz = (isLive && d.health && d.health.ok === false) ? d.health : null;
   $("#liveBody").innerHTML =
     (hz ? '<div class="warnline" style="margin:0 0 13px">' + ico(I.warn) +
-      "<div>엔진이 지금 거래소에 닿지 못하고 있어요. <b>" + esc(hz.kind) + "</b>. " +
+      "<div>엔진이 지금 거래소에 닿지 못하고 있습니다. <b>" + esc(hz.kind) + "</b>. " +
       (hz.since_ms ? "<b>" + tFull(hz.since_ms) + "</b>부터 이어지고 있고, " : "") +
-      "그동안 조회도 신규 진입도 나가지 않아요. 거래소에 걸어 둔 손절과 익절 주문은 그대로 살아 있고, " +
-      "아래 숫자는 막히기 직전 장부 값이에요.</div></div>" : "") +
+      "그동안 조회도 신규 진입도 나가지 않습니다. 거래소에 걸어 둔 손절과 익절 주문은 그대로 살아 있고, " +
+      "아래 숫자는 막히기 직전 장부 값입니다.</div></div>" : "") +
     livePanel(d.open, d);
 
   $("#curveBody").innerHTML =
@@ -1757,30 +1769,30 @@ function renderDemo(){
         : '<p class="big-k">전체 누적</p><div class="big num ' + cls(d.net_R) + '">' + sgn(d.net_R, 2) + '<span class="unit">R</span></div>' +
           '<div class="under"><span>손익 합계 <b class="' + cls(d.net) + '">' + ms(d.net) + ' USDT</b></span><span>끝난 거래 ' + d.closed_n + "건 · " + tDay(since) + " ~ " + tDay(D.updated_ms) + "</span>" +
           (!isLive && vsp && vsd ? "<span>과거 검증 기대치의 약 <b>" + vsp + "%</b> (" + vsd + "에 셈, " + dr.closed_trades + "건)</span>" : "") + "</div>") +
-      (uR ? f4("rnote", "R로 적는 까닭", "<p class='note-s'><b>R</b>은 건당 리스크(손절에 닿으면 잃도록 정한 금액)의 몇 배인지예요. 손절하면 약 −1R이고, 계좌 크기와 상관없이 견줄 수 있어서 성과를 R로 적어요.</p>", "s") +
+      (uR ? f4("rnote", "R로 적는 까닭", "<p class='note-s'><b>R</b>은 건당 리스크(손절에 닿으면 잃도록 정한 금액)의 몇 배인지 나타냅니다. 손절하면 약 −1R이고, 계좌 크기와 상관없이 견줄 수 있어 성과를 R로 적습니다.</p>", "s") +
       rmWhy(d) : "") +
 
       (isLive
         ? "<details class='more-d'><summary>초기 자본에 손익을 더해도 운용 자금과 맞지 않는 까닭</summary><p class='note-s'><b>초기 자본 " + m(d.start_money, 2) + "에 손익 " + ms(d.net) +
-          "를 더해도 현재 운용 자금 " + m(d.engine_money) + "이 되지 않아요.</b> 실제 돈 계좌라 그 사이 입금과 출금이 있었어요. 운용 자금은 엔진 장부 값이고, 입금과 출금은 장부를 다시 맞출 때 반영돼요. " +
-          "위 손익은 기록을 다시 시작한 " + tDay(since) + " 이후 끝난 거래만 센 값이에요. " +
+          "를 더해도 현재 운용 자금 " + m(d.engine_money) + "이 되지 않습니다.</b> 실제 돈 계좌라 그 사이 입금과 출금이 있었고, 운용 자금은 엔진 장부 값이라 입금과 출금은 장부를 다시 맞출 때 반영됩니다. " +
+          "위 손익은 기록을 다시 시작한 " + tDay(since) + " 이후 끝난 거래만 센 값입니다. " +
           "<a class='lk' href='history.html?acc=live'><b>날짜별로 보기 →</b></a></p></details>"
-        : "<details class='more-d'><summary>이 숫자를 어떻게 셌나</summary><p class='note-s'><b>이 화면의 성과 수치는 첫 거래부터 끝난 거래를 모두 센 값이에요.</b> 자금은 시작 자금 " + m(d.start_money, 0) +
+        : "<details class='more-d'><summary>이 숫자를 어떻게 셌나</summary><p class='note-s'><b>이 화면의 성과 수치는 첫 거래부터 끝난 거래를 모두 센 값입니다.</b> 자금은 시작 자금 " + m(d.start_money, 0) +
           " USDT에 이긴 거래 " + d.wins + "건의 합(＋" + m(d.win_sum) + ")을 더하고 진 거래 " + d.losses + "건의 합(" + m(Math.abs(d.loss_sum || 0)) +
-          ")을 뺀 값이에요(12월 18일부터 이 기준)." +
-          (d.set_aside ? " 이 가운데 " + m(d.set_aside) + " USDT는 이익에서 따로 떼어 둔 몫이에요." : "") +
-          " 12월 3일에 장부를 거래소의 실제 잔고에 맞춰 5,000 USDT로 다시 세우고 18일까지 그 크기로 돌려서, 그 기간 거래는 건당 크기가 앞 기간의 절반쯤이에요. 기간끼리 견줄 때는 금액보다 R 값이 맞아요. " +
+          ")을 뺀 값입니다(12월 18일부터 이 기준)." +
+          (d.set_aside ? " 이 가운데 " + m(d.set_aside) + " USDT는 이익에서 따로 떼어 둔 몫입니다." : "") +
+          " 12월 3일에 장부를 거래소의 실제 잔고에 맞춰 5,000 USDT로 다시 세우고 18일까지 그 크기로 돌려서, 그 기간 거래는 건당 크기가 앞 기간의 절반쯤입니다. 기간끼리 견줄 때는 금액보다 R 값이 맞습니다. " +
 
           (function(){
             var CUT = Date.UTC(2026, 11, 3, 10, 51), A = {n:0,w:0,p:0,r:0}, B = {n:0,w:0,p:0,r:0};
             (d.closed || []).forEach(function(t){ var x = (t.closed_ms || 0) < CUT ? A : B; x.n++; if ((t.pnl || 0) > 0) x.w++; x.p += (t.pnl || 0); x.r += (t.pnl_R || 0); });
             if (!A.n || !B.n) return "";
             function one(x){ return x.n + "건은 " + x.w + "승 " + (x.n - x.w) + "패 · " + ms(x.p) + " USDT · " + sgn(x.r) + "R"; }
-            return "기간을 나누면 12월 3일 이전 " + one(A) + ", 그 이후 " + one(B) + "이에요. ";
+            return "기간을 나누면 12월 3일 이전 " + one(A) + ", 그 이후 " + one(B) + "입니다. ";
           })() +
           "<a class='lk' href='history.html?acc=demo'><b>첫 거래부터 일자순으로 보기 →</b></a></p></details>") +
-      (!uR ? (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(USDT)</span><span class="muted">누적 손익 최고치에서 떨어진 폭이에요.</span></div>' : '<div class="legend"><span><i></i>누적 손익 (USDT, 끝난 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>')
-        : view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(R)</span><span class="muted">누적 R 최고치에서 떨어진 폭이에요.</span></div>'
+      (!uR ? (view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(USDT)</span><span class="muted">누적 손익 최고치에서 떨어진 폭</span></div>' : '<div class="legend"><span><i></i>누적 손익 (USDT, 끝난 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>')
+        : view === "dd" ? '<div class="legend"><span><i></i>고점 대비 낙폭(R)</span><span class="muted">누적 R 최고치에서 떨어진 폭</span></div>'
         : '<div class="legend"><span><i></i>누적 R (끝난 시점 기준)</span><span><i class="d1"></i>손익분기</span></div>') +
       '<div class="chart" id="chartA"></div></div>' +
     f4("curve", "요약과 낙폭 보기", '<div class="grid2 f4-two"><div class="card"><h3>요약</h3><div class="pair">' +
@@ -1798,22 +1810,22 @@ function renderDemo(){
         mini("현재 낙폭", ddUAll.length ? ms(ddUNow, 2) : "–", ddUNow < 0 ? "최고치 아래" : "지금이 최고치", ddUNow < 0 ? "down" : "") +
         mini("누적 손익 최고치", pkU != null ? ms(pkU, 2) : "–", pkUT ? tDay(pkUT) : "", cls(pkU))) +
         mini("최대 연속 손실", (d.closed || []).length ? runMax + "건" : "–", "끝난 순서 기준") + "</div>" +
-        "<p class='note-s'>전략별 성과는 아래 <a class='lk' href='#sec-teams'><b>전략 구성</b></a> 카드에 전략마다 적혀 있어요.</p></div></div>");
+        "<p class='note-s'>전략별 성과는 아래 <a class='lk' href='#sec-teams'><b>전략 구성</b></a> 카드에 전략마다 있습니다.</p></div></div>");
 
   $("#safetyBody").innerHTML =
-    '<div class="f4-cal">' + (calBig(d) || '<div class="card"><h3>일별 손익</h3><div class="empty">기록이 없어요.</div></div>') + "</div>" +
+    '<div class="f4-cal">' + (calBig(d) || '<div class="card"><h3>일별 손익</h3><div class="empty">기록이 없습니다.</div></div>') + "</div>" +
     (isLive
       ? f4("why", "이 계좌를 읽을 때", '<div class="card">' +
 why2(d) + "</div>")
       : f4("why", "모의 계좌를 병행 공개하는 이유", '<div class="card">' +
 
-      '<ul class="pts"><li><i>1</i><span>실거래와 같은 코드 · 같은 규칙<small>자금 크기만 서로 달라요</small></span></li>' +
-      '<li><i>2</i><span>모든 신호를 그대로 받아요<small>' + (liveIdle(D.live || {}) ? "실거래 계좌는 자금을 다시 채우기 전에는 새 거래를 열지 않아요" : "실거래 계좌는 자금 크기에 따라 빠지는 신호가 있을 수 있어요") + '</small></span></li>' +
-      '<li><i>3</i><span>실거래에서 똑같이 나온다는 보장은 없어요<small>실거래에서는 체결가가 불리해질 수 있어요</small></span></li></ul>' +
+      '<ul class="pts"><li><i>1</i><span>실거래와 같은 코드 · 같은 규칙<small>자금 크기만 다름</small></span></li>' +
+      '<li><i>2</i><span>모든 신호를 그대로 받음<small>' + (liveIdle(D.live || {}) ? "실거래 계좌는 자금을 다시 채우기 전에는 새 거래를 열지 않음" : "실거래 계좌는 자금 크기에 따라 빠지는 신호가 있을 수 있음") + '</small></span></li>' +
+      '<li><i>3</i><span>실거래에서 똑같이 나온다는 보장 없음<small>실거래에서는 체결가가 불리해질 수 있음</small></span></li></ul>' +
       "<details class='more-d'><summary>자세히</summary>" +
-      "<p class='note-s'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 규칙</b>으로 돌려요(자금 크기는 서로 달라요). " + (liveIdle(D.live || {}) ? "실거래 계좌는 운용 자금을 다시 채우기 전에는 새 거래를 열지 않아요." : "실거래 계좌는 자금 크기에 따라 빠지는 신호가 있을 수 있어요.") + " 모의 계좌는 모든 신호를 그대로 받아서 전략이 뜻대로 움직이는지 더 빨리 확인할 수 있어요.</p>" +
-      (vsp && vsd ? "<p class='note-s'>" + vsd + "에 셌을 때(끝난 거래 " + dr.closed_trades + "건) 모의 계좌 성과는 과거 검증 기대치의 약 <b>" + vsp + "%</b>였어요. 그 뒤에 끝난 거래는 들어 있지 않고, 표본이 적어 참고로만 봐 주세요.</p>" : "") +
-      "<p class='note-s'>모의 계좌 성과가 실거래에서 똑같이 나온다는 보장은 없어요. 실거래에서는 슬리피지로 체결가가 불리해질 수 있어요.</p></details></div>"));
+      "<p class='note-s'>모의 계좌는 실거래와 <b>동일한 코드, 동일한 규칙</b>으로 돌립니다(자금 크기는 서로 다름). " + (liveIdle(D.live || {}) ? "실거래 계좌는 운용 자금을 다시 채우기 전에는 새 거래를 열지 않습니다." : "실거래 계좌는 자금 크기에 따라 빠지는 신호가 있을 수 있습니다.") + " 모의 계좌는 모든 신호를 그대로 받아 전략이 뜻대로 움직이는지 더 빨리 확인합니다.</p>" +
+      (vsp && vsd ? "<p class='note-s'>" + vsd + "에 셌을 때(끝난 거래 " + dr.closed_trades + "건) 모의 계좌 성과는 과거 검증 기대치의 약 <b>" + vsp + "%</b>였습니다. 그 뒤에 끝난 거래는 들어 있지 않고, 표본이 적어 참고용입니다.</p>" : "") +
+      "<p class='note-s'>모의 계좌 성과가 실거래에서 똑같이 나온다는 보장은 없습니다. 실거래에서는 슬리피지로 체결가가 불리해질 수 있습니다.</p></details></div>"));
 
   calBind();
   $("#closedBody").innerHTML = closedTable(d.closed);
@@ -1893,7 +1905,7 @@ function monthCard(a){
   if (!c.length) return "";
   return '<div class="card mo-card"><div class="h-row"><h3>월별 손익 <span class="sfx">· 그 달에 끝난 거래의 합</span></h3></div>' +
     '<div class="mo-list">' + monthHtml(c, function(v){ return ms(v, 2); }) + '</div>' +
-    "<p class='note-s'>달이 바뀌면 줄이 하나씩 늘어나요. 일별, 건별 기록은 달력과 <a class='lk' href='#sec-closed'><b>끝난 거래 목록</b></a>에 그대로 있어요.</p></div>";
+    "<p class='note-s'>달이 바뀌면 줄이 하나씩 늘고, 일별, 건별 기록은 달력과 <a class='lk' href='#sec-closed'><b>끝난 거래 목록</b></a>에 그대로 있습니다.</p></div>";
 }
 var WALL = [];
 function renderWall(a){
@@ -1916,7 +1928,7 @@ function renderWall(a){
     (uR ? '<span><b class="num ' + cls(sumR) + '">' + sgn(sumR, 2) + 'R</b>합</span>' : '<span><b class="num ' + cls(totP) + '">' + ms(totP, 2) + '</b>손익 합(USDT)</span>');
   var gp = $("#rwGap");
   if (gp){
-    if (Math.abs(gapP) > 1){ gp.hidden = false; gp.textContent = uR ? "R 합은 건별 손익이 있는 " + c.length + "건 기준이에요." : "막대에 없는 거래와 수수료가 " + ms(gapP, 2) + " USDT 더 있어요. 합계는 거래소 계좌 기록 기준이에요."; }
+    if (Math.abs(gapP) > 1){ gp.hidden = false; gp.textContent = uR ? "R 합은 건별 손익이 있는 " + c.length + "건 기준입니다." : "합계는 거래소 계좌 기록 기준이라 막대 합보다 " + m(Math.abs(gapP), 2) + " USDT " + (gapP > 0 ? "높습니다" : "낮습니다") + ". 차이는 막대에 없는 거래와 수수료입니다.";    }
     else { gp.hidden = true; gp.textContent = ""; }
   }
 
@@ -1984,7 +1996,7 @@ function renderTop(){
   }
   var dgap = Date.now() - (D.updated_ms || 0), dk = dgap > 60 * 60000 ? "dead" : dgap > 20 * 60000 ? "late" : "";
   c += '<span class="chip t-data ' + dk + '">' + (dk ? "<span class='dot'></span>" : "") + "데이터 " + tFull(D.updated_ms) + (dk ? " · " + ago(D.updated_ms) : "") + "</span>";
-  c += '<button class="chip" id="maskBtn" aria-pressed="' + masked + '" aria-label="' + (masked ? "금액 표시" : "금액 숨기기") + '" title="화면을 공유할 때 금액만 숨겨요(비율, R, 시세는 그대로)">' +
+  c += '<button class="chip" id="maskBtn" aria-pressed="' + masked + '" aria-label="' + (masked ? "금액 표시" : "금액 숨기기") + '" title="화면을 공유할 때 금액만 숨김(비율, R, 시세는 그대로)">' +
     ico(masked ? '<path d="M3 3l18 18"/><path d="M10.6 6.3A9 9 0 0 1 12 6.2c5 0 9 5.8 9 5.8a16 16 0 0 1-3 3.4"/><path d="M6.3 7.8A16 16 0 0 0 3 12s4 5.8 9 5.8a9 9 0 0 0 3.6-.7"/>'
       : '<path d="M3 12s4-5.8 9-5.8S21 12 21 12s-4 5.8-9 5.8S3 12 3 12z"/><circle cx="12" cy="12" r="2.4"/>', 1.9) +
     '<span class="lg">' + (masked ? "금액 표시" : "금액 숨기기") + "</span></button>";
@@ -1997,7 +2009,7 @@ function renderTop(){
 }
 function renderFeed(){
   var ev = D.events || [];
-  if (!ev.length){ $("#feed").innerHTML = '<div class="empty">기록이 없어요.</div>'; return; }
+  if (!ev.length){ $("#feed").innerHTML = '<div class="empty">기록이 없습니다.</div>'; return; }
 
   var accOf = {"프랍": D.prop, "실거래": D.live, "데모": D.demo, "모의": D.demo};
   function stillOpen(e){
@@ -2039,12 +2051,12 @@ function renderTeams(){
     b.addEventListener("click", function(){ teamF = b.getAttribute("data-f"); renderTeams(); });
   });
   var show = teams.concat(extra).filter(function(t){
-    if (teamF === "pass") return /통과/.test(t.status || "");
+    if (teamF === "pass") return /통과/.test(t.status || "") || !!t.extra;
     if (teamF === "trial") return !t.extra && !/통과/.test(t.status || "");
     return true;
   });
   var active = Object.keys(by).length;
-  $("#teamSub").textContent = "전략마다 따로 정한 규칙 묶음이에요. 전략 이름과 노리는 장세만 공개하고 세부 설정값은 공개하지 않아요.";
+  $("#teamSub").textContent = "전략마다 따로 정한 규칙 묶음이며, 전략 이름과 노리는 장세만 공개하고 세부 설정값은 공개하지 않습니다.";
   $("#tmUrl").textContent = "RULELOG · 전략 구성 · " + accNm;
   $("#tmN").textContent = teamF === "trial" ? trial : teamF === "all" ? teams.length : pass;
   $("#tmSum").innerHTML = '<span><b class="num">' + pass + "</b>운용 중</span>" + '<span><b class="num">' + trial + "</b>검증 중</span>" +
@@ -2074,7 +2086,7 @@ function renderTeams(){
   var on = show.filter(function(t){ return by[t.name]; }), off = show.filter(function(t){ return !by[t.name]; });
   host.innerHTML = (on.map(tile).join("") +
     (off.length ? '<div class="tm-sep">' + esc(accNm) + "에서 아직 끝난 거래가 없는 전략 <b>" + off.length + "</b>개</div>" + off.map(tile).join("") : "")) ||
-    '<div class="empty">해당하는 전략이 없어요.</div>';
+    '<div class="empty">해당하는 전략이 없습니다.</div>';
 }
 function renderTimeline(){
 
@@ -2084,7 +2096,7 @@ function renderTimeline(){
   var ts = ups.map(tOf).filter(function(t){ return t != null; });
   var t1 = ts.length ? Math.max.apply(null, ts) : null, t0 = ts.length ? Math.min.apply(null, ts) : null;
   $("#upN").textContent = ups.length;
-  $("#upSpan").textContent = ups.length ? "엔진에 넣은 변경을 최신순으로 적었어요" : "";
+  $("#upSpan").textContent = ups.length ? "엔진에 넣은 변경, 최신순" : "";
   var n14 = ts.filter(function(t){ return Date.now() - t <= 14 * 86400000; }).length;
   $("#upSum").innerHTML = ups.length
     ? '<span><b class="num">' + esc(String(ups[0].date || "").slice(5)) + "</b>마지막 업데이트</span>" + '<span><b class="num">' + n14 + "</b>최근 14일</span>"
@@ -2103,7 +2115,7 @@ function renderTimeline(){
       var w = UPW[u.what] || tx(u.what || "");
       return '<div class="upc"><span class="upd num">' + esc(String(u.date || "").slice(5)) + "</span><h4>" + esc(UPT[u.title] || tx(u.title)) + "</h4>" +
         (w ? '<details class="more-d"><summary>무엇을 바꿨나</summary><p class="note-s">' + esc(w) + "</p></details>" : "") + "</div>";
-    }).join("") || '<div class="empty">기록이 없어요.</div>';
+    }).join("") || '<div class="empty">기록이 없습니다.</div>';
   }
   $("#timeline").innerHTML = tlOpen ? rest.map(function(u){
     var w = UPW[u.what] || tx(u.what || "");
@@ -2131,7 +2143,7 @@ function renderFoot(){
     '<p><a class="lk" href="index.html">← 메인 페이지로 돌아가기</a> · <a class="lk" href="history.html">날짜별 기록과 정정 이력</a> · <a class="lk" href="policy.html">세는 기준과 위험 고지</a> · 데이터 기준 시각 ' + esc(D.updated || tFull(D.updated_ms)) + " (한국 시각)</p>";
 }
 function renderAll(){
-  if (!D){ $("#liveBody").innerHTML = '<div class="card empty">자료를 불러오지 못했어요. 잠시 뒤 다시 해 주세요.</div>'; return; }
+  if (!D){ $("#liveBody").innerHTML = '<div class="card empty">자료를 불러오지 못했습니다. 잠시 뒤 다시 여십시오.</div>'; return; }
   renderTop(); renderAccount(); renderFeed(); renderStatic(); renderFoot(); keepAcc();
 }
 
@@ -2205,7 +2217,7 @@ pull();
 setInterval(pull, 300000);
 })();
 </script>
-<script src="fx.js?v=1224a"></script>
+<script src="fx.js?v=1224b"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>

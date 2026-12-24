@@ -332,11 +332,11 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1222c">
 <link rel="stylesheet" href="top.css?v=1222a">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224l"></script>
-<link rel="stylesheet" href="lux.css?v=1224l">
+<script src="top.js?v=1224m"></script>
+<link rel="stylesheet" href="lux.css?v=1224m">
 </head>
 <body>
-<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그려요. 지금은 자바스크립트가 꺼져 있어 결과가 안 보여요.</p></noscript>
+<noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#a8a7a3;font-size:15px;line-height:1.8">이 화면은 자바스크립트로 과거 검증 거래를 다시 셈해 그립니다. 지금은 자바스크립트가 꺼져 있어 결과가 보이지 않습니다.</p></noscript>
 
 <header class="tnav" id="nav">
   <div class="tnav-in">
@@ -372,8 +372,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 
   <section class="top">
     <span class="eyebrow">전략 고르기</span>
-    <h1>전략을 직접 고르고,<br>과거 기록으로 미리 봐요</h1>
-    <p>전략 <span data-nt>27</span>개 가운데 원하는 것만 켜 보세요. 켜고 끌 때마다 그 조합이 과거 <span id="spanY">6년 9개월</span> 동안 어땠는지 그 자리에서 다시 셈해요.</p>
+    <h1>전략을 직접 고르고,<br>과거 기록으로 미리 보기</h1>
+    <p>전략 <span data-nt>27</span>개 가운데 원하는 것만 켜면, 그 조합의 과거 <span id="spanY">6년 9개월</span> 결과를 그 자리에서 다시 셈합니다.</p>
   </section>
 
   <div class="ctl">
@@ -431,7 +431,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       </div>
       <div class="meter"><i id="meter" style="width:0"></i></div>
       <div id="psWrap" style="display:none">
-        <div class="ps-h"><h3>추천 조합</h3><span id="psSub">누르면 그 구성이 바로 켜져요</span></div>
+        <div class="ps-h"><h3>추천 조합</h3><span id="psSub">누르면 그 구성이 바로 켜짐</span></div>
         <div class="ps" id="ps"></div>
       </div>
       <div class="quick">
@@ -443,12 +443,12 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <button type="button" data-q="none">전부 끄기</button>
       </div>
       <div class="tabs" id="tabs" role="tablist"></div>
-      <p class="lg"><b>큰 숫자</b>는 과거 승률이에요. <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률이고, 막대의 흰 선이에요. <b>딱지</b>는 100번 거래했을 때 본전 승률보다 몇 번 더 이겼는지 보여 줘요. <b>비중</b>은 그 전략 한 건에 거는 크기예요. ×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반을 걸어요.</p>
+      <p class="lg"><b>큰 숫자</b>는 과거 승률, <b>본전 승률</b>은 적어도 이만큼 이겨야 손해가 나지 않는 승률(막대의 흰 선)입니다. <b>딱지</b>는 100번 거래했을 때 본전 승률보다 더 이긴 횟수, <b>비중</b>은 그 전략 한 건에 거는 크기(×1.5면 정한 건당 위험의 1.5배, ×0.5면 절반)입니다.</p>
       <div class="list" id="list"></div>
     </section>
 
     <section class="card res" id="res" aria-live="polite" aria-label="이 조합의 과거 기록">
-      <div class="empty">왼쪽에서 전략을 하나 이상 켜 주세요.</div>
+      <div class="empty">왼쪽에서 전략을 하나 이상 켜면 결과가 보입니다.</div>
       <div class="body">
         <div class="res-h"><h2>이 조합의 과거 기록</h2><span id="resSub"></span></div>
         <div class="win" id="win" role="group" aria-label="보는 길이">
@@ -461,9 +461,9 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
           <div class="bg"><em>가장 깊었던 낙폭</em><b class="num" id="bgV2">—</b><small id="bgS2"></small></div>
         </div>
         <div class="rng">
-          <div class="rng-t"><span id="rngL">과거의 모든 12개월 구간</span><span><b id="rngP">—</b>가 이익으로 끝났어요</span></div>
+          <div class="rng-t"><span id="rngL">과거의 모든 12개월 구간</span><span><b id="rngP">—</b>가 이익으로 끝남</span></div>
           <div class="rb" id="rb"></div>
-          <p class="rng-n">가운데 값은 과거의 모든 구간을 수익률 순서로 줄 세웠을 때 한가운데에 오는 값이에요.</p>
+          <p class="rng-n">가운데 값은 과거의 모든 구간을 수익률 순서로 줄 세웠을 때 한가운데에 오는 값입니다.</p>
         </div>
         <div class="rk" id="rk"><div class="rk-t"><span id="rkL"></span><span id="rkV"></span></div><div class="rk-s" id="rkS"></div><p id="rkP"></p></div>
         <p class="money" id="money"></p>
@@ -487,7 +487,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     <div class="sec-h">
       <span class="eyebrow">개수별 비교</span>
       <h2>몇 개를 켜느냐에 따라</h2>
-      <p>어떤 전략을 고를지 미리 알 수는 없으므로, 개수마다 <b>무작위 조합 400가지</b>를 뽑아 똑같이 셈했어요. 아래는 그 가운데 값이에요.</p>
+      <p>어떤 전략을 고를지 미리 알 수는 없으므로, 개수마다 <b>무작위 조합 400가지</b>를 뽑아 똑같이 셈한 가운데 값입니다.</p>
     </div>
     <div class="stud" id="stud"></div>
     <p class="say" id="studSay"></p>
@@ -496,20 +496,20 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   <section class="sec" id="rules">
     <div class="sec-h">
       <span class="eyebrow">셈하는 방법</span>
-      <h2>이 숫자는 이렇게 세요</h2>
+      <h2>세는 법</h2>
     </div>
     <div class="how">
-      <div class="card hw"><b>과거 검증 거래 그대로</b><p>전략마다 2020년 1월부터 2026년 9월까지의 검증 거래 <span id="hwN">18,557</span>건을 싣고, 고른 전략의 거래만 시간순으로 다시 넣어 봐요. 수수료와 펀딩비는 이미 뺀 값이에요.</p></div>
-      <div class="card hw"><b>한 코인 한 포지션 · 동시 24개</b><p>같은 코인에 이미 포지션이 있으면 그 진입은 건너뛰고, 동시에 24개까지만 들어요. 그래서 전략을 더 켠다고 거래가 그만큼 늘지는 않아요.</p></div>
-      <div class="card hw"><b>번 돈을 다시 얹지 않고 센 값</b><p>처음 자금을 기준으로만 세요. 한 건의 크기는 '건당 위험 × 전략 비중'이고, 비중은 엔진이 지금 쓰는 값(×0.25 ~ ×1.5)이에요.</p></div>
-      <div class="card hw"><b>실제와 다른 점</b><p>엔진의 하루 손실 한도, 포지션 규모 합계 상한, 체결이 밀리는 정도는 넣지 않았어요. 낙폭도 여기서 고른 건당 위험으로 번 돈을 다시 얹지 않고 센 값이고, 실거래 엔진의 지금 리스크 규칙으로 2020년을 다시 돌리면 62%예요. 전략을 고를 때 쓴 2024 ~ 2026년은 실제보다 좋게 보이니, 쓰지 않은 기간을 같이 보세요.</p></div>
+      <div class="card hw"><b>과거 검증 거래 그대로</b><p>전략마다 2020년 1월부터 2026년 9월까지의 검증 거래 <span id="hwN">18,557</span>건을 싣고, 고른 전략의 거래만 시간순으로 다시 넣습니다. 수수료와 펀딩비는 이미 뺀 값입니다.</p></div>
+      <div class="card hw"><b>한 코인 한 포지션 · 동시 24개</b><p>같은 코인에 이미 포지션이 있으면 그 진입은 건너뛰고, 동시에 24개까지만 듭니다. 그래서 전략을 더 켜도 거래가 그만큼 늘지는 않습니다.</p></div>
+      <div class="card hw"><b>번 돈을 다시 얹지 않고 센 값</b><p>처음 자금을 기준으로만 셉니다. 한 건의 크기는 '건당 위험 × 전략 비중'이고, 비중은 엔진이 지금 쓰는 값(×0.25 ~ ×1.5)입니다.</p></div>
+      <div class="card hw"><b>실제와 다른 점</b><p>엔진의 하루 손실 한도, 포지션 규모 합계 상한, 체결이 밀리는 정도는 넣지 않았고, 낙폭도 여기서 고른 건당 위험으로 번 돈을 다시 얹지 않고 센 값입니다(실거래 엔진의 지금 리스크 규칙으로 2020년을 다시 돌리면 62%). 전략을 고를 때 쓴 2024 ~ 2026년은 실제보다 좋게 보이므로 쓰지 않은 기간을 같이 봐야 합니다.</p></div>
     </div>
   </section>
 
   <section class="sec" id="setup">
     <div class="sec-h">
-      <h2>계좌마다 설정을 따로 둬요</h2>
-      <p>지금도 실거래, 평가 계좌(회사 자금으로 거래), 모의 계좌를 서로 다른 값으로 돌려요.</p>
+      <h2>계좌마다 다른 설정</h2>
+      <p>지금도 실거래, 평가 계좌(회사 자금으로 거래), 모의 계좌를 서로 다른 값으로 돌립니다.</p>
     </div>
     <div class="cfg">
       <div class="shot-bar">계좌 설정 · 예시 화면</div>
@@ -517,7 +517,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><h3>전략 고르기</h3><em>19 / 27 켬</em></div>
           <div class="cfg-viz"><div class="cfg-dots" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i></div></div>
-          <div class="c-now"><b>지금:</b> 평가 계좌는 회사 규정에 맞는 전략만 받아요.</div>
+          <div class="c-now"><b>지금:</b> 평가 계좌는 회사 규정에 맞는 전략만 받습니다.</div>
         </div>
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.4" fill="currentColor"/><circle cx="15" cy="12" r="2.4" fill="currentColor"/><circle cx="7" cy="18" r="2.4" fill="currentColor"/></svg></span><h3>거래 한 건에 거는 위험</h3></div>
@@ -526,15 +526,15 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
             <input type="range" id="cfgRisk" min="0.1" max="2" step="0.05" value="0.3" aria-label="건당 위험 비율 예시">
             <div class="cfg-gl"><span id="cfgRiskS">자금 10,000 USDT라면 한 건 손실 한도 30 USDT</span></div>
           </div>
-          <div class="c-now"><b>지금:</b> 평가 계좌는 건당 0.30%로, 자기 계좌보다 작게 돌려요.</div>
+          <div class="c-now"><b>지금:</b> 평가 계좌는 건당 0.30%로, 자기 계좌보다 작게 돌립니다.</div>
         </div>
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M3 10h18"/></svg></span><h3>동시에 드는 포지션 수</h3><em>9 / 24 사용 중</em></div>
           <div class="cfg-viz">
             <div class="cfg-slots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="cfg-gl"><span>파란 칸이 쓰고 있는 자리예요</span></div>
+            <div class="cfg-gl"><span>파란 칸은 쓰고 있는 자리</span></div>
           </div>
-          <div class="c-now"><b>지금:</b> 동시 24자리이고, 포지션 규모 합계에도 상한을 둬요.</div>
+          <div class="c-now"><b>지금:</b> 동시 24자리이고, 포지션 규모 합계에도 상한을 둡니다.</div>
         </div>
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span><h3>하루 손실 한도</h3><em>닿으면 멈춤</em></div>
@@ -542,21 +542,21 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
             <div class="cfg-gauge" aria-hidden="true"><i></i><b></b></div>
             <div class="cfg-gl"><span>오늘 손실</span><span>그날 새 진입 중단</span></div>
           </div>
-          <div class="c-now"><b>지금:</b> 평가 계좌는 회사 한도보다 안쪽에서 먼저 멈춰요.</div>
+          <div class="c-now"><b>지금:</b> 평가 계좌는 회사 한도보다 안쪽에서 먼저 멈춥니다.</div>
         </div>
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span><h3>거래소 고르기</h3></div>
           <div class="cfg-viz"><div class="cfg-exs"><span>Binance<em class="on">연결 지원</em></span><span>Bybit<em class="on">연결 지원</em></span><span>Bitget<em class="on">연결 지원</em></span><span>OKX<em class="on">연결 지원</em></span><span>Gate<em class="on">연결 지원</em></span><span>MEXC<em class="on">연결 지원</em></span><span>Deribit<em class="on">연결 지원</em></span></div></div>
-          <div class="c-now"><b>지금:</b> 같은 진입을 계좌 크기에 맞춰 거래소마다 넣어요.</div>
+          <div class="c-now"><b>지금:</b> 같은 진입을 계좌 크기에 맞춰 거래소마다 넣습니다.</div>
         </div>
         <div class="custom">
           <div class="cfg-h"><span class="cfg-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7 2.5 7h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg></span><h3>알림 받는 방식</h3><em>가입 뒤 설정</em></div>
           <div class="cfg-viz"><div class="cfg-tg">텔레그램<i class="cfg-sw"></i></div><div class="cfg-tg">메일<i class="cfg-sw off"></i></div><div class="cfg-tg">웹 푸시<i class="cfg-sw"></i></div></div>
-          <div class="c-now"><b>지금:</b> 웹, 텔레그램, 메일은 모든 요금제, 웹 푸시는 스탠다드부터예요.</div>
+          <div class="c-now"><b>지금:</b> 웹, 텔레그램, 메일은 모든 요금제, 웹 푸시는 스탠다드부터입니다.</div>
         </div>
       </div>
     </div>
-    <p class="cfg-note">위는 예시 그림이에요. 실제 설정은 가입 뒤 <a href="/strategies" data-app="/strategies"><b>전략 켜기</b></a>(켤 전략과 건당 위험)와 <a href="/account" data-app="/account"><b>내 계정</b></a>(알림 받는 방식과 설치형 토큰)에서 해요.</p>
+    <p class="cfg-note">위는 예시 그림이며, 실제 설정은 가입 뒤 <a href="/strategies" data-app="/strategies"><b>전략 켜기</b></a>(켤 전략과 건당 위험)와 <a href="/account" data-app="/account"><b>내 계정</b></a>(알림 받는 방식과 설치형 토큰)에서 합니다.</p>
   </section>
 
   <div class="cta">
@@ -589,7 +589,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     r.addEventListener("input", up); up();
   })();
   var SD = window.SIM_DATA, SS = window.SIM_SUMMARY || null, SP = window.SIM_PRESETS || null;
-  if (!SD){ document.getElementById("res").classList.add("none"); document.querySelector("#res .empty").textContent = "자료를 불러오지 못했어요. 새로 고침해 주세요."; return; }
+  if (!SD){ document.getElementById("res").classList.add("none"); document.querySelector("#res .empty").textContent = "자료를 불러오지 못했습니다. 새로 고침하십시오."; return; }
 
   var T = SD.teams, NT = T.length, N = SD.E.length, ND = SD.nd, CAP = SD.cap;
   var $ = function(id){ return document.getElementById(id); };
@@ -688,14 +688,14 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 
   var GR = [["롱", "롱 전략", "값이 오를 때 사는 쪽"], ["숏", "숏 전략", "값이 내릴 때 파는 쪽"], ["양방향", "양방향 전략", "오르든 내리든 움직이는 쪽을 따라감"]];
 
-  var CONDSAY = { "5일 동안 오르는 쪽으로만 크게 쏠렸을 때": "지난 5일 동안 값이 오른 쪽으로만 크게 쏠려 달아오르면, 곧 식는다고 보고 내릴 쪽에 걸어요." };
+  var CONDSAY = { "5일 동안 오르는 쪽으로만 크게 쏠렸을 때": "지난 5일 동안 값이 오른 쪽으로만 크게 쏠려 달아오르면, 곧 식는다고 보고 내릴 쪽에 겁니다." };
   function card(t, j){
     var on = st.sel[j], w = Math.round(t.win), b = Math.round(t.be), m = w - b;
     return '<div class="tc ' + sideCls(t.side) + (on ? " on" : " off") + '" data-j="' + j + '">' +
       '<div class="tc-top"><div class="tc-nm"><b>' + t.name + '</b><span>' + (CONDSAY[t.cond] || t.cond) + '</span></div>' +
         '<button type="button" class="sw" role="switch" aria-checked="' + on + '" aria-label="' + t.name + ' 켜기"></button></div>' +
-      '<div class="tc-w" title="큰 숫자가 과거 승률이고, 딱지는 100번 거래했을 때 본전보다 몇 번 더 이겼는지예요"><small>승률</small><b class="num">' + w + '%</b><span class="bev">본전 승률 ' + b + '%</span>' +
-        '<span class="mg' + (m > 0 ? "" : " z") + '">' + (m ? "본전보다 100번에 " + Math.abs(m) + "번 " + (m > 0 ? "더" : "덜") + " 이겼어요" : "본전 승률과 같아요") + '</span></div>' +
+      '<div class="tc-w" title="큰 숫자는 과거 승률, 딱지는 100번 거래했을 때 본전보다 더 이긴 횟수"><small>승률</small><b class="num">' + w + '%</b><span class="bev">본전 승률 ' + b + '%</span>' +
+        '<span class="mg' + (m > 0 ? "" : " z") + '">' + (m ? "본전보다 100번에 " + Math.abs(m) + "번 " + (m > 0 ? "더" : "덜") + " 이김" : "본전 승률과 같음") + '</span></div>' +
       '<div class="tc-b"><div class="g"><i style="width:' + Math.min(100, t.win / 0.7).toFixed(1) + '%"></i><u style="left:' + Math.min(100, t.be / 0.7).toFixed(1) + '%"></u></div>' +
         '<span>과거 ' + t.n.toLocaleString("ko-KR") + '건, 비중 ×' + t.w + '</span></div>' +
     '</div>';
@@ -716,7 +716,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     if (on === ids.length){ ids.forEach(function(x){ st.sel[x] = false; }); refresh(true); return; }
     var room = st.plan - count(), left = 0;
     ids.forEach(function(x){ if (st.sel[x]) return; if (room > 0){ st.sel[x] = true; room--; } else left++; });
-    if (left) toast(planName(st.plan) + " 한도(" + st.plan + "개)까지만 켰어요. " + left + "개는 자리가 없어 꺼 뒀어요.");
+    if (left) toast(planName(st.plan) + " 한도(" + st.plan + "개)까지만 켰습니다. " + left + "개는 자리가 없어 꺼 두었습니다.");
     refresh(true);
   }
 
@@ -767,7 +767,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   function planName(p){ return p === 10 ? "라이트" : p === 15 ? "스탠다드" : "프로"; }
   function toggle(j){
     if (!st.sel[j] && count() >= st.plan){
-      toast(planName(st.plan) + "는 " + st.plan + "개까지 켤 수 있어요. 하나를 끄거나 위에서 요금제를 올려 보세요.");
+      toast(planName(st.plan) + "는 " + st.plan + "개까지 켤 수 있습니다. 더 켜려면 하나를 끄거나 위에서 요금제를 올립니다.");
       return;
     }
     st.sel[j] = !st.sel[j]; refresh(true);
@@ -861,7 +861,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     if ($("beW")) $("beW").textContent = win.toFixed(1) + "%"; if ($("beB")) $("beB").textContent = be.toFixed(1) + "%";
     $("beG").innerHTML = '<i style="width:' + X(win) + '"></i><u style="left:' + X(be) + '"></u>' +
       '<span class="t" style="left:' + X(win) + '">실제 ' + win.toFixed(1) + '%</span><span class="b" style="left:' + X(be) + '">본전 ' + be.toFixed(1) + '%</span>';
-    $("beP").innerHTML = '이길 때 평균 <b style="color:var(--ink-2)">' + aw.toFixed(2) + 'R</b>을 벌고 질 때 평균 <b style="color:var(--ink-2)">' + al.toFixed(2) + 'R</b>을 잃었어요. 그래서 10번 중 ' + (be / 10).toFixed(1) + '번만 이겨도 본전이고, 실제로는 ' + (win / 10).toFixed(1) + '번을 이겼어요. (1R = 한 건에서 미리 정한 손실 크기)';
+    $("beP").innerHTML = '이길 때 평균 <b style="color:var(--ink-2)">' + aw.toFixed(2) + 'R</b>을 벌고 질 때 평균 <b style="color:var(--ink-2)">' + al.toFixed(2) + 'R</b>을 잃었습니다. 그래서 10번 중 ' + (be / 10).toFixed(1) + '번만 이겨도 본전이고, 실제로는 ' + (win / 10).toFixed(1) + '번을 이겼습니다. (1R = 한 건에서 미리 정한 손실 크기)';
     return { n: n, win: win, be: be };
   }
   function refresh(keepList){
@@ -881,18 +881,18 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     $("bgV1").textContent = sg(m.med) + "%"; $("bgV1").className = "num " + cls(m.med);
     var onP = onPreset();
     $("bgS1").innerHTML = st.per === "all"
-      ? '<span class="oos">' + (onP ? '2020 ~ 2023년만 보면 ' + sg(mo.med) + '%예요. 이 조합을 정할 때 쓴 기간이에요.' : '전략을 고를 때 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%') + '</span>'
-      : (st.per === "old" ? (onP ? "전략을 고를 때는 안 썼지만, 이 추천 조합을 정할 때는 쓴 기간이에요." : "전략을 고를 때 쓰지 않은 기간이에요. 앞날에 더 가까운 숫자로 봐요.") : "전략을 고를 때 쓴 기간이라 실제보다 좋게 보여요.");
+      ? '<span class="oos">' + (onP ? '2020 ~ 2023년만 보면 ' + sg(mo.med) + '%이며, 이 조합을 정할 때 쓴 기간입니다.' : '전략을 고를 때 쓰지 않은 2020 ~ 2023년만 보면 ' + sg(mo.med) + '%') + '</span>'
+      : (st.per === "old" ? (onP ? "전략을 고를 때는 안 썼지만, 이 추천 조합을 정할 때는 쓴 기간입니다." : "전략을 고를 때 쓰지 않은 기간이라 앞날에 더 가까운 숫자입니다.") : "전략을 고를 때 쓴 기간이라 실제보다 좋게 보입니다.");
     $("bgV2").textContent = "−" + o.dd.toFixed(1) + "%"; $("bgV2").className = "num";
-    $("bgS2").textContent = "쌓인 손익이 고점에서 가장 많이 내려간 폭이에요(시작 자금 대비, 끝난 거래 기준). 시작하자마자 올 수도 있어요.";
+    $("bgS2").textContent = "쌓인 손익이 고점에서 가장 많이 내려간 폭(시작 자금 대비, 끝난 거래 기준)이며, 시작하자마자 올 수도 있습니다.";
     var wd = st.win === "m3" ? 91 : st.win === "m6" ? 182 : 365;
     $("rngL").textContent = "과거의 모든 " + WN[st.win] + " 구간 (서로 겹쳐 세었고, 안 겹치게 세면 " + Math.floor((rg[1] - rg[0]) / wd) + "개)";
     $("rngP").textContent = m.pos.toFixed(0) + "%";
     drawRange(m);
-    $("money").innerHTML = st.cap.toLocaleString("ko-KR") + '만 원으로 시작했다면 ' + WN[st.win] + ' 손익은 가운데 값으로 약 <b class="' + cls(m.med) + '">' + won(st.cap * 100 * m.med) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-st.cap * 100 * o.dd) + '</b>이에요. <span style="color:var(--ink-3)">번 돈은 다시 얹지 않았어요. 수수료와 펀딩비는 이미 뺐고, 세금은 빼지 않았어요.</span>';
+    $("money").innerHTML = st.cap.toLocaleString("ko-KR") + '만 원으로 시작했다면 ' + WN[st.win] + ' 손익은 가운데 값으로 약 <b class="' + cls(m.med) + '">' + won(st.cap * 100 * m.med) + '</b>, 가장 깊었던 낙폭은 약 <b>' + won(-st.cap * 100 * o.dd) + '</b>입니다. <span style="color:var(--ink-3)">번 돈은 다시 얹지 않았고, 수수료와 펀딩비는 이미 뺐으며 세금은 빼지 않았습니다.</span>';
     var wb = $("warnb");
-    if (o.dd >= 100){ wb.textContent = "이 설정은 과거에 시작 자금을 모두 잃는 구간이 있었어요. 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
-    else if (o.dd >= 40){ wb.textContent = "이 설정은 과거에 자금이 " + o.dd.toFixed(0) + "% 줄어든 구간이 있었어요. 버티기 어려운 폭이라면 건당 위험을 낮춰 보세요."; wb.classList.add("on"); }
+    if (o.dd >= 100){ wb.textContent = "이 설정은 과거에 시작 자금을 모두 잃는 구간이 있었습니다. 건당 위험을 낮춰 다시 셈할 수 있습니다."; wb.classList.add("on"); }
+    else if (o.dd >= 40){ wb.textContent = "이 설정은 과거에 자금이 " + o.dd.toFixed(0) + "% 줄어든 구간이 있었습니다. 버티기 어려운 폭이라면 건당 위험을 낮춰 다시 셈할 수 있습니다."; wb.classList.add("on"); }
     else wb.classList.remove("on");
     drawPlot(o, rg[0]); drawYears(out.day, rg[0], rg[1]); rank(c, o.yr, rg);
     $("fine").innerHTML = '<b>과거 검증 거래를 다시 셈한 값이며 실제 운용 성과가 아닙니다.</b> 같은 시기를 여러 번 겹쳐 세었기 때문에 구간들은 서로 독립이 아닙니다. 전략을 고를 때 쓴 기간(2024 ~ 2026)은 좋게 보이므로, 계획은 쓰지 않은 기간의 숫자나 그보다 낮게 잡는 편이 안전합니다.' + (st.slip ? ' 체결 오차는 거래마다 ' + st.slip + 'R을 더 뺀 값입니다.' : '');
@@ -912,9 +912,9 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
       $("rkV").innerHTML = "<b>위에서 " + top + "%</b>";
       $("rkS").innerHTML = v.map(function(x){ return '<i style="left:' + X(x) + '"></i>'; }).join("") + '<u style="left:' + X(mine) + '"></u>';
       var p = $("rkP");
-      if (onPreset()){ p.className = top <= 10 ? "w" : ""; p.textContent = "추천 조합은 2020 ~ 2026년 전체 기록을 보고 정한 구성이에요. 2020 ~ 2023년 숫자도 이 조합에는 '쓰지 않은 기간'이 아니니, 앞날은 더 낮게 잡으세요. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%예요."; }
-      else if (top <= 10){ p.className = "w"; p.textContent = "과거를 보고 좋은 것만 고른 조합은 실제보다 좋아 보여요. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%예요."; }
-      else { p.className = ""; p.textContent = "회색 줄 하나가 무작위 조합 하나의 한 해 손익이고, 흰 막대가 지금 조합이에요. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%예요."; }
+      if (onPreset()){ p.className = top <= 10 ? "w" : ""; p.textContent = "추천 조합은 2020 ~ 2026년 전체 기록을 보고 정한 구성이라 2020 ~ 2023년 숫자도 '쓰지 않은 기간'이 아니므로, 앞날은 더 낮게 잡아야 합니다. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
+      else if (top <= 10){ p.className = "w"; p.textContent = "과거를 보고 좋은 것만 고른 조합은 실제보다 좋아 보입니다. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
+      else { p.className = ""; p.textContent = "회색 줄 하나가 무작위 조합 하나의 한 해 손익이고, 흰 막대가 지금 조합입니다. 무작위 조합의 가운데 값은 한 해 " + sg(med) + "%입니다."; }
       box.classList.add("on");
     }
     if (rkCache[key]){ show(rkCache[key]); return; }
@@ -949,7 +949,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
         '</dl></div>';
     }).join("");
     var a = SS.study["10"], b = SS.study["27"];
-    $("studSay").innerHTML = '전략을 10개에서 27개로 늘리면 한 해 손익은 약 <b>' + (b.yr[1] / a.yr[1]).toFixed(1) + '배</b>, 낙폭은 약 <b>' + (b.dd[1] / a.dd[1]).toFixed(1) + '배</b>가 돼요. 개수만큼 그대로 늘지 않는 까닭은 같은 코인, 같은 자리를 나눠 쓰기 때문이에요. 건당 위험은 ' + SS.risk + '%로 셌어요. 조합마다 결과 차이가 크니, 위에서 직접 골라 확인해 보세요.';
+    $("studSay").innerHTML = '전략을 10개에서 27개로 늘리면 한 해 손익은 약 <b>' + (b.yr[1] / a.yr[1]).toFixed(1) + '배</b>, 낙폭은 약 <b>' + (b.dd[1] / a.dd[1]).toFixed(1) + '배</b>가 됩니다. 개수만큼 그대로 늘지 않는 까닭은 같은 코인, 같은 자리를 나눠 쓰기 때문이며, 건당 위험은 ' + SS.risk + '%로 셌습니다.';
   }
 
   $("list").addEventListener("click", function(ev){
@@ -960,13 +960,13 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     var b = ev.target.closest(".pz"); if (!b) return; var p = presetList()[+b.dataset.p]; if (!p) return;
     for (var j = 0; j < NT; j++) st.sel[j] = false; p.sel.forEach(function(x){ st.sel[x] = true; });
     st.tab = "all"; refresh();
-    toast(p.name + " " + p.k + "개를 켰어요. 아래에서 하나씩 바꿔 볼 수 있어요.");
+    toast(p.name + " " + p.k + "개를 켰습니다. 아래에서 하나씩 바꿀 수 있습니다.");
   });
   $("tabs").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; st.tab = b.dataset.t; drawTabs(); drawList(); });
   $("segPlan").addEventListener("click", function(ev){
     var b = ev.target.closest("button"); if (!b) return; var p = +b.dataset.v, c = 0, cut = 0;
     for (var j = 0; j < NT; j++){ if (st.sel[j]){ if (c >= p){ st.sel[j] = false; cut++; } else c++; } }
-    st.plan = p; if (cut) toast(planName(p) + " 한도에 맞춰 " + p + "개만 남겼어요. 바꾸고 싶은 전략을 직접 켜고 꺼 보세요.");
+    st.plan = p; if (cut) toast(planName(p) + " 한도에 맞춰 " + p + "개만 남겼습니다. 바꿀 전략은 직접 켜고 끕니다.");
     refresh();
   });
   $("segRisk").addEventListener("click", function(ev){ var b = ev.target.closest("button"); if (!b) return; st.risk = +b.dataset.v; refresh(true); });
@@ -1002,7 +1002,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   readHash(); if (st.risk !== 0.25 || st.slip || st.per !== "all") $("ctlMore").open = true; drawStudy(); refresh();
 })();
 </script>
-<script src="fx.js?v=1224a"></script>
+<script src="fx.js?v=1224b"></script>
 <script src="lux.js?v=1223d" defer></script>
 </body>
 </html>
