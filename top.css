@@ -48,3 +48,83 @@ html.en h1,html.en h2,html.en h3{text-wrap:balance}
 html.en-wait body{visibility:hidden}
 html.en .tlogo i{display:none}
 @media (max-width:620px){ html.en .hero .hero-btns{flex-wrap:wrap} html.en .hero .hero-btns .btn{flex:1 1 100%;max-width:none} }
+
+/* 12-24 공개 25: 언어 고르기를 펼침 메뉴 하나로(top.js 가 그린다) */
+.tlang:not(.tl-on){visibility:hidden}   /* 그리기 전의 옛 단추 둘이 잠깐 보이지 않게 */
+.tnav .tlang.tl-on{display:inline-block;position:relative;isolation:auto;margin-left:6px;padding:0;border:0 !important;background:none !important}
+.tl-b{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 10px;border:0;border-radius:8px;background:none;color:#464e5c;font:inherit;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap;cursor:pointer}
+.tl-b b{font-weight:500}
+.tl-b:hover,.tl-b[aria-expanded="true"]{color:#0057e0;background:#f0f6ff}
+.tl-b[aria-expanded="true"] .tl-v{transform:rotate(180deg)}
+.tl-l{position:absolute;top:calc(100% + 6px);right:0;z-index:60;display:grid;min-width:184px;max-height:calc(100vh - 96px);overflow:auto;padding:8px;border:1px solid rgba(17,38,80,.14);border-radius:12px;background:#fff;box-shadow:0 14px 30px -10px rgba(24,54,110,.28)}
+.tl-l.two{grid-template-columns:1fr 1fr;min-width:372px}
+.tl-l[hidden]{display:none}
+.tnav .tlang .tl-l a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:8px;color:#14171d;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap}
+.tnav .tlang .tl-l a::before,.tnav .tlang .tl-l a::after{content:none !important}
+.tnav .tlang .tl-l a:hover{background:#f0f6ff !important}
+.tnav .tlang .tl-l a[aria-current]{color:#0057e0;background:#eaf3ff !important;font-weight:700}
+.tl-b:focus-visible,.tl-l a:focus-visible{outline:3px solid #0065ff;outline-offset:-2px}
+@media (max-width:1080px){
+  .tnav .tlang.tl-on{display:block;align-self:stretch;margin:6px 0 0}
+  .tl-b{width:100%;padding:0 13px} .tl-b .tl-v{margin-left:auto}
+  .tl-l,.tl-l.two{position:static;grid-template-columns:1fr 1fr;min-width:0;max-height:none;margin:4px 0 0;box-shadow:none}
+  .tmenu.open{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow:auto}
+}
+/* 메뉴 글이 긴 말: 사이를 좁히고(nav-t), 그래도 넘치면 휴대폰처럼 접는다(nav-b). top.js 가 재서 붙인다 */
+html.nav-t .tnav-in{gap:14px} html.nav-t .tmenu>a{padding-left:8px;padding-right:8px;font-size:15px} html.nav-t .tmenu>a.tgo{padding-left:14px;padding-right:14px;font-size:15px} html.nav-t .tl-b{padding:0 6px;font-size:15px}
+html.nav-b .tmenu{display:none}
+html.nav-b .tmenu.open{display:flex;position:absolute;top:72px;left:auto;right:max(24px,calc((100% - 1200px) / 2));width:380px;max-height:calc(100vh - 84px);overflow:auto;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:12px 16px 16px;border:1px solid rgba(17,38,80,.12);border-radius:0 0 14px 14px;background:#fff;box-shadow:0 14px 24px -12px rgba(24,54,110,.25);z-index:51}
+html.nav-b .tmenu>a{height:auto;padding:0 13px;font-size:16px;white-space:normal} html.nav-b .tmenu>a[aria-current]{box-shadow:none !important}
+html.nav-b .tmenu>a.tgo{margin:8px 0 0;justify-content:center}
+html.nav-b .tmenu-btn{display:grid;place-items:center}
+html.nav-b .tnav .tlang.tl-on{display:block;margin:6px 0 0} html.nav-b .tl-b{width:100%;padding:0 13px;font-size:16px} html.nav-b .tl-b .tl-v{margin-left:auto}
+html.nav-b .tl-l,html.nav-b .tl-l.two{position:static;grid-template-columns:1fr 1fr;min-width:0;max-height:none;margin:4px 0 0;box-shadow:none}
+
+/* 영어 밖의 말(html.tr-on): 글꼴은 그 나라 글자가 다 있는 시스템 글꼴부터. 한 낱말 안에서 글꼴이 섞이지 않게 한다 */
+html.l-ja{--f:"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}
+html.l-zh-CN{--f:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif}
+html.l-zh-TW{--f:"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif}
+html.l-th{--f:"Leelawadee UI",Thonburi,"Noto Sans Thai",system-ui,sans-serif}
+html:is(.l-vi,.l-ru,.l-uk,.l-tr,.l-pl){--f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif}
+html:is(.l-hi,.l-ar){--f:system-ui,"Segoe UI","Nirmala UI","Noto Sans Devanagari","Noto Sans Arabic",sans-serif}
+html:is(.l-ja,.l-zh-CN,.l-zh-TW,.l-th,.l-vi,.l-ru,.l-uk,.l-tr,.l-pl,.l-hi,.l-ar) :is(body,.tnav){font-family:var(--f)}
+html:is(.l-ja,.l-zh-CN,.l-zh-TW,.l-th,.l-hi,.l-ar) body :not(.tlogo i):not(.bn){letter-spacing:0 !important}
+/* 띄어쓰기가 없는 말: 한국어용 keep-all 을 풀어야 줄이 바뀐다 */
+html:is(.l-ja,.l-zh-CN,.l-zh-TW,.l-th) :is(body,main,.nums em){word-break:normal !important;overflow-wrap:anywhere !important}
+html.l-ja body{line-break:strict} html.l-ja :is(h1,h2,h3){word-break:auto-phrase}
+html.l-th :is(h1,h2,h3,.tl-b,.btn){line-height:1.45}
+html:is(.l-de,.l-ru,.l-uk) :is(h1,h2,h3,p,li,td,th,dt,dd,summary,.btn,small){hyphens:auto;hyphenate-limit-chars:11 5 4}
+.tl-l a[lang=ja]{font-family:"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif} .tl-l a[lang="zh-CN"]{font-family:"PingFang SC","Microsoft YaHei",sans-serif} .tl-l a[lang="zh-TW"]{font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.tl-l a[lang=th]{font-family:"Leelawadee UI",Thonburi,sans-serif} .tl-l a:is([lang=vi],[lang=ru],[lang=tr]){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.tr-note{margin:20px 0 0;padding:14px 18px;border-radius:10px;background:#eef5ff;color:#14171d;font-size:17px;line-height:1.6}
+
+/* 긴 낱말에서 넘치던 곳(영어보다 35% 긴 가짜 말로 찾음). html.tr-on 에만 걸려 한국어 · 영어 화면은 그대로 */
+html.tr-on body :is(.btn,.btn-lg,.who-go,.p-btn,.quick button,.at-go a,.st3-go a){white-space:normal;height:auto;max-width:100%;box-sizing:border-box;text-align:center;text-wrap:balance}
+html.tr-on body .cta .btn{justify-content:center}
+html.tr-on body .at-go a{text-align:left}
+html.tr-on body .at-go{white-space:normal}
+html.tr-on #accRow{overflow-x:auto}
+html.tr-on body .fx-m,html.tr-on body .fx-m *{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html.tr-on .fx-by{white-space:normal;padding:2px 6px;border-radius:10px}
+html.tr-on .cfg-exs{grid-template-columns:minmax(0,1fr)}
+html.tr-on .cfg-exs span,html.tr-on .cfg-h{flex-wrap:wrap}
+html.tr-on body .seg button,html.tr-on .tabs button{white-space:normal;overflow-wrap:anywhere}
+html.tr-on body .seg button{flex:1 1 auto}
+html.tr-on .calx-g a .t{flex-wrap:wrap;gap:0 6px} html.tr-on body .calx-g a .t .ct{white-space:normal}
+html.tr-on .xt h3{flex-wrap:wrap}
+html.tr-on .final.final-bg,html.tr-on .st3 article{height:auto}
+html.tr-on .st3-ui{height:auto;min-height:214px} html.tr-on .st3-ui .r{gap:4px 10px;flex-wrap:wrap}
+html.tr-on .p-sym{flex-wrap:wrap}
+@media (max-width:760px){
+  html.tr-on .xo-c label{flex-wrap:wrap;gap:6px 12px} html.tr-on .xo-c .cap-in{flex:1 1 auto}
+  html.tr-on .tabs{flex-wrap:wrap} html.tr-on .cfg-exs em,html.tr-on .cfg-h em{white-space:normal}
+  html.tr-on .xd td{white-space:normal}
+  html.tr-on .rb span{white-space:normal}
+  html.tr-on body .plan-box .bill{width:auto;max-width:100%;box-sizing:border-box} html.tr-on .bill button{padding-left:12px;padding-right:12px} html.tr-on .pk-r>div{max-width:100%}
+  html.tr-on body .pr.pcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} html.tr-on .pr.pcols :is(.p-acc,.p-team,.pb-t,.pb-x){min-width:0;max-width:100%}
+  html.tr-on .p-acc .chip,html.tr-on body .p-team,html.tr-on .pb-x .mid{white-space:normal}
+  html.tr-on body .evt{display:flex;flex-wrap:wrap} html.tr-on .evt .eb{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+  html.tr-on body .vl .dir{white-space:normal} html.tr-on body span.mo-k em{white-space:normal !important}
+  html.tr-on .fix>summary{grid-template-columns:minmax(0,1fr) auto}
+}
+/* 12-24 공개 25 끝 */

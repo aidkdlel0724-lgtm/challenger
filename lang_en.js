@@ -4340,3 +4340,10 @@ Object.assign(window.RL_EN.d, {
 "과거 시세로 검증한 <1>거래법 코드</1>는 구매하면 바로 내려받습니다.": "<1>Strategy code</1> tested on past prices downloads right after purchase."
 });
 /* 12-24 공개 26 끝 */
+/* 12-24 공개 25(apply_pub25.py) */
+Object.assign(window.RL_EN.d, {
+"이 글은 편의를 위한 번역이며 한국어 원문이 기준입니다.": "This page is a translation for your convenience. The Korean original is the one that applies.",
+"약 #원": "≈ {krw1}",
+"약 −#원": "≈ −{krw1}"
+});
+/* 12-24 공개 25 끝 */
