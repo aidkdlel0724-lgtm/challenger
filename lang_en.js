@@ -4287,3 +4287,23 @@ Object.assign(window.RL_EN.d, {
 "제목과 링크만 싣습니다. 글 전체는 발표한 곳에 있습니다.": "Only headlines and links are shown. The full text is on the publisher's site.",
 });
 /* 12-24 공개 28 끝 */
+/* 12-24 공개 29(apply_pub29.py) */
+Object.assign(window.RL_EN.d, {
+"장세별 전략 수": "Strategies by market condition",
+"오름 장": "Rising market",
+"오르다 꺾일 때": "Uptrend pullback",
+"내림 장": "Falling market",
+"어느 장이든": "Any market",
+"사건 때": "On events",
+"정해진 날": "Set dates",
+"오름 장 제외": "Except rising market",
+"내림 장 · 꺾일 때": "Falling or pullback",
+"새 상장 때": "New listing",
+"상장폐지 공지 때": "Delisting notice",
+"경고 공지 때": "Exchange warning",
+"시장 급락 뒤": "After a market plunge",
+"항셍 선물 만기일": "Hang Seng expiry day",
+"목요일(오름 장 제외)": "Thursday, except rising",
+"미국 지표 발표일": "US data release day"
+});
+/* 12-24 공개 29 끝 */

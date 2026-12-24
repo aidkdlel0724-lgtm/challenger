@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1224z"></script>
-<link rel="stylesheet" href="lux.css?v=1224z">
+<script src="top.js?v=1224za"></script>
+<link rel="stylesheet" href="lux.css?v=1224za">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -725,6 +725,7 @@ main .lean{background:none;border:0;padding:0;font-size:17px}
 <div class="foot-w"><footer id="foot"></footer></div>
 
 <script src="data.js"></script>
+<script src="team_regime.js?v=1224z"></script>
 <script>
 (function(){
 "use strict";
@@ -1887,6 +1888,8 @@ function renderTeams(){
     var stT = (t.status || "") === "시험" ? "검증 중" : (/통과/.test(t.status || "") ? "운용 중" : (t.status || ""));
     var idea = SAY[t.name] || IDEA[t.idea] || tx(t.idea || "");
     var h = '<div class="tm' + (o ? "" : " idle") + '"><div class="tm-h"><b>' + esc(nm(t.name)) + "</b>" + (t.side ? sidePill(t.side) : "") + "</div>";
+    var rg = window.TEAM_REGIME && TEAM_REGIME.teams[t.name];
+    if (rg) h += '<div class="tm-g"><i class="rg">' + esc(rg[1]) + "</i></div>";
     if (o){
       h += '<div class="tm-n"><b class="num ' + cls(useR() ? o.r : o.p) + '">' + (useR() ? sgn(o.r, 2) + "R" : ms(o.p, 2) + "<small>USDT</small>") + "</b><span>" + o.n + "건 · " + o.w + "승 " + (o.n - o.w) + "패" +
 

@@ -1332,3 +1332,14 @@ section.rep>:is(p,h2){max-width:820px}
   html.en :is(body:has(#subnav),body:has(#cumBox)) .mo{grid-template-columns:140px minmax(0,1fr)}
 }
 /* 12-24 공개 20 끝 */
+/* 12-24 공개 29(apply_pub29.py) */
+/* 전략마다 장세 딱지(전략 고르기 · 현황판) */
+.rg{display:inline-block;padding:3px 10px;border-radius:8px;background:#e8f1ff;color:#0047b3;font-style:normal;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
+.rgn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:2px}
+.tm-g{display:flex}
+.rgs{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:16px 0 0;padding:0;min-height:26px}
+.rgs li{display:flex;align-items:baseline;gap:7px;font-size:17px;line-height:1.5;color:var(--ink-2)}
+.rgs em{font-style:normal}
+.rgs b{font-weight:700;color:#0057e0}
+@media (max-width:700px){.rgs{gap:4px 18px}.rgs li{font-size:16px}}
+/* 12-24 공개 29 끝 */
