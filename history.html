@@ -5,7 +5,7 @@
 
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>날짜별 기록 — RULELOG</title>
+<title>RULELOG 날짜별 기록</title>
 <meta name="description" content="룰로그 — 계좌 개설일부터 오늘까지의 운용 기록. 날짜별 끝난 거래 목록과 손익, 그리고 숫자가 달라진 사유를 시간순으로 공개합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="룰로그 · 운용 기록">
@@ -552,8 +552,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225h"></script>
-<link rel="stylesheet" href="lux.css?v=1225h">
+<script src="top.js?v=1225i"></script>
+<link rel="stylesheet" href="lux.css?v=1225i">
 <style>.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}</style>
 <style>
 
@@ -878,7 +878,7 @@ function renderHead(a){
     : "–";
   var tradeDays = bd.filter(function(x){ return x.closed_n; }).length;
 
-  document.title = "날짜별 기록(" + ACCS[acc] + ") — RULELOG";
+  document.title = "RULELOG 날짜별 기록(" + ACCS[acc] + ")";
   $("#who").innerHTML = '<span class="badge ' + (acc === "demo" ? "sim" : "live") + '">' +
     (acc === "demo" ? "모의 계좌" : acc === "prop" ? "평가 계좌" : "실제 자금 계좌") +
     '</span><span class="muted" style="font-size:13px">' + esc(subSay(String(a.sub || "").replace("실거래와 같은 엔진 · 같은 설정", "가상 자금 · 실거래와 같은 엔진과 규칙").replace("가짜 돈", "가상 자금"))) + "</span>";

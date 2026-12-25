@@ -5,7 +5,7 @@
 
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>작동 방식과 기록 — RULELOG</title>
+<title>RULELOG 작동 방식과 기록</title>
 <meta name="description" content="룰로그(RULELOG)는 정해 둔 규칙대로 코인 선물을 24시간 자동으로 거래하고, 그 기록을 한 건씩 공개합니다. 거래를 구경하거나, 알림을 받아 직접 주문하거나, 내 PC에 설치한 프로그램으로 자동 주문할 수 있습니다.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
@@ -1412,8 +1412,8 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 <script>document.documentElement.classList.add("fx")</script><link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225h"></script>
-<link rel="stylesheet" href="lux.css?v=1225h">
+<script src="top.js?v=1225i"></script>
+<link rel="stylesheet" href="lux.css?v=1225i">
 </head>
 <body class="lx-deep">
 <div class="glow"><i></i><i></i><i></i></div>
@@ -1554,7 +1554,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       <div class="who" id="fits">
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img id="whoShot" src="images/board-shot-ko.jpg" alt="룰로그 현황판을 찍은 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.getElementById("whoShot").src="images/board-shot-en.jpg"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
+            <div class="who-img"><img id="whoShot" src="images/board-shot-ko.jpg?v=1225i" alt="룰로그 현황판을 찍은 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.getElementById("whoShot").src="images/board-shot-"+RL_CODE+".jpg?v=1225i"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
             <div class="who-txt">
               <p class="who-for">믿기 전에 숫자부터 확인하려는 분께</p>
               <h3>거래 구경하기</h3>
@@ -1569,7 +1569,13 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         </div>
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img src="images/alert-shot-ko.jpg" alt="거래 알림이 온 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.currentScript.previousElementSibling.src="images/alert-shot-en.jpg"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
+            <div class="who-img al-box"><div class="al">
+              <div class="al-top"><i class="al-logo" aria-hidden="true"></i><b>룰로그 알림</b><span>예시</span></div>
+              <div class="al-m"><p class="al-h"><em>진입</em><b>NEARUSDT</b><i>숏</i></p>
+                <dl><dt>전략</dt><dd>두 번 막힌 고점 숏 전략</dd><dt>방향</dt><dd>숏 (값이 내리면 이익)</dd><dt>진입 값</dt><dd>2.689</dd><dt>손절 값</dt><dd class="down">2.805</dd><dt>익절 값</dt><dd class="up">2.341</dd></dl></div>
+              <div class="al-m"><p class="al-h"><em class="x">청산</em><b>NEARUSDT</b><i>숏</i></p>
+                <dl><dt>청산 값</dt><dd>2.345</dd><dt>값 차이</dt><dd class="up">+12.79%</dd></dl></div>
+            </div><p class="who-cap">2026년 12월 15일에 모의 계좌에서 끝난 거래</p></div>
             <div class="who-txt">
               <p class="who-for">사고파는 때를 참고하고 직접 주문할 분께</p>
               <h3>알림 받고 직접 따라 하기</h3>
@@ -1584,7 +1590,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         </div>
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img src="images/app-shot-ko.jpg" alt="내 PC에 설치하는 프로그램의 현황 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.currentScript.previousElementSibling.src="images/app-shot-en.jpg"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
+            <div class="who-img"><img src="images/app-shot-ko.jpg?v=1225i" alt="내 PC에 설치하는 프로그램의 현황 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.currentScript.previousElementSibling.src="images/app-shot-en.jpg?v=1225i"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
             <div class="who-txt">
               <p class="who-for">차트 볼 시간이 없는 직장인께</p>
               <h3>자동으로 따라 하기</h3>
@@ -1599,7 +1605,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
         </div>
         <div class="who-item">
           <article class="who-row">
-            <div class="who-img"><img src="images/set-shot-ko.jpg" alt="전략 구성과 위험 한도를 정하는 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.currentScript.previousElementSibling.src="images/set-shot-en.jpg"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
+            <div class="who-img"><img src="images/set-shot-ko.jpg?v=1225i" alt="전략 구성과 위험 한도를 정하는 화면" loading="lazy" width="1280" height="854"><script>if(window.RL_LANG==="en")document.currentScript.previousElementSibling.src="images/set-shot-"+RL_CODE+".jpg?v=1225i"</script><p class="who-cap">화면 예시, 2026년 12월 25일</p></div>
             <div class="who-txt">
               <p class="who-for">여러 계좌를 한 규칙으로 돌리려는 곳에</p>
               <h3>계좌마다 다른 설정으로</h3>
@@ -1710,7 +1716,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       </div>
       <div class="sm4 rv" id="smCards"></div>
       <div class="sm-foot rv">
-        <div><p>같은 코인은 한 건만, 모두 합쳐 24건까지 거래한 것으로 계산했습니다. 한 건 위험은 <b id="smRisk">0.25</b>%이고, 수수료와 펀딩비는 뺐습니다.</p><p>2024 ~ 2026년 9월은 전략을 고를 때 쓴 기간이라 좋게 나와 <b>2020 ~ 2023년 숫자를 같이</b> 적었습니다. <a class="lk" href="about.html#honest"><b>한계와 위험 →</b></a></p></div>
+        <div><p>같은 코인은 한 건만, 한꺼번에 잃을 수 있는 돈은 자금의 3%까지로 계산했습니다. 한 건 위험은 <b id="smRisk">0.25</b>%이고, 수수료와 펀딩비는 뺐습니다.</p><p>2024 ~ 2026년 9월은 전략을 고를 때 쓴 기간이라 좋게 나와 <b>2020 ~ 2023년 숫자를 같이</b> 적었습니다. <a class="lk" href="about.html#honest"><b>한계와 위험 →</b></a></p></div>
         <a class="btn btn-p btn-lg" href="sim.html">내 자금으로 계산하기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -1774,14 +1780,16 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           <div class="n mono" id="statTeams" data-count="27">27<small>개</small></div>
           <div class="l">운용 중인 전략</div>
           <span class="st-more">전략 <span data-tc="passed">27</span>개 전부 보기 <i>▾</i></span>
+        <span class="st-more st-shut">접기 <i>▾</i></span>
         </button>
         <div class="pd-open" id="teams"><div><div class="st-in">
           <h3>전략 <span data-tc="passed">27</span>개 전부 공개</h3>
-          <p class="st-lead">전략마다 <b>모의 계좌에서 실제로 낸 성과</b>를 붙였고, 손실을 낸 전략도 그대로 체결이 많은 순으로 놓습니다. 새 전략은 교체가 아니라 <b>추가</b>로 들어옵니다.</p>
-          <p class="st-lead">검증 중인 후보 <span data-tc="trial">4</span>개가 더 있고, 목표는 <span data-tc="goal">40</span>개입니다.</p>
+          <p class="st-lead">거래가 많은 전략부터 놓았습니다. 손실을 낸 전략도 그대로 있습니다.</p>
           <div class="team-tabs" id="teamTabs"></div>
+          <div class="tm-cnt" id="teamCnt"></div>
           <div class="teams" id="teamList"></div>
           <div id="teamMore" style="display:flex;justify-content:center;margin-top:22px"></div>
+          <p class="st-lead" style="margin:22px 0 0">검증 중인 후보 <span data-tc="trial">4</span>개가 더 있고, 목표는 <span data-tc="goal">40</span>개입니다.</p>
         </div></div></div>
 
         <button type="button" class="stat" data-st="run" aria-expanded="false" aria-controls="st-run">
@@ -1790,6 +1798,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           <div class="l">무인 운용</div>
           <div class="d">진입 조건 찾기, 거래 크기 정하기, 주문, 손절 걸기까지 자동</div>
           <span class="st-more">하루 운용 흐름 보기 <i>▾</i></span>
+        <span class="st-more st-shut">접기 <i>▾</i></span>
         </button>
         <div class="pd-open" id="st-run"><div><div class="st-in">
           <h3>하루 운용 흐름</h3>
@@ -1806,6 +1815,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
           <div class="l">신규 전략 검증 절차</div>
           <div class="d">새 전략은 일곱 단계를 넘은 뒤에도 모의 계좌부터 돌립니다.</div>
           <span class="st-more">7단계 전부 보기 <i>▾</i></span>
+        <span class="st-more st-shut">접기 <i>▾</i></span>
         </button>
         <div class="pd-open" id="st-gates"><div><div class="st-in">
           <h3>신규 전략 검증 7단계</h3>
@@ -1896,24 +1906,24 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       </div>
       <div class="faq-r rv">
       <div class="faqs">
-        <details class="faq"><summary>자금과 거래소 키 보관</summary>
+        <details class="faq"><summary>내 돈이나 거래소 키를 맡겨야 합니까?</summary>
           <p>자금은 어떤 경우에도 맡지 않습니다. 거래소 키는 상품마다 다릅니다.</p><p>알림 상품은 키가 필요 없고, 설치형은 키가 내 PC에만 있습니다. 내 계좌 연결(신청 상품)은 출금 권한을 끈 키를 룰로그 서버에 맡기고, 거래소 카피는 복제와 정산을 거래소가 합니다.</p></details>
-        <details class="faq"><summary>자동 주문과 사람이 정하는 일</summary>
+        <details class="faq"><summary>사람이 정하는 일도 있습니까?</summary>
           <p>진입과 청산 주문은 엔진이 규칙대로 넣습니다. 실거래를 켜고 끄는 일과 새 전략에 실제 자금을 넣는 일은 사람이 정하며, 엔진이 스스로 실거래를 켤 수 없게 막아 두었습니다.</p></details>
 
-        <details class="faq"><summary>숫자의 출처</summary>
+        <details class="faq"><summary>숫자는 어디서 가져옵니까?</summary>
           <p>사람이 손으로 적지 않고, 엔진의 체결 기록과 장부를 프로그램이 읽어 5분 간격을 목표로 올립니다. 그래서 손실이 난 거래도 빠지지 않고, 장비가 멈춘 동안에는 맨 아래 갱신 시각도 멈춥니다.</p></details>
-        <details class="faq"><summary>정정 기록</summary>
+        <details class="faq"><summary>숫자가 바뀌면 고친 기록이 남습니까?</summary>
           <p>날짜별 기록 화면에 언제, 왜, 어느 쪽으로 고쳤는지가 남고, 공개 성과를 낮추는 정정도 그대로 적습니다. 예를 들어 12월 3일에는 모의 계좌의 장부(11,390.83 USDT)가 거래소의 실제 잔고(5,165.19 USDT)와 다른 것을 확인하고 장부를 5,000으로 다시 맞췄고, 12월 18일에는 자금 표기를 '시작 10,000 + 끝난 거래 손익 합'으로 바꿨습니다.</p></details>
-        <details class="faq"><summary>손절의 한계</summary>
+        <details class="faq"><summary>손절을 걸면 그만큼만 잃습니까?</summary>
           <p>손절은 '그 가격에 닿으면 닫아 달라'는 주문이라, 값이 급하게 움직이면 걸어 둔 가격보다 불리하게 체결됩니다. 값이 손절가를 건너뛰거나 거래소가 멈추면 손실이 더 커질 수 있고, 레버리지가 높으면 손절보다 강제 청산이 먼저 올 수도 있습니다.</p><p>여기 적힌 '건당 리스크'는 계획한 값이라 실제 손실은 그보다 클 수 있습니다. 실제 기록에도 정해 둔 손실보다 조금 더 잃고 닫힌 거래가 있습니다.</p></details>
-        <details class="faq"><summary>모의 계좌 성적의 한계</summary>
+        <details class="faq"><summary>모의 계좌 성적을 그대로 믿어도 됩니까?</summary>
           <p>모의 계좌는 실제 시세로 굴리지만 가상 자금이라, 체결이 실제보다 유리하게 잡힐 수 있고 자금이 모자라 못 들어가는 일도 겪지 않습니다. 실제 돈의 기록은 실거래 계좌와 평가 계좌 쪽이고 아직 건수가 아주 적어, 세 계좌를 섞지 않고 따로 적습니다.</p></details>
-        <details class="faq"><summary>엔진이 도는 계좌에서 직접 거래</summary>
+        <details class="faq"><summary>엔진이 도는 계좌에서 직접 거래해도 됩니까?</summary>
           <p>엔진은 자기가 연 포지션만 관리하므로 직접 거래할 수 있습니다. 다만 같은 코인을 함께 들면 수량이 합쳐지거나 서로 지워지니, <a class="lk" href="policy.html#manual"><b>지켜 주실 다섯 가지</b></a>를 먼저 확인하십시오.</p></details>
-        <details class="faq"><summary>홍보관 광고의 성격</summary>
+        <details class="faq"><summary>홍보관 광고는 룰로그가 추천하는 것입니까?</summary>
           <p>홍보관 카드는 모두 광고주가 돈을 내고 건 광고이며, 카드마다 노란 <b>광고</b> 딱지가 붙습니다. 수익이나 원금을 약속하는 말, 유료 리딩방 유도, 거래소 가입 추천 링크가 든 광고는 받지 않지만, 광고주의 실력이나 수익을 보증하지는 않습니다.</p><p>파란 <b>거래소 공개 기록</b> 딱지는 거래소 공개 페이지의 숫자를 광고비와 상관없이 그대로 옮기고 읽은 날을 적은 것이며, 추천이나 앞날의 보장이 아닙니다.</p></details>
-        <details class="faq"><summary>운영자와 개인정보</summary>
+        <details class="faq"><summary>누가 운영하고, 개인정보는 무엇을 받습니까?</summary>
           <p>운영자가 자기 계좌로 돌리는 자동매매 기록을 공개하는 곳입니다. 기록 열람은 가입 없이 보고, 알림, 설치형, 신청 상품은 가입(메일, 비밀번호, 동의) 뒤에 쓰며, 방문 분석 도구는 쓰지 않습니다.</p><p>운영자 정보(상호, 대표자, 사업자 번호, 통신판매업 신고 번호, 문의처)는 가입과 결제 화면 맨 아래에 적고, 자세한 것은 <a class="lk" href="policy.html"><b>이용 안내와 위험 고지</b></a>에 있습니다.</p></details>
       </div>
 
@@ -1993,7 +2003,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
   }
 })();
 </script>
-<script src="sim_summary.js?v=1225h"></script><script>
+<script src="sim_summary.js?v=1225h"></script><script src="sim_rule.js?v=1225i"></script><script>
 (function(){
   "use strict";
   var D = window.SITE_DATA || null;
@@ -2415,7 +2425,7 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
   function teams(){
     var S = D && D.static;
     var TEAMS = (S && S.teams) || [];
-    var tabs=document.getElementById("teamTabs"), list=document.getElementById("teamList");
+    var tabs=document.getElementById("teamTabs"), list=document.getElementById("teamList"), cnt=document.getElementById("teamCnt"), more=document.getElementById("teamMore");
     if(!TEAMS.length){ list.innerHTML='<div class="empty" style="grid-column:1/-1">전략 목록을 읽지 못했습니다.</div>'; return; }
 
     var isOn = function(t){ return t.status==="실거래 통과"; };
@@ -2427,9 +2437,10 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
       "양방향": function(t){ return isOn(t) && isBoth(t); },
       "검증 중": function(t){ return !isOn(t); }
     };
+    var LBL = {"운용 중":"전부", "롱":"오르면 이익", "숏":"내리면 이익", "양방향":"양쪽 모두", "검증 중":"검증 중"};
     tabs.innerHTML = Object.keys(pickBy).map(function(k){
       return (k==="검증 중" ? '<i class="tab-sep"></i>' : '')+
-        '<button class="tab'+(k===FILTER?" on":"")+'" data-f="'+k+'">'+k+' <span style="opacity:.6">'+TEAMS.filter(pickBy[k]).length+'</span></button>';
+        '<button type="button" class="tab'+(k===FILTER?" on":"")+'" data-f="'+k+'" aria-pressed="'+(k===FILTER)+'">'+LBL[k]+' <span>'+TEAMS.filter(pickBy[k]).length+'</span></button>';
     }).join("");
     [].slice.call(tabs.querySelectorAll(".tab")).forEach(function(b){
       b.addEventListener("click", function(){ FILTER=b.getAttribute("data-f"); teams(); });
@@ -2438,57 +2449,41 @@ html.fx .hx #curve.still{animation:none !important;transform:none !important;opa
 
     var PERF = {};
     ((D && D.demo && D.demo.by_team) || []).forEach(function(r){ PERF[r.team] = r; });
-
     rows = rows.slice().sort(function(a,b){
-      var na = (PERF[a.name]||{}).n || 0, nb = (PERF[b.name]||{}).n || 0;
-      return nb - na;
+      return ((PERF[b.name]||{}).n || 0) - ((PERF[a.name]||{}).n || 0);
     });
 
-    var CUT = 9;
-    var hidden = (!TEAMS_OPEN && rows.length > CUT) ? rows.length - CUT : 0;
-    var shown = hidden ? rows.slice(0, CUT) : rows;
-
-    list.innerHTML = shown.map(function(t){
-      var ok = t.status==="실거래 통과";
+    var CUT = 9, big = rows.length > CUT, hidden = (big && !TEAMS_OPEN) ? rows.length - CUT : 0;
+    var won = function(u){
+      if (window.RL_LANG === "en") return krw(u);
+      var w = Math.abs(u) * ((D && D.krw_per_usdt) || 1350);
+      return "약 " + (u < 0 ? "\u2212" : "") + (w >= 10000 ? n(w/10000,0) + "만 원" : n(w,0) + "원");
+    };
+    list.innerHTML = (hidden ? rows.slice(0, CUT) : rows).map(function(t){
+      var ok = isOn(t), c = tcFind(t.name), pf = PERF[t.name], res = "", d = [];
       var sideCls = t.side==="롱"?"long":(t.side==="숏"?"short":"");
-      var sideTxt = t.side==="롱"?"롱 ↑":(t.side==="숏"?"숏 ↓":"양방향");
-      var c = tcFind(t.name);
-      var idea = c ? c[0] : (t.idea||"");
-      var when = c ? c[1] : "";
-      var pf = PERF[t.name];
-      var perf;
       if (pf && pf.n){
-        var wr = Math.round(pf.wins / pf.n * 100);
 
         var evn = pf.events || pf.n;
-        perf = '<div class="team-n"><b class="mono '+cls(pf.net_R)+'">'+sgn(pf.net_R,2)+'R</b>'+
-          '<span>모의 계좌 '+pf.n+'건 · 승률 '+wr+'%'+(evn < pf.n ? ' · 신호 '+evn+'회(동시 진입)' : '')+'</span>'+
-          (evn < 10 ? '<em>표본 적음</em>' : "")+
-        '</div>';
-      } else {
-        perf = '<div class="team-n idle"><span>모의 계좌 · 아직 체결 없음</span></div>';
-      }
-
+        res = '<div class="tm-r"><span>모의 계좌 손익</span><b class="mono '+cls(pf.net)+'">'+sgn(pf.net,2)+'<small>USDT</small></b><small>'+won(pf.net)+'</small>'+
+          '<span>'+pf.n+'건 가운데 '+pf.wins+'건 이익</span>'+(evn < 10 ? '<em>아직 거래가 적음</em>' : '')+'</div>';
+        d.push(["승률", Math.round(pf.wins / pf.n * 100)+'%'], ["신호 횟수", evn+'번'], ["손절 한 번 몫으로", sgn(pf.net_R,2)+'배']);
+      } else if (ok) res = '<div class="tm-r"><span>모의 계좌에서 아직 거래 없음</span></div>';
+      if (t.since) d.push(["운용 시작", esc(t.since)]);
       return '<div class="team">'+
-        '<div class="team-h"><b>'+esc(tname(t.name))+'</b>'+
-        '<span class="side '+sideCls+'">'+sideTxt+'</span></div>'+
-        perf+
-        '<p class="team-1">'+esc(when || idea)+'</p>'+
-        '<div class="meta"><span class="chip '+(ok?"ok":"try")+'">'+(ok?"운용 중":"검증 중")+'</span>'+
-        '<span class="chip">'+esc(t.since)+'부터</span></div>'+
-        (when && idea ? '<details class="team-d"><summary>자세히</summary><p>'+esc(idea)+'</p></details>' : "")+
+        '<div class="team-h"><b>'+esc(tname(t.name))+'</b><span class="side '+sideCls+'">'+LBL[isBoth(t) ? "양방향" : t.side]+'</span></div>'+
+        '<p class="team-1">'+esc(c ? c[0] : (t.idea||""))+'</p>'+ res +
+        (ok && d.length ? '<details class="team-d"><summary>자세히</summary><dl>'+d.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join("")+'</dl></details>' : "")+
       '</div>';
     }).join("");
-
-    var more = document.getElementById("teamMore");
-    if (more){
-      more.innerHTML = hidden
-        ? '<button class="btn btn-g" id="teamMoreBtn">전략 '+hidden+'개 더 보기'+
-          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>'
-        : "";
-      var mb = document.getElementById("teamMoreBtn");
-      if (mb) mb.addEventListener("click", function(){ TEAMS_OPEN = true; teams(); });
-    }
+    if (cnt) cnt.innerHTML = hidden ? '<span>'+rows.length+'개 가운데 거래가 많은 '+CUT+'개</span><button type="button" data-tm="1">'+rows.length+'개 전부 펼치기</button>' : "";
+    if (more) more.innerHTML = big ? '<button type="button" class="btn btn-g'+(hidden ? "" : " less")+'" id="teamMoreBtn" data-tm="'+(hidden ? 1 : 0)+'">'+(hidden ? '나머지 전략 '+hidden+'개 펼치기' : CUT+'개만 보기')+'</button>' : "";
+    [].forEach.call(document.querySelectorAll("#teams [data-tm]"), function(b){
+      b.addEventListener("click", function(){
+        TEAMS_OPEN = b.getAttribute("data-tm") === "1"; teams();
+        if (!TEAMS_OPEN) window.scrollTo(0, tabs.getBoundingClientRect().top + window.scrollY - 100);
+      });
+    });
   }
 
   function honest5(){

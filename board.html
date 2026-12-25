@@ -5,7 +5,7 @@
 
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>현황판 — RULELOG</title>
+<title>RULELOG 현황판</title>
 <meta name="description" content="룰로그 — 보유 포지션, 손절·익절까지의 거리, 계좌 성과를 한 화면에서 확인하는 현황판.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="룰로그 · 현황판">
@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225h"></script>
-<link rel="stylesheet" href="lux.css?v=1225h">
+<script src="top.js?v=1225i"></script>
+<link rel="stylesheet" href="lux.css?v=1225i">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -991,7 +991,7 @@ function drawLine(host, pts, opt){
   var refs = (opt.refs || []).filter(function(q){ return q.v != null; });
   var ys = pts.map(function(p){ return p[1]; }).concat(refs.map(function(q){ return q.v; }));
   var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-  var pad = (y1 - y0) * 0.12 || 1; y0 -= pad; y1 += pad;
+  var pad = (y1 - y0) * 0.12 || 1; y0 -= refs.length > 1 ? pad * 1.6 : pad; y1 += pad;
   var x0 = pts[0][0], x1 = pts[pts.length - 1][0]; if (x1 === x0) x1 = x0 + 1;
   function X(v){ return m2.l + (v - x0) / (x1 - x0) * (W - m2.l - m2.r); }
   function Y(v){ return m2.t + (1 - (v - y0) / (y1 - y0)) * (H - m2.t - m2.b); }
@@ -1003,7 +1003,7 @@ function drawLine(host, pts, opt){
     s += '<text x="' + (m2.l - 9) + '" y="' + (y + 4) + '" text-anchor="end">' + esc(opt.yfmt(v)) + "</text>";
   }
 
-  var nx = W < 420 ? 2 : W < 520 ? 3 : 5;
+  var nx = W < 420 ? (window.RL_LANG === "en" && W < 360 ? 1 : 2) : (W < 520 || (window.RL_LANG === "en" && W < 760)) ? 3 : 5;
   var short = (x1 - x0) < 2 * 864e5;
   var prevLab = null;
   for (var j = 0; j <= nx; j++){
@@ -1033,6 +1033,7 @@ function drawLine(host, pts, opt){
         var sc = far(x0 - 4, x1 + 12, top, bot);
         if (c[0] === "R" && lastY > top - 14 && lastY < bot + 14) sc = 0;
         boxes.forEach(function(bx){ if (x0 < bx[2] + 6 && x1 > bx[0] - 6 && top < bx[3] + 2 && bot > bx[1] - 2) sc = -1; });
+        refs.forEach(function(q2){ var y2 = Y(q2.v); if (q2 !== q && y2 > top - 3 && y2 < bot + 3) sc = Math.min(sc, 0); });
         var o = {sc: sc, x: x1, ty: ty, b: [x0, top, x1, bot]};
         if (sc >= 8) pick = o; else if (!best || sc > best.sc) best = o;
       });
