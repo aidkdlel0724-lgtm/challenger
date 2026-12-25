@@ -9,7 +9,7 @@
   var NAME = { ko: "한국어", en: "English", ja: "日本語", "zh-CN": "简体中文", "zh-TW": "繁體中文", es: "Español", "pt-BR": "Português", vi: "Tiếng Việt", id: "Bahasa Indonesia", th: "ไทย", tr: "Türkçe", ru: "Русский", de: "Deutsch", fr: "Français",
     it: "Italiano", pl: "Polski", nl: "Nederlands", uk: "Українська", hi: "हिन्दी", ar: "العربية", xx: "Ŵörld têst" };
   var APP_ON = ["ko", "en"];   /* 가입 · 요금제(서비스) 화면이 아는 언어. 나머지 말에서는 영어로 보낸다 */
-  var doc = document, root = doc.documentElement, V = "1225i";
+  var doc = document, root = doc.documentElement, V = "1225j";
 
   /* 'pt-PT' · 'zh-Hant-HK' 같은 꼴을 우리 코드로. 준비된 언어가 아니면 빈 글 */
   function pick(s) {

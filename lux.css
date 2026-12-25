@@ -1495,3 +1495,56 @@ html.en:not(.tr-on) .cfg-exs{grid-template-columns:repeat(auto-fit,minmax(182px,
 .faq summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border:solid #606979;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
 .faq[open] summary::after{transform:translateY(3px) rotate(225deg)}
 /* 12-25 공개 39 끝 */
+/* 12-25 공개 40(apply_pub40.py) */
+/* 첫 화면: '선물' 한 줄, 첫 달 무료 곁말, 기간 아래 한 줄 */
+.hx .lede.lede-f,.fx .hx-top .lede.lede-f{margin:-18px 0 30px;font-size:17px;color:var(--ink2)}
+.p-free .pf-b{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 1 auto;max-width:460px}
+.p-free .pf-n{font-size:16px;line-height:1.55;font-weight:600;color:var(--ink);text-align:right}
+.p-free .pf-n[hidden]{display:none}
+.pk-r>div:has(>.bill-n){row-gap:8px}
+.pk-r>div:has(>.bill-n) .bill{margin:0}
+.bill-n{flex:0 0 100%;margin:0;font-size:16px;line-height:1.5;color:var(--ink2)}
+@media (max-width:620px){.p-free .pf-b{width:100%;max-width:none;align-items:stretch}.p-free .pf-n{text-align:left}}
+/* 상품 그림: 우리 화면이 칸 안에 다 보이게 */
+#fits .who-item .who-img img,#fits .who-item .fx-ph img{object-position:50% 50% !important}
+/* 위험 관리: 그림 대신 실제 화면 */
+#rules .rk-f{margin:0;max-width:460px}
+#rules .rk-f .rk-img{display:block !important;width:100%;max-width:none;height:auto;border-radius:16px;background:none;border:1px solid var(--line2)}
+#rules .rk-f figcaption{margin:8px 2px 0;font-size:15px;line-height:1.5;color:var(--ink3)}
+/* 계좌 표의 실거래 줄 */
+@media (min-width:981px){
+#rules.rk{grid-template-columns:460px minmax(0,1fr);gap:0 64px;align-items:stretch}
+#rules .rk-l{display:contents}
+#rules .rk-l>.eyebrow,#rules .rk-l>h2{grid-column:1/-1}
+#rules>div:last-child{padding-bottom:32px}
+#rules .rules{height:100%;grid-template-rows:1fr 1fr;gap:0 44px}
+#rules .rules .rule{align-items:flex-start;padding:34px 0 0}
+#rules .rules .rule h3{font-size:21px}
+#rules .rules .rule p{font-size:17px;line-height:1.65}
+}
+@media (max-width:860px){.at td.at-x{display:none !important}}
+/* 자주 받는 질문 제목 아래 */
+.faq-l h2{margin-bottom:22px}
+/* 작동 방식 첫 칸: 굴리는 동안 위아래 빈 곳이 같게, 글과 카드를 크게 */
+@media (min-width:901px){.lx-deep .fx-life{height:170vh}.lx-deep .fx-life-pin{height:calc(100vh - 72px);min-height:560px;align-items:center;padding:0}.lx-deep .fx-life-st li{padding-top:18px;padding-bottom:18px}.lx-deep .fx-life-st li::before{top:21px}.lx-deep .fx-life-st li::after{top:31px}.lx-deep .fx-life-card{padding:44px 44px 50px}.lx-deep .fx-life-card .fx-lc-bar{margin-top:40px}.lx-deep .fx-life-card .fx-lc-res{margin-top:44px}}
+/* 홍보관 */
+body:has(#look) h1{text-wrap:balance}
+@media (max-width:640px){html:not(.tr-on) body:has(#look) h1{font-size:25px !important;letter-spacing:-.05em}}
+body:has(#look) .seats p{margin-bottom:0}
+body:has(#look) #look>.look-no{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:8px;background:#fff3d6;color:#8a5a00;font-size:16px;font-weight:700}
+/* 코드 제작소 */
+body:has(#shop) .price{align-items:center}
+body:has(#shop) .price .btn{min-height:52px;font-size:17px}
+#price .kd+.kd{margin-top:8px;font-size:16px;color:var(--ink3)}
+@media (max-width:420px){body:has(#shop) header.top .pc26 .cta .btn{padding:12px 6px;font-size:16px;letter-spacing:-.03em;gap:5px}}
+/* 날짜별 기록: 계좌 고르는 칸을 현황판과 같은 꼴로, 그날 기록 칸은 아래까지 채움 */
+body:has(#cumBox) .hero-r .seg{gap:4px;padding:5px;border:0;border-radius:14px;background:#e6ebf3}
+body:has(#cumBox) .hero-r .seg a{display:flex;align-items:center;justify-content:center;min-width:132px;min-height:56px;box-sizing:border-box;padding:6px 18px;border:0;border-radius:10px;font-size:19px;font-weight:600;line-height:1.3;color:var(--ink-2)}
+body:has(#cumBox) .hero-r .seg a small{display:none}
+body:has(#cumBox) .hero-r .seg a[aria-current="true"]{background:#fff;color:#0057e0;box-shadow:0 1px 4px rgba(24,54,110,.22)}
+@media (max-width:640px){body:has(#cumBox) .hero-r,body:has(#cumBox) .hero-r .seg{width:100%;box-sizing:border-box}body:has(#cumBox) .hero-r .seg a{flex:1 1 0;min-width:0;padding:6px 4px;font-size:17px;text-align:center;white-space:normal}}
+@media (min-width:981px){body:has(#cumBox) .day26{display:flex;flex-direction:column}body:has(#cumBox) .day-st{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(64px,1fr)}body:has(#cumBox) .day-st>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px}body:has(#cumBox) .day-st dt{font-size:17px}body:has(#cumBox) .day-st dd{margin:0;font-size:21px;text-align:right}}
+/* 현황판 바닥: 기준 시각은 한 줄로 */
+body:has(#subnav) #foot p.ft-l{white-space:nowrap}
+@media (max-width:560px){body:has(#subnav) #foot p.ft-l{white-space:normal;word-break:keep-all}}
+/* 12-25 공개 40 끝 */

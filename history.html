@@ -552,8 +552,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225i"></script>
-<link rel="stylesheet" href="lux.css?v=1225i">
+<script src="top.js?v=1225j"></script>
+<link rel="stylesheet" href="lux.css?v=1225j">
 <style>.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}</style>
 <style>
 
@@ -1506,7 +1506,7 @@ function renderFoot(){
 
     "<p><b>자금을 수탁하지 않으며, 매매를 권유하지 않습니다.</b> 여기 적힌 숫자는 운영자 본인 계좌의 기록입니다. 과거 검증 결과와 모의 계좌 성과는 향후 수익을 보장하지 않으며, 레버리지 거래는 원금 전액을 잃을 수 있습니다. 날짜는 한국 시각(KST) 기준이며, 하루는 자정부터 자정까지입니다. 모든 수치는 엔진이 남긴 체결 로그에서 셉니다. 세는 기준이나 숫자를 사람이 고친 경우에는 언제, 왜 고쳤는지를 이 화면의 정정 이력에 남깁니다.</p>" +
     "<p>R은 건당 리스크의 몇 배를 벌거나 잃었는지를 뜻하며, 손절에 닿으면 −1R입니다. 당일 손익은 해당일에 <b>끝난</b> 거래만 합산한 값으로, 보유 중인 포지션의 평가 손익은 포함하지 않습니다. 원화는 1 USDT = " + fmt((D && D.krw_per_usdt) || 1350, 0) + "원으로 환산한 참고치입니다.</p>" +
-    '<p><a class="lk" href="index.html">← 메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 보기</a> · <a class="lk" href="policy.html">세는 기준과 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
+    '<p><a class="lk" href="index.html">메인 페이지로</a> · <a class="lk" href="board.html?acc=' + acc + '">현황판 보기</a> · <a class="lk" href="policy.html">세는 기준과 위험 고지</a> · 데이터 생성 시각 ' + esc((D && (D.updated || tFull(D.updated_ms))) || "–") + " (KST)</p>";
 }
 
 function keepAcc(){

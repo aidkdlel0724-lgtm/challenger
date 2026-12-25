@@ -315,8 +315,8 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225i"></script>
-<link rel="stylesheet" href="lux.css?v=1225i">
+<script src="top.js?v=1225j"></script>
+<link rel="stylesheet" href="lux.css?v=1225j">
 </head>
 <body>
 <noscript><p style="max-width:760px;margin:40px auto;padding:20px 22px;border:1px solid rgba(17,38,80,.182);border-radius:14px;color:#464e5c;font-size:17px;line-height:1.7">지금 브라우저에서는 계산 화면이 나오지 않습니다. 브라우저 설정에서 자바스크립트를 허용하고 이 쪽을 다시 열면 보입니다.</p></noscript>
@@ -517,7 +517,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
             <h3>거래를 세는 법</h3>
             <div class="how">
               <div><b>과거 검증 거래 <span id="hwN">18,557</span>건</b><p>전략 27개의 2020년 1월부터 2026년 9월까지 거래를 모두 합친 수입니다. 켠 전략의 거래만 시간 차례로 계산합니다.</p></div>
-              <div><b>수수료와 펀딩비는 뺀 값</b><p>펀딩비는 거래를 이어 가는 동안 몇 시간마다 주고받는 돈입니다. 세금은 빼지 않았습니다.</p></div>
+              <div><b>수수료와 펀딩비를 내고 남은 값</b><p>펀딩비는 거래를 이어 가는 동안 몇 시간마다 주고받는 돈입니다. 세금은 빼지 않았습니다.</p></div>
               <div><b>한꺼번에 잃을 수 있는 돈은 3%까지</b><p>오늘 잃은 돈과 열린 거래가 모두 손절될 때 잃을 돈을 더해 자금의 3%를 넘으면 새 거래를 건너뜁니다. 같은 코인은 한 건만, 모두 합쳐 24건까지입니다.</p></div>
               <div><b>처음 자금으로만 계산</b><p>번 돈을 다시 굴리지 않습니다. 거래 크기는 한 건 위험에 전략마다 정한 비중 0.25배에서 1.5배를 곱해 정합니다.</p></div>
               <div><b>실제와 다른 점</b><p>거래 크기 합계의 상한과 체결이 밀리는 정도는 넣지 않았습니다. 가입 뒤 위험의 처음 값은 전략마다 똑같으니, 비중대로 하려면 전략마다 위험을 따로 정합니다.</p></div>
@@ -772,9 +772,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
   function onPreset(){ var L = presetList(); for (var q = 0; q < L.length; q++) if (L[q].k < NT && isSel(L[q].sel)) return true; return false; }
 
   var TEND = [["def", "보수", "비중이 작은 전략만 담음"], ["bal", "표준", "오를 때와 내릴 때를 반반씩 담음"], ["ret", "적극", "비중이 큰 전략부터 담음"]];
+  function tname(p){ for (var i = 0; i < TEND.length; i++) if (TEND[i][0] === p.id) return TEND[i][1]; return p.name; }
   function drawPresets(){
     var L = presetList(), name = "";
-    L.forEach(function(p){ if (isSel(p.sel)) name = p.name; });
+    L.forEach(function(p){ if (isSel(p.sel)) name = tname(p); });
     $("comboL").parentNode.style.display = L.length ? "" : "none";
     draw("combo", TEND.map(function(a){
       var q = -1; L.forEach(function(p, n){ if (p.id === a[0]) q = n; }); if (q < 0) return "";
@@ -805,7 +806,7 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--ink);text-decoration:und
     $("cmpH").textContent = "보통 " + WN[st.win];
     $("cmp").innerHTML = L.map(function(p, q){
       var s = psCache[key][q];
-      return '<tr><td><span>' + p.name + '</span><small>' + (CSAY[p.id] || p.say) + '</small></td><td data-h="' + tr("보통 " + WN[st.win]) + '" class="' + cls(s.med) + '">' + sg(s.med) + '%</td><td data-h="' + tr("가장 나빴을 때") + '">−' + s.dd.toFixed(1) + '%</td></tr>';
+      return '<tr><td><span>' + tname(p) + '</span><small>' + (CSAY[p.id] || p.say) + '</small></td><td data-h="' + tr("보통 " + WN[st.win]) + '" class="' + cls(s.med) + '">' + sg(s.med) + '%</td><td data-h="' + tr("가장 나빴을 때") + '">−' + s.dd.toFixed(1) + '%</td></tr>';
     }).join("");
   }
   function drawCount(){

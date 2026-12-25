@@ -54,6 +54,7 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
 .nw-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
 .nw-tab{min-height:52px;padding:0 28px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--ink);
   font:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
+.nw-tab[hidden]{display:none}
 .nw-tab:hover{border-color:var(--brand)}
 .nw-tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#ffffff}
 .nw-state{margin:0;padding:26px 0;font-size:17px;color:var(--ink2)}
@@ -77,8 +78,8 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
 </style>
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225i"></script>
-<link rel="stylesheet" href="lux.css?v=1225i">
+<script src="top.js?v=1225j"></script>
+<link rel="stylesheet" href="lux.css?v=1225j">
 </head>
 <body>
 <header class="tnav" id="nav">
@@ -113,7 +114,7 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
 <main class="wrap">
   <header class="top">
     <span class="eyebrow">시장 뉴스</span>
-    <h1>코인, 증시, 정책 주요 소식</h1>
+    <h1 id="nwH">증시, 정책 주요 소식</h1>
     <p class="lead">정부와 중앙은행, 감독 기관의 공식 발표를 제목으로 모았습니다. 제목을 누르면 발표한 곳의 글이 새 창으로 열립니다.</p>
     <p class="nw-upd" id="nwUpd" hidden><span>마지막 갱신</span> <time id="nwTime" lang="ko"></time> <span class="nw-late" id="nwLate" hidden>갱신이 늦어지고 있습니다.</span></p>
     <noscript><p class="nw-upd">자바스크립트를 켜면 뉴스가 보입니다.</p></noscript>
@@ -125,19 +126,11 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
   </div>
 
   <div id="nwBody">
-    <section id="top" aria-labelledby="hTop">
-      <h2 id="hTop">주요 뉴스</h2>
-      <div class="nw-card">
-        <ol class="nw-list" id="nwTop"></ol>
-        <p class="nw-state" id="nwTopLoad">불러오는 중입니다.</p>
-        <p class="nw-state" id="nwTopNone" hidden>주요 뉴스가 아직 없습니다.</p>
-      </div>
-    </section>
 
-    <section id="topics" aria-labelledby="hAll">
-      <h2 id="hAll">갈래별 뉴스</h2>
+    <section id="topics" aria-label="주요 뉴스">
       <div class="nw-tabs" role="group" aria-label="뉴스 갈래">
-        <button class="nw-tab" type="button" data-c="coin" aria-pressed="true">코인</button>
+        <button class="nw-tab" type="button" data-c="all" aria-pressed="true">전체</button>
+        <button class="nw-tab" type="button" data-c="coin" aria-pressed="false" hidden>코인</button>
         <button class="nw-tab" type="button" data-c="stock" aria-pressed="false">증시</button>
         <button class="nw-tab" type="button" data-c="policy" aria-pressed="false">정책</button>
       </div>
@@ -175,9 +168,9 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
   var doc = document;
   var PACK = window.RL_LANG === "ko" || !window.RL_LANG ? "ko" : "en";
   var LOCALE = window.RL_CODE || window.RL_LANG || "ko";
-  var CATS = ["coin", "stock", "policy"], NAME = { coin: "코인", stock: "증시", policy: "정책" };
+  var NAME = { coin: "코인", stock: "증시", policy: "정책" };
   var STEP = 10, LATE = 30 * 60, EVERY = 60 * 1000;
-  var data = null, mark = "", cur = "", shown = STEP, busy = false;
+  var data = null, mark = "", cur = "all", shown = STEP, busy = false;
   function $(id) { return doc.getElementById(id); }
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function now() { return Math.floor(Date.now() / 1000); }
@@ -218,7 +211,19 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
     for (i in have) if (have[i].parentNode === ol) ol.removeChild(have[i]);
   }
   function pack() { return (data && data[PACK]) || { top: [], items: [], src: [] }; }
-  function of(c) { return pack().items.filter(function (x) { return x.c === c; }); }
+
+  var NEAR = /국채|국고채|외평채|재정증권|채권|통화정책|금융통화|금융안정|기준금리|신용등급|경제정책방향|물가|고용동향|국민소득|GDP|성장률|산업활동|수출입|경상수지|국제수지|환율|외환|증시|증권|주식|코인|가상자산|디지털자산|비트코인|스테이블|공매도|bitcoin|crypto|digital asset|token|onchain|inflation|interest rate/i;
+  var FAR = /시상|경진대회|경연|협약식|협의회|운영위원회|심의위원회|간담회|토론회|기념|캠페인|청년의 목소리|생산량|인구|출생|혼인|사회동향|프랜차이즈|북한|행정통계|운수업|소득이동|생애단계|상품권|nutrition assistance|energy payment|royal mint|farmer|accounts directions|declaration$|former employee|examinations summit/i;
+  function near(x) { return NEAR.test(x.t) || !FAR.test(x.t); }
+  function of(c) { return pack().items.filter(function (x) { return near(x) && (c === "all" || x.c === c); }); }
+
+  function drawCats() {
+    var bs = doc.querySelectorAll(".nw-tab"), any = of("all").length, coin = of("coin").length > 0, h = $("nwH");
+    for (var i = 0; i < bs.length; i++) bs[i].hidden = any ? !of(bs[i].getAttribute("data-c")).length : bs[i].getAttribute("data-c") === "coin";
+    if (!!h._c !== coin) { h._c = coin; h.textContent = (coin ? "코인, " : "") + "증시, 정책 주요 소식"; }
+    if (any && !of(cur).length) cur = "all";
+    drawTabs();
+  }
 
   function drawTabs() {
     var bs = doc.querySelectorAll(".nw-tab");
@@ -226,19 +231,14 @@ h2{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.04em;line-height:1.3;margin
   }
   function drawList() {
     var all = of(cur);
-    sync($("nwList"), all.slice(0, shown), false);
+    sync($("nwList"), all.slice(0, shown), true);
     $("nwLoad").hidden = true;
     $("nwNone").hidden = all.length > 0;
     $("nwMore").hidden = all.length <= shown;
   }
   function draw() {
-    var p = pack(), by = {}, i;
-    for (i = 0; i < p.items.length; i++) by[p.items[i].id] = p.items[i];
-    var top = (p.top || []).map(function (id) { return by[id]; }).filter(Boolean);
-    sync($("nwTop"), top, true);
-    $("nwTopLoad").hidden = true;
-    $("nwTopNone").hidden = top.length > 0;
-    if (!cur) { cur = CATS.filter(function (c) { return of(c).length; })[0] || CATS[0]; drawTabs(); }
+    var p = pack();
+    drawCats();
     drawList();
     var ul = $("nwSrc"), src = (p.src || []).filter(function (x) { return x && x.n; });
     if (ul._n !== src.length) {
