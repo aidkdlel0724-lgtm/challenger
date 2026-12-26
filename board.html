@@ -443,8 +443,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225j"></script>
-<link rel="stylesheet" href="lux.css?v=1225j">
+<script src="top.js?v=1227a"></script>
+<link rel="stylesheet" href="lux.css?v=1227a">
 <style>
 body.fx-still .rw-grid i{animation:none !important}
 body.fx-still .rw-grid i:hover,body.fx-still .rw-grid.rw-r i:hover,body.fx-still .calx-g a:hover,body.fx-still .calx-g a:focus-visible,body.fx-still .subnav .hist:hover,body.fx-still .btn:hover svg{transform:none !important}
@@ -1393,7 +1393,8 @@ function beOf(c, uR){
 }
 
 function sumHtml(k, v, c, unit, under, a){
-  var be = beOf(a.closed, true), win = a.closed_n ? (a.wins / a.closed_n * 100).toFixed(1) : null, n = a.open ? a.open.length : "–";
+  var be = beOf(a.closed, true), dn = (a.wins || 0) + (a.losses || 0),
+      win = dn ? (a.wins / dn * 100).toFixed(1) : null, n = a.open ? a.open.length : "–";
   return "<em>" + k + '</em><div class="v"><b class="num ' + c + '">' + v + "</b><span>" + unit + '</span></div><div class="u">' + under + "</div>" +
     '<div class="x2"><div><em>승률</em><div class="v"><b class="num">' + (win != null ? win + "%" : "–") + "</b></div>" +
       "<p>" + a.wins + "승 " + a.losses + "패</p>" + (be != null ? "<p>본전 승률 " + be + "%</p>" : "") + "</div>" +
@@ -1448,15 +1449,18 @@ function renderProp(){
     (p.net != null && p.realized != null && Math.abs(p.net - p.realized) >= 0.01
       ? "<p class='note-s'>아래 끝난 거래 목록의 건별 순손익을 모두 더하면 <b>" + ms(p.net) +
         "</b>이지만, 거래소가 확정한 실현 손익은 <b>" + ms(p.realized) + "</b>입니다. 차이 <b>" +
-        m(Math.abs(p.net - p.realized), 2) + "</b>" + eunNeun(fmt(Math.abs(p.net - p.realized), 2)) + " 이 목록에 없는 거래와 수수료이며, " +
+        m(Math.abs(p.net - p.realized), 2) + "</b> USDT는 " + (p.unknown_n ? "손익을 확인하지 못한 거래와 수수료, 펀딩비이며, " : "열린 거래의 진입 수수료와 펀딩비 등이며, ") +
         "계좌 평가금은 거래소가 확정한 쪽으로 계산합니다.</p>" : "");
 
   $("#safetyTtl").textContent = "챌린지 규칙과 남은 한도"; hint("safety", "총 손실 한도 " + pctTxt(p.total_used, p.total_limit) + " 사용");
   $("#safetySub").hidden = false;
   $("#safetySub").textContent = "손실 한도에 닿으면 챌린지가 끝나며, 엔진은 규칙보다 더 엄격한 자체 한도를 따로 둡니다.";
   $("#closedSub").textContent = "익절이나 손절 등으로 닫힌 거래이며, 거래소가 강제로 닫는 '강제 청산'과는 다릅니다.";
-  $("#closedHow").textContent = "건별 순손익은 엔진 장부 기준이며, " +
-    "건별 손익이 적히지 않은 거래와 계좌 단위 수수료가 이 목록에 없어 건별 합은 계좌의 실현 손익과 다릅니다.";
+
+  $("#closedHow").textContent =
+    (p.est_n ? "끝난 거래 " + p.closed_n + "건 가운데 " + p.est_n + "건은 거래소 확정 손익이 기록되지 않아 계좌 잔고의 차로 계산했습니다." : "") +
+    (p.est_n && p.unknown_n ? " " : "") +
+    (p.unknown_n ? "손익을 확인하지 못한 " + p.unknown_n + "건은 건수에만 넣고 승패와 손익 합에서 뺐습니다." : "");
   $("#whyBody").innerHTML = "";
   $("#liveBody").innerHTML = livePanel(p.open, p);
 

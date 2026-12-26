@@ -552,8 +552,8 @@ details.more-d .note-s{margin-top:8px}
 <link rel="stylesheet" href="fx.css?v=1224q">
 <link rel="stylesheet" href="top.css?v=1224q">
 <script src="app_base.js?v=1220b"></script>
-<script src="top.js?v=1225j"></script>
-<link rel="stylesheet" href="lux.css?v=1225j">
+<script src="top.js?v=1227a"></script>
+<link rel="stylesheet" href="lux.css?v=1227a">
 <style>.flat,.num.flat,b.flat,span.flat,dd.flat,div.flat{color:var(--ink-3) !important}</style>
 <style>
 
@@ -873,8 +873,9 @@ function renderHead(a){
   var net = (acc === "prop" && a.realized != null) ? a.realized : a.net, netR = a.net_R,
       gapP = (acc === "prop" && a.realized != null) ? a.realized - (a.net || 0) : 0;
 
-  var wr = a.closed_n
-    ? Math.round(a.wins / a.closed_n * 100) + "%" + (a.closed_n < 30 ? " (표본 " + a.closed_n + "건)" : "")
+  var dn = (a.wins || 0) + (a.losses || 0);
+  var wr = dn
+    ? Math.round(a.wins / dn * 100) + "%" + (a.closed_n < 30 ? " (표본 " + a.closed_n + "건)" : "")
     : "–";
   var tradeDays = bd.filter(function(x){ return x.closed_n; }).length;
 

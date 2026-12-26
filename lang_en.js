@@ -4900,3 +4900,16 @@ Object.assign(RL_EN.d, {
 "같은 코인은 한 건만, 한꺼번에 잃을 수 있는 돈은 자금의 #%까지로 계산했습니다. 한 건 위험은 <1>#</1>%이며, 수수료와 펀딩비를 내고 남은 값입니다.": "Counted as one trade per coin, with at most #1% of the funds at risk at once. Risk per trade is <1>#2</1>%, and fees and funding are taken off."
 });
 /* 12-25 공개 40 끝 */
+/* 12-27 평가 계좌 29건 prop29 */
+Object.assign(RL_EN.d, {
+"끝난 거래 #건 → #건 외 #곳":"Closed trades: #1 → #2 and #3 more",
+"끝난 거래 #건 가운데 #건은 거래소 확정 손익이 기록되지 않아 계좌 잔고의 차로 계산했습니다.": "Of #1 closed trades, #2 have no confirmed P&L on record from the exchange, so they are calculated from the change in account balance.",
+"손익을 확인하지 못한 #건은 건수에만 넣고 승패와 손익 합에서 뺐습니다.": "#1 trades whose P&L could not be verified are included in the trade count only, not in wins, losses or the P&L sum.",
+"끝난 거래 #건 가운데 #건은 거래소 확정 손익이 기록되지 않아 계좌 잔고의 차로 계산했습니다. 손익을 확인하지 못한 #건은 건수에만 넣고 승패와 손익 합에서 뺐습니다.": "Of #1 closed trades, #2 have no confirmed P&L on record from the exchange, so they are calculated from the change in account balance. #3 trades whose P&L could not be verified are included in the trade count only, not in wins, losses or the P&L sum.",
+"아래 끝난 거래 목록의 건별 순손익을 모두 더하면 <1>#</1>이지만, 거래소가 확정한 실현 손익은 <2>#</2>입니다. 차이 <3>#</3> USDT는 열린 거래의 진입 수수료와 펀딩비 등이며, 계좌 평가금은 거래소가 확정한 쪽으로 계산합니다.": "Adding up the net P&L of each closed trade below gives <1>#1</1>, but the realized P&L confirmed by the exchange is <2>#2</2>. The difference of <3>#3</3> USDT comes from items such as entry fees on open trades and funding. Account equity uses the exchange's figure.",
+"아래 끝난 거래 목록의 건별 순손익을 모두 더하면 <1>#</1>이지만, 거래소가 확정한 실현 손익은 <2>#</2>입니다. 차이 <3>#</3> USDT는 손익을 확인하지 못한 거래와 수수료, 펀딩비이며, 계좌 평가금은 거래소가 확정한 쪽으로 계산합니다.": "Adding up the net P&L of each closed trade below gives <1>#1</1>, but the realized P&L confirmed by the exchange is <2>#2</2>. The difference of <3>#3</3> USDT comes from trades with unverified P&L, fees and funding. Account equity uses the exchange's figure.",
+"평가 계좌의 끝난 거래 수와 승률": "Closed trades and win rate of the evaluation account",
+"건별 순손익 합": "Sum of net P&L per trade",
+"거래소 확정 손익이 기록되지 않은 #건이 집계에서 빠져 있었습니다. #건은 계좌 잔고의 차로 계산해 더했습니다.": "#1 trades with no confirmed P&L on record from the exchange were missing from the count. We added those #2 trades, calculated from the change in account balance."
+});
+/* prop29 끝 */
