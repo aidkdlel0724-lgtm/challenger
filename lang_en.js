@@ -3742,7 +3742,7 @@ Object.assign(window.RL_EN.d, {
 "현재 잔고 # USDT, 열린 거래 #건. 운용 기간이 짧아 표본이 적고, 이 숫자만으로 성과를 판단하기에는 이릅니다.": "Current balance #1 USDT, #2 open position{s2}. The account has not been running long and the sample is small, so it is too early to judge from these numbers.",
 "평가 계좌 주문 시작": "The evaluation account started taking orders",
 "@에 셌을 때(끝난 거래 #건) 모의 계좌 성과는 백테스트 기대치의 약 <1>#%</1>였습니다. 그 뒤에 끝난 거래는 들어 있지 않고, 표본이 적어 참고용입니다.": "In the count on @1 (#1 closed trades), the demo account delivered about <1>#2%</1> of backtest expectation. Trades closed since then are not included, and the sample is small, so treat it as a reference only.",
-"<1>정정 이력 없음</1> 평가 계좌에서 한번 공개한 숫자를 나중에 고친 일이 없습니다.": "<1>No corrections.</1> No number published for the prop challenge has been changed later. If one is, the value before the correction will stay here next to the new one.",
+"<1>정정 이력 없음</1> 평가 계좌에서 한번 공개한 숫자를 나중에 고친 일이 없습니다.": "<1>No corrections.</1> No number published for the evaluation account has been changed later.",
 "실거래와 같은 코드와 설정으로 거래소 모의 계좌에서 돌려요. 표의 한 줄이 열린 거래 #건이며, 거래소 포지션 창과 같은 모양입니다.": "Runs in an exchange demo account on the same code and settings as live. Each row is one open position, laid out like an exchange position window.",
 "프랍 회사 챌린지 계좌예요. 표의 한 줄이 열린 거래 #건이며, 거래소 포지션 창과 같은 모양입니다.": "A prop firm challenge account. Each row is one open position, laid out like an exchange position window.",
 "실제 자금으로 운용하는 계좌입니다. 표의 한 줄이 열린 거래 #건이며, 거래소 포지션 창과 같은 모양입니다.": "An account that runs real money. Each row is one open position, laid out like an exchange position window.",
@@ -4696,14 +4696,14 @@ Object.assign(RL_EN.d, {
 "RULELOG 작동 방식과 기록": "RULELOG How it works and the record",
 "RULELOG 시장 뉴스": "RULELOG Market news",
 "내 돈이나 거래소 키를 맡겨야 합니까?": "Do I have to hand over my money or exchange keys?",
-"사람이 정하는 일도 있습니까?": "Are all orders automatic?",
-"숫자는 어디서 가져옵니까?": "Where do these numbers come from? Do you type them in?",
-"숫자가 바뀌면 고친 기록이 남습니까?": "If a number changes, can't you just rewrite it?",
+"사람이 정하는 일도 있습니까?": "Are there things humans decide too?",
+"숫자는 어디서 가져옵니까?": "Where do these numbers come from?",
+"숫자가 바뀌면 고친 기록이 남습니까?": "If a number changes, does a correction record remain?",
 "손절을 걸면 그만큼만 잃습니까?": "If I set a stop-loss, is that the most I can lose?",
 "모의 계좌 성적을 그대로 믿어도 됩니까?": "Can I take the demo results at face value?",
 "엔진이 도는 계좌에서 직접 거래해도 됩니까?": "Can I trade manually in the account the engine runs?",
 "홍보관 광고는 룰로그가 추천하는 것입니까?": "Does RULELOG recommend the ads on the promo board?",
-"누가 운영하고, 개인정보는 무엇을 받습니까?": "Who runs this? Do I have to sign up or give personal data?"
+"누가 운영하고, 개인정보는 무엇을 받습니까?": "Who runs this, and what personal data do you collect?"
 });
 /* 12-25 공개 39 끝 */
 /* 12-25 공개 40(apply_pub40.py) */
@@ -4836,7 +4836,7 @@ Object.assign(RL_EN.d, {
 "<1>메인 페이지로 돌아가기</1> · <2>날짜별 기록과 정정 이력</2> · <3>집계 기준 · 위험 고지</3> · 데이터 기준 시각 @ (한국 시각)": "<1>Back to the main page</1> · <2>Trade history and corrections</2> · <3>How we count · Risk disclosure</3> · Data as of @1 (KST)",
 "이용 안내와 위험 고지 전문 보기": "Read the full site guide and risk disclosure",
 "받는 것: 프로그램 파일, 연습 계좌(테스트넷)에서 해 보는 법": "You get: program files · how to try it on the testnet",
-"프로그램 파일, 연습 계좌(테스트넷)에서 해 보는 법": "Program files, how to try it on the testnet",
+"프로그램 파일, 연습 계좌(테스트넷)에서 해 보는 법": "Program files, how to try it in a practice account (testnet)",
 "<1>메인 페이지로 돌아가기</1> · <2>날짜별 기록과 정정 이력</2> · <3>세는 기준과 위험 고지</3> · 데이터 기준 시각 @ (한국 시각)": "<1>Back to the main page</1> · <2>Trade history and corrections</2> · <3>How we count · Risk disclosure</3> · Data as of @1 (KST)",
 "<1>초기 자본 #에 손익 #를 더해도 현재 운용 자금 #이 되지 않습니다.</1> 실제 돈 계좌라 그 사이 입금과 출금이 있었고, 운용 자금은 그것까지 반영한 지금 잔고예요. 위 손익은 기록을 다시 시작한 @ 이후 끝난 거래만 센 값이에요. <2><3>날짜별로 보기</3></2>": "<1>Initial capital of #1 plus P&L of #2 does not add up to today's working funds of #3.</1> This is a real-money account with deposits and withdrawals in between, and the working funds are today's balance after them. The P&L above counts only trades closed since @1, when the record was restarted. <2><3>See it by date</3></2>",
 "<1>초기 자본 #에 손익 #를 더해도 현재 운용 자금 #이 되지 않아요.</1> 실제 돈 계좌라 그 사이 입금과 출금이 있었고, 운용 자금은 그것까지 반영한 지금 잔고예요. 위 손익은 기록을 다시 시작한 @ 이후 끝난 거래만 센 값이에요. <2><3>날짜별로 보기</3></2>": "<1>Initial capital of #1 plus P&L of #2 does not add up to today's working funds of #3.</1> This is a real-money account with deposits and withdrawals in between, and the working funds are today's balance after them. The P&L above counts only trades closed since @1, when the record was restarted. <2><3>See it by date</3></2>",
