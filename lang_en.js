@@ -3335,7 +3335,7 @@ Object.assign(window.RL_EN.d, {
 "손절 먼저 걸기": "The stop-loss goes in first",
 "진입과 동시에 손절과 익절을 거래소에 걸어 둡니다. 엔진이 멈춰도 거래소에 남아서 작동합니다.": "Stop-loss and take-profit orders are placed at the exchange as the trade opens. They stay active there even if the engine stops.",
 "건당 리스크 고정": "Risk per trade is fixed",
-"거래 한 건에서 잃어도 되는 돈을 자금의 정해진 비율로 묶어 둡니다. 값이 급하게 움직이면 그보다 더 잃을 수 있습니다.": "The loss allowed on one trade is a fixed share of funds. A fast price move can cost more than that.",
+"거래 한 건에서 잃어도 되는 돈을 자금의 정해진 비율로 묶어 둡니다. 값이 급하게 움직이면 그보다 더 잃을 수 있습니다.": "The loss allowed on one trade is a fixed share of funds. A fast price move can cause a larger loss than that.",
 "전략마다 돈을 나누지 않고 한 계좌의 증거금을 같이 씁니다.": "Strategies share the margin of one account instead of splitting the money.",
 "그날 손실이 한도를 넘으면 그날은 새로 들어가지 않습니다. 이미 열린 거래에서는 더 잃을 수 있습니다.": "If the day's loss goes over the limit, new entries stop for that day. Trades already open can still lose more.",
 "<1>모의 계좌</1>는 실제 시세에서 가상 자금으로 굴리는 연습 계좌입니다. # → <2># USDT</2> (#%), 끝난 거래 #건.": "<1>Demo account</1> — a practice account that runs simulated funds at real market prices. #1 → <2>#2 USDT</2> (#3%), #4 closed trade{s4}.",
