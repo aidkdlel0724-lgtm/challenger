@@ -2585,6 +2585,7 @@ d:{
 "본전 승률은 건마다 같은 위험을 걸었을 때 손해가 나지 않는 승률입니다.":"Tỷ lệ thắng hòa vốn là tỷ lệ thắng không bị lỗ khi mọi giao dịch chịu rủi ro như nhau.",
 "잃은 거래에 더 큰 금액이 걸려 있어 손익은 마이너스입니다.":"Các giao dịch thua có số tiền lớn hơn nên tổng lãi lỗ là âm.",
 "전략 목록 밖, 알림 없음":"Ngoài danh sách chiến lược, không gửi thông báo",
+"자금이 적으면 실제로는 열리지 않는 거래가 있습니다. 거래소마다 받아 주는 가장 작은 주문 금액이 있기 때문입니다.":"Khi vốn nhỏ, một số giao dịch thực tế sẽ không được mở. Mỗi sàn đều có giá trị lệnh tối thiểu.",
 "한 건에서 지면 잃는 금액":"Số tiền mất nếu thua một giao dịch",
 "#개월 손익":"Lãi lỗ #1 tháng",
 "수익이 낮은 쪽 #%":"Thuộc nhóm #1% lãi thấp nhất",

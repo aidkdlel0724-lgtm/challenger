@@ -2585,6 +2585,7 @@ d:{
 "본전 승률은 건마다 같은 위험을 걸었을 때 손해가 나지 않는 승률입니다.":"Die Break-even-Quote ist die Trefferquote ohne Verlust, wenn jeder Trade dasselbe Risiko trägt.",
 "잃은 거래에 더 큰 금액이 걸려 있어 손익은 마이너스입니다.":"Die Verlust-Trades hatten höhere Beträge, daher ist der G/V negativ.",
 "전략 목록 밖, 알림 없음":"Außerhalb der Strategieliste, keine Meldung",
+"자금이 적으면 실제로는 열리지 않는 거래가 있습니다. 거래소마다 받아 주는 가장 작은 주문 금액이 있기 때문입니다.":"Bei wenig Kapital werden manche Trades in der Praxis nicht eröffnet. Jede Börse hat einen Mindestbetrag pro Order.",
 "한 건에서 지면 잃는 금액":"Verlust, wenn ein Trade verliert",
 "#개월 손익":"G/V über #1 Monate",
 "수익이 낮은 쪽 #%":"Unter den #1% mit dem geringsten Gewinn",

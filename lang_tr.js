@@ -2585,6 +2585,7 @@ d:{
 "본전 승률은 건마다 같은 위험을 걸었을 때 손해가 나지 않는 승률입니다.":"Başabaş kazanma oranı, her işlemde aynı risk alındığında zarar edilmeyen orandır.",
 "잃은 거래에 더 큰 금액이 걸려 있어 손익은 마이너스입니다.":"Kaybeden işlemlerin tutarı daha büyük olduğu için kâr/zarar eksidedir.",
 "전략 목록 밖, 알림 없음":"Strateji listesi dışında, bildirim yok",
+"자금이 적으면 실제로는 열리지 않는 거래가 있습니다. 거래소마다 받아 주는 가장 작은 주문 금액이 있기 때문입니다.":"Sermaye azsa bazı işlemler gerçekte açılmaz. Her borsanın bir minimum emir tutarı vardır.",
 "한 건에서 지면 잃는 금액":"Bir işlem kaybedilirse gidecek tutar",
 "#개월 손익":"#1 aylık kâr/zarar",
 "수익이 낮은 쪽 #%":"Kârı en düşük %#1’lik grupta",

@@ -4346,6 +4346,7 @@ Object.assign(window.RL_EN.d, {
 "본전 승률은 건마다 같은 위험을 걸었을 때 손해가 나지 않는 승률입니다.": "The break-even win rate is the win rate that loses nothing when every trade carries the same risk.",
 "잃은 거래에 더 큰 금액이 걸려 있어 손익은 마이너스입니다.": "The losing trades were larger in size, so the P&L is negative.",
 "전략 목록 밖, 알림 없음": "Outside the strategy list, no alerts",
+"자금이 적으면 실제로는 열리지 않는 거래가 있습니다. 거래소마다 받아 주는 가장 작은 주문 금액이 있기 때문입니다.": "With a small balance, some trades will not actually open. Every exchange has a minimum order size.",
 "한 건에서 지면 잃는 금액": "Loss if one trade fails",
 "#개월 손익": "#1-month P&L",
 "낙폭": "Drawdown",
